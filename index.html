@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="越南语 A1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>Tiếng Việt A1 · 随练</title>
+<style>
+  :root{
+    --bg:#F6F2EC; --card:#FFFDFA; --ink:#17130F; --ink2:#6B665F; --ink3:#A79F96;
+    --line:#E7E0D5; --line-soft:#F1EBE1; --accent:#BE3B2B; --accent-soft:#FAEDEA;
+    --ok:#2C6650; --ok-soft:#EDF4EF; --warn:#8A6A22; --warn-soft:#FBF3E2;
+    --sh-sm:0 1px 2px rgba(23,19,15,.05);
+    --sh-md:0 18px 40px -24px rgba(23,19,15,.40);
+    --glass:rgba(255,253,249,.62);
+    --glass-strong:rgba(255,253,249,.78);
+    --glass-brd:rgba(255,255,255,.72);
+    --glass-hi:inset 0 1px 0 rgba(255,255,255,.9);
+    --blur:saturate(180%) blur(18px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{color:var(--ink);
+    background:
+      radial-gradient(58% 46% at 6% 2%, rgba(219,178,118,.26), transparent 72%),
+      radial-gradient(52% 42% at 98% 0%, rgba(190,59,43,.16), transparent 70%),
+      radial-gradient(70% 55% at 50% 104%, rgba(120,148,132,.18), transparent 72%),
+      radial-gradient(120% 80% at 50% -20%, #FFFCF7 0%, rgba(255,252,247,0) 58%),
+      var(--bg);
+    background-attachment:fixed;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Songti SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.55;padding-bottom:calc(104px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased}
+  .top{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px 4px}
+  .row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+  .stats{display:flex;gap:14px;font-size:12px;color:var(--ink3);
+    font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.02em;margin-top:4px}
+  .stats b{color:var(--ink);font-weight:700}
+  .bar{height:2.5px;background:rgba(23,19,15,.10);border-radius:99px;overflow:hidden;max-width:560px;margin:10px auto 0}
+  .bar>i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .35s ease}
+  .chips{display:flex;gap:7px;max-width:560px;margin:14px auto 0;padding:0 20px;overflow-x:auto;
+    scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chips-wrap{position:relative;max-width:560px;margin:14px auto 0}
+  .chips-wrap .chips{margin:0;padding-right:64px}
+  .chips-wrap.open .chips{flex-wrap:wrap;overflow-x:visible;padding-right:20px}
+  .chips-more{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:1px solid var(--glass-brd);
+    background:rgba(255,253,249,.92);border-radius:99px;padding:6px 10px;font:inherit;font-size:11.5px;font-weight:700;
+    color:var(--ink2);cursor:pointer;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:0 4px 12px -6px rgba(23,19,15,.45)}
+  .chips-wrap.open .chips-more{position:static;transform:none;display:inline-block;margin:8px 0 0 20px}
+  .hgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .hmini{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:18px;
+    background:var(--glass-strong);border:1px solid var(--glass-brd);cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-hi);
+    transition:transform .14s ease}
+  .hmini:active{transform:scale(.985)}
+  .hmini .ic{font-size:20px;line-height:1}
+  .hmini b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
+  .hmini span{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px}
+  .vsearch-bar{position:sticky;top:0;z-index:15;padding:10px 0 6px;margin-top:6px;
+    background:linear-gradient(180deg,rgba(246,242,236,.95) 75%,rgba(246,242,236,0))}
+  .to-top{position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));z-index:25;
+    height:38px;padding:0 13px;border:1px solid var(--glass-brd);border-radius:99px;
+    background:rgba(255,253,249,.88);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;
+    cursor:pointer;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:0 8px 20px -10px rgba(23,19,15,.45);opacity:0;pointer-events:none;
+    transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}
+  .to-top.on{opacity:1;pointer-events:auto;transform:translateY(0)}
+  .vgroup-hd{display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0 0;padding:12px 14px;
+    border:1px solid var(--glass-brd);border-radius:16px;background:var(--glass-strong);color:var(--ink);
+    font:inherit;font-size:14px;font-weight:750;cursor:pointer;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi)}
+  .vgroup-hd .cnt{font-size:12px;font-weight:600;color:var(--ink3);margin-left:6px}
+  .vgroup-hd .arr{font-size:12px;color:var(--ink2)}
+  .chip{flex:none;border:1px solid var(--glass-brd);background:var(--glass);border-radius:99px;
+    padding:7px 13px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi),0 6px 16px -14px rgba(23,19,15,.5);
+    transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+  .chip.on{background:linear-gradient(180deg,#2E2822 0%,#17130F 100%);color:#FFFDFA;
+    border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 22px -14px rgba(23,19,15,.95)}
+  main{max-width:560px;margin:0 auto;padding:0 20px}
+  .kicker{display:flex;align-items:center;gap:8px;margin:22px 0 10px;font-size:11.5px;
+    font-weight:700;letter-spacing:.1em;color:var(--accent)}
+  .kicker .dot{width:5px;height:5px;border-radius:99px;background:var(--accent)}
+  .prompt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .prompt{font-size:26px;font-weight:700;line-height:1.42;letter-spacing:-.015em;margin:0;flex:1}
+  .sub{font-size:13.5px;color:var(--ink3);margin:8px 0 0;letter-spacing:.01em}
+  .field{margin-top:20px}
+  textarea{width:100%;min-height:96px;resize:none;border:1px solid var(--glass-brd);border-radius:20px;
+    padding:15px 17px;font:inherit;font-size:18px;line-height:1.5;background:var(--glass-strong);color:var(--ink);
+    outline:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi),0 12px 30px -24px rgba(23,19,15,.55);
+    transition:border-color .16s ease,box-shadow .16s ease}
+  textarea:focus{border-color:rgba(190,59,43,.35);box-shadow:0 0 0 3px rgba(190,59,43,.08),var(--glass-hi)}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .opt{display:block;width:100%;text-align:left;background:var(--glass);border:1px solid var(--glass-brd);
+    border-radius:18px;padding:0;font:inherit;font-size:15.5px;color:var(--ink);cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi),0 10px 26px -22px rgba(23,19,15,.5);
+    transition:transform .12s ease,border-color .16s ease,background .16s ease}
+  .opt>.in{display:flex;align-items:center;gap:12px;padding:14px 16px}
+  .opt .kk{font-size:11.5px;font-weight:800;color:var(--ink3);min-width:14px;letter-spacing:.06em}
+  .opt .tt{flex:1;line-height:1.5}
+  .opt .mk{font-size:16px;opacity:0}
+  .opt:active{transform:scale(.994)}
+  .opt.ok{border-color:rgba(44,102,80,.45);background:rgba(237,244,239,.72)} .opt.ok .mk{opacity:1}
+  .opt.bad{border-color:rgba(190,59,43,.4);background:rgba(250,237,234,.75)} .opt.bad .mk{opacity:1}
+  .opt.dim{opacity:.45}
+  .kbtoggle{margin-top:14px;font-size:13px;color:var(--ink2);background:none;border:0;padding:0;
+    cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .kb{display:none;margin-top:12px;background:var(--glass);border:1px solid var(--glass-brd);
+    border-radius:20px;padding:12px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi),0 14px 34px -26px rgba(23,19,15,.5)}
+  .kb.on{display:block}
+  .kbrow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:7px}
+  .kbrow:last-child{margin-bottom:0}
+  .kb .lbl{font-size:11px;color:var(--ink3);letter-spacing:.06em;margin:2px 0 7px}
+  .kb button{border:1px solid var(--line);background:#fff;border-radius:11px;min-width:38px;height:40px;
+    font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;padding:0 9px;
+    box-shadow:var(--sh-sm);transition:background .14s ease,color .14s ease}
+  .kb button.sel{background:var(--ink);color:#FFFDFA;border-color:var(--ink)}
+  .kb button.spec{background:var(--accent-soft);color:var(--accent);border-color:rgba(190,59,43,.25)}
+  .verdict{display:flex;align-items:center;gap:9px;margin:22px 0 0;font-weight:800;font-size:15px;
+    letter-spacing:.01em}
+  .verdict.good{color:var(--ok)} .verdict.bad{color:var(--accent)}
+  .verdict small{font-weight:500;color:var(--ink2);font-size:13px}
+  .panel{background:var(--glass);border:1px solid var(--glass-brd);border-radius:20px;padding:16px 18px;
+    margin-top:12px;-webkit-backdrop-filter:saturate(160%) blur(10px);backdrop-filter:saturate(160%) blur(10px);
+    box-shadow:var(--glass-hi),0 16px 36px -30px rgba(23,19,15,.6)}
+  .panel .lb{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);
+    font-weight:800;margin:0 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sent{font-size:18.5px;font-weight:700;line-height:1.5;margin:0;letter-spacing:-.005em}
+  .words{margin:0;padding:0;list-style:none}
+  .words li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:10px 0;
+    border-top:1px solid var(--line-soft)}
+  .words li:first-child{border-top:0;padding-top:0}
+  .words .wrd{font-weight:650}
+  .words .py2{color:var(--accent);font-weight:650;text-align:right;font-size:15px}
+  .words .mean{grid-column:1/-1;color:var(--ink2);font-size:13px;line-height:1.45}
+  .note{background:rgba(251,243,226,.72);border:1px solid rgba(238,225,196,.9);border-radius:18px;padding:14px;
+    margin-top:12px;font-size:13.5px;line-height:1.65;color:#4A3D20;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-hi)}
+  /* 逐词拼写与声调对比高亮 */
+  .diff-tokens{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .dtok{display:inline-flex;flex-direction:column;padding:4px 9px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.3}
+  .dtok small{font-size:10.5px;font-weight:600;opacity:.88;margin-top:1px}
+  .dtok.ok{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(44,102,80,.28)}
+  .dtok.tone{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(138,106,34,.32)}
+  .dtok.bad{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(190,59,43,.28)}
+  .dtok.miss{background:rgba(23,19,15,.05);color:var(--ink2);border:1px dashed rgba(23,19,15,.22)}
+  /* 短文阅读卡片与朗读段落 */
+  .passage-box{background:var(--glass-strong);border:1px solid var(--glass-brd);border-radius:22px;padding:18px;
+    margin-top:14px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi),0 18px 40px -28px rgba(23,19,15,.55)}
+  .passage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .passage-title{font-size:15px;font-weight:800;color:var(--ink)}
+  .passage-lines{display:flex;flex-direction:column;gap:8px;font-size:16.5px;line-height:1.62;color:var(--ink)}
+  .passage-line{padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.55);border:1px solid rgba(231,224,213,.6)}
+  .passage-line b{color:var(--accent);font-weight:750;margin-right:4px}
+  .passage-zh{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:13.5px;line-height:1.65;color:var(--ink2)}
+  .sect{display:flex;align-items:center;gap:10px;margin:26px 0 6px}
+  .sect>span{font-size:11.5px;font-weight:800;letter-spacing:.11em;color:var(--accent);white-space:nowrap}
+  .sect>i{flex:1;height:1px;background:var(--line)}
+  .action{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));
+    background:rgba(248,244,238,.62);border-top:1px solid rgba(255,255,255,.6);z-index:20;
+    -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
+    box-shadow:0 -1px 0 rgba(23,19,15,.05),inset 0 1px 0 rgba(255,255,255,.7)}
+  .action button{display:block;width:100%;max-width:560px;margin:0 auto;height:54px;border:0;border-radius:20px;
+    background:linear-gradient(180deg,#332C25 0%,#17130F 100%);color:#FFFDFA;font:inherit;font-size:16.5px;
+    font-weight:650;cursor:pointer;letter-spacing:.01em;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 16px 30px -18px rgba(23,19,15,.9);
+    transition:transform .12s ease,opacity .16s ease}
+  .action button:active{transform:scale(.995)}
+  .action button:disabled{background:rgba(227,220,209,.8);color:#A79F96;box-shadow:none}
+  /* 首页卡片 */
+  .hcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;margin-top:13px;
+    background:var(--glass-strong);border:1px solid var(--glass-brd);cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--glass-hi),0 18px 40px -32px rgba(23,19,15,.7);
+    transition:transform .14s ease}
+  .hcard:active{transform:scale(.988)}
+  .hicon{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;font-size:23px;flex:none}
+  .htxt{flex:1;min-width:0}
+  .htitle{font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .hdesc{font-size:12.5px;color:var(--ink3);margin-top:3px;line-height:1.4}
+  .go{flex:none;min-width:66px;height:40px;border:0;border-radius:14px;color:#fff;font:inherit;
+    font-size:14px;font-weight:800;letter-spacing:.02em;cursor:pointer;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 20px -12px rgba(0,0,0,.5)}
+  .headrow{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
+  .avatar{width:44px;height:44px;border-radius:16px;display:grid;place-items:center;font-size:22px;flex:none;
+    background:linear-gradient(160deg,#FFF3D6,#FFD9A8);box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px rgba(190,120,40,.8)}
+  .pills{display:flex;gap:7px;flex:none}
+  .pill{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px;border-radius:15px;
+    background:var(--glass);border:1px solid var(--glass-brd);font-size:12px;font-weight:700;color:var(--ink2);
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-hi)}
+  #backbar{max-width:560px;margin:10px auto 0;padding:0 20px;display:flex;align-items:center;justify-content:space-between}
+  #backbtn{border:0;background:none;color:var(--ink2);font:inherit;font-size:13px;font-weight:650;
+    padding:4px 0;cursor:pointer}
+  /* 底部标签栏 */
+  #tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:flex-end;
+    justify-content:space-around;padding:8px 12px calc(6px + env(safe-area-inset-bottom));
+    background:rgba(248,244,238,.66);border-top:1px solid rgba(255,255,255,.65);
+    -webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;
+    font:inherit;font-size:10.5px;font-weight:650;color:var(--ink3);cursor:pointer;padding:0}
+  .tab .tibg{width:48px;height:28px;border-radius:14px;display:grid;place-items:center;
+    transition:background .18s ease,color .18s ease}
+  .tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round}
+  .tab.on{color:#1E8F5C}
+  .tab.on .tibg{background:rgba(52,199,123,.18)}
+  /* 我的 */
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+  .statbox{border-radius:20px;padding:16px;background:var(--glass-strong);border:1px solid var(--glass-brd);
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glass-hi)}
+  .statbox b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+  .statbox span{font-size:12px;color:var(--ink3)}
+  /* 朗读按钮 */
+  .spk{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:rgba(255,255,255,.85);
+    color:var(--ink2);border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;font-weight:650;cursor:pointer;
+    flex:none;transition:background .15s ease,color .15s ease,transform .1s ease}
+  .spk:active{transform:scale(.96)}
+  .spk.playing{background:var(--accent-soft);color:var(--accent);border-color:rgba(190,59,43,.3)}
+  /* 按钮组 */
+  .btn-soft{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 15px;border:0;
+    border-radius:14px;background:rgba(23,19,15,.07);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .btn-accent{background:var(--accent-soft);color:#A83123}
+  .btn-ok{background:rgba(44,102,80,.12);color:var(--ok)}
+  /* 弹窗 & Toast */
+  .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(23,19,15,.35);display:none;place-items:center;padding:20px;
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  .modal-bg.on{display:grid}
+  .modal-card{width:100%;max-width:360px;background:var(--card);border:1px solid var(--glass-brd);border-radius:24px;
+    padding:20px;box-shadow:0 24px 48px -20px rgba(23,19,15,.45)}
+  .modal-title{font-size:17px;font-weight:800;margin:0 0 8px}
+  .modal-desc{font-size:13.5px;color:var(--ink2);margin:0 0 18px;line-height:1.55}
+  .modal-acts{display:flex;gap:10px;justify-content:flex-end}
+  .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    background:rgba(23,19,15,.88);color:#fff;padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;z-index:70;transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="row1">
+    <div class="headrow">
+      <div class="avatar" id="avatar">📕</div>
+      <div style="min-width:0">
+        <div class="eyebrow" id="lessonName">Bài 1 · 随练</div>
+        <div class="stats" id="stats">
+          <span>第 <b id="pos">1</b>/<b id="tot">20</b></span>
+          <span>连对 <b id="streak">0</b></span>
+          <span>正确 <b id="right">0</b></span>
+        </div>
+      </div>
+    </div>
+    <div class="pills" id="topPills"></div>
+  </div>
+  <div class="bar" id="pbarWrap"><i id="pbar" style="width:0%"></i></div>
+</div>
+<div id="backbar"></div>
+<div class="chips-wrap" id="chipsWrap"><div class="chips" id="chips"></div><button type="button" class="chips-more" id="chipsMore" style="display:none">展开 ▾</button></div>
+
+<main>
+  <div class="kicker"><span class="dot"></span><span id="kicker">译成越南语</span></div>
+  <div class="prompt-row">
+    <p class="prompt" id="prompt"></p>
+    <span id="promptSpk"></span>
+  </div>
+  <p class="sub" id="sub"></p>
+  <div id="stage"></div>
+</main>
+
+<div class="action"><button id="mainbtn" type="button" disabled>先作答</button></div>
+
+<nav id="tabbar">
+  <button class="tab on" data-v="home"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H19v15H6.6A2.6 2.6 0 0 0 4 20.6z"/><path d="M19 18v3H6.6A2.6 2.6 0 0 1 4 18.4"/></svg></span>学习</button>
+  <button class="tab" data-v="book"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M4 7h7v13H4z"/><path d="M13 7h7v13h-7z"/><path d="M7.5 4h9"/></svg></span>词书</button>
+  <button class="tab" data-v="gram"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>语法</button>
+  <button class="tab" data-v="mine"><span class="tibg"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4S18 16.4 19.2 20"/></svg></span>我的</button>
+</nav>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <h3 class="modal-title" id="modalTitle">确认</h3>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-acts">
+      <button type="button" class="btn-soft" id="modalCancel">取消</button>
+      <button type="button" class="btn-soft btn-accent" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+<button type="button" class="to-top" id="toTop">↑ 顶部</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- 注音词典（河内北部近似音，已与 VOCAB 全面统一） ---------- */
+const DICT={
+ 'chào':['照','你好；再见'],'cảm ơn':['甘 恩','谢谢'],'ông':['翁','爷爷；您'],'bà':['巴','奶奶；您'],
+ 'tôi':['兜伊','我'],'khỏe':['快','健康'],'còn':['共','那么；还有'],'tên':['登','名字'],'là':['拉','是'],
+ 'gì':['兹','什么'],'em':['恩','我（对长者）；弟妹'],'ạ':['啊','礼貌语气词'],'không':['空','不；吗'],
+ 'có':['果','有；（疑问）'],'dạ':['亚','是'],'vâng':['王','是；对'],'bình thường':['平 汤','一般'],
+ 'dạo này':['造 奈','最近'],'thế nào':['太 闹','怎么样'],'phải không':['派 空','对吧'],'rất':['热','很'],
+ 'vui':['维','高兴'],'được':['得克','得以'],'gặp':['嘎普','见到'],'bạn':['班','你；朋友'],'anh':['英','哥哥；你'],
+ 'chị':['季','姐姐；你'],'làm quen':['兰 关','结识'],'mình':['明','我（同辈）'],'các bạn':['嘎克 班','你们'],
+ 'đây là':['得 拉','这是'],'em gái':['恩 盖','妹妹'],'bố mẹ':['波 妹','父母'],'bố':['波','爸爸'],
+ 'mẹ':['妹','妈妈'],'hẹn gặp lại':['很 嘎普 莱','回头见'],'thầy':['台','男老师'],'cô':['高','女老师；姑姑'],
+ 'cháu':['昭','孙辈；我（对长辈）'],'vẫn':['文','仍然'],'cũng':['共','也'],'ai':['艾','谁'],'ấy':['艾','（第三人称后缀）'],
+ 'gia đình':['扎 丁','家庭'],'đều':['调','都'],
+ /* 人称 */
+ 'chúng tôi':['众 兜伊','我们（不含对方）'],'chúng ta':['众 达','咱们'],'chúng em':['众 恩','我们（对长者）'],
+ 'họ':['霍','他们'],'anh ấy':['英 艾','他'],'chị ấy':['季 艾','她'],'ông ấy':['翁 艾','他（长者）'],
+ 'bà ấy':['巴 艾','她（长者）'],'em ấy':['恩 艾','他/她（年幼）'],'cô ấy':['高 艾','她（年轻女性）'],
+ 'thầy ấy':['台 艾','他（那位男老师）'],'các anh chị ấy':['嘎克 英 季 艾','他们'],
+ /* 国家 */
+ 'người':['俄','人'],'nước':['呢克','国家；水'],'người nước nào':['俄 呢克 闹','哪国人'],
+ 'việt nam':['越 南','越南'],'nhật bản':['尼 班','日本'],'hàn quốc':['韩 国克','韩国'],'mỹ':['米','美国'],
+ 'trung quốc':['中 国克','中国'],'đức':['德克','德国'],'người anh':['俄 英','英国人'],'pháp':['法普','法国'],
+ 'thái lan':['泰 兰','泰国'],'úc':['乌克','澳大利亚'],'lào':['老','老挝'],'campuchia':['甘 布 佳','柬埔寨'],
+ 'người nga':['俄 俄','俄罗斯人'],'tây ban nha':['泰 班 雅','西班牙'],'ấn độ':['恩 多','印度'],
+ 'canada':['嘎 拿 大','加拿大'],'philippin':['菲 律 宾','菲律宾'],
+ /* 年龄 / 电话 */
+ 'tuổi':['多伊','岁'],'mấy':['妹','几'],'bao nhiêu':['包 妞','多少'],'năm nay':['南 奈','今年'],
+ 'số':['索','号码'],'điện thoại':['电 泰','电话'],'của':['果','的'],
+ /* 职业（统一 viên -> 维恩，sư -> 斯，sĩ -> 西） */
+ 'sinh viên':['辛 维恩','大学生'],'giáo viên':['造 维恩','教师'],'nông dân':['农 赞','农民'],
+ 'ca sĩ':['嘎 西','歌手'],'lái xe':['赖 谢','司机'],'thương gia':['汤 扎','商人'],
+ 'tiếp viên hàng không':['贴 维恩 航 空','空乘'],'kĩ sư':['基 斯','工程师'],'kỹ sư':['基 斯','工程师'],
+ 'đầu bếp':['豆 贝普','厨师'],'bác sĩ':['巴 西','医生'],'họa sĩ':['哇 西','画家'],'luật sư':['律 斯','律师'],
+ 'y tá':['伊 大','护士'],'nhân viên':['恩 维恩','职员'],'giám đốc':['赞 多克','总经理'],
+ 'công nhân':['贡 恩','工人'],'học sinh':['霍克 辛','中小学生'],'làm nghề':['兰 涅','做……职业'],
+ /* 地点 */
+ 'làm việc':['兰 维克','工作'],'ở':['呃','在'],'đâu':['兜','哪儿'],'văn phòng':['文 丰','办公室'],
+ 'cánh đồng':['甘 东','田野'],'ngân hàng':['恩 航','银行'],'công ty':['贡 迪','公司'],
+ 'nhà máy':['雅 买','工厂'],'trường học':['张 霍克','学校'],'bệnh viện':['本 维恩','医院'],
+ 'sân bay':['森 拜','机场'],'siêu thị':['休 提','超市'],'đại học':['代 霍克','大学'],'hà nội':['河 内','河内'],
+ 'tiếng việt':['贴 越','越南语'],
+ /* 数字（统一 mười -> 梅，một -> 莫特，hai -> 嗨，bốn -> 本） */
+ 'một':['莫特','一'],'hai':['嗨','二'],'ba':['巴','三'],'bốn':['本','四'],'năm':['南','五'],
+ 'sáu':['扫','六'],'bảy':['拜','七'],'tám':['丹','八'],'chín':['金','九'],'mười':['梅','十'],
+ 'mười một':['梅 莫特','十一'],'mười lăm':['梅 兰','十五'],'hai mươi':['嗨 梅','二十'],
+ 'ba mươi':['巴 梅','三十'],'bốn mươi':['本 梅','四十'],'năm mươi':['南 梅','五十'],
+ /* 人名 */
+ 'hải':['海','阿海'],'nam':['南','阿南'],'hà':['河','阿河'],'lan':['兰','阿兰'],'mai':['迈','阿梅'],'minh':['明','阿明'],'long':['龙','阿龙'],
+ 'hoa':['花','阿花'],'david':['大卫','大卫'],'lee':['李','李'],'my':['米','阿米'],'vân':['文','阿云'],
+ 'bell':['贝尔','贝尔'],'suzan':['苏珊','苏珊'],'mike':['迈克','迈克'],'noriko':['纪子','纪子'],
+ 'katerina':['卡特琳娜','卡特琳娜'],'michael':['迈克尔','迈克尔'],
+ /* 第4-9课 */
+ 'chưa':['惹','还没'],'đã':['达','已经（过去）'],'sẽ':['谢','将要'],
+ 'bạn trai':['班 柴','男朋友'],'bạn gái':['班 盖','女朋友'],
+ 'nấu ăn':['闹 安','做饭'],'xem phim':['先 分','看电影'],'mua sắm':['姆阿 桑','购物'],
+ 'đá bóng':['达 波翁','踢球'],'nghe nhạc':['俄 雅克','听音乐'],
+ 'con':['工','（动物量词）只、头、条'],'cái':['盖','（物品量词）个'],'quả':['瓜','（水果量词）个'],
+ 'quyển':['昆','（书本量词）本'],'cuốn':['昆','（书本量词）本'],'đôi':['多伊','双、对'],
+ 'giày':['载','鞋'],'xe đạp':['谢 达普','自行车'],
+ 'cao':['高','高'],'gầy':['给','瘦'],'béo':['别欧','胖'],'đẹp':['德普','漂亮'],
+ 'đẹp trai':['德普 柴','帅'],'dễ thương':['耶 汤','可爱'],'vui tính':['维 丁','开朗'],
+ 'khó tính':['快 丁','严厉、难相处'],'trầm tính':['真 丁','内向'],'thông minh':['通 明','聪明'],
+ 'nhưng':['娘','但是'],'nuôi':['诺伊','养'],'sống':['松','生活、住'],
+ 'bướm':['布翁','蝴蝶'],'trứng':['张','蛋'],'tốt nghiệp':['多特 聂普','毕业'],
+ 'hướng dẫn viên':['亨 赞 维恩','导游'],'du lịch':['祖 利','旅行'],'huế':['惠','顺化（地名）'],
+ 'ngon':['俄恩','好吃'],'quá':['瓜','太、极了（句末）'],'lắm':['兰','很（句末）'],
+ 'hơn':['亨','更（比较）'],'nhất':['涅特','最'],'bằng':['邦','如、等于'],'giống nhau':['仲 雅乌','一样'],
+ 'dày':['载','厚'],'mỏng':['蒙','薄'],'rộng':['容','宽、大'],'hồ':['霍','湖'],
+ 'thành phố':['汤 佛','城市'],'lớn':['伦','大'],'phở':['佛','河粉'],'trẻ':['热','年轻'],
+ 'khoa':['夸','系、学院'],'tiếng anh':['贴 英','英语'],'bốn năm':['本 南','四年'],
+ 'xe ô tô':['谢 哦 多','汽车'],'đắt':['达特','贵'],'bộ phim':['波 分','电影'],'hay':['海','好看、精彩'],
+ 'món ăn':['蒙 安','菜肴'],'mắt':['马特','眼睛'],
+ 'nhật':['尼','日本'],'nga':['俄','俄罗斯'],'singapore':['辛 嘎 波','新加坡'],'ý':['伊','意大利'],
+ 'thư ký':['特 基','秘书'],'phóng viên':['丰 维恩','记者'],'cảnh sát':['甘 萨特','警察'],
+ 'lễ tân':['列 顿','前台'],'nội trợ':['内 抓','家庭主妇'],'nhà báo':['雅 包','记者'],
+ 'bộ đội':['波 多伊','军人'],'kế toán':['给 端','会计'],'doanh nhân':['宗 恩','商人'],
+ 'giáo sư':['造 斯','教授'],'phi công':['飞 贡','飞行员'],'lập trình viên':['拉普 丁 维恩','程序员'],
+ 'thợ may':['特 买','裁缝'],'thợ xây':['特 赛','建筑工'],'bán hàng':['班 航','卖东西'],
+ 'phục vụ':['福 武','服务'],'hàng không':['航 空','航空'],'thợ':['特','匠人'],
+ 'hoa kỳ':['哇 基','美国（另一说法）'],'thích':['提克','喜欢'],'uống':['翁','喝'],'ăn':['安','吃'],
+ 'cà phê':['嘎 飞','咖啡'],'sách':['萨克','书'],'bàn':['班','桌子'],'trên':['真','上'],'dưới':['兹伊','下'],
+ 'trong':['中','里'],'cạnh':['甘','旁边'],'màu':['毛','颜色'],'đỏ':['朵','红色'],'xanh':['桑','蓝/绿色']
+};
+
+function explain(s){
+  const raw=String(s||'').normalize('NFC').trim().split(/\s+/).filter(Boolean);const out=[];let i=0;
+  const cl=w=>w.replace(/^[.,?!;:…“”"'()\-]+/,'').replace(/[.,?!;:…“”"'()\-]+$/,'');
+  while(i<raw.length){let hit=null;
+    for(let k=Math.min(4,raw.length-i);k>=1;k--){
+      const key=raw.slice(i,i+k).map(w=>cl(w).toLowerCase()).join(' ');
+      if(DICT[key]){hit={k,e:DICT[key]};break}}
+    if(hit){out.push({w:raw.slice(i,i+hit.k).map(cl).join(' '),p:hit.e[0],z:hit.e[1]});i+=hit.k}
+    else{out.push({w:cl(raw[i]),p:'—',z:''});i++}}
+  return out;
+}
+const norm=s=>String(s).normalize('NFC').toLowerCase()
+  .replace(/[.,?!;:。，？！；：“”"']/g,' ').replace(/\s+/g,' ').trim();
+
+/* 去除越南语声调与特殊字母变体以检测「仅声调/符号误差」 */
+const stripDiacritics=s=>String(s).normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .replace(/đ/g,'d').replace(/Đ/g,'D')
+  .normalize('NFC');
+
+/* 逐词拼写与声调对比分析（选择最接近的标准答案作为基准） */
+function analyzeTypingDiff(userRaw, candidates){
+  const uTokens=norm(userRaw).split(' ').filter(Boolean);
+  let bestRef=candidates[0]||'';
+  let bestScore=-1;
+  candidates.forEach(c=>{
+    const rToks=norm(c).split(' ').filter(Boolean);
+    let score=0;
+    uTokens.forEach((ut,i)=>{
+      if(rToks[i]===ut) score+=3;
+      else if(rToks.includes(ut)) score+=2;
+      else if(rToks[i] && stripDiacritics(rToks[i])===stripDiacritics(ut)) score+=1.5;
+    });
+    score-=Math.abs(rToks.length-uTokens.length)*0.4;
+    if(score>bestScore){ bestScore=score; bestRef=c; }
+  });
+
+  const rTokens=norm(bestRef).split(' ').filter(Boolean);
+  const usedRef=new Array(rTokens.length).fill(false);
+  const items=[];
+
+  uTokens.forEach((ut,i)=>{
+    if(i<rTokens.length && rTokens[i]===ut){
+      usedRef[i]=true;
+      items.push({tok:ut, status:'ok', tip:'✓ 正确'});
+      return;
+    }
+    if(i<rTokens.length && stripDiacritics(rTokens[i])===stripDiacritics(ut)){
+      usedRef[i]=true;
+      items.push({tok:ut, status:'tone', tip:`声调→ ${rTokens[i]}`});
+      return;
+    }
+    const exactIdx=rTokens.findIndex((rt,j)=>!usedRef[j] && rt===ut);
+    if(exactIdx!==-1){
+      usedRef[exactIdx]=true;
+      items.push({tok:ut, status:'tone', tip:'词序偏移'});
+      return;
+    }
+    const toneIdx=rTokens.findIndex((rt,j)=>!usedRef[j] && stripDiacritics(rt)===stripDiacritics(ut));
+    if(toneIdx!==-1){
+      usedRef[toneIdx]=true;
+      items.push({tok:ut, status:'tone', tip:`声调→ ${rTokens[toneIdx]}`});
+      return;
+    }
+    const expect=i<rTokens.length && !usedRef[i] ? rTokens[i] : '';
+    if(expect) usedRef[i]=true;
+    items.push({tok:ut, status:'bad', tip:expect?`应为 ${expect}`:'多余/拼错'});
+  });
+
+  rTokens.forEach((rt,j)=>{
+    if(!usedRef[j]){
+      items.push({tok:rt, status:'miss', tip:'漏词'});
+    }
+  });
+  return {bestRef, items};
+}
+
+/* ---------- 题库（Bài 1-9，全部离线） ---------- */
+const QS=[
+  /* ============ BÀI 1 ============ */
+  {l:1,t:'zh2vi',zh:'你好，我叫阿南。',std:'Chào anh. Tôi tên là Nam.',acc:['Chào chị. Tôi tên là Nam.','Chào bạn. Mình tên là Nam.'],note:'tên là 前加人称；同辈可用 mình 代替 tôi。'},
+  {l:1,t:'zh2vi',zh:'很高兴认识你。',std:'Rất vui được gặp bạn.',acc:['Rất vui được làm quen với bạn.'],note:'gặp 直接接人；làm quen 后面必须加 với。'},
+  {l:1,t:'zh2vi',zh:'你叫什么名字？',std:'Bạn tên là gì?',acc:['Tên bạn là gì?','Anh tên là gì?'],note:'两种语序都对：Tên + 人称 + là gì? / 人称 + tên là gì?'},
+  {l:1,t:'zh2vi',zh:'您最近身体好吗？',std:'Ông dạo này có khỏe không ạ?',acc:['Ông dạo này khỏe không ạ?','Bà dạo này có khỏe không ạ?'],note:'对长辈问健康：có khỏe không 与 khỏe không 都常见，句末加 ạ 表尊敬。'},
+  {l:1,t:'zh2vi',zh:'我很好，谢谢您。',std:'Cháu khỏe, cảm ơn ông ạ.',acc:['Cháu khỏe ạ. Cảm ơn ông ạ.'],note:'对长辈自称 cháu，句末加 ạ 表尊敬。'},
+  {l:1,t:'zh2vi',zh:'这是我妹妹。',std:'Đây là em gái tôi.',acc:['Đây là em gái mình.'],note:'介绍人用 Đây là…'},
+  {l:1,t:'zh2vi',zh:'他叫阿海，对吗？',std:'Anh ấy tên là Hải, phải không?',acc:['Anh ấy tên là Hải, phải không ạ?'],note:'phải không 表求证；对平辈可不加 ạ，对长辈或表敬才加。'},
+  {l:1,t:'zh2vi',zh:'老师好。',std:'Em chào thầy ạ.',acc:['Em chào cô ạ.'],note:'对老师自称 em，句末 ạ。'},
+  {l:1,t:'zh2vi',zh:'你父母好吗？',std:'Bố mẹ bạn có khỏe không?',acc:['Bố mẹ cậu có khỏe không?'],note:'bố mẹ = 父母，复数不加 các。'},
+  {l:1,t:'zh2vi',zh:'回头见。',std:'Hẹn gặp lại anh.',acc:['Hẹn gặp lại chị.','Hẹn gặp lại bạn.'],note:'告别用语，后面可接称谓。'},
+  {l:1,t:'vi2zh',vi:'Chào chị. Tôi là Hà.',std:'你好。我是阿河。',note:'chị 是对同辈/稍长女性的称呼。'},
+  {l:1,t:'vi2zh',vi:'Bà ấy có khỏe không?',std:'她身体好吗？',note:'bà ấy = 她（年长女性）。'},
+  {l:1,t:'vi2zh',vi:'Tôi tên là David.',std:'我叫大卫。',note:'Tôi tên là + 名字。'},
+  {l:1,t:'vi2zh',vi:'Ông ấy là bố tôi.',std:'他是我爸爸。',note:'ông ấy 指年长男性，这里指自己的父亲。'},
+  {l:1,t:'vi2zh',vi:'Rất vui được gặp các bạn.',std:'很高兴见到大家。',note:'các + 称谓 = 复数。'},
+  {l:1,t:'vi2zh',vi:'Chúng em chào cô ạ.',std:'老师好（我们向老师问好）。',note:'chúng em = 我们（学生自指）。'},
+  {l:1,t:'vi2zh',vi:'Tôi vẫn bình thường.',std:'我还好，一切照旧。',note:'vẫn bình thường = 一切正常/还好，vẫn 表状态延续。'},
+  {l:1,t:'vi2zh',vi:'Đây là ông tôi.',std:'这是我爷爷。',note:'ông 也可指“老先生/爷爷”。'},
+  {l:1,t:'vi2zh',vi:'Cô ấy dạo này thế nào?',std:'她最近怎么样？',note:'dạo này thế nào 是问近况的固定说法。'},
+  {l:1,t:'vi2zh',vi:'Bố mẹ tôi cũng bình thường.',std:'我父母也都还好。',note:'bình thường 在此是「还好/一般」，cũng = 也。'},
+  /* ============ BÀI 2 ============ */
+  {l:2,t:'zh2vi',zh:'你是哪国人？',std:'Bạn là người nước nào?',acc:['Anh là người nước nào?','Chị là người nước nào?'],note:'问国籍：人称 + là + người + nước nào?'},
+  {l:2,t:'zh2vi',zh:'我是越南人。',std:'Tôi là người Việt Nam.',acc:['Mình là người Việt Nam.'],note:'回答：人称 + là + người + 国名。'},
+  {l:2,t:'zh2vi',zh:'他是美国人，对吗？',std:'Anh ấy là người Mỹ, phải không ạ?',acc:['Anh ấy là người Mỹ, phải không?'],note:'Mỹ = 美国，读“米”。'},
+  {l:2,t:'zh2vi',zh:'我不是日本人，我是韩国人。',std:'Tôi không phải là người Nhật. Tôi là người Hàn Quốc.',acc:['Tôi không phải là người Nhật Bản. Tôi là người Hàn Quốc.'],note:'否定身份必须 không phải là。'},
+  {l:2,t:'zh2vi',zh:'你今年几岁？',std:'Bạn năm nay mấy tuổi?',acc:['Bạn mấy tuổi?','Em mấy tuổi?','Cháu mấy tuổi?'],note:'问年龄用 mấy tuổi；大人问小孩可称 cháu（Cháu mấy tuổi?），小孩对长辈自称才说 cháu … tuổi ạ。'},
+  {l:2,t:'zh2vi',zh:'我二十岁。',std:'Tôi hai mươi tuổi.',acc:['Mình hai mươi tuổi.'],note:'年龄 = 数字 + tuổi，不加“岁”的系词。'},
+  {l:2,t:'zh2vi',zh:'奶奶，您多大年纪？',std:'Bà bao nhiêu tuổi ạ?',note:'问长辈用 bao nhiêu tuổi，句末 ạ 表尊敬。'},
+  {l:2,t:'zh2vi',zh:'你的电话号码是多少？',std:'Số điện thoại của bạn là gì?',acc:['Số điện thoại của bạn là bao nhiêu?'],note:'两种问法都行：là gì / là bao nhiêu。'},
+  {l:2,t:'zh2vi',zh:'他们都是中国人。',std:'Họ đều là người Trung Quốc.',note:'đều = 都，放在 là 前。'},
+  {l:2,t:'vi2zh',vi:'Tôi là người Úc.',std:'我是澳大利亚人。',note:'Úc = 澳大利亚。'},
+  {l:2,t:'vi2zh',vi:'Anh ấy là người Anh, phải không?',std:'他是英国人，对吗？',note:'Anh 既指“哥哥”也指“英国”。'},
+  {l:2,t:'vi2zh',vi:'Em năm nay mười lăm tuổi.',std:'我今年十五岁。',note:'mười lăm = 15（不是 mười năm）。'},
+  {l:2,t:'vi2zh',vi:'Số điện thoại của tôi là 0917721169.',std:'我的电话号码是 0917721169。',note:'đọc số: không chín một bảy…'},
+  {l:2,t:'vi2zh',vi:'Ông ấy bảy mươi tuổi.',std:'他七十岁。',note:'bảy mươi = 70。'},
+  {l:2,t:'vi2zh',vi:'Cô ấy không phải là người Pháp.',std:'她不是法国人。',note:'không phải là 表否定身份。'},
+  {l:2,t:'vi2zh',vi:'Anh chị ấy đều là người Trung Quốc.',std:'他们俩都是中国人。',note:'anh chị ấy 指一对（他和她）。'},
+  {l:2,t:'vi2zh',vi:'Bạn là người nước nào?',std:'你是哪国人？',note:'nước nào = 哪个国家。'},
+  {l:2,t:'vi2zh',vi:'Bà ấy bảy mươi tuổi rồi.',std:'她已经七十岁了。',note:'rồi 表示“已经到了（某状态）”。'},
+  /* ============ BÀI 3 ============ */
+  {l:3,t:'zh2vi',zh:'你做什么工作？',std:'Anh làm nghề gì?',acc:['Chị làm nghề gì?','Bạn làm nghề gì?'],note:'问职业：人称 + làm nghề gì?'},
+  {l:3,t:'zh2vi',zh:'我是大学生。',std:'Tôi là sinh viên.',acc:['Mình là sinh viên.'],note:'sinh viên = 大学生；học sinh = 中小学生。'},
+  {l:3,t:'zh2vi',zh:'她在医院工作。',std:'Cô ấy làm việc ở bệnh viện.',acc:['Chị ấy làm việc ở bệnh viện.'],note:'làm việc ở + 地点。'},
+  {l:3,t:'zh2vi',zh:'他不是律师，他是公司职员。',std:'Anh ấy không phải là luật sư. Anh ấy là nhân viên công ty.',acc:['Ông ấy không phải là luật sư. Ông ấy là nhân viên công ty.'],note:'先否定再给正确答案。'},
+  {l:3,t:'zh2vi',zh:'你在哪儿工作？',std:'Anh làm việc ở đâu?',acc:['Chị làm việc ở đâu?'],note:'ở đâu = 在哪儿。'},
+  {l:3,t:'zh2vi',zh:'我姐姐是老师。',std:'Chị gái tôi là giáo viên.',acc:['Chị tôi là giáo viên.'],note:'giáo viên = 教师（通用）。'},
+  {l:3,t:'zh2vi',zh:'我在河内大学学越南语。',std:'Tôi học tiếng Việt ở Trường Đại học Hà Nội.',acc:['Tôi học tiếng Việt ở Đại học Hà Nội.'],note:'học + 语言 + ở + 学校。'},
+  {l:3,t:'zh2vi',zh:'他是画家吗？',std:'Anh ấy là họa sĩ, phải không?',acc:['Anh ấy có phải là họa sĩ không?'],note:'两种问法：phải không / có phải là … không。'},
+  {l:3,t:'zh2vi',zh:'我妈妈是医生。',std:'Mẹ tôi là bác sĩ.',acc:['Mẹ mình là bác sĩ.'],note:'bác sĩ = 医生；y tá = 护士。'},
+  {l:3,t:'vi2zh',vi:'Anh làm nghề gì?',std:'你做什么工作？',note:'nghề = 职业。'},
+  {l:3,t:'vi2zh',vi:'Tôi là giáo viên tiếng Việt.',std:'我是越南语老师。',note:'giáo viên + 科目。'},
+  {l:3,t:'vi2zh',vi:'Chị ấy làm việc ở ngân hàng.',std:'她在银行工作。',note:'ngân hàng = 银行。'},
+  {l:3,t:'vi2zh',vi:'Anh ấy là kĩ sư, phải không?',std:'他是工程师，对吗？',note:'kĩ sư = 工程师。'},
+  {l:3,t:'vi2zh',vi:'Em là sinh viên tiếng Việt.',std:'我是学越南语的大学生。',note:'sinh viên + 专业 = ……专业的学生。'},
+  {l:3,t:'vi2zh',vi:'Bố tôi là nông dân.',std:'我爸爸是农民。',note:'nông dân = 农民。'},
+  {l:3,t:'vi2zh',vi:'Tôi làm việc ở công ty máy tính.',std:'我在电脑公司工作。',note:'máy tính = 电脑。'},
+  {l:3,t:'vi2zh',vi:'Cô ấy là y tá, không phải là bác sĩ.',std:'她是护士，不是医生。',note:'y tá ≠ bác sĩ，教材专考点。'},
+  {l:3,t:'vi2zh',vi:'Anh trai tôi lái xe.',std:'我哥哥是司机（开车）。',note:'lái xe 既可作名词“司机”也可作动词。'},
+  /* ============ BÀI 4 ============ */
+  {l:4,t:'zh2vi',zh:'这是谁？',std:'Đây là ai?',acc:[],note:'问“是谁”用 ai；Đây là ai? 指近处的人。'},
+  {l:4,t:'zh2vi',zh:'这是我妈妈。',std:'Đây là mẹ tôi.',acc:['Đây là mẹ của tôi.'],note:'介绍家人用 Đây là + 亲属。'},
+  {l:4,t:'zh2vi',zh:'你结婚了吗？',std:'Chị đã có gia đình chưa?',acc:['Anh đã có gia đình chưa?'],note:'问婚姻状况：đã … chưa? 表“已经…了吗”。'},
+  {l:4,t:'zh2vi',zh:'我还没成家。',std:'Tôi chưa có gia đình.',acc:['Chưa, tôi chưa có gia đình.'],note:'否定回答 chưa：还没。'},
+  {l:4,t:'zh2vi',zh:'你喜欢看电影吗？',std:'Bạn có thích xem phim không?',acc:['Bạn thích xem phim không?'],note:'问喜好：có + thích + 动词 + không?'},
+  {l:4,t:'zh2vi',zh:'她昨天去美国了。',std:'Chị ấy đã đi Mỹ hôm qua.',acc:['Cô ấy đã đi Mỹ hôm qua.'],note:'đã 放在动词前，表过去。'},
+  {l:4,t:'zh2vi',zh:'明年我要去美国。',std:'Năm sau tôi sẽ đi Mỹ.',acc:['Năm sau mình sẽ đi Mỹ.'],note:'sẽ 放在动词前，表将来。'},
+  {l:4,t:'zh2vi',zh:'你喜欢喝咖啡吗？',std:'Bạn có thích uống cà phê không?',acc:['Bạn thích uống cà phê không?'],note:'uống 喝。'},
+  {l:4,t:'zh2vi',zh:'你做饭吗？',std:'Chị có nấu ăn không?',acc:['Bạn có nấu ăn không?'],note:'có nấu ăn không 问“做不做（习惯）”；问“会不会做（技能）”要说 có biết nấu ăn không。'},
+  {l:4,t:'vi2zh',vi:'Đây là bố tôi.',std:'这是我爸爸。',note:'bố = 爸爸（北方）。'},
+  {l:4,t:'vi2zh',vi:'Em đã có bạn gái chưa?',std:'你有女朋友了吗？',note:'bạn gái 女朋友，bạn trai 男朋友。'},
+  {l:4,t:'vi2zh',vi:'Chưa. Em chưa có bạn gái.',std:'还没有。我还没有女朋友。',note:'chưa = 还没。'},
+  {l:4,t:'vi2zh',vi:'Anh ấy đã đi Mỹ.',std:'他去美国了。',note:'đã 表完成/过去。'},
+  {l:4,t:'vi2zh',vi:'Năm sau tôi sẽ học tiếng Việt.',std:'明年我要学越南语。',note:'sẽ 表将来。'},
+  {l:4,t:'vi2zh',vi:'Ai là người Nhật?',std:'谁是日本人？',note:'Ai 放句首也可提问。'},
+  {l:4,t:'zh2vi',zh:'他是怎么样的人？',std:'Anh ấy là người thế nào?',acc:['Anh ấy là người như thế nào?'],note:'问人品性格：là người thế nào?'},
+  {l:4,t:'zh2vi',zh:'她又高又漂亮。',std:'Cô ấy cao và đẹp.',acc:['Chị ấy cao và đẹp.'],note:'并列用 và。'},
+  {l:4,t:'zh2vi',zh:'我哥哥很聪明。',std:'Anh trai tôi rất thông minh.',acc:['Anh tôi rất thông minh.'],note:'rất + 形容词。'},
+  {l:4,t:'zh2vi',zh:'她很可爱。',std:'Cô ấy rất dễ thương.',acc:['Chị ấy rất dễ thương.'],note:'dễ thương = 可爱。'},
+  {l:4,t:'zh2vi',zh:'我爸爸很难相处。',std:'Bố tôi rất khó tính.',acc:['Bố tôi khó tính.'],note:'khó tính = 严厉、难相处。'},
+  {l:4,t:'zh2vi',zh:'她性格很开朗。',std:'Cô ấy rất vui tính.',acc:['Chị ấy rất vui tính.'],note:'vui tính = 开朗、风趣。'},
+  {l:4,t:'vi2zh',vi:'Anh ấy là người thế nào?',std:'他是怎么样的人？',note:'thế nào = 怎么样。'},
+  {l:4,t:'vi2zh',vi:'Anh ấy cao nhưng gầy.',std:'他高但瘦。',note:'nhưng = 但是；gầy 瘦。'},
+  {l:4,t:'vi2zh',vi:'Em ấy trầm tính.',std:'他/她性格内向。',note:'trầm tính 内向，与 vui tính 相反。'},
+  {l:4,t:'vi2zh',vi:'Anh ấy đẹp trai.',std:'他很帅。',note:'đẹp trai 帅（男性），đẹp 漂亮（女性）。'},
+  {l:4,t:'vi2zh',vi:'Bà tôi rất vui tính.',std:'我奶奶很开朗。',note:'vui tính 开朗。'},
+  {l:4,t:'vi2zh',vi:'Cô ấy rất dễ thương.',std:'她很可爱。',note:'dễ thương 可爱。'},
+  {l:4,t:'zh2vi',zh:'我是越南学专业的学生。',std:'Tôi là sinh viên khoa Việt Nam học.',acc:['Tôi là sinh viên Khoa Việt Nam học.'],note:'khoa = 系/学院。'},
+  {l:4,t:'zh2vi',zh:'我要在越南学四年越南语。',std:'Tôi sẽ học tiếng Việt ở Việt Nam bốn năm.',note:'sẽ 表将来；bốn năm 四年。'},
+  {l:4,t:'zh2vi',zh:'我养两只狗。',std:'Tôi nuôi hai con chó.',acc:['Tôi nuôi hai con chó.'],note:'nuôi = 养（现在持续），不加 đã；“养过”才用 đã nuôi。'},
+  {l:4,t:'zh2vi',zh:'毕业后我想当导游。',std:'Sau khi tốt nghiệp, tôi muốn làm hướng dẫn viên du lịch.',acc:['Sau khi tốt nghiệp tôi muốn làm hướng dẫn viên.'],note:'sau khi tốt nghiệp = 毕业后。'},
+  {l:4,t:'zh2vi',zh:'我住在河内。',std:'Tôi sống ở Hà Nội.',acc:['Tôi ở Hà Nội.'],note:'sống ở = 住在。'},
+  {l:4,t:'zh2vi',zh:'那是什么？那是蝴蝶。',std:'Kia là con gì? Đó là con bướm.',acc:['Kia là con gì? Đó là con bướm.'],note:'con gì = 什么动物。'},
+  {l:4,t:'vi2zh',vi:'Tôi là sinh viên khoa tiếng Anh.',std:'我是英语系学生。',note:'khoa tiếng Anh 英语系。'},
+  {l:4,t:'vi2zh',vi:'Cô ấy là người Huế.',std:'她是顺化人。',note:'người Huế = 顺化人。'},
+  {l:4,t:'vi2zh',vi:'Sau khi tốt nghiệp, tôi sẽ làm hướng dẫn viên.',std:'毕业后我要当导游。',note:'hướng dẫn viên 导游。'},
+  {l:4,t:'vi2zh',vi:'Con này tiếng Việt gọi là con chim.',std:'这个越南语叫鸟。',note:'con chim = 鸟。'},
+  {l:4,t:'vi2zh',vi:'Tôi sẽ học tiếng Việt bốn năm.',std:'我要学四年越南语。',note:'bốn năm 四年。'},
+  {l:4,t:'vi2zh',vi:'Tôi nuôi hai con chó và hai con mèo.',std:'我养两只狗和两只猫。',note:'nuôi 养。'},
+  /* ============ BÀI 5 ============ */
+  {l:5,t:'zh2vi',zh:'这是什么？',std:'Đây là cái gì?',acc:['Cái này là cái gì?'],note:'问物：Đây là cái gì?'},
+  {l:5,t:'zh2vi',zh:'那是什么？',std:'Kia là cái gì?',acc:['Đó là cái gì?'],note:'kia 指远处。'},
+  {l:5,t:'zh2vi',zh:'这本书是我的。',std:'Quyển sách này của tôi.',acc:['Cuốn sách này của tôi.'],note:'量词 quyển/cuốn + sách；này 表“这”。'},
+  {l:5,t:'zh2vi',zh:'我养两只猫。',std:'Tôi nuôi hai con mèo.',note:'动物量词 con。'},
+  {l:5,t:'zh2vi',zh:'你有自行车吗？',std:'Chị có xe đạp không?',acc:['Bạn có xe đạp không?'],note:'có … không? 问有无。'},
+  {l:5,t:'zh2vi',zh:'这个越南语叫什么？',std:'Cái này tiếng Việt gọi là gì?',note:'tiếng Việt gọi là = 越南语叫做。'},
+  {l:5,t:'zh2vi',zh:'这双鞋真漂亮！',std:'Đôi giày này đẹp quá!',acc:['Đôi giày này đẹp quá.'],note:'đôi 双；quá 表“太…了”。'},
+  {l:5,t:'vi2zh',vi:'Kia là con voi.',std:'那是一头大象。',note:'con voi = 大象。'},
+  {l:5,t:'vi2zh',vi:'Quyển sách này của tôi.',std:'这本书是我的。',note:'này 表近指“这”。'},
+  {l:5,t:'vi2zh',vi:'Đôi giày này đẹp quá!',std:'这双鞋真漂亮！',note:'đôi giày 一双鞋。'},
+  {l:5,t:'vi2zh',vi:'Cái này tiếng Việt gọi là gì?',std:'这个越南语叫什么？',note:'gọi là = 叫做。'},
+  {l:5,t:'vi2zh',vi:'Tôi nuôi hai con mèo và bốn con chó.',std:'我养两只猫和四只狗。',note:'nuôi = 养；con 动物量词。'},
+  /* ============ BÀI 6 ============ */
+  {l:6,t:'zh2vi',zh:'你好，我叫阿南。',std:'Chào anh. Tôi tên là Nam.',note:'复习：问候 + 自我介绍。'},
+  {l:6,t:'zh2vi',zh:'你是哪国人？',std:'Bạn là người nước nào?',note:'复习：问国籍。'},
+  {l:6,t:'zh2vi',zh:'你做什么工作？',std:'Anh làm nghề gì?',note:'复习：问职业。'},
+  {l:6,t:'zh2vi',zh:'这是我妈妈。',std:'Đây là mẹ tôi.',note:'复习：介绍家人。'},
+  {l:6,t:'zh2vi',zh:'我养两只猫。',std:'Tôi nuôi hai con mèo.',note:'复习：量词 con。'},
+  {l:6,t:'vi2zh',vi:'Rất vui được gặp bạn.',std:'很高兴见到你。',note:'复习：问候语。'},
+  {l:6,t:'vi2zh',vi:'Tôi là người Việt Nam.',std:'我是越南人。',note:'复习：国籍。'},
+  /* ============ BÀI 7 ============ */
+  {l:7,t:'zh2vi',zh:'河内真漂亮！',std:'Hà Nội đẹp quá!',acc:['Hà Nội đẹp quá.'],note:'quá 放句末表“太…了”。'},
+  {l:7,t:'zh2vi',zh:'这辆车很贵。',std:'Cái xe ô tô này đắt.',acc:['Chiếc xe ô tô này đắt.'],note:'đắt = 贵。'},
+  {l:7,t:'zh2vi',zh:'这部电影很好看。',std:'Bộ phim này rất hay.',acc:['Bộ phim này hay.'],note:'hay = 好看/精彩。'},
+  {l:7,t:'zh2vi',zh:'这道菜很好吃。',std:'Món ăn này rất ngon.',acc:['Món này rất ngon.'],note:'món ăn = 菜肴；ngon 好吃。'},
+  {l:7,t:'zh2vi',zh:'河粉好吃吗？',std:'Phở có ngon không?',acc:['Phở ngon không?'],note:'có + 形容词 + không? 问“好不好”。'},
+  {l:7,t:'zh2vi',zh:'我喜欢旅游。',std:'Tôi thích đi du lịch.',acc:['Tôi thích du lịch.'],note:'đi du lịch = 去旅游。'},
+  {l:7,t:'vi2zh',vi:'Cầu Long Biên dài.',std:'龙边桥很长。',note:'Cầu Long Biên 河内的一座桥。'},
+  {l:7,t:'vi2zh',vi:'Ngôi nhà này to.',std:'这栋房子很大。',note:'ngôi nhà 一栋房子。'},
+  {l:7,t:'vi2zh',vi:'Bộ phim Titanic rất hay.',std:'电影《泰坦尼克号》很好看。',note:'hay 好看/精彩。'},
+  {l:7,t:'vi2zh',vi:'Món ăn này ngon quá!',std:'这道菜太好吃了！',note:'ngon quá 太好吃。'},
+  {l:7,t:'vi2zh',vi:'Tôi thích ăn phở.',std:'我喜欢吃河粉。',note:'phở 越南河粉。'},
+  {l:7,t:'vi2zh',vi:'Tôi thích đi du lịch.',std:'我喜欢旅游。',note:'đi du lịch 去旅游。'},
+  /* ============ BÀI 8 ============ */
+  {l:8,t:'zh2vi',zh:'明比龙高。',std:'Anh Minh cao hơn anh Long.',acc:['Minh cao hơn Long.'],note:'比较级：A + 形容词 + hơn + B。'},
+  {l:8,t:'zh2vi',zh:'龙不如明高。',std:'Anh Long không cao bằng anh Minh.',acc:['Long không cao bằng Minh.'],note:'同级否定：B + không + 形容词 + bằng + A。'},
+  {l:8,t:'zh2vi',zh:'南最年轻。',std:'Anh Nam trẻ nhất.',acc:['Nam trẻ nhất.'],note:'最高级：A + 形容词 + nhất。'},
+  {l:8,t:'zh2vi',zh:'我的眼睛和妈妈的很像。',std:'Mắt của tôi giống mắt của mẹ.',acc:['Mắt của tôi giống mắt mẹ.'],note:'giống nhau = 一样、像。'},
+  {l:8,t:'zh2vi',zh:'越南哪个城市最大？',std:'Ở Việt Nam, thành phố nào lớn nhất?',acc:['Thành phố nào lớn nhất ở Việt Nam?'],note:'nào … nhất? 问“哪个最…”。'},
+  {l:8,t:'zh2vi',zh:'这本词典比那本厚。',std:'Quyển từ điển này dày hơn quyển kia.',note:'dày 厚；kia 那。'},
+  {l:8,t:'vi2zh',vi:'Anh Minh cao hơn anh Long.',std:'明比龙高。',note:'cao hơn 更高。'},
+  {l:8,t:'vi2zh',vi:'Anh Long không cao bằng anh Minh.',std:'龙不如明高。',note:'không … bằng 不如。'},
+  {l:8,t:'vi2zh',vi:'Anh Nam trẻ nhất.',std:'南最年轻。',note:'trẻ nhất 最年轻。'},
+  {l:8,t:'vi2zh',vi:'Cái này đắt hơn cái kia.',std:'这个比那个贵。',note:'đắt hơn 更贵。'},
+  {l:8,t:'vi2zh',vi:'Hồ nào rộng nhất?',std:'哪个湖最大？',note:'rộng 宽/大（湖、房间）。'},
+  {l:8,t:'vi2zh',vi:'Cô ấy đẹp nhất lớp.',std:'她是班上最漂亮的。',note:'đẹp nhất 最漂亮。'},
+  /* ============ BÀI 9 ============ */
+  {l:9,t:'zh2vi',zh:'手机在哪儿？',std:'Cái điện thoại ở đâu?',note:'问位置：… ở đâu?'},
+  {l:9,t:'zh2vi',zh:'书在桌上。',std:'Quyển sách ở trên bàn.',note:'方位：trên = 上。'},
+  {l:9,t:'zh2vi',zh:'桌上有一个花瓶。',std:'Trên bàn có một lọ hoa.',note:'存现句：方位 + 名词 + có + 名词。'},
+  {l:9,t:'zh2vi',zh:'这件衣服什么颜色？',std:'Cái áo này màu gì?',note:'问颜色：màu gì?'},
+  {l:9,t:'zh2vi',zh:'这件衣服是红色。',std:'Cái áo này màu đỏ.',note:'颜色：màu đỏ = 红色。'},
+  {l:9,t:'zh2vi',zh:'我只有一只猫。',std:'Tôi chỉ có một con mèo thôi.',note:'chỉ … thôi = 只…而已。'},
+  {l:9,t:'vi2zh',vi:'Cái điện thoại ở trong túi.',std:'手机在包里。',note:'trong = 里。'},
+  {l:9,t:'vi2zh',vi:'Dưới giường có một đôi giày.',std:'床下有一双鞋。',note:'dưới = 下；đôi giày = 一双鞋。'},
+  {l:9,t:'vi2zh',vi:'Quyển sách này màu xanh.',std:'这本书是蓝色（绿色）。',note:'xanh = 蓝/绿。'},
+  {l:9,t:'vi2zh',vi:'Cái bàn này ở cạnh cửa sổ.',std:'这张桌子在窗户旁边。',note:'cạnh = 旁边。'}
+];
+
+/* ---------- 短文阅读题库（Bài 1-9，每课短文/对话 + 朗读 + 理解选择题） ---------- */
+const READINGS=[
+  {l:1,title:'Lần đầu gặp mặt（初次见面）',
+   lines:[
+     {sp:'Nam',vi:'Chào chị. Em tên là Nam. Chị tên là gì ạ?'},
+     {sp:'Lan',vi:'Chào em. Chị tên là Lan. Rất vui được gặp em.'},
+     {sp:'Nam',vi:'Dạ, em cũng rất vui được làm quen với chị. Chị dạo này có khỏe không ạ?'},
+     {sp:'Lan',vi:'Cảm ơn em, chị vẫn bình thường. Còn em thế nào?'},
+     {sp:'Nam',vi:'Em khỏe ạ. Hẹn gặp lại chị nhé!'}
+   ],
+   zh:'南：姐姐好，我叫阿南。姐姐叫什么名字？\n兰：你好，我叫阿兰。很高兴见到你。\n南：是，我也很高兴认识姐姐。姐姐最近身体好吗？\n兰：谢谢你，我还好。你呢？\n南：我很好。回头见！',
+   qs:[
+     {q:'Hai người gặp nhau lần đầu, Nam gọi Lan là gì?',opts:['Chị','Cô','Bà','Em'],ans:'Chị',note:'对话第一句 Nam 称呼 Lan 为 chị（姐姐）。'},
+     {q:'Chị Lan dạo này thế nào?',opts:['Vẫn bình thường','Rất mệt','Không khỏe','Dạo này bận'],ans:'Vẫn bình thường',note:'兰回答：chị vẫn bình thường（我还好/一切照旧）。'}
+   ]},
+  {l:2,title:'Người nước nào?（哪国人？）',
+   lines:[
+     {sp:'Minh',vi:'Chào bạn. Mình tên là Minh. Bạn là người nước nào?'},
+     {sp:'Noriko',vi:'Chào Minh. Mình là Noriko, mình là người Nhật Bản.'},
+     {sp:'Minh',vi:'Bạn năm nay bao nhiêu tuổi?'},
+     {sp:'Noriko',vi:'Mình hai mươi hai tuổi. Còn Minh?'},
+     {sp:'Minh',vi:'Mình hai mươi lăm tuổi. Số điện thoại của bạn là gì?'},
+     {sp:'Noriko',vi:'Số điện thoại của mình là 0912345678.'}
+   ],
+   zh:'明：你好，我叫阿明。你是哪国人？\n纪子：你好阿明，我是纪子，我是日本人。\n明：你今年多大？\n纪子：我二十二岁。你呢？\n明：我二十五岁。你的电话号码是多少？\n纪子：我的电话号码是 0912345678。',
+   qs:[
+     {q:'Noriko là người nước nào?',opts:['Người Nhật Bản','Người Hàn Quốc','Người Trung Quốc','Người Việt Nam'],ans:'Người Nhật Bản',note:'文中提到：mình là người Nhật Bản（我是日本人）。'},
+     {q:'Minh năm nay bao nhiêu tuổi?',opts:['25 tuổi','22 tuổi','20 tuổi','15 tuổi'],ans:'25 tuổi',note:'Minh 说：Mình hai mươi lăm tuổi（25 岁）。'}
+   ]},
+  {l:3,title:'Nghề nghiệp và nơi làm việc（职业与工作地点）',
+   lines:[
+     {sp:'',vi:'Gia đình tôi có bốn người: bố, mẹ, chị gái và tôi.'},
+     {sp:'',vi:'Bố tôi là kĩ sư, bố làm việc ở nhà máy. Mẹ tôi là bác sĩ, mẹ làm việc ở bệnh viện.'},
+     {sp:'',vi:'Chị gái tôi là nhân viên ngân hàng. Còn tôi là sinh viên Đại học Hà Nội.'}
+   ],
+   zh:'我家有四口人：爸爸、妈妈、姐姐和我。\n我爸爸是工程师，在工厂工作。我妈妈是医生，在医院工作。\n我姐姐是银行职员。而我是河内大学的大学生。',
+   qs:[
+     {q:'Bố của tác giả làm việc ở đâu?',opts:['Ở nhà máy','Ở bệnh viện','Ở ngân hàng','Ở trường học'],ans:'Ở nhà máy',note:'文中：Bố tôi là kĩ sư, bố làm việc ở nhà máy（在工厂工作）。'},
+     {q:'Chị gái của tác giả làm nghề gì?',opts:['Nhân viên ngân hàng','Bác sĩ','Giáo viên','Kĩ sư'],ans:'Nhân viên ngân hàng',note:'文中：Chị gái tôi là nhân viên ngân hàng（银行职员）。'}
+   ]},
+  {l:4,title:'Giới thiệu gia đình（介绍家庭与性格）',
+   lines:[
+     {sp:'',vi:'Đây là ảnh gia đình tôi. Anh trai tôi năm nay hai mươi tám tuổi. Anh ấy cao và đẹp trai, nhưng hơi trầm tính.'},
+     {sp:'',vi:'Anh ấy đã có gia đình rồi. Chị dâu tôi rất vui tính và dễ thương.'},
+     {sp:'',vi:'Năm sau, tôi sẽ tốt nghiệp đại học và muốn làm hướng dẫn viên du lịch.'}
+   ],
+   zh:'这是我家的照片。我哥哥今年二十八岁。他又高又帅，但有点内向。\n他已经成家了。我嫂子非常开朗可爱。\n明年我将大学毕业，想当一名导游。',
+   qs:[
+     {q:'Tính cách của anh trai như thế nào?',opts:['Hơi trầm tính','Rất vui tính','Khó tính','Rất ồn ào'],ans:'Hơi trầm tính',note:'文中：Anh ấy cao và đẹp trai, nhưng hơi trầm tính（有点内向）。'},
+     {q:'Sau khi tốt nghiệp, tác giả muốn làm nghề gì?',opts:['Hướng dẫn viên du lịch','Giáo viên tiếng Anh','Luật sư','Đầu bếp'],ans:'Hướng dẫn viên du lịch',note:'文中：muốn làm hướng dẫn viên du lịch（想当导游）。'}
+   ]},
+  {l:5,title:'Trong phòng của tôi（我的房间里）',
+   lines:[
+     {sp:'Hoa',vi:'Cái này tiếng Việt gọi là gì hả anh?'},
+     {sp:'Hải',vi:'Đó là quyển từ điển tiếng Việt. Quyển sách này của anh.'},
+     {sp:'Hoa',vi:'Thế còn kia là con gì?'},
+     {sp:'Hải',vi:'Kia là con mèo của em gái anh. Nó dễ thương lắm!'}
+   ],
+   zh:'花：哥，这个越南语叫什么呀？\n海：那是越南语词典。这本书是我的。\n花：那那边那只动物是什么？\n海：那是我妹妹的猫。它可真可爱！',
+   qs:[
+     {q:'Quyển từ điển tiếng Việt là của ai?',opts:['Của anh Hải','Của Hoa','Của em gái Hải','Của thầy giáo'],ans:'Của anh Hải',note:'海回答：Quyển sách này của anh（这本书是我的）。'},
+     {q:'Con mèo là của ai?',opts:['Của em gái anh Hải','Của anh Hải','Của Hoa','Của mẹ Hoa'],ans:'Của em gái anh Hải',note:'海说：Kia là con mèo của em gái anh（我妹妹的猫）。'}
+   ]},
+  {l:6,title:'Ôn tập · Cuối tuần của Mai（周末的阿梅）',
+   lines:[
+     {sp:'',vi:'Tôi tên là Mai, người Việt Nam. Tôi là sinh viên khoa tiếng Anh.'},
+     {sp:'',vi:'Cuối tuần, tôi thích nấu ăn ở nhà hoặc đi xem phim với bạn thân.'},
+     {sp:'',vi:'Tôi chưa có bạn trai. Ở nhà, tôi nuôi một con chó và hai con mèo.'}
+   ],
+   zh:'我叫阿梅，越南人，是英语系的学生。\n周末，我喜欢在家做饭或者和挚友去看电影。\n我还没有男朋友。在家里，我养了一只狗和两只猫。',
+   qs:[
+     {q:'Mai học khoa gì?',opts:['Khoa tiếng Anh','Khoa Việt Nam học','Khoa tiếng Trung','Khoa du lịch'],ans:'Khoa tiếng Anh',note:'第一段：Tôi là sinh viên khoa tiếng Anh（英语系学生）。'},
+     {q:'Mai nuôi mấy con vật ở nhà?',opts:['Một con chó và hai con mèo','Hai con chó và một con mèo','Chỉ có một con mèo','Không nuôi con gì'],ans:'Một con chó và hai con mèo',note:'文末：nuôi một con chó và hai con mèo（一只狗和两只猫）。'}
+   ]},
+  {l:7,title:'Du lịch Hà Nội（游览河内）',
+   lines:[
+     {sp:'David',vi:'Hà Nội đẹp quá! Món phở ở đây cũng rất ngon.'},
+     {sp:'Vân',vi:'Đúng rồi, phở Hà Nội nổi tiếng lắm. Anh có thích đi du lịch Việt Nam không?'},
+     {sp:'David',vi:'Có, tôi thích lắm. Nhưng giao thông ở đây hơi đông, xe máy nhiều quá!'}
+   ],
+   zh:'大卫：河内太美了！这里的河粉也非常好吃。\n云：没错，河内河粉很有名。你喜欢来越南旅游吗？\n大卫：喜欢，我非常喜欢。不过这里交通有点挤，摩托车太多了！',
+   qs:[
+     {q:'David thấy món phở ở Hà Nội thế nào?',opts:['Rất ngon','Rất đắt','Hơi cay','Không ngon lắm'],ans:'Rất ngon',note:'大卫说：Món phở ở đây cũng rất ngon（非常好吃）。'},
+     {q:'Vì sao giao thông ở Hà Nội hơi đông?',opts:['Vì xe máy nhiều quá','Vì ô tô đắt quá','Vì đường dài quá','Vì trời mưa'],ans:'Vì xe máy nhiều quá',note:'大卫感叹：xe máy nhiều quá!（摩托车太多了）。'}
+   ]},
+  {l:8,title:'So sánh trong gia đình（家庭成员对比）',
+   lines:[
+     {sp:'',vi:'Nhà tôi có ba anh em: anh Minh, anh Long và tôi là Nam.'},
+     {sp:'',vi:'Anh Minh cao nhất nhà. Anh Long không cao bằng anh Minh, nhưng anh Long thông minh hơn.'},
+     {sp:'',vi:'Tôi trẻ nhất và mắt của tôi giống mắt của mẹ nhất.'}
+   ],
+   zh:'我家有兄弟三人：明哥、龙哥和我阿南。\n明哥是家里最高的。龙哥不如明哥高，但龙哥更聪明。\n我最年轻，而且我的眼睛最像妈妈的眼睛。',
+   qs:[
+     {q:'Ai là người cao nhất nhà?',opts:['Anh Minh','Anh Long','Nam','Bố của Nam'],ans:'Anh Minh',note:'文中：Anh Minh cao nhất nhà（明哥家里最高）。'},
+     {q:'Mắt của Nam giống mắt của ai?',opts:['Mắt của mẹ','Mắt của anh Minh','Mắt của anh Long','Mắt của bố'],ans:'Mắt của mẹ',note:'文末：mắt của tôi giống mắt của mẹ nhất（眼睛最像妈妈）。'}
+   ]},
+  {l:9,title:'Căn phòng khách（客厅布置）',
+   lines:[
+     {sp:'',vi:'Phòng khách nhà tôi rất rộng và sạch sẽ. Ở giữa phòng có một cái bàn lớn và bốn cái ghế.'},
+     {sp:'',vi:'Trên bàn có một lọ hoa màu đỏ. Bên cạnh cửa sổ có một giá sách cao.'},
+     {sp:'',vi:'Cái điện thoại của tôi ở trong túi, còn quyển sách tiếng Việt ở trên bàn.'}
+   ],
+   zh:'我家的客厅非常宽敞干净。房间中间有一张大桌子和四把椅子。\n桌上有一个红色的花瓶。窗户旁边有一个高书架。\n我的手机在包里，而越南语书在桌上。',
+   qs:[
+     {q:'Lọ hoa trên bàn màu gì?',opts:['Màu đỏ','Màu xanh','Màu vàng','Màu trắng'],ans:'Màu đỏ',note:'文中：Trên bàn có một lọ hoa màu đỏ（红色花瓶）。'},
+     {q:'Quyển sách tiếng Việt ở đâu?',opts:['Ở trên bàn','Ở trong túi','Ở dưới giường','Ở cạnh cửa sổ'],ans:'Ở trên bàn',note:'最后一句：quyển sách tiếng Việt ở trên bàn（在桌上）。'}
+   ]}
+];
+
+/* ---------- 语法（按课，全部来自教材句型） ---------- */
+const GRAMMAR=[ {l:1,pat:'Chào + 称谓语',zh:'向某人问好（chào 也可用于告别）',ex:'Chào anh ạ.',exZh:'您好。'},
+ {l:1,pat:'Tôi tên là + 名字',zh:'我叫…（tên = 名字，là = 是）',ex:'Tôi tên là Hà.',exZh:'我叫阿河。'},
+ {l:1,pat:'称谓语 + tên là gì?',zh:'你叫什么名字？（tên là gì = 名字是什么）',ex:'Bạn tên là gì?',exZh:'你叫什么名字？',ans:'Tôi tên là + 名字。',ansZh:'Tôi tên là Mai.　我叫阿梅。'},
+ {l:1,pat:'Đây là + 人/物',zh:'这是…（介绍人或物）',ex:'Đây là em gái tôi.',exZh:'这是我妹妹。'},
+ {l:1,pat:'… khỏe không?',zh:'…身体好吗？（问候专用，khỏe = 健康）',ex:'Ông có khỏe không ạ?',exZh:'您身体好吗？',ans:'Cảm ơn. Tôi khỏe.',ansZh:'谢谢，我很好。'},
+ {l:1,pat:'… dạo này thế nào (ạ)?',zh:'最近怎么样？（dạo này = 最近）',ex:'Ông dạo này thế nào ạ?',exZh:'您最近怎么样？',ans:'Cảm ơn. Tôi bình thường.',ansZh:'谢谢，我还好。'},
+ {l:1,pat:'… phải không?',zh:'…对吧？（求证，相当于「是吧」）',ex:'Anh ấy tên là Hải, phải không?',exZh:'他叫阿海，对吗？',ans:'Vâng, đúng rồi.',ansZh:'是的，对。'},
+ {l:1,pat:'句末 ạ',zh:'礼貌语气词，对长辈、老师用',ex:'Em chào thầy ạ.',exZh:'老师好。'},
+ {l:1,pat:'称谓语 + ơi',zh:'呼唤某人（相当于「喂/哎」，也用于亲昵招呼）',ex:'Thầy ơi!',exZh:'老师！'},
+ {l:2,pat:'人称 + là + người + 国名',zh:'某人是某国人（người = 人）',ex:'Tôi là người Việt Nam.',exZh:'我是越南人。'},
+ {l:2,pat:'… là người nước nào?',zh:'是哪国人？（nước = 国家）',ex:'Bạn là người nước nào?',exZh:'你是哪国人？',ans:'Tôi là người + 国名。',ansZh:'Tôi là người Việt Nam.　我是越南人。'},
+ {l:2,pat:'mấy tuổi / bao nhiêu tuổi',zh:'几岁 / 多大年纪（问长辈用 bao nhiêu）',ex:'Em năm nay mấy tuổi?',exZh:'你今年几岁？',ans:'Tôi + 数字 + tuổi.',ansZh:'Tôi hai mươi tuổi.　我二十岁。'},
+ {l:2,pat:'Số điện thoại của + 人 + là gì?',zh:'…的电话号码是多少？（của = 的）',ex:'Số điện thoại của bạn là gì?',exZh:'你的电话号码是多少？',ans:'Số điện thoại của tôi là + 号码。',ansZh:'我的电话号码是…'},
+ {l:2,pat:'không phải là + 身份',zh:'不是…（否定身份必须加 phải）',ex:'Tôi không phải là người Nhật.',exZh:'我不是日本人。',ans:'Không. Tôi là người + 国名。',ansZh:'不是，我是…人。'},
+ {l:2,pat:'đều',zh:'都（放在 là 或动词前面）',ex:'Họ đều là người Trung Quốc.',exZh:'他们都是中国人。'},
+ {l:3,pat:'… làm nghề gì?',zh:'做什么工作？（nghề = 职业）',ex:'Anh làm nghề gì?',exZh:'你做什么工作？',ans:'Tôi là + 职业。',ansZh:'Tôi là giáo viên.　我是老师。'},
+ {l:3,pat:'人称 + là + 职业',zh:'某人是…（职业）',ex:'Cô ấy là bác sĩ.',exZh:'她是医生。'},
+ {l:3,pat:'làm việc ở + 地点',zh:'在某处工作（ở = 在）',ex:'Cô ấy làm việc ở bệnh viện.',exZh:'她在医院工作。'},
+ {l:3,pat:'… làm việc ở đâu?',zh:'在哪儿工作？（đâu = 哪儿）',ex:'Anh làm việc ở đâu?',exZh:'你在哪儿工作？',ans:'Tôi làm việc ở + 地点。',ansZh:'Tôi làm việc ở bệnh viện.　我在医院工作。'},
+ {l:3,pat:'có phải là … không?',zh:'是不是…？（疑问句式）',ex:'Chị có phải là y tá không?',exZh:'你是护士吗？',ans:'Vâng, đúng ạ. / Không, tôi là + 职业。',ansZh:'是的。/ 不是，我是…'},
+ {l:4,pat:'Đây là ai?',zh:'这是谁？（ai = 谁）',ex:'Đây là ai?',exZh:'这是谁？',ans:'Đây là + 人。',ansZh:'Đây là mẹ tôi.　这是我妈妈。'},
+ {l:4,pat:'đã + 动词',zh:'已经…（表过去/完成）',ex:'Chị ấy đã đi Mỹ.',exZh:'她去美国了。'},
+ {l:4,pat:'sẽ + 动词',zh:'将要…（表将来）',ex:'Năm sau tôi sẽ đi Mỹ.',exZh:'明年我要去美国。'},
+ {l:4,pat:'… chưa? / chưa + 动词',zh:'…了吗？/ 还没…',ex:'Chị đã có gia đình chưa?',exZh:'你成家了吗？',ans:'Rồi. / Chưa, tôi chưa + 动词。',ansZh:'…了。/ 还没…'},
+ {l:4,pat:'có thích + 名词/动词 + không?',zh:'喜欢…吗？',ex:'Bạn có thích xem phim không?',exZh:'你喜欢看电影吗？',ans:'Có, tôi rất thích. / Không, tôi không thích.',ansZh:'喜欢。/ 不喜欢。'},
+ {l:4,pat:'có gia đình',zh:'成家（已婚）；chưa có gia đình = 还没成家',ex:'Tôi chưa có gia đình.',exZh:'我还没成家。'},
+ {l:4,pat:'… là người thế nào?',zh:'是怎样的人？（thế nào = 怎么样）',ex:'Anh ấy là người thế nào?',exZh:'他是怎么样的人？',ans:'Anh ấy + 形容词。',ansZh:'Anh ấy rất vui tính.　他很开朗。'},
+ {l:4,pat:'rất + 形容词',zh:'很…（程度副词）',ex:'Anh trai tôi rất thông minh.',exZh:'我哥哥很聪明。'},
+ {l:4,pat:'形容词 + và + 形容词',zh:'又…又…（并列）',ex:'Cô ấy cao và đẹp.',exZh:'她又高又漂亮。'},
+ {l:4,pat:'… nhưng …',zh:'…但…（转折）',ex:'Anh ấy cao nhưng gầy.',exZh:'他高但瘦。'},
+ {l:4,pat:'-tính 结尾的性格词',zh:'vui tính 开朗 / khó tính 严厉 / trầm tính 内向',ex:'Em ấy trầm tính.',exZh:'他性格内向。'},
+ {l:4,pat:'sinh viên khoa + 专业',zh:'某系的学生（khoa = 系/院）',ex:'Tôi là sinh viên khoa Việt Nam học.',exZh:'我是越南学系的学生。'},
+ {l:4,pat:'sau khi tốt nghiệp',zh:'毕业以后（tốt nghiệp = 毕业）',ex:'Sau khi tốt nghiệp, tôi muốn làm hướng dẫn viên du lịch.',exZh:'毕业后我想当导游。'},
+ {l:4,pat:'muốn + 动词',zh:'想…（表意愿）',ex:'Tôi muốn làm giáo viên.',exZh:'我想当老师。'},
+ {l:4,pat:'nuôi',zh:'养（动物、孩子）',ex:'Tôi nuôi hai con chó.',exZh:'我养两只狗。'},
+ {l:4,pat:'sống ở + 地点',zh:'住在…（sống = 生活/居住）',ex:'Tôi sống ở Hà Nội.',exZh:'我住在河内。'},
+ {l:5,pat:'量词：cái / con / quả / quyển / chiếc / đôi',zh:'越南语名词前一般要加量词；cái 通用、con 动物、quả 果实、quyển 书本、chiếc 车辆/单件物品、đôi 成双',ex:'Tôi nuôi hai con mèo.',exZh:'我养两只猫。'},
+ {l:5,pat:'名词 + này / kia / đó',zh:'这 / 那（kia 指较远）',ex:'Quyển sách này của tôi.',exZh:'这本书是我的。'},
+ {l:5,pat:'của',zh:'的（表所属，放在拥有者前）',ex:'Đây là sách của tôi.',exZh:'这是我的书。'},
+ {l:5,pat:'Cái này tiếng Việt gọi là gì?',zh:'这个越南语叫什么？（gọi là = 叫做）',ex:'Cái này tiếng Việt gọi là gì?',exZh:'这个越南语叫什么？',ans:'Cái này gọi là + 名词。',ansZh:'Cái này gọi là quyển sách.　这个叫书。'},
+ {l:5,pat:'Đây là… / Kia là…',zh:'这是… / 那是…',ex:'Kia là con voi.',exZh:'那是一头大象。'},
+ {l:7,pat:'rất + 形容词',zh:'很…（rất 放形容词前；对比 quá / lắm 放形容词后）',ex:'Bộ phim này rất hay.',exZh:'这部电影很好看。'},
+ {l:7,pat:'形容词 + quá',zh:'太…了（感叹）',ex:'Hà Nội đẹp quá!',exZh:'河内真漂亮！'},
+ {l:7,pat:'形容词 + lắm',zh:'很…（口语，放在形容词后）',ex:'Cô ấy đẹp lắm.',exZh:'她很漂亮。'},
+ {l:7,pat:'có + 形容词 + không?',zh:'…吗？（问性质/状态）',ex:'Phở có ngon không?',exZh:'河粉好吃吗？',ans:'Có. / Không, không + 形容词。',ansZh:'好吃。/ 不好吃。'},
+ {l:7,pat:'名词 + này + 形容词',zh:'这（个）…（này = 这个；后面直接接形容词，不加 là，表陈述或感叹）',ex:'Món ăn này ngon quá!',exZh:'这道菜太好吃了！'},
+ {l:8,pat:'A + 形容词 + hơn + B',zh:'A 比 B 更…（hơn = 更）',ex:'Anh Minh cao hơn anh Long.',exZh:'明比龙高。'},
+ {l:8,pat:'A + không + 形容词 + bằng + B',zh:'A 不如 B…（bằng = 及/相等）',ex:'Anh Long không cao bằng anh Minh.',exZh:'龙不如明高。'},
+ {l:8,pat:'形容词 + nhất',zh:'最…（nhất = 最）',ex:'Anh Nam trẻ nhất.',exZh:'南最年轻。'},
+ {l:8,pat:'A + giống + B',zh:'A 和 B 像（giống = 像/相同）',ex:'Mắt tôi giống mắt mẹ.',exZh:'我的眼睛像妈妈的眼睛。'},
+ {l:8,pat:'… nào + 形容词 + nhất?',zh:'哪个…最…？',ex:'Thành phố nào lớn nhất?',exZh:'哪个城市最大？'},
+ {l:9,pat:'… ở đâu?',zh:'…在哪儿？（问位置，ở = 在）',ex:'Cái điện thoại ở đâu?',exZh:'手机在哪儿？',ans:'… ở + 方位。',ansZh:'Cái điện thoại ở trên bàn.　手机在桌上。'},
+ {l:9,pat:'trên / dưới / trong / ngoài',zh:'上 / 下 / 里 / 外（方位介词，放在名词前）',ex:'Quyển sách ở trên bàn.',exZh:'书在桌上。'},
+ {l:9,pat:'方位 + 名词 + có + 名词',zh:'存现句：某处有某物（có = 有）',ex:'Trên bàn có một lọ hoa.',exZh:'桌上有一个花瓶。'},
+ {l:9,pat:'… màu gì?',zh:'…什么颜色？（màu = 颜色）',ex:'Cái áo này màu gì?',exZh:'这件衣服什么颜色？',ans:'… màu + 颜色。',ansZh:'Cái áo này màu đỏ.　这件衣服是红色。'},
+ {l:9,pat:'chỉ … thôi',zh:'只…而已（限定范围）',ex:'Tôi chỉ có một con mèo thôi.',exZh:'我只有一只猫而已。'},
+ {l:10,pat:'CN + bao nhiêu tiền? / giá bao nhiêu? / bán thế nào?',zh:'询问价格（…多少钱？/怎么卖？）',ex:'Cái bút này bao nhiêu tiền?',exZh:'这支笔多少钱？',ans:'Cái bút này 10 nghìn đồng.',ansZh:'这支笔一万盾。'},
+ {l:10,pat:'CN + (số tiền) + được không?',zh:'砍价/讲价（这个价钱行吗？）',ex:'Một cân táo 25 nghìn được không?',exZh:'一公斤苹果两万五千盾行吗？',ans:'Vâng, được. / Không được.',ansZh:'好的，可以。/ 不行。'},
+ {l:10,pat:'CN + ĐT + thử … + được không?',zh:'请求允许（我可以试一下…吗？）',ex:'Tôi mặc thử cái áo này được không?',exZh:'我可以试穿这件衣服吗？',ans:'Được. / Không được.',ansZh:'可以。/ 不行。'},
+ {l:10,pat:'Cho + … + Danh từ (DT)',zh:'向对方要某物（给我来…）',ex:'Em ơi, cho anh một chai bia Hà Nội.',exZh:'服务员，给我来一瓶河内啤酒。'},
+ {l:11,pat:'CN + biết / không biết + DT / ĐT',zh:'会 / 不会…（表示能力或技能）',ex:'Chị có biết bơi không?',exZh:'你会游泳吗？',ans:'Biết. Tôi có biết bơi. / Không. Tôi không biết bơi.',ansZh:'会，我会游泳。/ 不会，我不会游泳。'},
+ {l:11,pat:'CN + có thể + ĐT + (được)',zh:'能够 / 可以做某事（表示能力或条件允许）',ex:'Chị có thể lái xe máy được không?',exZh:'你能骑摩托车吗？',ans:'Được. Tôi có thể lái xe máy được.',ansZh:'可以，我能骑摩托车。'},
+ {l:11,pat:'Phó từ chỉ tần suất（频率副词）',zh:'luôn luôn > luôn > thường xuyên > thường > hay > thỉnh thoảng > đôi khi > ít khi > hiếm khi > không bao giờ',ex:'Thỉnh thoảng tôi uống một cốc cà phê.',exZh:'我偶尔喝一杯咖啡。'},
+ {l:11,pat:'CN + đã + ĐT + lần nào chưa / bao giờ chưa?',zh:'曾经做过…吗？（询问经历）',ex:'Anh đã đi Hạ Long lần nào chưa?',exZh:'你去过下龙湾吗？',ans:'Rồi. Tôi đã đi 1 lần rồi. / Chưa, chưa bao giờ.',ansZh:'去过了，我去过一次了。/ 还没，从来没去过。'},
+ {l:13,pat:'Bây giờ là mấy giờ? / Mấy giờ rồi?',zh:'现在几点了？（đúng 整，rưỡi 半，kém 差）',ex:'Bây giờ là năm giờ kém mười lăm phút.',exZh:'现在是五点差十五分（四点四十五）。'},
+ {l:13,pat:'Hôm nay là ngày bao nhiêu? / thứ mấy?',zh:'询问日期与星期（1–10 号前加 mồng / mùng，11–31 号不加）',ex:'Hôm nay là thứ tư, ngày mùng 1 tháng 1.',exZh:'今天是星期三，一月一号。'},
+ {l:13,pat:'Từ chỉ thời gian（过去 / 现在 / 将来）',zh:'năm ngoái 去年 / năm nay 今年 / năm sau 明年；hôm kia 前天 / hôm qua 昨天 / hôm nay 今天 / ngày mai 明天 / ngày kia 后天',ex:'Tuần sau tôi sẽ đi công tác.',exZh:'下周我将去出差。'},
+ {l:14,pat:'CN + là mùa gì?',zh:'询问季节（…是什么季节？）',ex:'Ở Hà Nội bây giờ là mùa gì?',exZh:'河内现在是什么季节？',ans:'Ở Hà Nội bây giờ là mùa xuân.',ansZh:'河内现在是春天。'},
+ {l:14,pat:'CN + ĐT + bao lâu?',zh:'询问总时长（…多长时间？）',ex:'Bạn học tiếng Việt ở Hà Nội bao lâu?',exZh:'你在河内学多长时间越南语？',ans:'Mình học tiếng Việt 6 tháng.',ansZh:'我学六个月越南语。'},
+ {l:14,pat:'CN + (đã) + ĐT + bao lâu rồi? / đã lâu chưa?',zh:'询问已经持续了多久',ex:'Mary đã học tiếng Việt ở Hà Nội bao lâu rồi?',exZh:'玛丽在河内学越南语多久了？',ans:'Mình đã học 2 tháng rồi.',ansZh:'我已经学两个月了。'},
+ {l:14,pat:'CN + (sẽ) + ĐT + bao lâu nữa?',zh:'询问还将持续多久（还要多久？）',ex:'Mary sẽ học tiếng Việt bao lâu nữa?',exZh:'玛丽还要学多久越南语？',ans:'Mình sẽ học 4 tháng nữa.',ansZh:'我还要学四个月。'},
+ {l:14,pat:'… khi nào / bao giờ?',zh:'询问时间点：过去常放句末，将来常放句首',ex:'Khi nào anh sẽ về nước?',exZh:'你什么时候回国？',ans:'Sang năm tôi sẽ về nước.',ansZh:'明年我将回国。'},
+ {l:15,pat:'Thời tiết hôm nay thế nào?',zh:'询问天气情况',ex:'Hôm nay, trời nhiều mây và thỉnh thoảng có mưa.',exZh:'今天多云，有时有雨。'},
+ {l:15,pat:'CN + sắp + ĐT + chưa / rồi phải không?',zh:'询问是否即将发生（快要…了吗？）',ex:'Anh sắp kết hôn rồi phải không?',exZh:'你快要结婚了吧？',ans:'Vâng, tôi sắp kết hôn rồi. / Chưa, còn lâu.',ansZh:'是的，我快结婚了。/ 还没，早着呢。'},
+ {l:15,pat:'Vì sao / tại sao + CN + ĐT?',zh:'询问原因（为什么…？回答用 Vì / Bởi vì…）',ex:'Vì sao em ấy nghỉ học?',exZh:'他为什么请假/没来上课？',ans:'Vì em ấy bị ốm.',ansZh:'因为他生病了。'},
+ {l:16,pat:'CN + làm ơn cho + … + hỏi + … ở đâu?',zh:'礼貌问路（请问…在哪里？）',ex:'Anh làm ơn cho tôi hỏi hồ Hoàn Kiếm ở đâu ạ?',exZh:'请问还剑湖在哪里？',ans:'Anh đi thẳng khoảng 300m rồi rẽ phải.',ansZh:'您直走大约300米然后右转。'},
+ {l:16,pat:'CN + đi + … + bằng gì?',zh:'询问交通方式（坐什么去…？）',ex:'Hằng ngày, chị đi làm bằng gì?',exZh:'每天你坐什么去上班？',ans:'Tôi đi làm bằng xe máy.',ansZh:'我骑摩托车去上班。'},
+ {l:16,pat:'Từ A đến B + bao xa? / A cách B + bao xa?',zh:'询问两地距离（从A到B有多远？）',ex:'Từ nhà anh đến trường bao xa?',exZh:'从你家到学校多远？',ans:'Từ nhà tôi đến trường khoảng 3 cây.',ansZh:'从我家到学校大约3公里。'},
+ {l:16,pat:'Từ A đến B + đi bằng + phương tiện + mất bao lâu?',zh:'询问出行耗时（…要花多长时间？）',ex:'Từ nhà anh đến trường đi bằng xe máy mất bao lâu?',exZh:'从你家骑摩托车到学校要多久？',ans:'Mất khoảng 15 phút.',ansZh:'大约需要15分钟。'},
+ {l:16,pat:'Từ A đến B + đi bằng + phương tiện + mất bao nhiêu tiền?',zh:'询问出行费用（…要花多少钱？）',ex:'Từ đây đến siêu thị Vinmart đi bằng tắc xi mất bao nhiêu tiền?',exZh:'从这里坐出租车去Vinmart超市要多少钱？',ans:'Mất khoảng 30 nghìn đồng.',ansZh:'大约需要三万盾。'},
+ {l:17,pat:'CN + bị + làm sao? / bị đau ở đâu?',zh:'询问病情或疼痛部位（你怎么了？/哪里疼？）',ex:'Anh bị làm sao? / Anh bị đau ở đâu?',exZh:'你怎么了？/你哪里疼？',ans:'Tôi bị đau đầu.',ansZh:'我头疼。'},
+ {l:17,pat:'CN + nên / không nên / cần / phải + ĐT + BN',zh:'表达建议与义务（应该 / 不应该 / 需要 / 必须）',ex:'Em nên học chăm chỉ. Em không nên đi ngủ muộn.',exZh:'你应该努力学习，不应该晚睡。'},
+ {l:17,pat:'Sau khi / trước khi + ĐT …；Sau / trước + DT …',zh:'表示时间先后（在…之后 / 在…之前）',ex:'Em ấy đánh răng trước khi đi ngủ.',exZh:'他睡觉前刷牙。'}
+];
+
+/* ---------- 生词表（17主题，含核心句型高频词汇，河内近似音已统一） ---------- */
+const THEMES={core:'核心高频',fruit:'水果',veg:'蔬菜',transport:'交通',object:'生活物品',job:'职业',country:'国家',place:'地点',animal:'动物',body:'身体',color:'颜色',time:'时间',position:'方位',room:'房间',adj:'形容词',number:'数字',family:'亲属',shop:'购物价格',activity:'休闲频率',weather:'季节天气',direction:'问路出行',health:'身体医疗'};
+const VOCAB=[
+ /* 核心高频（来自第1-9课句型） */
+ {th:'core',vi:'người',zh:'人',em:'🧑',py:'俄',note:'người Việt Nam 越南人'},
+ {th:'core',vi:'nước',zh:'国家；水',em:'🌏',py:'呢克',note:'người nước nào 哪国人'},
+ {th:'core',vi:'tuổi',zh:'岁',em:'🎂',py:'多伊',note:'mấy tuổi 几岁；bao nhiêu tuổi 多大年纪'},
+ {th:'core',vi:'làm việc',zh:'工作',em:'💼',py:'兰 维克',note:'làm việc ở đâu 在哪儿工作'},
+ {th:'core',vi:'gia đình',zh:'家庭',em:'👨‍👩‍👧‍👦',py:'扎 丁',note:'có gia đình 成家'},
+ {th:'core',vi:'thích',zh:'喜欢',em:'❤️',py:'提克',note:'thích xem phim 喜欢看电影'},
+ {th:'core',vi:'đẹp trai',zh:'帅',em:'😎',py:'德普 柴',note:'形容男性帅气'},
+ {th:'core',vi:'dễ thương',zh:'可爱',em:'🥰',py:'耶 汤',note:'dễ = 容易，thương = 疼爱'},
+ {th:'core',vi:'vui tính',zh:'开朗、风趣',em:'😄',py:'维 丁',note:'反义：khó tính 严厉 / trầm tính 内向'},
+ {th:'core',vi:'khỏe',zh:'健康、好',em:'💪',py:'快',note:'có khỏe không 身体好吗'},
+ {th:'core',vi:'bình thường',zh:'一般、还好',em:'👌',py:'平 汤',note:'回答近况常用'},
+ {th:'core',vi:'dạo này',zh:'最近',em:'🗓️',py:'造 奈',note:'dạo này thế nào 最近怎么样'},
+ {th:'core',vi:'làm quen',zh:'结识、认识',em:'🤝',py:'兰 关',note:'làm quen với + 人'},
+ {th:'core',vi:'tốt nghiệp',zh:'毕业',em:'🎓',py:'多特 聂普',note:'sau khi tốt nghiệp 毕业后'},
+ {th:'core',vi:'du lịch',zh:'旅行、旅游',em:'🧳',py:'祖 利',note:'đi du lịch 去旅游'},
+ {th:'core',vi:'nấu ăn',zh:'做饭',em:'🍳',py:'闹 安',note:'nấu = 煮，ăn = 吃'},
+ {th:'core',vi:'xem phim',zh:'看电影',em:'🎬',py:'先 分',note:'bộ phim 电影'},
+ {th:'core',vi:'hơn',zh:'更（比较级）',em:'📈',py:'亨',note:'A + 形容词 + hơn + B'},
+ {th:'core',vi:'nhất',zh:'最（最高级）',em:'🏆',py:'涅特',note:'形容词 + nhất'},
+ {th:'core',vi:'giống nhau',zh:'一样、相似',em:'👯',py:'仲 雅乌',note:'giống = 像'},
+ /* 水果 */
+ {th:'fruit',vi:'táo',zh:'苹果',em:'🍎',py:'打奥',note:'量词 quả：quả táo'},
+ {th:'fruit',vi:'chuối',zh:'香蕉',em:'🍌',py:'醋伊',note:'量词 quả：quả chuối'},
+ {th:'fruit',vi:'cam',zh:'橙子',em:'🍊',py:'甘',note:'量词 quả：quả cam'},
+ {th:'fruit',vi:'xoài',zh:'芒果',em:'🥭',py:'帅',note:'量词 quả：quả xoài'},
+ {th:'fruit',vi:'dưa hấu',zh:'西瓜',em:'🍉',py:'滋阿 豪',note:'hấu 重声，别读成 hậu'},
+ {th:'fruit',vi:'dứa',zh:'菠萝',em:'🍍',py:'滋阿',note:'南方也说 thơm',alt:['thơm']},
+ {th:'fruit',vi:'nho',zh:'葡萄',em:'🍇',py:'纽',note:'nh 读近“尼”'},
+ {th:'fruit',vi:'dâu tây',zh:'草莓',em:'🍓',py:'油 泰',note:'tây 也指“西方”'},
+ {th:'fruit',vi:'dừa',zh:'椰子',em:'🥥',py:'滋阿',note:'dừa 与 dứa 只差声调'},
+ {th:'fruit',vi:'chanh',zh:'柠檬',em:'🍋',py:'占',note:'quả chanh'},
+ {th:'fruit',vi:'đu đủ',zh:'木瓜',em:'🫒',py:'都 都',note:'đ 读“d”浊音'},
+ {th:'fruit',vi:'thanh long',zh:'火龙果',em:'🐉',py:'汤 龙',note:'字面“青龙”'},
+ /* 蔬菜 */
+ {th:'veg',vi:'cà chua',zh:'番茄',em:'🍅',py:'嘎 卓',note:'ch 读近“z”'},
+ {th:'veg',vi:'dưa chuột',zh:'黄瓜',em:'🥒',py:'耶 卓特',note:'dưa chuột 字面“瓜鼠”，chuột 本义老鼠、此处只作构词成分'},
+ {th:'veg',vi:'hành tây',zh:'洋葱',em:'🧅',py:'航 泰',note:'hành = 葱类'},
+ {th:'veg',vi:'tỏi',zh:'大蒜',em:'🧄',py:'多伊',note:'问声，短促上挑'},
+ {th:'veg',vi:'cà rốt',zh:'胡萝卜',em:'🥕',py:'嘎 罗特',note:'借自法语 carotte'},
+ {th:'veg',vi:'khoai tây',zh:'土豆',em:'🥔',py:'快 泰',note:'khoai 泛指薯类'},
+ {th:'veg',vi:'nấm',zh:'蘑菇',em:'🍄',py:'能',note:'锐声 + 短促'},
+ {th:'veg',vi:'bắp cải',zh:'卷心菜',em:'🥬',py:'巴普 盖',note:'北方 bắp cải，南方 cải bắp',alt:['cải bắp']},
+ {th:'veg',vi:'ngô',zh:'玉米',em:'🌽',py:'俄',note:'北方多 ngô，南方多 bắp',alt:['bắp']},
+ {th:'veg',vi:'ớt',zh:'辣椒',em:'🌶️',py:'呃特',note:'锐声，短'},
+ {th:'veg',vi:'cà tím',zh:'茄子',em:'🍆',py:'嘎 丁',note:'tím = 紫色'},
+ {th:'veg',vi:'đậu',zh:'豆子',em:'🫘',py:'豆',note:'重声；常指豆类（đậu xanh 绿豆）'},
+ /* 交通 */
+ {th:'transport',vi:'ô tô',zh:'汽车',em:'🚗',py:'哦 多',note:'南方多说 xe hơi',alt:['xe hơi']},
+ {th:'transport',vi:'xe máy',zh:'摩托车',em:'🏍️',py:'谢 买',note:'越南最主要的交通工具'},
+ {th:'transport',vi:'xe đạp',zh:'自行车',em:'🚲',py:'谢 达普',note:'đạp = 踩'},
+ {th:'transport',vi:'xe buýt',zh:'公交车',em:'🚌',py:'谢 布伊特',note:'借自法语 bus'},
+ {th:'transport',vi:'tàu hỏa',zh:'火车',em:'🚆',py:'道 瓦',note:'南方说 xe lửa',alt:['xe lửa']},
+ {th:'transport',vi:'máy bay',zh:'飞机',em:'✈️',py:'买 拜',note:'máy = 机器'},
+ {th:'transport',vi:'thuyền',zh:'船',em:'⛵',py:'退恩',note:'th 不送气，uyên 尾音轻收'},
+ {th:'transport',vi:'xích lô',zh:'三轮车',em:'🛺',py:'西 罗',note:'游客常坐'},
+ {th:'transport',vi:'xe tải',zh:'卡车',em:'🚚',py:'谢 带',note:'tải = 载'},
+ {th:'transport',vi:'taxi',zh:'出租车',em:'🚕',py:'打西',note:'也说 xe taxi',alt:['xe taxi']},
+ /* 物品 */
+ {th:'object',vi:'điện thoại',zh:'手机',em:'📱',py:'电 泰',note:'điện、thoại 都是重声（nặng）'},
+ {th:'object',vi:'máy tính',zh:'电脑',em:'💻',py:'买 丁',note:'tính = 计算'},
+ {th:'object',vi:'tivi',zh:'电视',em:'📺',py:'迪维',note:'直接借英语'},
+ {th:'object',vi:'tủ lạnh',zh:'冰箱',em:'🧊',py:'都 冷',note:'lạnh = 冷'},
+ {th:'object',vi:'điều hòa',zh:'空调',em:'❄️',py:'调 瓦',note:'hòa 玄声'},
+ {th:'object',vi:'quạt',zh:'电扇',em:'🌀',py:'刮特',note:'qu 读“kw”'},
+ {th:'object',vi:'bàn',zh:'桌子',em:'🪑',py:'班',note:'bàn 与 ghế 常配对'},
+ {th:'object',vi:'ghế',zh:'椅子',em:'💺',py:'给',note:'锐声（sắc），短促'},
+ {th:'object',vi:'giường',zh:'床',em:'🛏️',py:'张',note:'gi 读近“z”'},
+ {th:'object',vi:'cửa',zh:'门',em:'🚪',py:'格阿',note:'问声'},
+ {th:'object',vi:'sách',zh:'书',em:'📚',py:'萨克',note:'锐声，尾音 -ch 短促收'},
+ {th:'object',vi:'bút',zh:'笔',em:'✏️',py:'布特',note:'t 尾音轻收'},
+ {th:'object',vi:'chìa khóa',zh:'钥匙',em:'🔑',py:'奇亚 夸',note:'chìa 玄声，khóa 锐声'},
+ {th:'object',vi:'ô',zh:'雨伞',em:'☂️',py:'哦',note:'南方说 dù',alt:['dù']},
+ {th:'object',vi:'kính',zh:'眼镜',em:'👓',py:'金',note:'inh 读“ing”'},
+ {th:'object',vi:'cốc',zh:'杯子',em:'☕',py:'国克',note:'南方说 ly',alt:['ly']},
+ {th:'object',vi:'bát',zh:'碗',em:'🥣',py:'巴特',note:'锐声 + t'},
+ {th:'object',vi:'đũa',zh:'筷子',em:'🥢',py:'朵',note:'跌声 ~'},
+ {th:'object',vi:'bức ảnh',zh:'照片（幅）',em:'🖼️',py:'布克 英',note:'量词 bức：bức ảnh'},
+ {th:'object',vi:'tờ báo',zh:'报纸（张）',em:'📰',py:'多 包',note:'量词 tờ：tờ báo'},
+ {th:'object',vi:'tấm bản đồ',zh:'地图（张）',em:'🗺️',py:'丹 班多',note:'量词 tấm：tấm bản đồ'},
+ {th:'object',vi:'cây cam',zh:'橙子树（棵）',em:'🍊',py:'盖 甘',note:'量词 cây：cây cam'},
+ /* 动物 */
+ {th:'animal',vi:'chó',zh:'狗',em:'🐕',py:'脚',note:'锐声'},
+ {th:'animal',vi:'mèo',zh:'猫',em:'🐈',py:'喵',note:'玄声'},
+ {th:'animal',vi:'gà',zh:'鸡',em:'🐓',py:'嘎',note:'玄声'},
+ {th:'animal',vi:'lợn',zh:'猪',em:'🐖',py:'冷',note:'南方说 heo',alt:['heo']},
+ {th:'animal',vi:'bò',zh:'牛',em:'🐄',py:'波',note:'玄声'},
+ {th:'animal',vi:'ngựa',zh:'马',em:'🐎',py:'俄阿',note:'重声'},
+ {th:'animal',vi:'cá',zh:'鱼',em:'🐟',py:'嘎',note:'锐声'},
+ {th:'animal',vi:'chim',zh:'鸟',em:'🐦',py:'金',note:'im 读“im”'},
+ {th:'animal',vi:'hổ',zh:'老虎',em:'🐅',py:'霍',note:'问声'},
+ {th:'animal',vi:'voi',zh:'大象',em:'🐘',py:'沃伊',note:'声调 ngang'},
+ {th:'animal',vi:'chuột',zh:'老鼠',em:'🐁',py:'卓特',note:'重声 + t'},
+ {th:'animal',vi:'vịt',zh:'鸭子',em:'🦆',py:'维特',note:'重声 + t'},
+ /* 身体 */
+ {th:'body',vi:'đầu',zh:'头',em:'🙂',py:'豆',note:'玄声'},
+ {th:'body',vi:'mắt',zh:'眼睛',em:'👁️',py:'马特',note:'锐声 + t'},
+ {th:'body',vi:'mũi',zh:'鼻子',em:'👃',py:'穆伊',note:'跌声 ~'},
+ {th:'body',vi:'miệng',zh:'嘴',em:'👄',py:'明',note:'iê + ng'},
+ {th:'body',vi:'tai',zh:'耳朵',em:'👂',py:'台',note:'与 tay（手）音近：tai 的 a 长、tay 的 a 短，声调都是平声 ngang'},
+ {th:'body',vi:'tay',zh:'手',em:'✋',py:'台',note:'声调 ngang'},
+ {th:'body',vi:'chân',zh:'脚',em:'🦶',py:'真',note:'ân 读“恩”'},
+ {th:'body',vi:'tóc',zh:'头发',em:'💇',py:'多克',note:'锐声，尾音 -c 短促'},
+ {th:'body',vi:'trán',zh:'额头',em:'😌',py:'赞',note:'trán = 额头'},
+ {th:'body',vi:'mặt',zh:'脸',em:'🙂',py:'马特',note:'mặt = 脸'},
+ {th:'body',vi:'cổ',zh:'脖子',em:'🧣',py:'果',note:'cổ = 脖子'},
+ {th:'body',vi:'cánh tay',zh:'手臂',em:'💪',py:'甘 台',note:'cánh tay = 手臂'},
+ {th:'body',vi:'bàn tay',zh:'手掌',em:'🖐️',py:'班 台',note:'bàn tay = 手掌'},
+ {th:'body',vi:'ngón tay',zh:'手指',em:'☝️',py:'俄恩 台',note:'ngón tay = 手指'},
+ {th:'body',vi:'bàn chân',zh:'脚掌',em:'🦶',py:'班 真',note:'bàn chân = 脚掌'},
+ /* 颜色 */
+ {th:'color',vi:'đỏ',zh:'红色',em:'🔴',py:'朵',note:'问声'},
+ {th:'color',vi:'xanh',zh:'蓝色/绿色',em:'🔵',py:'桑',note:'xanh lá 绿，xanh dương 蓝'},
+ {th:'color',vi:'vàng',zh:'黄色',em:'🟡',py:'王',note:'玄声'},
+ {th:'color',vi:'trắng',zh:'白色',em:'⚪',py:'张',note:'锐声（sắc），tr 卷舌'},
+ {th:'color',vi:'đen',zh:'黑色',em:'⚫',py:'登',note:'声调 ngang'},
+ {th:'color',vi:'tím',zh:'紫色',em:'🟣',py:'丁',note:'锐声'},
+ {th:'color',vi:'hồng',zh:'粉色',em:'🌸',py:'洪',note:'玄声'},
+ {th:'color',vi:'nâu',zh:'棕色',em:'🟤',py:'闹',note:'nâu = 棕色'},
+ {th:'color',vi:'cam',zh:'橙色',em:'🟠',py:'甘',note:'cam = 橙色（也指橙子）'},
+ /* 时间 */
+ {th:'time',vi:'hôm nay',zh:'今天',em:'📅',py:'红 奈',note:'hôm 读“洪”'},
+ {th:'time',vi:'ngày mai',zh:'明天',em:'⏭️',py:'艾 迈',note:'ngày 声调 huyền'},
+ {th:'time',vi:'hôm qua',zh:'昨天',em:'⏮️',py:'红 夸',note:'qua 声调 ngang'},
+ {th:'time',vi:'buổi sáng',zh:'早上',em:'🌅',py:'布伊 桑',note:'sáng = 早上/明亮'},
+ {th:'time',vi:'buổi trưa',zh:'中午',em:'🌞',py:'布伊 查',note:'trưa 声调 ngang'},
+ {th:'time',vi:'buổi chiều',zh:'下午',em:'🌇',py:'布伊 秋',note:'chiều 玄声'},
+ {th:'time',vi:'buổi tối',zh:'晚上',em:'🌙',py:'布伊 多伊',note:'tối 锐声'},
+ /* 职业 */
+ {th:'job',vi:'giáo viên',zh:'老师',em:'👩‍🏫',py:'造 维恩',note:'viên 连读成“维恩”；gi 读近“z”'},
+ {th:'job',vi:'bác sĩ',zh:'医生',em:'🩺',py:'巴 西',note:'sĩ 锐声，别读成 sì'},
+ {th:'job',vi:'y tá',zh:'护士',em:'💉',py:'伊 大',note:'y 单用读“伊”；tá 锐声'},
+ {th:'job',vi:'luật sư',zh:'律师',em:'⚖️',py:'律 斯',note:'luật 尾音 -t 短促收'},
+ {th:'job',vi:'kĩ sư',zh:'工程师',em:'🛠️',py:'基 斯',note:'kĩ 问声+短；写 kỹ sư 也对',alt:['kỹ sư']},
+ {th:'job',vi:'sinh viên',zh:'大学生',em:'🎓',py:'辛 维恩',note:'học sinh 是中小学生，别混'},
+ {th:'job',vi:'học sinh',zh:'学生（中小学）',em:'🎒',py:'霍克 辛',note:'học 尾音 -c 短促'},
+ {th:'job',vi:'nhân viên',zh:'职员',em:'🧑‍💼',py:'恩 维恩',note:'nhân 的 â 读“恩”'},
+ {th:'job',vi:'nhân viên công ty',zh:'公司职员',em:'💼',py:'恩 维恩 贡 迪',note:'công ty = 公司'},
+ {th:'job',vi:'nông dân',zh:'农民',em:'👨‍🌾',py:'农 赞',note:'dân 的 d 读“z”'},
+ {th:'job',vi:'công nhân',zh:'工人',em:'🔧',py:'贡 恩',note:'công 尾音 -ng'},
+ {th:'job',vi:'họa sĩ',zh:'画家',em:'🎨',py:'哇 西',note:'họa 重声'},
+ {th:'job',vi:'ca sĩ',zh:'歌手',em:'🎤',py:'嘎 西',note:'ca 平声'},
+ {th:'job',vi:'hướng dẫn viên du lịch',zh:'导游',em:'🧭',py:'亨 赞 维恩 祖 利',note:'hướng dẫn viên du lịch = 导游；单说 hướng dẫn viên 也指向导',alt:['hướng dẫn viên']},
+ {th:'job',vi:'lái xe',zh:'司机（开车）',em:'🚕',py:'赖 谢',note:'lái 锐声；字面是“开车”'},
+ {th:'job',vi:'đầu bếp',zh:'厨师',em:'🍳',py:'豆 贝普',note:'bếp 锐声，尾音 -p 轻收'},
+ {th:'job',vi:'thư ký',zh:'秘书',em:'🗂️',py:'特 基',note:'ký 锐声；也写 thư kí',alt:['thư kí']},
+ {th:'job',vi:'phóng viên',zh:'记者',em:'🎥',py:'丰 维恩',note:'phóng 锐声'},
+ {th:'job',vi:'cảnh sát',zh:'警察',em:'🚓',py:'甘 萨特',note:'cảnh 问声；sát 锐声 + t'},
+ {th:'job',vi:'thương gia',zh:'商人',em:'💰',py:'汤 扎',note:'书上第 52 页原词；doanh nhân 偏“企业家”'},
+ {th:'job',vi:'tiếp viên hàng không',zh:'空乘',em:'✈️',py:'贴 维恩 航 空',note:'hàng không = 航空'},
+ {th:'job',vi:'phi công',zh:'飞行员',em:'🛩️',py:'飞 贡',note:'phi 平声；công 尾音 -ng'},
+ {th:'job',vi:'giám đốc',zh:'总经理',em:'👔',py:'赞 多克',note:'đốc 锐声，尾音 -c 短促'},
+ {th:'job',vi:'lễ tân',zh:'前台',em:'🛎️',py:'列 顿',note:'lễ 跌声 ~；tân 平声'},
+ {th:'job',vi:'nội trợ',zh:'家庭主妇',em:'🏠',py:'内 抓',note:'nội 重声；trợ 重声'},
+ {th:'job',vi:'nhà báo',zh:'记者',em:'📰',py:'雅 包',note:'báo 锐声；跟 phóng viên 同义，书上都出现'},
+ /* 地点 */
+ {th:'place',vi:'nhà máy',zh:'工厂',em:'🏭',py:'雅 买',note:'nhà = 房，máy = 机器'},
+ {th:'place',vi:'sân bay',zh:'机场',em:'🛫',py:'森 拜',note:'sân = 场，bay = 飞'},
+ {th:'place',vi:'ngân hàng',zh:'银行',em:'🏦',py:'恩 航',note:'ngân = 银，hàng = 行'},
+ {th:'place',vi:'công ty',zh:'公司',em:'🏢',py:'贡 迪',note:'借自法语 compagnie'},
+ {th:'place',vi:'văn phòng',zh:'办公室',em:'🗄️',py:'文 丰',note:'phòng = 房间'},
+ {th:'place',vi:'bệnh viện',zh:'医院',em:'🏥',py:'本 维恩',note:'bệnh = 病，viện = 院'},
+ {th:'place',vi:'trường học',zh:'学校',em:'🏫',py:'张 霍克',note:'trường = 学校，học = 学',alt:['trường']},
+ {th:'place',vi:'cánh đồng',zh:'田野',em:'🌾',py:'甘 东',note:'cánh = 片，đồng = 田'},
+ {th:'place',vi:'siêu thị',zh:'超市',em:'🛒',py:'休 提',note:'siêu = 超，thị = 市'},
+ {th:'place',vi:'nhà hàng',zh:'餐厅',em:'🍽️',py:'雅 航',note:'nhà hàng = 餐厅'},
+ {th:'place',vi:'khách sạn',zh:'酒店',em:'🏨',py:'卡克 散',note:'khách sạn = 酒店'},
+ {th:'place',vi:'nhà hát',zh:'剧院',em:'🎭',py:'雅 哈特',note:'nhà hát = 剧院'},
+ {th:'place',vi:'công viên',zh:'公园',em:'🌳',py:'贡 维恩',note:'công viên = 公园'},
+ /* 国家 */
+ {th:'country',vi:'Việt Nam',zh:'越南',em:'🇻🇳',py:'越 南',note:'người Việt Nam 越南人'},
+ {th:'country',vi:'Trung Quốc',zh:'中国',em:'🇨🇳',py:'中 国克',note:'Quốc 尾音 -c 短促'},
+ {th:'country',vi:'Mỹ',zh:'美国',em:'🇺🇸',py:'米',note:'Mỹ 锐声；书面也说 Hoa Kỳ',alt:['Hoa Kỳ']},
+ {th:'country',vi:'Nhật Bản',zh:'日本',em:'🇯🇵',py:'尼 班',note:'口语常省成 Nhật',alt:['Nhật']},
+ {th:'country',vi:'Hàn Quốc',zh:'韩国',em:'🇰🇷',py:'韩 国克',note:'Hàn 玄声'},
+ {th:'country',vi:'Anh',zh:'英国',em:'🇬🇧',py:'英',note:'Anh 也指“哥哥/你”，看语境'},
+ {th:'country',vi:'Pháp',zh:'法国',em:'🇫🇷',py:'法普',note:'Pháp 锐声，尾音 -p 轻收'},
+ {th:'country',vi:'Úc',zh:'澳大利亚',em:'🇦🇺',py:'乌克',note:'Úc 锐声，尾音 -c 短促'},
+ {th:'country',vi:'Nga',zh:'俄罗斯',em:'🇷🇺',py:'俄',note:'平声，别读成 ngà'},
+ {th:'country',vi:'Đức',zh:'德国',em:'🇩🇪',py:'德克',note:'Đ 读“d”浊音，尾音 -c 短促'},
+ {th:'country',vi:'Thái Lan',zh:'泰国',em:'🇹🇭',py:'泰 兰',note:'Thái 锐声'},
+ {th:'country',vi:'Lào',zh:'老挝',em:'🇱🇦',py:'老',note:'玄声；người Lào 老挝人'},
+ {th:'country',vi:'Campuchia',zh:'柬埔寨',em:'🇰🇭',py:'甘 布 佳',note:'ch 读近“z”'},
+ {th:'country',vi:'Singapore',zh:'新加坡',em:'🇸🇬',py:'辛 嘎 波',note:'也说 Xing-ga-po'},
+ {th:'country',vi:'Ý',zh:'意大利',em:'🇮🇹',py:'伊',note:'单字母词，锐声'},
+ {th:'country',vi:'Ấn Độ',zh:'印度',em:'🇮🇳',py:'恩 多',note:'Ấn 锐声 + â'},
+ {th:'country',vi:'Canada',zh:'加拿大',em:'🇨🇦',py:'嘎 拿 大',note:'借英语，也可写 Ca-na-đa'},
+ {th:'country',vi:'Tây Ban Nha',zh:'西班牙',em:'🇪🇸',py:'泰 班 雅',note:'Tây 也是“西”'},
+ /* 方位 */
+ {th:'position',vi:'trên',zh:'上',em:'⬆️',py:'真',note:'方位介词：在上面'},
+ {th:'position',vi:'dưới',zh:'下',em:'⬇️',py:'兹伊',note:'方位介词：在下面'},
+ {th:'position',vi:'trong',zh:'里',em:'📥',py:'中',note:'方位介词：在里面'},
+ {th:'position',vi:'ngoài',zh:'外',em:'📤',py:'外',note:'方位介词：在外面'},
+ {th:'position',vi:'gần',zh:'近',em:'📍',py:'根',note:'gần = 近'},
+ {th:'position',vi:'cạnh',zh:'旁边',em:'↔️',py:'甘',note:'cạnh / bên cạnh = 旁边'},
+ {th:'position',vi:'giữa',zh:'中间',em:'🎯',py:'兹阿',note:'giữa = 中间'},
+ {th:'position',vi:'trước',zh:'前',em:'⏪',py:'卓克',note:'trước = 前'},
+ {th:'position',vi:'sau',zh:'后',em:'⏩',py:'扫',note:'sau = 后'},
+ {th:'position',vi:'bên phải',zh:'右边',em:'👉',py:'本 派',note:'bên phải = 右边'},
+ {th:'position',vi:'bên trái',zh:'左边',em:'👈',py:'本 窄',note:'bên trái = 左边'},
+ {th:'position',vi:'đối diện',zh:'对面',em:'↕️',py:'多伊 赞',note:'đối diện = 对面'},
+ /* 房间 */
+ {th:'room',vi:'phòng khách',zh:'客厅',em:'🛋️',py:'丰 卡克',note:'phòng = 房间，khách = 客人'},
+ {th:'room',vi:'phòng ngủ',zh:'卧室',em:'🛏️',py:'丰 俄',note:'ngủ = 睡觉'},
+ {th:'room',vi:'phòng ăn',zh:'餐厅',em:'🍽️',py:'丰 安',note:'ăn = 吃'},
+ {th:'room',vi:'phòng bếp',zh:'厨房',em:'🍳',py:'丰 贝普',note:'bếp = 灶'},
+ {th:'room',vi:'phòng tắm',zh:'浴室',em:'🛁',py:'丰 丹',note:'tắm = 洗澡'},
+ {th:'room',vi:'phòng làm việc',zh:'书房/办公室',em:'💼',py:'丰 兰 维克',note:'làm việc = 工作'},
+ {th:'room',vi:'lọ hoa',zh:'花瓶',em:'🏺',py:'罗 瓦',note:'lọ = 瓶子，hoa = 花'},
+ {th:'room',vi:'gương',zh:'镜子',em:'🪞',py:'滚',note:'gương = 镜子'},
+ {th:'room',vi:'bản đồ',zh:'地图',em:'🗺️',py:'班 多',note:'bản đồ = 地图'},
+ {th:'room',vi:'ví',zh:'钱包',em:'👛',py:'维',note:'ví = 钱包'},
+ {th:'room',vi:'giá sách',zh:'书架',em:'📚',py:'扎 萨克',note:'giá = 架子'},
+ /* 形容词 */
+ {th:'adj',vi:'đắt',zh:'贵',em:'💰',py:'达特',note:'贵；反义 rẻ 便宜'},
+ {th:'adj',vi:'rẻ',zh:'便宜',em:'🪙',py:'热',note:'便宜'},
+ {th:'adj',vi:'cao',zh:'高',em:'📏',py:'高',note:'高；反义 thấp 矮'},
+ {th:'adj',vi:'thấp',zh:'矮/低',em:'📉',py:'特普',note:'矮/低'},
+ {th:'adj',vi:'dài',zh:'长',em:'📏',py:'载',note:'长；反义 ngắn 短'},
+ {th:'adj',vi:'ngắn',zh:'短',em:'📐',py:'俄安',note:'短'},
+ {th:'adj',vi:'cũ',zh:'旧',em:'🗝️',py:'古',note:'旧；反义 mới 新'},
+ {th:'adj',vi:'mới',zh:'新',em:'✨',py:'梅',note:'新'},
+ {th:'adj',vi:'to',zh:'大',em:'🐘',py:'多',note:'大；反义 nhỏ 小'},
+ {th:'adj',vi:'nhỏ',zh:'小',em:'🐜',py:'纽',note:'小'},
+ {th:'adj',vi:'khó',zh:'难',em:'🧗',py:'科',note:'难；反义 dễ 容易'},
+ {th:'adj',vi:'dễ',zh:'容易',em:'😊',py:'热',note:'容易'},
+ {th:'adj',vi:'đẹp',zh:'漂亮',em:'🌸',py:'德普',note:'漂亮；反义 xấu 丑'},
+ {th:'adj',vi:'xấu',zh:'丑',em:'😕',py:'扫',note:'丑'},
+ {th:'adj',vi:'ngon',zh:'好吃',em:'😋',py:'俄恩',note:'好吃'},
+ {th:'adj',vi:'sạch sẽ',zh:'干净',em:'✨',py:'萨克 谢',note:'干净；反义 bẩn 脏'},
+ {th:'adj',vi:'đông',zh:'拥挤/人多',em:'👥',py:'东',note:'人多/拥挤'},
+ {th:'adj',vi:'hiện đại',zh:'现代',em:'🏙️',py:'贤 载',note:'现代'},
+ {th:'adj',vi:'già',zh:'老',em:'👴',py:'扎',note:'老；反义 trẻ 年轻'},
+ {th:'adj',vi:'trẻ',zh:'年轻',em:'🧒',py:'热',note:'年轻'},
+ {th:'adj',vi:'nhanh',zh:'快',em:'⚡',py:'尼',note:'快；反义 chậm 慢'},
+ {th:'adj',vi:'chậm',zh:'慢',em:'🐢',py:'占',note:'慢'},
+ {th:'adj',vi:'giàu',zh:'富',em:'💎',py:'柔',note:'富；反义 nghèo 穷'},
+ {th:'adj',vi:'nghèo',zh:'穷',em:'🏚️',py:'俄奥',note:'穷'},
+ {th:'adj',vi:'thông minh',zh:'聪明',em:'🧠',py:'通 明',note:'聪明'},
+ {th:'adj',vi:'ngọt',zh:'甜',em:'🍬',py:'俄特',note:'甜'},
+ {th:'adj',vi:'cay',zh:'辣',em:'🌶️',py:'盖',note:'辣'},
+ {th:'adj',vi:'rộng',zh:'宽敞',em:'🏟️',py:'容',note:'宽；反义 chật 窄'},
+ {th:'adj',vi:'chật',zh:'窄',em:'📦',py:'卓特',note:'窄'},
+ {th:'adj',vi:'chăm chỉ',zh:'勤奋',em:'📚',py:'占 记',note:'勤奋；反义 lười 懒'},
+ {th:'adj',vi:'lười',zh:'懒',em:'🛌',py:'勒伊',note:'懒'},
+ {th:'adj',vi:'thú vị',zh:'有趣',em:'🎉',py:'图 维',note:'有趣'},
+ /* 数字 */
+ {th:'number',vi:'không',zh:'零',em:'0️⃣',py:'空',note:'数字 0'},
+ {th:'number',vi:'một',zh:'一',em:'1️⃣',py:'莫特',note:'数字 1'},
+ {th:'number',vi:'hai',zh:'二',em:'2️⃣',py:'嗨',note:'数字 2'},
+ {th:'number',vi:'ba',zh:'三',em:'3️⃣',py:'巴',note:'数字 3'},
+ {th:'number',vi:'bốn',zh:'四',em:'4️⃣',py:'本',note:'数字 4'},
+ {th:'number',vi:'năm',zh:'五',em:'5️⃣',py:'南',note:'数字 5'},
+ {th:'number',vi:'sáu',zh:'六',em:'6️⃣',py:'扫',note:'数字 6'},
+ {th:'number',vi:'bảy',zh:'七',em:'7️⃣',py:'拜',note:'数字 7'},
+ {th:'number',vi:'tám',zh:'八',em:'8️⃣',py:'丹',note:'数字 8'},
+ {th:'number',vi:'chín',zh:'九',em:'9️⃣',py:'金',note:'数字 9'},
+ {th:'number',vi:'mười',zh:'十',em:'🔟',py:'梅',note:'数字 10'},
+ /* 亲属 */
+ {th:'family',vi:'ông nội',zh:'爷爷',em:'👴',py:'翁 内',note:'nội = 父亲一方'},
+ {th:'family',vi:'bà nội',zh:'奶奶',em:'👵',py:'巴 内',note:'bà nội = 奶奶'},
+ {th:'family',vi:'ông ngoại',zh:'外公',em:'👴',py:'翁 外',note:'ngoại = 母亲一方'},
+ {th:'family',vi:'bà ngoại',zh:'外婆',em:'👵',py:'巴 外',note:'bà ngoại = 外婆'},
+ {th:'family',vi:'vợ',zh:'妻子',em:'👩',py:'维',note:'vợ = 妻子'},
+ {th:'family',vi:'chồng',zh:'丈夫',em:'👨',py:'充',note:'chồng = 丈夫'},
+ {th:'family',vi:'con trai',zh:'儿子',em:'👦',py:'贡 窄',note:'con trai = 儿子'},
+ {th:'family',vi:'con gái',zh:'女儿',em:'👧',py:'贡 盖',note:'con gái = 女儿'},
+ {th:'family',vi:'cậu',zh:'舅舅',em:'🧔',py:'勾',note:'cậu = 舅舅（母亲的兄弟）'},
+ {th:'family',vi:'dì',zh:'阿姨',em:'👩',py:'济',note:'dì = 姨（母亲的姐妹）'},
+ {th:'family',vi:'chị họ',zh:'表/堂姐',em:'👩',py:'记 霍',note:'họ = 同姓/亲属'},
+ {th:'family',vi:'bạn thân',zh:'挚友',em:'🤝',py:'班 汤',note:'thân = 亲密'},
+ {th:'shop',vi:'đồng',zh:'盾（越南货币单位）',em:'💵',py:'东',note:'mười nghìn đồng 一万盾'},
+ {th:'shop',vi:'nghìn',zh:'千',em:'🔢',py:'嗯因',note:'10 nghìn = 10.000'},
+ {th:'shop',vi:'triệu',zh:'百万',em:'💰',py:'兆',note:'1 triệu = 1.000.000'},
+ {th:'shop',vi:'cân',zh:'公斤/斤',em:'⚖️',py:'根',note:'một cân cam 一公斤橙子'},
+ {th:'shop',vi:'suất',zh:'份（饭菜）',em:'🍱',py:'帅特',note:'một suất bún chả 一份烤肉米线'},
+ {th:'shop',vi:'đĩa',zh:'盘',em:'🍽️',py:'迪阿',note:'một đĩa cơm rang 一盘炒饭'},
+ {th:'shop',vi:'chai',zh:'瓶',em:'🍾',py:'柴',note:'một chai bia 一瓶啤酒'},
+ {th:'shop',vi:'bộ',zh:'套',em:'👕',py:'波',note:'một bộ quần áo 一套衣服'},
+ {th:'shop',vi:'tầng',zh:'层（楼层）',em:'🏢',py:'顿',note:'tầng một 一楼'},
+ {th:'shop',vi:'cỡ',zh:'尺码、号',em:'📏',py:'格',note:'cỡ 37 37码'},
+ {th:'shop',vi:'chợ',zh:'市场',em:'🏪',py:'助',note:'chợ Đồng Xuân 同春市场'},
+ {th:'shop',vi:'hàng hóa',zh:'货物、商品',em:'📦',py:'航 哇',note:'nhiều hàng hóa 商品很多'},
+ {th:'shop',vi:'giá cả',zh:'价格',em:'🏷️',py:'杂 嘎',note:'giá cả hợp lý 价格合理'},
+ {th:'shop',vi:'mặc cả',zh:'讲价、砍价',em:'🗣️',py:'马克 嘎',note:'biết mặc cả 会砍价'},
+ {th:'shop',vi:'giảm giá',zh:'降价、打折',em:'🏷️',py:'杂姆 杂',note:'giảm giá 30% 打七折'},
+ {th:'shop',vi:'bớt',zh:'减价、少算点',em:'🪙',py:'伯特',note:'bớt một chút 少算一点'},
+ {th:'shop',vi:'nói thách',zh:'要高价、漫天要价',em:'💬',py:'诺伊 塔克',note:'không nói thách 不乱要价'},
+ {th:'shop',vi:'đúng giá',zh:'一口价、实价',em:'✅',py:'东 杂',note:'bán đúng giá 实价销售'},
+ {th:'shop',vi:'khuyến mại',zh:'促销、优惠',em:'🎁',py:'昆 买',note:'chương trình khuyến mại 促销活动'},
+ {th:'shop',vi:'bảo hành',zh:'保修',em:'🛠️',py:'保 航',note:'bảo hành 2 năm 保修两年'},
+ {th:'shop',vi:'chất lượng',zh:'质量',em:'⭐',py:'卓特 亮',note:'chất lượng tốt 质量好'},
+ {th:'shop',vi:'loại',zh:'种类、款式',em:'🔖',py:'莱',note:'loại nào? 哪种？'},
+ {th:'shop',vi:'lấy',zh:'拿、要（买下）',em:'🛍️',py:'雷',note:'tôi lấy cái này 我要这个'},
+ {th:'shop',vi:'thử',zh:'试',em:'✨',py:'特',note:'mặc thử 试穿；ăn thử 试吃'},
+ {th:'shop',vi:'tươi',zh:'新鲜',em:'🥬',py:'兑',note:'hoa quả tươi 新鲜水果'},
+ {th:'shop',vi:'héo',zh:'枯萎、不新鲜',em:'🥀',py:'海奥',note:'rau héo 不新鲜的菜'},
+ {th:'shop',vi:'khách hàng',zh:'顾客',em:'🧑',py:'卡克 航',note:'khách hàng 顾客'},
+ {th:'shop',vi:'người bán hàng',zh:'售货员、卖家',em:'🧑‍💼',py:'俄 班 航',note:'người bán hàng 售货员'},
+ {th:'shop',vi:'đồ lưu niệm',zh:'纪念品',em:'🎎',py:'多 留 念',note:'mua đồ lưu niệm 买纪念品'},
+ {th:'shop',vi:'áo phông',zh:'T恤衫',em:'👕',py:'奥 丰',note:'áo phông trắng 白色T恤'},
+ {th:'shop',vi:'áo sơ mi',zh:'衬衫',em:'👔',py:'奥 斯 米',note:'áo sơ mi 衬衫'},
+ {th:'shop',vi:'quần bò',zh:'牛仔裤',em:'👖',py:'滚 波',note:'quần bò cỡ 28 28码牛仔裤'},
+ {th:'shop',vi:'váy',zh:'裙子',em:'👗',py:'外',note:'chiếc váy 一条裙子'},
+ {th:'shop',vi:'mũ bảo hiểm',zh:'安全头盔',em:'🪖',py:'穆 保 险',note:'đội mũ bảo hiểm 戴头盔'},
+ {th:'shop',vi:'kính râm',zh:'太阳镜',em:'🕶️',py:'金 然',note:'kính râm 墨镜'},
+ {th:'shop',vi:'gối',zh:'枕头',em:'🛏️',py:'果伊',note:'cái gối 枕头'},
+ {th:'shop',vi:'thuốc',zh:'药',em:'💊',py:'托克',note:'uống thuốc 吃药'},
+ {th:'shop',vi:'bút bi',zh:'圆珠笔',em:'🖊️',py:'布特 毕',note:'cái bút bi 圆珠笔'},
+ {th:'shop',vi:'quạt điện',zh:'电风扇',em:'🌀',py:'刮特 电',note:'quạt điện 电风扇'},
+ {th:'shop',vi:'tem',zh:'邮票',em:'✉️',py:'登',note:'mua tem 买邮票'},
+ {th:'shop',vi:'máy tính xách tay',zh:'笔记本电脑',em:'💻',py:'买 丁 萨克 台',note:'máy tính xách tay 笔记本电脑'},
+ {th:'shop',vi:'máy giặt',zh:'洗衣机',em:'🧺',py:'买 扎特',note:'cái máy giặt 洗衣机'},
+ {th:'shop',vi:'bún chả',zh:'烤肉米线',em:'🍜',py:'奔 扎',note:'ăn bún chả 吃烤肉米线'},
+ {th:'shop',vi:'cơm rang',zh:'炒饭',em:'🍛',py:'干 然',note:'một đĩa cơm rang 一盘炒饭'},
+ {th:'shop',vi:'sinh tố',zh:'冰沙、奶昔',em:'🥤',py:'辛 多',note:'sinh tố xoài 芒果冰沙'},
+ {th:'shop',vi:'trà đá',zh:'冰茶',em:'🧊',py:'茶 达',note:'uống trà đá 喝冰茶'},
+ {th:'shop',vi:'nước ngọt',zh:'汽水、甜饮料',em:'🥤',py:'呢克 俄特',note:'nước ngọt 甜饮料'},
+ {th:'shop',vi:'bánh ngọt',zh:'蛋糕、甜点',em:'🍰',py:'班 俄特',note:'bánh ga-tô 蛋糕'},
+ {th:'shop',vi:'bánh mỳ trứng',zh:'鸡蛋面包',em:'🥖',py:'班 米 张',note:'bánh mỳ trứng 鸡蛋法棍'},
+ {th:'shop',vi:'nem rán',zh:'炸春卷',em:'🥟',py:'念 然',note:'nem rán 越南炸春卷'},
+ {th:'shop',vi:'hải sản',zh:'海鲜',em:'🦞',py:'海 散',note:'nhà hàng hải sản 海鲜餐厅'},
+ {th:'shop',vi:'tôm',zh:'虾',em:'🦐',py:'东',note:'ăn tôm 吃虾'},
+ {th:'shop',vi:'cua',zh:'螃蟹',em:'🦀',py:'瓜',note:'cua biển 海蟹'},
+ {th:'shop',vi:'mực',zh:'鱿鱼',em:'🦑',py:'穆克',note:'mực nướng 烤鱿鱼'},
+ {th:'place',vi:'nhà thuốc',zh:'药店',em:'💊',py:'雅 托克',note:'mua thuốc ở nhà thuốc 在药店买药'},
+ {th:'place',vi:'hiệu sách',zh:'书店',em:'📚',py:'休 萨克',note:'hiệu sách Tràng Tiền 钱场书店'},
+ {th:'place',vi:'cửa hàng hoa',zh:'花店',em:'💐',py:'格阿 航 哇',note:'cửa hàng hoa 花店'},
+ {th:'place',vi:'cửa hàng hoa quả',zh:'水果店',em:'🍎',py:'格阿 航 哇 瓜',note:'cửa hàng hoa quả 水果店'},
+ {th:'place',vi:'cửa hàng điện máy',zh:'电器店',em:'📺',py:'格阿 航 电 买',note:'cửa hàng điện máy 电器店'},
+ {th:'place',vi:'văn phòng phẩm',zh:'文具店',em:'📎',py:'文 丰 范',note:'mua giấy ở văn phòng phẩm 在文具店买纸'},
+ {th:'place',vi:'cửa hàng quần áo',zh:'服装店',em:'👗',py:'格阿 航 滚 奥',note:'cửa hàng quần áo 服装店'},
+ {th:'place',vi:'trung tâm thương mại',zh:'商场、购物中心',em:'🏬',py:'中 丹 汤 买',note:'trung tâm thương mại 购物中心'},
+ {th:'place',vi:'bến xe',zh:'车站',em:'🚏',py:'本 谢',note:'bến xe Mỹ Đình 美亭车站'},
+ {th:'place',vi:'trạm xăng',zh:'加油站',em:'⛽',py:'占 桑',note:'mua xăng ở trạm xăng 在加油站加油'},
+ {th:'place',vi:'bưu điện',zh:'邮局',em:'📮',py:'比乌 电',note:'bưu điện trung tâm 中心邮局'},
+ {th:'place',vi:'nhà thờ',zh:'教堂',em:'⛪',py:'雅 特',note:'nhà thờ lớn 大教堂'},
+ {th:'place',vi:'rạp chiếu phim',zh:'电影院',em:'🎬',py:'扎普 秋 分',note:'đi xem phim ở rạp 去电影院看电影'},
+ {th:'place',vi:'bể bơi',zh:'游泳池',em:'🏊',py:'贝 伯伊',note:'bơi ở bể bơi 在游泳池游泳'},
+ {th:'activity',vi:'biết',zh:'会、知道',em:'💡',py:'比埃特',note:'biết bơi 会游泳'},
+ {th:'activity',vi:'có thể',zh:'能够、可以',em:'👍',py:'果 台',note:'có thể chơi piano 会弹钢琴'},
+ {th:'activity',vi:'luôn luôn',zh:'总是、一直',em:'🔁',py:'论 论',note:'luôn luôn 100% 总是'},
+ {th:'activity',vi:'thường xuyên',zh:'经常',em:'📆',py:'汤 宣',note:'thường xuyên 经常'},
+ {th:'activity',vi:'thường',zh:'常常',em:'📅',py:'汤',note:'thường đi làm 常常去上班'},
+ {th:'activity',vi:'hay',zh:'常（频率）',em:'⏱️',py:'海',note:'hay đọc sách 常看书'},
+ {th:'activity',vi:'thỉnh thoảng',zh:'偶尔',em:'🌤️',py:'听 躺',note:'thỉnh thoảng đi chơi 偶尔出去玩'},
+ {th:'activity',vi:'đôi khi',zh:'有时',em:'🕰️',py:'多伊 基',note:'đôi khi 有时'},
+ {th:'activity',vi:'ít khi',zh:'很少',em:'📉',py:'伊特 基',note:'ít khi đi muộn 很少迟到'},
+ {th:'activity',vi:'hiếm khi',zh:'极少、难得',em:'🌱',py:'希恩 基',note:'hiếm khi nấu ăn 极少做饭'},
+ {th:'activity',vi:'không bao giờ',zh:'从不',em:'🚫',py:'空 包 兹',note:'không bao giờ hút thuốc 从不抽烟'},
+ {th:'activity',vi:'hát karaoke',zh:'唱卡拉OK',em:'🎤',py:'哈特 嘎拉哦给',note:'hát karaoke 唱K'},
+ {th:'activity',vi:'hút thuốc',zh:'抽烟',em:'🚬',py:'胡特 托克',note:'hút thuốc lá 抽烟'},
+ {th:'activity',vi:'uống rượu',zh:'喝酒',em:'🍷',py:'翁 柳',note:'uống rượu 喝酒'},
+ {th:'activity',vi:'chơi bài',zh:'打牌',em:'🃏',py:'车伊 拜',note:'chơi bài 打牌'},
+ {th:'activity',vi:'bơi',zh:'游泳',em:'🏊',py:'伯伊',note:'đi bơi 去游泳'},
+ {th:'activity',vi:'chơi đàn piano',zh:'弹钢琴',em:'🎹',py:'车伊 蛋 毕阿诺',note:'chơi đàn piano 弹钢琴'},
+ {th:'activity',vi:'chơi ghi ta',zh:'弹吉他',em:'🎸',py:'车伊 吉他',note:'chơi ghi ta 弹吉他'},
+ {th:'activity',vi:'chơi bóng rổ',zh:'打篮球',em:'🏀',py:'车伊 波翁 柔',note:'chơi bóng rổ 打篮球'},
+ {th:'activity',vi:'chơi bóng bàn',zh:'打乒乓球',em:'🏓',py:'车伊 波翁 班',note:'chơi bóng bàn 打乒乓球'},
+ {th:'activity',vi:'chơi bóng chuyền',zh:'打排球',em:'🏐',py:'车伊 波翁 转',note:'chơi bóng chuyền 打排球'},
+ {th:'activity',vi:'chơi cờ vua',zh:'下国际象棋',em:'♟️',py:'车伊 格 乌阿',note:'chơi cờ vua 下象棋'},
+ {th:'activity',vi:'cưỡi ngựa',zh:'骑马',em:'🐎',py:'格伊 俄阿',note:'cưỡi ngựa 骑马'},
+ {th:'activity',vi:'thổi sáo',zh:'吹笛子',em:'🎶',py:'托伊 扫',note:'thổi sáo 吹笛子'},
+ {th:'activity',vi:'đánh trống',zh:'打鼓',em:'🥁',py:'丹 中',note:'đánh trống 打鼓'},
+ {th:'activity',vi:'sửa',zh:'修理',em:'🔧',py:'斯阿',note:'sửa máy tính 修电脑'},
+ {th:'activity',vi:'may',zh:'缝制、裁缝',em:'🧵',py:'买',note:'may quần áo 做衣服'},
+ {th:'activity',vi:'đánh răng',zh:'刷牙',em:'🪥',py:'丹 然',note:'đánh răng rửa mặt 刷牙洗脸'},
+ {th:'activity',vi:'rửa mặt',zh:'洗脸',em:'🧼',py:'日阿 马特',note:'rửa mặt 洗脸'},
+ {th:'activity',vi:'tự tắm',zh:'自己洗澡',em:'🚿',py:'自 丹',note:'tự tắm 自己洗澡'},
+ {th:'activity',vi:'gội đầu',zh:'洗头',em:'🧴',py:'果伊 豆',note:'gội đầu 洗头'},
+ {th:'activity',vi:'rửa bát',zh:'洗碗',em:'🥣',py:'日阿 巴特',note:'rửa bát 洗碗'},
+ {th:'activity',vi:'giặt quần áo',zh:'洗衣服',em:'🧺',py:'扎特 滚 奥',note:'giặt quần áo 洗衣服'},
+ {th:'activity',vi:'quét nhà',zh:'扫地',em:'🧹',py:'圭特 雅',note:'quét nhà 扫地'},
+ {th:'activity',vi:'trượt tuyết',zh:'滑雪',em:'⛷️',py:'卓特 退特',note:'đi trượt tuyết 去滑雪'},
+ {th:'activity',vi:'xem múa rối nước',zh:'看水上木偶戏',em:'🎭',py:'先 姆阿 若伊 呢克',note:'múa rối nước 水上木偶戏'},
+ {th:'activity',vi:'làm gỏi cuốn',zh:'做春卷',em:'🥗',py:'兰 果伊 滚',note:'gỏi cuốn 越南鲜春卷'},
+ {th:'activity',vi:'ăn bánh chưng',zh:'吃粽子',em:'🍙',py:'安 班 张',note:'bánh chưng 越南方形粽子'},
+ {th:'activity',vi:'vẽ tranh',zh:'画画',em:'🎨',py:'维 占',note:'vẽ tranh 画画'},
+ {th:'activity',vi:'cắt tóc',zh:'剪头发',em:'💇',py:'嘎特 多克',note:'cắt tóc 理发'},
+ {th:'activity',vi:'nhảy Hip Hop',zh:'跳街舞',em:'🕺',py:'尼艾 希普霍普',note:'nhảy Hip Hop 跳街舞'},
+ {th:'activity',vi:'thức khuya',zh:'熬夜',em:'🌙',py:'特克 奎',note:'không nên thức khuya 不该熬夜'},
+ {th:'activity',vi:'ngủ dậy',zh:'起床、睡醒',em:'⏰',py:'俄 宰',note:'ngủ dậy lúc 6 giờ 六点起床'},
+ {th:'activity',vi:'nói dối',zh:'说谎',em:'🤥',py:'诺伊 佐伊',note:'không nói dối 不说谎'},
+ {th:'activity',vi:'nhật ký',zh:'日记',em:'📓',py:'尼特 基',note:'viết nhật ký 写日记'},
+ {th:'activity',vi:'tập thể dục',zh:'做运动、锻炼',em:'🤸',py:'达普 台 祖克',note:'tập thể dục buổi sáng 早晨锻炼'},
+ {th:'activity',vi:'đi xem xiếc',zh:'看马戏',em:'🎪',py:'迪 先 西克',note:'đi xem xiếc 看马戏'},
+ {th:'activity',vi:'leo núi',zh:'爬山',em:'⛰️',py:'辽 努伊',note:'leo núi 爬山'},
+ {th:'activity',vi:'đi biển',zh:'去海边',em:'🏖️',py:'迪 比恩',note:'đi biển 去海边'},
+ {th:'activity',vi:'chạy',zh:'跑步',em:'🏃',py:'柴',note:'chạy bộ 跑步'},
+ {th:'activity',vi:'chơi golf',zh:'打高尔夫',em:'⛳',py:'车伊 高尔夫',note:'chơi golf 打高尔夫'},
+ {th:'activity',vi:'câu cá',zh:'钓鱼',em:'🎣',py:'勾 嘎',note:'đi câu cá 去钓鱼'},
+ {th:'activity',vi:'chơi game',zh:'玩游戏',em:'🎮',py:'车伊 盖姆',note:'chơi game 玩游戏'},
+ {th:'adj',vi:'an toàn',zh:'安全',em:'🛡️',py:'安 端',note:'rất an toàn 很安全'},
+ {th:'adj',vi:'nguy hiểm',zh:'危险',em:'⚠️',py:'危 险',note:'rất nguy hiểm 很危险'},
+ {th:'adj',vi:'nổi tiếng',zh:'有名、著名',em:'🌟',py:'诺伊 丁',note:'nổi tiếng lắm 非常有名'},
+ {th:'adj',vi:'thoải mái',zh:'舒服、自在',em:'😌',py:'泰 买',note:'cảm thấy thoải mái 感到舒服'},
+ {th:'adj',vi:'tự tin',zh:'自信',em:'😎',py:'自 丁',note:'rất tự tin 很自信'},
+ {th:'adj',vi:'dễ tính',zh:'好相处、随和',em:'😊',py:'热 丁',note:'rất dễ tính 很好相处'},
+ {th:'adj',vi:'dễ gần',zh:'平易近人',em:'🤝',py:'热 根',note:'rất dễ gần 很平易近人'},
+ {th:'adj',vi:'tốt bụng',zh:'善良、好心',em:'💛',py:'多特 本',note:'người tốt bụng 善良的人'},
+ {th:'adj',vi:'bừa bộn',zh:'杂乱、乱七八糟',em:'🌀',py:'布阿 本',note:'phòng bừa bộn 房间很乱'},
+ {th:'time',vi:'giờ',zh:'点、小时',em:'🕐',py:'兹',note:'mấy giờ rồi? 几点了？'},
+ {th:'time',vi:'phút',zh:'分钟',em:'⏱️',py:'富特',note:'15 phút 15分钟'},
+ {th:'time',vi:'tiếng',zh:'小时（时长）',em:'⏳',py:'丁',note:'mất 2 tiếng 花两小时'},
+ {th:'time',vi:'rưỡi',zh:'半',em:'🕧',py:'日伊',note:'7 giờ rưỡi 七点半'},
+ {th:'time',vi:'kém',zh:'差（几分）',em:'🕚',py:'甘',note:'7 giờ kém 10 七点差十分'},
+ {th:'time',vi:'đúng',zh:'整（点）',em:'🕛',py:'东',note:'8 giờ đúng 八点整'},
+ {th:'time',vi:'thứ hai',zh:'星期一',em:'1️⃣',py:'特 嗨',note:'thứ hai 星期一'},
+ {th:'time',vi:'thứ ba',zh:'星期二',em:'2️⃣',py:'特 巴',note:'thứ ba 星期二'},
+ {th:'time',vi:'thứ tư',zh:'星期三',em:'3️⃣',py:'特 斯',note:'thứ tư 星期三'},
+ {th:'time',vi:'thứ năm',zh:'星期四',em:'4️⃣',py:'特 南',note:'thứ năm 星期四'},
+ {th:'time',vi:'thứ sáu',zh:'星期五',em:'5️⃣',py:'特 扫',note:'thứ sáu 星期五'},
+ {th:'time',vi:'thứ bảy',zh:'星期六',em:'6️⃣',py:'特 拜',note:'thứ bảy 星期六'},
+ {th:'time',vi:'chủ nhật',zh:'星期日',em:'☀️',py:'主 尼特',note:'chủ nhật 周日'},
+ {th:'time',vi:'tuần',zh:'周、星期',em:'📆',py:'端',note:'tuần này 本周'},
+ {th:'time',vi:'tháng',zh:'月',em:'🗓️',py:'汤',note:'tháng một 一月'},
+ {th:'time',vi:'ngày',zh:'日、天',em:'📆',py:'艾',note:'ngày mùng 1 一号'},
+ {th:'time',vi:'cuối tuần',zh:'周末',em:'🎉',py:'乖 端',note:'cuối tuần 周末'},
+ {th:'time',vi:'hàng ngày',zh:'每天',em:'🔁',py:'航 艾',note:'hàng ngày / hằng ngày 每天'},
+ {th:'time',vi:'hàng tuần',zh:'每周',em:'🗓️',py:'航 端',note:'hàng tuần 每周'},
+ {th:'time',vi:'hôm kia',zh:'前天',em:'⏪',py:'红 基阿',note:'hôm kia 前天'},
+ {th:'time',vi:'ngày kia',zh:'后天',em:'⏩',py:'艾 基阿',note:'ngày kia 后天'},
+ {th:'time',vi:'năm ngoái',zh:'去年',em:'⏮️',py:'南 怀',note:'năm ngoái 去年'},
+ {th:'time',vi:'năm sau',zh:'明年',em:'⏭️',py:'南 扫',note:'năm sau / sang năm 明年'},
+ {th:'time',vi:'lúc nãy',zh:'刚才',em:'🕒',py:'卢克 奈',note:'lúc nãy 刚才'},
+ {th:'time',vi:'lát nữa',zh:'一会儿后',em:'⏳',py:'拉特 呢阿',note:'lát nữa 一会儿后'},
+ {th:'time',vi:'bây giờ',zh:'现在',em:'⌚',py:'贝 兹',note:'bây giờ là mấy giờ? 现在几点？'},
+ {th:'time',vi:'bao lâu',zh:'多久',em:'⏱️',py:'包 劳',note:'học bao lâu? 学多久？'},
+ {th:'time',vi:'khi nào',zh:'什么时候',em:'❓',py:'基 闹',note:'khi nào về nước? 什么时候回国？'},
+ {th:'time',vi:'bao giờ',zh:'什么时候',em:'❓',py:'包 兹',note:'bao giờ đi? 什么时候去？'},
+ {th:'weather',vi:'mùa xuân',zh:'春天',em:'🌸',py:'姆阿 宣',note:'mùa xuân ấm áp 春天温暖'},
+ {th:'weather',vi:'mùa hè',zh:'夏天',em:'☀️',py:'姆阿 海',note:'mùa hè / mùa hạ 夏天'},
+ {th:'weather',vi:'mùa thu',zh:'秋天',em:'🍂',py:'姆阿 图',note:'mùa thu mát mẻ 秋天凉爽'},
+ {th:'weather',vi:'mùa đông',zh:'冬天',em:'❄️',py:'姆阿 东',note:'mùa đông lạnh 冬天冷'},
+ {th:'weather',vi:'mùa mưa',zh:'雨季',em:'🌧️',py:'姆阿 姆阿',note:'miền Nam có mùa mưa 南部有雨季'},
+ {th:'weather',vi:'mùa khô',zh:'旱季',em:'🏜️',py:'姆阿 科',note:'mùa khô 旱季'},
+ {th:'weather',vi:'khí hậu',zh:'气候',em:'🌍',py:'科伊 猴',note:'khí hậu nhiệt đới 热带气候'},
+ {th:'weather',vi:'nhiệt đới',zh:'热带',em:'🌴',py:'聂特 多伊',note:'khí hậu nhiệt đới 热带气候'},
+ {th:'weather',vi:'ôn đới',zh:'温带',em:'🌲',py:'翁 多伊',note:'khí hậu ôn đới 温带气候'},
+ {th:'weather',vi:'thời tiết',zh:'天气',em:'🌤️',py:'特伊 贴特',note:'thời tiết hôm nay 今天天气'},
+ {th:'weather',vi:'ấm áp',zh:'温暖',em:'🌡️',py:'恩 阿普',note:'thời tiết ấm áp 天气温暖'},
+ {th:'weather',vi:'ẩm',zh:'潮湿',em:'💧',py:'恩',note:'trời ẩm 天气潮湿'},
+ {th:'weather',vi:'khô ráo',zh:'干燥',em:'☀️',py:'科 绕',note:'thời tiết khô ráo 天气干燥'},
+ {th:'weather',vi:'nắng',zh:'晴、晒',em:'☀️',py:'南',note:'trời nắng 天晴'},
+ {th:'weather',vi:'mưa',zh:'下雨',em:'🌧️',py:'姆阿',note:'trời mưa 下雨'},
+ {th:'weather',vi:'mưa rào',zh:'阵雨',em:'🌦️',py:'姆阿 绕',note:'thường có mưa rào 常有阵雨'},
+ {th:'weather',vi:'mưa xuân',zh:'春雨',em:'🌧️',py:'姆阿 宣',note:'mưa xuân 春雨'},
+ {th:'weather',vi:'bão',zh:'台风、暴风雨',em:'🌀',py:'保',note:'cuối tháng 8 thường có bão 八月底常有台风'},
+ {th:'weather',vi:'gió mùa đông bắc',zh:'东北季风',em:'💨',py:'佐 姆阿 东 巴克',note:'gió mùa đông bắc 东北季风'},
+ {th:'weather',vi:'hoa nở',zh:'花开',em:'🌺',py:'哇 呢',note:'hoa nở khắp nơi 到处花开'},
+ {th:'weather',vi:'lá vàng rơi',zh:'黄叶飘落',em:'🍁',py:'拉 王 热伊',note:'lá vàng rơi 黄叶飘落'},
+ {th:'weather',vi:'mát mẻ',zh:'凉爽',em:'🍃',py:'马特 梅',note:'trời mát mẻ 天气凉爽'},
+ {th:'weather',vi:'se lạnh',zh:'微凉',em:'🧣',py:'谢 冷',note:'trời se lạnh 天气微凉'},
+ {th:'weather',vi:'lạnh',zh:'冷',em:'🥶',py:'冷',note:'trời lạnh 天冷'},
+ {th:'weather',vi:'nóng',zh:'热',em:'🥵',py:'农',note:'hôm nay trời nóng quá 今天太热了'},
+ {th:'weather',vi:'nhiều mây',zh:'多云',em:'☁️',py:'纽 妹',note:'trời nhiều mây 多云'},
+ {th:'weather',vi:'ít mây',zh:'少云',em:'🌤️',py:'伊特 妹',note:'trời ít mây 少云'},
+ {th:'weather',vi:'tuyết',zh:'雪',em:'❄️',py:'退特',note:'tuyết rơi 下雪'},
+ {th:'weather',vi:'chớp',zh:'闪电',em:'⚡',py:'哲普',note:'sấm chớp 雷电'},
+ {th:'weather',vi:'sấm',zh:'雷',em:'🌩️',py:'桑',note:'có sấm 打雷'},
+ {th:'weather',vi:'giông',zh:'雷雨、暴风雨',em:'⛈️',py:'宗',note:'trời có giông 有雷雨'},
+ {th:'weather',vi:'âm u',zh:'阴沉',em:'🌫️',py:'恩 乌',note:'trời âm u 天阴沉'},
+ {th:'weather',vi:'sương mù',zh:'雾',em:'🌫️',py:'松 姆',note:'nhiều sương mù 多雾'},
+ {th:'weather',vi:'mưa đá',zh:'冰雹',em:'🧊',py:'姆阿 达',note:'mưa đá 冰雹'},
+ {th:'weather',vi:'mưa nhẹ',zh:'小雨',em:'🌦️',py:'姆阿 涅',note:'mưa nhẹ 小雨'},
+ {th:'weather',vi:'gió nhẹ',zh:'微风',em:'🍃',py:'佐 涅',note:'gió nhẹ 微风'},
+ {th:'weather',vi:'gió to',zh:'大风',em:'💨',py:'佐 多',note:'gió to 大风'},
+ {th:'weather',vi:'nhiệt độ',zh:'温度',em:'🌡️',py:'聂特 多',note:'nhiệt độ trung bình 平均温度'},
+ {th:'weather',vi:'độ ẩm',zh:'湿度',em:'💧',py:'多 恩',note:'độ ẩm cao 湿度高'},
+ {th:'weather',vi:'dự báo thời tiết',zh:'天气预报',em:'📺',py:'兹 保 特伊 贴特',note:'xem dự báo thời tiết 看天气预报'},
+ {th:'weather',vi:'oi bức',zh:'闷热',em:'😓',py:'哦伊 布克',note:'trời oi bức 天气闷热'},
+ {th:'weather',vi:'nóng nực',zh:'炎热',em:'🔥',py:'农 努克',note:'mùa hè nóng nực 夏天炎热'},
+ {th:'weather',vi:'dễ chịu',zh:'舒适',em:'😌',py:'热 久',note:'rất dễ chịu 很舒适'},
+ {th:'weather',vi:'khó chịu',zh:'难受',em:'😣',py:'科 久',note:'rất khó chịu 很难受'},
+ {th:'weather',vi:'dã ngoại',zh:'郊游、野餐',em:'🏕️',py:'扎 外',note:'đi dã ngoại 去郊游'},
+ {th:'direction',vi:'đi thẳng',zh:'直走',em:'⬆️',py:'迪 坦',note:'đi thẳng 200 mét 直走200米'},
+ {th:'direction',vi:'rẽ phải',zh:'右转',em:'➡️',py:'热 派',note:'đến ngã tư rẽ phải 到十字路口右转'},
+ {th:'direction',vi:'rẽ trái',zh:'左转',em:'⬅️',py:'热 窄',note:'rẽ trái 左转'},
+ {th:'direction',vi:'ngã ba',zh:'三岔路口',em:'🔱',py:'嗯阿 巴',note:'đến ngã ba 到三岔路口'},
+ {th:'direction',vi:'ngã tư',zh:'十字路口',em:'➕',py:'嗯阿 斯',note:'qua 2 ngã tư 过两个十字路口'},
+ {th:'direction',vi:'quay lại',zh:'掉头、回头',em:'↩️',py:'圭 莱',note:'quay lại 掉头'},
+ {th:'direction',vi:'đi qua',zh:'经过、穿过',em:'🚶',py:'迪 夸',note:'đi qua cầu 过桥'},
+ {th:'direction',vi:'đèn giao thông',zh:'红绿灯',em:'🚦',py:'灯 扎奥 通',note:'ngã tư có đèn giao thông 有红绿灯的路口'},
+ {th:'direction',vi:'sang đường',zh:'过马路',em:'🚶',py:'桑 堂',note:'đi bộ sang đường 步行过马路'},
+ {th:'direction',vi:'đi bộ',zh:'步行、走路',em:'🚶',py:'迪 波',note:'đi bộ đến lớp 步行去上课'},
+ {th:'direction',vi:'tắc đường',zh:'堵车',em:'🚗',py:'达克 堂',note:'Hà Nội hay tắc đường 河内常堵车'},
+ {th:'direction',vi:'khoảng cách',zh:'距离',em:'📏',py:'躺 嘎克',note:'khoảng cách 距离'},
+ {th:'direction',vi:'cây số',zh:'公里',em:'🛣️',py:'盖 索',note:'3 cây số / 3 cây 3公里'},
+ {th:'direction',vi:'mét',zh:'米',em:'📐',py:'梅特',note:'300 mét 300米'},
+ {th:'direction',vi:'góc phố',zh:'街角',em:'🏙️',py:'高克 佛',note:'ở góc phố 在街角'},
+ {th:'direction',vi:'tàu thủy',zh:'轮船',em:'🚢',py:'道 推',note:'đi bằng tàu thủy 坐船去'},
+ {th:'direction',vi:'xe ôm',zh:'摩的',em:'🛵',py:'谢 翁',note:'đi xe ôm 坐摩的'},
+ {th:'direction',vi:'đăng kí',zh:'报名、登记',em:'📝',py:'当 基',note:'đăng kí đi du lịch 报名去旅游'},
+ {th:'direction',vi:'tiết kiệm',zh:'节省、节约',em:'⏳',py:'贴特 剑',note:'tiết kiệm thời gian 节省时间'},
+ {th:'body',vi:'vai',zh:'肩膀',em:'🤷',py:'外',note:'đau vai 肩膀疼'},
+ {th:'body',vi:'lưng',zh:'背',em:'🧍',py:'楞',note:'đau lưng 背疼'},
+ {th:'body',vi:'răng',zh:'牙齿',em:'🦷',py:'然',note:'đau răng 牙疼'},
+ {th:'body',vi:'bụng',zh:'肚子',em:'🤰',py:'本',note:'đau bụng 肚子疼'},
+ {th:'body',vi:'ngực',zh:'胸口',em:'🫁',py:'努克',note:'đau ngực 胸口疼'},
+ {th:'body',vi:'họng',zh:'喉咙',em:'🗣️',py:'航',note:'đau họng 喉咙疼'},
+ {th:'body',vi:'tim',zh:'心脏',em:'❤️',py:'丁',note:'tim 心脏'},
+ {th:'body',vi:'phổi',zh:'肺',em:'🫁',py:'佛伊',note:'viêm phổi 肺炎'},
+ {th:'body',vi:'dạ dày',zh:'胃',em:'🩺',py:'扎 载',note:'đau dạ dày 胃疼'},
+ {th:'body',vi:'móng tay',zh:'指甲',em:'💅',py:'蒙 台',note:'móng tay 指甲'},
+ {th:'body',vi:'ngón chân',zh:'脚趾',em:'🦶',py:'俄恩 真',note:'ngón chân 脚趾'},
+ {th:'health',vi:'bị đau',zh:'疼、痛',em:'🤕',py:'毕 达乌',note:'bị đau ở đâu? 哪里疼？'},
+ {th:'health',vi:'đau đầu',zh:'头疼',em:'🤕',py:'达乌 豆',note:'bị đau đầu 头疼'},
+ {th:'health',vi:'đau răng',zh:'牙疼',em:'🦷',py:'达乌 然',note:'bị đau răng 牙疼'},
+ {th:'health',vi:'đau vai',zh:'肩膀疼',em:'😣',py:'达乌 外',note:'đau vai 肩膀疼'},
+ {th:'health',vi:'đau tai',zh:'耳疼',em:'👂',py:'达乌 台',note:'đau tai 耳朵疼'},
+ {th:'health',vi:'đau tay',zh:'手疼',em:'✋',py:'达乌 台',note:'đau tay 手疼'},
+ {th:'health',vi:'đau chân',zh:'脚疼',em:'🦵',py:'达乌 真',note:'đau chân 脚疼'},
+ {th:'health',vi:'đau bụng',zh:'肚子疼',em:'🤢',py:'达乌 本',note:'đau bụng 肚子疼'},
+ {th:'health',vi:'đau lưng',zh:'背疼',em:'😣',py:'达乌 楞',note:'đau lưng 背疼'},
+ {th:'health',vi:'đau mắt',zh:'眼疼',em:'👁️',py:'达乌 马特',note:'đau mắt 眼睛疼'},
+ {th:'health',vi:'đau họng',zh:'喉咙疼',em:'😷',py:'达乌 航',note:'đau họng 喉咙疼'},
+ {th:'health',vi:'viêm họng',zh:'咽炎、喉咙发炎',em:'🤒',py:'维恩 航',note:'bị viêm họng 得咽炎'},
+ {th:'health',vi:'viêm phổi',zh:'肺炎',em:'🏥',py:'维恩 佛伊',note:'bị viêm phổi 得肺炎'},
+ {th:'health',vi:'bị ốm',zh:'生病',em:'🤒',py:'毕 翁',note:'bị ốm 生病'},
+ {th:'health',vi:'bị sốt',zh:'发烧',em:'🌡️',py:'毕 索特',note:'sốt cao 发高烧'},
+ {th:'health',vi:'bị ho',zh:'咳嗽',em:'😷',py:'毕 霍',note:'bị ho 咳嗽'},
+ {th:'health',vi:'cặp nhiệt độ',zh:'量体温',em:'🌡️',py:'嘎普 聂特 多',note:'cặp nhiệt độ 量体温'},
+ {th:'health',vi:'sâu răng',zh:'蛀牙',em:'🦷',py:'扫 然',note:'bị sâu răng 长蛀牙'},
+ {th:'health',vi:'gãy tay',zh:'断手/手骨折',em:'🩹',py:'盖 台',note:'bị gãy tay 手骨折'},
+ {th:'health',vi:'gãy chân',zh:'断腿/腿骨折',em:'🩼',py:'盖 真',note:'bị gãy chân 腿骨折'},
+ {th:'health',vi:'mất ngủ',zh:'失眠',em:'🥱',py:'马特 俄',note:'bị mất ngủ 失眠'},
+ {th:'health',vi:'căng thẳng',zh:'紧张、压力',em:'😰',py:'刚 坦',note:'giảm căng thẳng 减轻压力'},
+ {th:'health',vi:'chóng mặt',zh:'头晕',em:'😵',py:'中 马特',note:'đau đầu chóng mặt 头疼头晕'},
+ {th:'health',vi:'sức khỏe',zh:'健康',em:'💪',py:'苏克 快',note:'bảo vệ sức khỏe 保护健康'},
+ {th:'health',vi:'thư giãn',zh:'放松',em:'🧘',py:'特 然',note:'thư giãn 20 phút 放松20分钟'},
+ {th:'health',vi:'khám bệnh',zh:'看病、体检',em:'🩺',py:'卡姆 本',note:'đi khám bệnh 去看病'},
+ {th:'health',vi:'đơn thuốc',zh:'药方、处方',em:'📄',py:'顿 托克',note:'viết đơn thuốc 开药方'},
+ {th:'health',vi:'uống thuốc',zh:'吃药',em:'💊',py:'翁 托克',note:'uống thuốc đúng giờ 按时吃药'},
+ {th:'health',vi:'kiêng',zh:'忌口、戒',em:'🚫',py:'基恩',note:'kiêng rượu và đồ cay 忌酒和辣'},
+ {th:'health',vi:'ăn kiêng',zh:'节食',em:'🥗',py:'安 基恩',note:'nên ăn kiêng 应该节食'},
+ {th:'health',vi:'bệnh nhân',zh:'病人',em:'🏥',py:'本 尼恩',note:'bệnh nhân 病人'},
+ {th:'health',vi:'nên',zh:'应该',em:'👍',py:'年',note:'nên uống nhiều nước 应该多喝水'},
+ {th:'health',vi:'cần',zh:'需要',em:'📌',py:'根',note:'cần nghỉ ngơi 需要休息'},
+ {th:'health',vi:'phải',zh:'必须',em:'❗',py:'派',note:'phải uống thuốc 必须吃药'},
+ {th:'core',vi:'bắt đầu',zh:'开始',em:'▶️',py:'巴特 豆',note:'bắt đầu làm việc 开始工作'},
+ {th:'core',vi:'kết thúc',zh:'结束',em:'⏹️',py:'给特 图克',note:'kết thúc công việc 结束工作'},
+ {th:'core',vi:'kéo dài',zh:'持续',em:'⏳',py:'改奥 载',note:'kéo dài 5 tháng 持续5个月'},
+ {th:'core',vi:'đi công tác',zh:'出差',em:'💼',py:'迪 贡 达克',note:'đi công tác ở Hải Phòng 去海防出差'},
+ {th:'core',vi:'đi làm',zh:'上班',em:'🏢',py:'迪 兰',note:'đi làm từ thứ 2 đến thứ 6 周一到周五上班'},
+ {th:'core',vi:'đi học',zh:'上学',em:'🎒',py:'迪 霍克',note:'đi học đúng giờ 按时上学'},
+ {th:'core',vi:'họp',zh:'开会',em:'👥',py:'霍普',note:'họp ở công ty 在公司开会'},
+ {th:'core',vi:'nghỉ trưa',zh:'午休',em:'😴',py:'宜 查',note:'nghỉ trưa 1 tiếng 午休1小时'},
+ {th:'core',vi:'đi ngủ',zh:'睡觉',em:'🛌',py:'迪 俄',note:'đi ngủ lúc 11 giờ 十一点睡觉'},
+ {th:'core',vi:'về nhà',zh:'回家',em:'🏠',py:'维 雅',note:'về nhà 回家'},
+ {th:'core',vi:'về nước',zh:'回国',em:'✈️',py:'维 呢克',note:'về nước 1 tuần 回国一周'},
+ {th:'core',vi:'tức giận',zh:'生气',em:'😠',py:'图克 然',note:'tức giận 生气'},
+ {th:'core',vi:'mất điện',zh:'停电',em:'🔌',py:'马特 电',note:'bị mất điện 停电'},
+ {th:'core',vi:'nghỉ học',zh:'请假、缺课',em:'📝',py:'宜 霍克',note:'nghỉ học 请假'},
+ {th:'core',vi:'nghỉ hè',zh:'放暑假',em:'🏖️',py:'宜 海',note:'nghỉ hè 放暑假'},
+ {th:'core',vi:'nghỉ Tết',zh:'放春节假',em:'🧧',py:'宜 贴特',note:'nghỉ Tết 春节放假'},
+ {th:'core',vi:'chia tay',zh:'告别、饯别',em:'👋',py:'奇阿 台',note:'tiệc chia tay 告别派对'},
+ {th:'core',vi:'bữa tiệc',zh:'聚会、派对',em:'🥳',py:'布阿 贴克',note:'bữa tiệc nhỏ 小聚会'},
+ {th:'core',vi:'say',zh:'醉',em:'🍺',py:'赛',note:'say rượu 喝醉'},
+ {th:'core',vi:'làm biếng',zh:'偷懒',em:'🛌',py:'兰 比恩',note:'làm biếng 偷懒'},
+ {th:'core',vi:'để quên',zh:'忘带、遗落',em:'🤦',py:'德 关',note:'để quên điện thoại 忘带手机'},
+ {th:'core',vi:'mặc áo mưa',zh:'穿雨衣',em:'🧥',py:'马克 奥 姆阿',note:'mặc áo mưa 穿雨衣'},
+ {th:'core',vi:'rẽ nhầm',zh:'拐错弯',em:'↪️',py:'热 念',note:'rẽ nhầm đường 拐错路'},
+ {th:'core',vi:'thịt nướng',zh:'烤肉',em:'🍖',py:'提特 嫩',note:'ăn thịt nướng 吃烤肉'}
+];
+
+const VOWELS=['a','ă','â','e','ê','i','o','ô','ơ','u','ư','y'];
+const TONE={
+ a:['a','à','á','ả','ã','ạ'],'ă':['ă','ằ','ắ','ẳ','ẵ','ặ'],'â':['â','ầ','ấ','ẩ','ẫ','ậ'],
+ e:['e','è','é','ẻ','ẽ','ẹ'],'ê':['ê','ề','ế','ể','ễ','ệ'],i:['i','ì','í','ỉ','ĩ','ị'],
+ o:['o','ò','ó','ỏ','õ','ọ'],'ô':['ô','ồ','ố','ổ','ỗ','ộ'],'ơ':['ơ','ờ','ớ','ở','ỡ','ợ'],
+ u:['u','ù','ú','ủ','ũ','ụ'],'ư':['ư','ừ','ứ','ử','ữ','ự'],y:['y','ỳ','ý','ỷ','ỹ','ỵ']
+};
+const NAMES={1:'Bài 1 · Rất vui được gặp anh!',2:'Bài 2 · Bà là người nước nào?',3:'Bài 3 · Anh làm nghề gì?',4:'Bài 4 · Đây là gia đình tôi',5:'Bài 5 · Cái này tiếng Việt gọi là cái gì?',6:'Bài 6 · Ôn tập',7:'Bài 7 · Tiếng Việt không khó lắm.',8:'Bài 8 · Chị gái tôi cao hơn tôi.',9:'Bài 9 · Trên bàn có một lọ hoa.',10:'Bài 10 · Cái áo này bao nhiêu tiền?',11:'Bài 11 · Tôi có thể chơi Piano',12:'Bài 12 · Ôn tập',13:'Bài 13 · Bây giờ là mấy giờ?',14:'Bài 14 · Ở Hà Nội bây giờ là mùa gì?',15:'Bài 15 · Hôm nay trời nóng quá.',16:'Bài 16 · Anh làm ơn cho tôi hỏi hồ Hoàn kiếm ở đâu ạ?',17:'Bài 17 · Anh bị đau ở đâu?',18:'Bài 18 · Ôn tập',0:'九课混合'};
+
+let mode='sentence', lesson=1, theme='core', readLesson=1, idx=0, right=0, streak=0, answered=false, sel='a', typing='', order=[];
+let aiLesson=1, aiCount=10, aiType='both', aiQuestions=[];
+const HIST_KEY='vn_a1_hist';
+let hist=[];try{hist=JSON.parse(localStorage.getItem(HIST_KEY)||'[]')||[]}catch(e){hist=[]}
+if(!Array.isArray(hist)) hist=[];
+hist=hist.filter(x=>x&&typeof x==='object'&&x.ts);
+let histFilter='all', histView=[], listTheme='all', listQuery='', gLesson=0, openThemes=new Set();
+let currentOpts=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- Toast 与应用内确认弹窗 ---------- */
+let toastTimer=null;
+function showToast(msg){
+  const el=$('toast'); if(!el) return;
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('on'),2200);
+}
+let modalAction=null;
+function openModal(opt){
+  $('modalTitle').textContent=opt.title||'确认';
+  $('modalDesc').textContent=opt.desc||'';
+  $('modalOk').textContent=opt.confirmText||'确定';
+  $('modalOk').className='btn-soft '+(opt.danger?'btn-accent':'btn-ok');
+  modalAction=opt.onConfirm||null;
+  $('modalBg').classList.add('on');
+}
+function closeModal(){ $('modalBg').classList.remove('on'); modalAction=null; }
+$('modalCancel').onclick=closeModal;
+$('modalBg').onclick=e=>{ if(e.target===$('modalBg')) closeModal(); };
+$('modalOk').onclick=()=>{ const fn=modalAction; closeModal(); if(fn) fn(); };
+
+/* ---------- 越南语语音朗读（Web Speech API · 河内女声优先 + 语速调节 + iOS Safari 兼容） ---------- */
+const TTS_RATE_KEY='vn_a1_tts_rate_v2';
+const TTS_VOICE_KEY='vn_a1_tts_voice';
+let ttsRate=1.0, ttsVoiceName='';
+try{const r=parseFloat(localStorage.getItem(TTS_RATE_KEY)); if(r>=0.7&&r<=1.4) ttsRate=r;}catch(e){}
+try{ttsVoiceName=localStorage.getItem(TTS_VOICE_KEY)||'';}catch(e){}
+let cachedVoices=[];
+function refreshVoices(){
+  if(!('speechSynthesis' in window)) return [];
+  try{ cachedVoices=window.speechSynthesis.getVoices()||[]; }catch(e){ cachedVoices=[]; }
+  return cachedVoices;
+}
+if('speechSynthesis' in window){
+  refreshVoices();
+  if(typeof window.speechSynthesis.onvoiceschanged!=='undefined'){
+    window.speechSynthesis.onvoiceschanged=()=>{ refreshVoices(); };
+  }
+}
+function getViVoices(){
+  const voices=cachedVoices.length?cachedVoices:refreshVoices();
+  return voices.filter(v=>v.lang && v.lang.toLowerCase().replace('_','-').startsWith('vi'));
+}
+function pickViVoice(){
+  const viList=getViVoices();
+  if(!viList.length) return null;
+  if(ttsVoiceName){
+    const chosen=viList.find(v=>v.name===ttsVoiceName);
+    if(chosen) return chosen;
+  }
+  const score=v=>{
+    const n=(v.name||'').toLowerCase(), l=(v.lang||'').toLowerCase();
+    let s=0;
+    if(l==='vi-vn'||l==='vi_vn') s+=10;
+    if(/natural|neural|enhanced|premium|google/.test(n)) s+=30;
+    if(/hoaimy|linh/.test(n)) s+=12;
+    if(/female|nu|nữ/.test(n)) s+=5;
+    if(v.localService) s+=3;
+    return s;
+  };
+  return viList.slice().sort((a,b)=>score(b)-score(a))[0];
+}
+function setTtsRate(r){
+  ttsRate=r;
+  try{localStorage.setItem(TTS_RATE_KEY,String(r))}catch(e){}
+  updateTopPills();
+  showToast('朗读语速：'+(r<0.95?'稍慢 '+r+'x':r>1.05?'流畅 '+r+'x':'正常 '+r+'x'));
+}
+let ttsTimer=null;
+function speakVi(text, btn){
+  if(!text) return;
+  if(!('speechSynthesis' in window)){ showToast('当前浏览器不支持语音朗读'); return; }
+  clearTimeout(ttsTimer);
+  const run=()=>{
+    try{
+      let cleanTxt=String(text).normalize('NFC').trim();
+      if(cleanTxt && !/[.?!…]$/.test(cleanTxt)) cleanTxt+='.';
+      const u=new SpeechSynthesisUtterance(cleanTxt);
+      const viVoice=pickViVoice();
+      if(viVoice) u.voice=viVoice;
+      u.lang='vi-VN';
+      u.rate=ttsRate;
+      u.pitch=1.0;
+      if(btn){
+        document.querySelectorAll('.spk.playing').forEach(b=>b.classList.remove('playing'));
+        btn.classList.add('playing');
+        const done=()=>btn.classList.remove('playing');
+        u.onend=done; u.onerror=done;
+      }
+      window.speechSynthesis.speak(u);
+    }catch(e){ showToast('暂时无法播放语音'); }
+  };
+  try{
+    if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
+      window.speechSynthesis.cancel();
+      ttsTimer=setTimeout(run,45);
+    }else if(!cachedVoices.length){
+      refreshVoices();
+      ttsTimer=setTimeout(run,60);
+    }else{
+      run();
+    }
+  }catch(e){ run(); }
+}
+function spkBtn(text, label){
+  return `<button type="button" class="spk" data-spk="${esc(text)}">🔊${label?' '+esc(label):''}</button>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.spk');
+  if(b && b.dataset.spk!==undefined){
+    e.stopPropagation();
+    speakVi(b.dataset.spk, b);
+  }
+});
+
+/* ---------- 历史与错题 ---------- */
+function pushHist(q,ok,val){
+  const rec={
+    t:q.t, zh:q.zh||'', vi:q.vi||'', em:q.em||'', py:q.py||'',
+    std:q.std||'', acc:Array.isArray(q.acc)?q.acc.slice():[], note:q.note||'', l:q.l||0, th:q.th||'',
+    passageTitle:q.passageTitle||'', passageLines:q.passageLines||null, passageZh:q.passageZh||'', opts:q.opts||null,
+    ok:!!ok, val:String(val||''), ts:Date.now()
+  };
+  hist.unshift(rec); if(hist.length>300) hist.length=300;
+  try{localStorage.setItem(HIST_KEY,JSON.stringify(hist))}catch(e){}
+}
+function clearHistoryData(){
+  hist=[];
+  try{localStorage.removeItem(HIST_KEY)}catch(e){}
+  showToast('已清空回看记录');
+}
+function getWrongPool(){
+  const seen=new Set();
+  const out=[];
+  hist.forEach(h=>{
+    const key=h.t+'|'+(h.vi||h.zh)+'|'+h.std;
+    if(seen.has(key)) return;
+    seen.add(key);
+    if(h.ok) return;
+    out.push({
+      t:h.t, zh:h.zh, vi:h.vi, em:h.em, py:h.py, std:h.std, note:h.note, l:h.l, th:h.th,
+      passageTitle:h.passageTitle, passageLines:h.passageLines, passageZh:h.passageZh, opts:h.opts,
+      acc:Array.isArray(h.acc)?h.acc.slice():[]
+    });
+  });
+  return out;
+}
+function startWrongDrill(){
+  const pool=getWrongPool();
+  if(!pool.length){ showToast('目前没有错题'); return; }
+  view='drill'; mode='wrong';
+  order=shuffle(pool); idx=0; right=0; streak=0;
+  renderChips(); render(); setTab('home'); chrome();
+}
+
+function vocabPool(){
+  return VOCAB.filter(v=>v.th===theme).map(v=>({
+    t:'vocab', zh:v.zh, std:v.vi, py:v.py, em:v.em, note:v.note, th:v.th, acc:(v.alt||[])
+  }));
+}
+
+function readingPool(){
+  const list=readLesson===0?READINGS:READINGS.filter(r=>r.l===readLesson);
+  const out=[];
+  list.forEach(r=>{
+    r.qs.forEach(item=>{
+      out.push({
+        t:'reading', l:r.l, passageTitle:r.title, passageLines:r.lines, passageZh:r.zh,
+        vi:item.q, std:item.ans, opts:item.opts, note:item.note
+      });
+    });
+  });
+  return out;
+}
+
+function buildOrder(){
+  if(mode==='ai'){
+    order=shuffle(aiQuestions);
+  }else if(mode==='wrong'){
+    order=shuffle(getWrongPool());
+  }else if(mode==='reading'){
+    order=readingPool();
+  }else{
+    const pool = mode==='sentence'
+      ? (lesson===0?QS:QS.filter(q=>q.l===lesson))
+      : vocabPool();
+    order=shuffle(pool);
+  }
+  idx=0;right=0;streak=0;
+  render();
+}
+
+/* ---------- AI 现场出题（Gemini / Groq / OpenRouter） ---------- */
+const AI_PROV_KEY='vn_a1_ai_provider';
+const AI_PROVIDERS={
+  gemini:{name:'Gemini',key:'vn_a1_gemini_key',ph:'粘贴 Google AI Studio API Key',models:['gemini-2.5-flash','gemini-2.0-flash']},
+  groq:{name:'Groq',key:'vn_a1_groq_key',ph:'粘贴 Groq API Key（gsk_...）',url:'https://api.groq.com/openai/v1/chat/completions',models:['openai/gpt-oss-120b','llama-3.3-70b-versatile','qwen/qwen3-32b']},
+  openrouter:{name:'OpenRouter',key:'vn_a1_openrouter_key',ph:'粘贴 OpenRouter API Key（sk-or-...）',url:'https://openrouter.ai/api/v1/chat/completions',models:['openrouter/free']}
+};
+let aiProvider='gemini';
+try{const sp=localStorage.getItem(AI_PROV_KEY); if(sp && AI_PROVIDERS[sp]) aiProvider=sp;}catch(e){}
+function getProviderKey(p){ try{return localStorage.getItem(AI_PROVIDERS[p].key)||'';}catch(e){return '';} }
+const LESSON_TOPICS={
+ 1:'问候、自我介绍、问名、问健康',
+ 2:'国籍、年龄、电话号码、đều',
+ 3:'职业、工作地点、làm nghề gì',
+ 4:'家庭介绍、性格描述、đã…chưa、喜好 có thích…không、时态 đã/sẽ',
+ 5:'量词 con/cái/quả/quyển/đôi 与指示代词 này/kia/đó',
+ 6:'复习（第 1–5 课综合）',
+ 7:'形容词与程度副词 rất/quá/lắm、có+形容词+không',
+ 8:'比较级 hơn、同级 bằng、最高级 nhất、giống nhau',
+ 9:'方位词 trên/dưới/trong、颜色、存现句 có',
+ 10:'购物与价格：bao nhiêu tiền、mặc cả、được không、cho',
+ 11:'能力与频率：biết/có thể、luôn luôn~không bao giờ、đã…bao giờ chưa',
+ 12:'复习（第 7–11 课综合）',
+ 13:'时间、星期与日期：mấy giờ、ngày mùng、hôm kia~ngày kia',
+ 14:'季节与时长：mùa gì、bao lâu、bao lâu rồi/nữa、khi nào',
+ 15:'天气现象与原因：thời tiết、sắp…chưa、tại sao/vì sao',
+ 16:'问路、交通方式与距离费用：rẽ phải/trái、đi bằng gì、bao xa、mất bao lâu',
+ 17:'看病与健康建议：bị đau ở đâu、nên/cần/phải、trước khi/sau khi',
+ 18:'复习（第 13–17 课综合）'
+};
+const AI_SCHEMA={type:'OBJECT',properties:{questions:{type:'ARRAY',items:{type:'OBJECT',properties:{
+  type:{type:'STRING',enum:['zh2vi','vi2zh']},
+  zh:{type:'STRING'}, vi:{type:'STRING'},
+  acc:{type:'ARRAY',items:{type:'STRING'}},
+  note:{type:'STRING'}
+},required:['type','zh','vi']}}},required:['questions']};
+
+function renderAI(){
+  $('lessonName').textContent='AI 出题';
+  $('kicker').textContent='按课现场生成新题';
+  $('prompt').innerHTML='选好服务商、课次、题数与题型';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent='支持 Gemini / Groq / OpenRouter，题目仅留在本次会话';
+  $('pbar').style.width='0%';
+  $('stage').innerHTML=`
+    <div class="panel" style="margin-top:16px">
+      <p class="lb">服务商</p><div class="kbrow" id="ai-providers"></div>
+      <p class="lb" style="margin-top:14px">选课</p><div class="kbrow" id="ai-lessons"></div>
+      <p class="lb" style="margin-top:14px">题数</p><div class="kbrow" id="ai-counts"></div>
+      <p class="lb" style="margin-top:14px">题型</p><div class="kbrow" id="ai-types"></div>
+      <div id="ai-key-row" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft)"></div>
+      <div id="ai-status" style="font-size:13px;color:var(--ink2);margin-top:10px"></div>
+    </div>`;
+  drawAIChips();
+  $('mainbtn').style.display='block';
+  const b=$('mainbtn'); b.disabled=false; b.textContent='⚡ 生成题目'; b.onclick=generateAI;
+  chrome();
+}
+
+function drawAIChips(){
+  const ls=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+  const cnt=[5,10,20];
+  const ty=['混合','中译越','越译中'];
+  $('ai-providers').innerHTML=Object.keys(AI_PROVIDERS).map(k=>`<button type="button" class="chip ${k===aiProvider?'on':''}" data-p="${k}">${AI_PROVIDERS[k].name}</button>`).join('');
+  $('ai-lessons').innerHTML=ls.map(l=>`<button type="button" class="chip ${l===aiLesson?'on':''}" data-l="${l}">Bài ${l}</button>`).join('');
+  $('ai-counts').innerHTML=cnt.map(c=>`<button type="button" class="chip ${c===aiCount?'on':''}" data-c="${c}">${c} 题</button>`).join('');
+  $('ai-types').innerHTML=ty.map((t,i)=>`<button type="button" class="chip ${['both','zh2vi','vi2zh'][i]===aiType?'on':''}" data-t="${['both','zh2vi','vi2zh'][i]}">${t}</button>`).join('');
+  $('ai-providers').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    aiProvider=b.dataset.p;
+    try{localStorage.setItem(AI_PROV_KEY,aiProvider)}catch(e){}
+    drawAIChips();
+  });
+  $('ai-lessons').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{aiLesson=+b.dataset.l;drawAIChips();});
+  $('ai-counts').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{aiCount=+b.dataset.c;drawAIChips();});
+  $('ai-types').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{aiType=b.dataset.t;drawAIChips();});
+  const cfg=AI_PROVIDERS[aiProvider];
+  const savedKey=getProviderKey(aiProvider);
+  $('ai-key-row').innerHTML = savedKey
+    ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+         <span style="font-size:12.5px;color:var(--ok);font-weight:600">✓ 已保存 ${esc(cfg.name)} Key（••••${esc(savedKey.slice(-4))}）</span>
+         <button type="button" id="ai-key-del" class="btn-soft" style="height:32px;padding:0 12px;font-size:12px">更换 Key</button>
+       </div>`
+    : `<input id="ai-key-input" type="password" placeholder="${esc(cfg.ph)}" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)">`
+      +`<button type="button" id="ai-key-save" style="margin-top:8px;height:40px;padding:0 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer">保存 ${esc(cfg.name)} Key</button>`;
+  const si=$('ai-key-save');
+  if(si) si.onclick=()=>{const v=$('ai-key-input').value.trim(); if(!v) return; try{localStorage.setItem(cfg.key,v)}catch(e){} drawAIChips(); showToast(cfg.name+' Key 已保存');};
+  const di=$('ai-key-del');
+  if(di) di.onclick=()=>{ try{localStorage.removeItem(cfg.key)}catch(e){} drawAIChips(); showToast('已清除 '+cfg.name+' Key');};
+}
+
+async function generateAI(){
+  const cfg=AI_PROVIDERS[aiProvider];
+  const key=getProviderKey(aiProvider);
+  if(!key){ $('ai-status').innerHTML=`<span style="color:var(--accent)">先粘贴并保存 ${esc(cfg.name)} API Key。</span>`; return; }
+  const b=$('mainbtn'); b.disabled=true; b.textContent='生成中…';
+  $('ai-status').textContent=`正在联系 ${cfg.name} 生成练习…`;
+  const typeHint = aiType==='both'?'中译越和越译中各占一半':aiType==='zh2vi'?'全部中译越（给中文打越南语）':'全部越译中（给越南语选中文）';
+  const prompt = `你是越南语 A1 老师。为教材第 ${aiLesson} 课（${LESSON_TOPICS[aiLesson]||'基础'}）出 ${aiCount} 道练习，${typeHint}。只用本课及之前的词和句型，声调保留 NFC。中译越题请在 acc 数组里额外给 2-3 个同样地道的可接受说法（如换人称或等价语序）。`+
+    `请严格返回 JSON 对象：{"questions":[{"type":"zh2vi"|"vi2zh","zh":"中文","vi":"越南语","acc":["可选说法1","可选说法2"],"note":"中文一句话语法点"}]}`;
+  let parsed=null, lastErr=null;
+  for(let n=0;n<cfg.models.length && !parsed;n++){
+    const m=cfg.models[n];
+    try{
+      let r, raw='';
+      if(aiProvider==='gemini'){
+        r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{
+          method:'POST', headers:{'content-type':'application/json','x-goog-api-key':key},
+          body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
+            generationConfig:{response_mime_type:'application/json',response_schema:AI_SCHEMA,temperature:0.6}})
+        });
+      }else{
+        const headers={'content-type':'application/json','authorization':'Bearer '+key};
+        if(aiProvider==='openrouter'){ headers['HTTP-Referer']='https://viet-drill.local'; headers['X-Title']='Viet A1 Drill'; }
+        const body={model:m,messages:[{role:'user',content:prompt}],temperature:0.6};
+        if(aiProvider==='groq') body.response_format={type:'json_object'};
+        r=await fetch(cfg.url,{method:'POST',headers,body:JSON.stringify(body)});
+      }
+      if(!r.ok){
+        const t=await r.text();
+        const e=new Error('接口 '+r.status+'：'+t.slice(0,100));
+        if(r.status===400||r.status===401||r.status===403){e.message=cfg.name+' Key 无效或没权限（'+r.status+'）'; lastErr=e; break;}
+        lastErr=e; continue;
+      }
+      const j=await r.json();
+      raw = aiProvider==='gemini'
+        ? (j.candidates?.[0]?.content?.parts?.[0]?.text||'')
+        : (j.choices?.[0]?.message?.content||'');
+      const cleaned=raw.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
+      const sIdx=cleaned.indexOf('{'), eIdx=cleaned.lastIndexOf('}');
+      parsed=JSON.parse(sIdx>=0&&eIdx>sIdx?cleaned.slice(sIdx,eIdx+1):cleaned);
+    }catch(e){ lastErr=e; }
+  }
+  b.disabled=false; b.textContent='⚡ 生成题目';
+  if(!parsed){ $('ai-status').innerHTML='<span style="color:var(--accent)">'+esc(lastErr?lastErr.message:'生成失败，请检查网络或 Key 后重试')+'</span>'; return; }
+  aiQuestions=(parsed.questions||[]).filter(q=>q&&q.zh&&q.vi).map(q=>({
+    l:'ai', t:q.type==='vi2zh'?'vi2zh':'zh2vi',
+    zh:q.zh, vi:q.vi, std:q.type==='vi2zh'?q.zh:q.vi,
+    acc:Array.isArray(q.acc)?q.acc.filter(x=>x&&typeof x==='string'):[],
+    note:q.note||'AI 生成'
+  }));
+  if(!aiQuestions.length){ $('ai-status').innerHTML='<span style="color:var(--accent)">没生成出题目，换个课或题数再试。</span>'; return; }
+  order=shuffle(aiQuestions); idx=0; right=0; streak=0;
+  render(); chrome();
+}
+
+/* ---------- 首页 / 底部标签栏 ---------- */
+let view='home';
+function isQuizActive(){
+  return view==='drill' && mode!=='history' && !(mode==='ai' && !order.length);
+}
+function chrome(){
+  const drill=view==='drill';
+  const showQuizBar=isQuizActive() && idx < order.length;
+  $('stats').style.display=showQuizBar?'flex':'none';
+  $('pbarWrap').style.display=showQuizBar?'block':'none';
+  document.querySelector('.action').style.display=(drill && mode!=='history')?'block':'none';
+  $('tabbar').style.display=drill?'none':'flex';
+  $('backbar').innerHTML=drill?'<button id="backbtn">‹ 返回首页</button>':'';
+  if(drill) $('backbtn').onclick=()=>nav('home');
+  updateTopPills();
+}
+function updateTopPills(){
+  const rateBtn=`<button type="button" class="pill" id="ratePill" style="cursor:pointer" title="点击切换朗读语速">🔊 ${ttsRate}x</button>`;
+  if(isQuizActive()){
+    $('topPills').innerHTML=rateBtn;
+  }else{
+    const wrongCnt=getWrongPool().length;
+    const statPills=hist.length
+      ? `<span class="pill">✓ ${Math.round(hist.filter(h=>h.ok).length/hist.length*100)}%</span>`+(wrongCnt?`<span class="pill" style="color:var(--accent)">错 ${wrongCnt}</span>`:'')
+      : '';
+    $('topPills').innerHTML=rateBtn+statPills;
+  }
+  const rp=$('ratePill');
+  if(rp) rp.onclick=()=>{
+    const next = ttsRate<0.95 ? 1.0 : ttsRate<1.08 ? 1.15 : 0.88;
+    setTtsRate(next);
+  };
+}
+function setTab(v){
+  document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+}
+function nav(v,opt){
+  opt=opt||{};
+  view=v;
+  order=[];
+  if(view==='drill'){
+    if(opt.mode) mode=opt.mode;
+    renderChips();
+    if(mode==='ai'){ renderAI(); }
+    else if(mode==='history'){ renderHistory(); }
+    else{ buildOrder(); }
+  }else if(view==='book'){
+    mode='vocablist'; renderChips(); renderVocabList();
+  }else if(view==='gram'){
+    mode='grammar'; renderChips(); renderGrammar();
+  }else if(view==='mine'){
+    renderMine();
+  }else{
+    view='home'; renderHome();
+  }
+  setTab(view==='drill'?'home':view);
+  chrome();
+}
+
+function renderHome(){
+  $('lessonName').textContent='越练 · Tiếng Việt A1';
+  $('kicker').textContent='第 1-18 课 · 全离线';
+  $('prompt').textContent='今天练点啥？';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent=`${QS.length} 道句子题 · ${READINGS.length} 篇短文 · ${VOCAB.length} 个生词 · ${GRAMMAR.length} 条语法`;
+  $('pbar').style.width='0%';
+  $('chips').innerHTML='';
+  if($('chipsMore')) $('chipsMore').style.display='none';
+  if($('chipsWrap')) $('chipsWrap').classList.remove('open');
+  if($('chipsMore')) $('chipsMore').style.display='none';
+  if($('chipsWrap')) $('chipsWrap').classList.remove('open');
+  const themeCnt=Object.keys(THEMES).length;
+  const wrongCnt=getWrongPool().length;
+  const sentDone=hist.filter(h=>h.t==='zh2vi'||h.t==='vi2zh').length;
+  const vocDone=hist.filter(h=>h.t==='vocab').length;
+  const cards=[
+    {v:'drill',m:'sentence',ic:'📝',bg:'rgba(242,85,90,.15)',go:'#F2555A',t:'句子翻译',d:`中译越手打 / 越译中四选一`+(sentDone?` · 已练 ${sentDone} 次`:'')},
+    {v:'drill',m:'vocab',ic:'🖼️',bg:'rgba(52,199,123,.16)',go:'#2FBF74',t:'生词默写',d:`看图写词 · ${themeCnt} 个主题`+(vocDone?` · 已练 ${vocDone} 次`:'')},
+    {v:'drill',m:'reading',ic:'🎧',bg:'rgba(232,126,53,.16)',go:'#E87E35',t:'短文阅读',d:'第 1-9 课情景对话与短文 · 全文朗读 + 理解题'},
+    {v:'drill',m:'ai',ic:'⚡',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'AI 出题',d:'支持 Gemini / Groq / OpenRouter'},
+    {v:'drill',m:'history',ic:'🕘',bg:'rgba(155,109,243,.16)',go:'#9B6DF3',t:'回看与错题',d:wrongCnt?`待巩固错题 ${wrongCnt} 道 · 点此查看`:'刷过的题与完整讲解'}
+  ];
+  const minis=[
+    {v:'book',ic:'📖',t:'生词表',d:`${VOCAB.length} 词 · ${themeCnt} 主题`},
+    {v:'gram',ic:'✍️',t:'语法库',d:`${GRAMMAR.length} 条句型 · 18 课`}
+  ];
+  $('stage').innerHTML=cards.map((c,i)=>`<div class="hcard" data-i="${i}">
+    <div class="hicon" style="background:${c.bg}">${c.ic}</div>
+    <div class="htxt"><div class="htitle">${c.t}</div><div class="hdesc">${c.d}</div></div>
+    <span class="go" style="display:grid;place-items:center;background:${c.go}">GO</span>
+  </div>`).join('')
+  + `<div class="hgrid2">${minis.map((m,i)=>`<div class="hmini" data-mi="${i}">
+      <span class="ic">${m.ic}</span>
+      <div><b>${m.t}</b><span>${m.d}</span></div>
+    </div>`).join('')}</div>`;
+  $('stage').querySelectorAll('.hcard').forEach(el=>{
+    const c=cards[+el.dataset.i];
+    el.onclick=()=>nav(c.v,c.m?{mode:c.m}:undefined);
+  });
+  $('stage').querySelectorAll('.hmini').forEach(el=>{
+    const m=minis[+el.dataset.mi];
+    el.onclick=()=>nav(m.v);
+  });
+}
+
+function renderMine(){
+  $('lessonName').textContent='我的';
+  $('kicker').textContent='学习统计';
+  $('prompt').textContent='我的记录';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent='数据保存在当前设备本地';
+  $('pbar').style.width='0%';
+  $('chips').innerHTML='';
+  const okAll=hist.filter(h=>h.ok).length, bad=hist.length-okAll;
+  const wrongCnt=getWrongPool().length;
+  const savedProvs=Object.keys(AI_PROVIDERS).filter(p=>!!getProviderKey(p)).map(p=>AI_PROVIDERS[p].name);
+  const hasKey=savedProvs.length>0;
+  $('stage').innerHTML=`
+    <div class="statgrid">
+      <div class="statbox"><b>${hist.length}</b><span>刷题记录</span></div>
+      <div class="statbox"><b style="color:#2FBF74">${okAll}</b><span>答对</span></div>
+      <div class="statbox"><b style="color:#F2555A">${bad}</b><span>答错</span></div>
+      <div class="statbox"><b>${VOCAB.length}</b><span>生词总量</span></div>
+    </div>
+    <div class="panel" style="margin-top:13px">
+      <p class="lb">朗读语速与语音引擎</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="mineRates">
+        <button type="button" class="chip ${ttsRate<0.95?'on':''}" data-r="0.88">0.88x 稍慢</button>
+        <button type="button" class="chip ${ttsRate>=0.95&&ttsRate<=1.05?'on':''}" data-r="1.0">1.0x 正常</button>
+        <button type="button" class="chip ${ttsRate>1.05?'on':''}" data-r="1.15">1.15x 流畅</button>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--ink2);line-height:1.6" id="ttsVoiceInfo"></p>
+    </div>
+    <div class="panel" style="margin-top:13px">
+      <p class="lb">本机设置与错题</p>
+      <p style="margin:0;font-size:13.5px;color:var(--ink2);line-height:1.65">「AI 出题」Key 状态：${hasKey?'已保存 '+esc(savedProvs.join(' / ')):'还没填'}，仅存在这台设备上。</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+        ${wrongCnt?`<button type="button" id="retryWrongMine" class="btn-soft btn-ok">重练错题（${wrongCnt}）</button>`:''}
+        <button type="button" id="exportBtn" class="btn-soft">📤 导出记录</button>
+        <button type="button" id="importBtn" class="btn-soft">📥 导入恢复</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        ${hasKey?`<button type="button" id="clearKeyBtn" class="btn-soft">清除全部 AI Key</button>`:''}
+        <button type="button" id="clearbtn" class="btn-soft btn-accent">清空回看记录</button>
+      </div>
+      <p style="margin:10px 0 0;font-size:12px;color:var(--ink3)">导出文件仅包含刷题记录与语音偏好，不包含 AI Key。</p>
+    </div>`;
+  const viList=getViVoices(), viVoice=pickViVoice();
+  const infoEl=$('ttsVoiceInfo');
+  if(infoEl){
+    if(viList.length){
+      const opts=viList.map(v=>`<button type="button" class="chip ${viVoice&&v.name===viVoice.name?'on':''}" data-vn="${esc(v.name)}">${esc(v.name)}</button>`).join('');
+      infoEl.innerHTML=`<div style="margin-bottom:8px">当前语音：<b style="color:var(--ok)">${esc(viVoice.name)}</b> ${spkBtn('Xin chào, tôi là người Việt Nam.','试听')}</div>`
+        + (viList.length>1 ? `<div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px" id="voicePicker">${opts}</div>` : '')
+        + `<span style="color:var(--ink3)">提示：若手机自带语音发闷或含糊，可在 iPhone「设置 → 辅助功能 → 朗读内容 → 语音 → 越南语」下载 <b>Linh（增强版）</b>，清晰度会提升很多。</span>`;
+      const vp=$('voicePicker');
+      if(vp) vp.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+        ttsVoiceName=b.dataset.vn;
+        try{localStorage.setItem(TTS_VOICE_KEY,ttsVoiceName)}catch(e){}
+        renderMine();
+        speakVi('Xin chào, tôi là người Việt Nam.');
+      });
+    }else{
+      infoEl.innerHTML='当前浏览器未检测到独立越南语语音包；请在手机「设置 → 辅助功能 → 朗读内容 → 语音 → 越南语」中下载 <b>Linh（增强版）</b> 语音包。';
+    }
+  }
+  const mr=$('mineRates');
+  if(mr) mr.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ setTtsRate(+c.dataset.r); renderMine(); });
+  const rw=$('retryWrongMine');
+  if(rw) rw.onclick=startWrongDrill;
+  const ck=$('clearKeyBtn');
+  if(ck) ck.onclick=()=>{ Object.keys(AI_PROVIDERS).forEach(p=>{try{localStorage.removeItem(AI_PROVIDERS[p].key)}catch(e){}}); showToast('已清除全部 AI Key'); renderMine(); };
+  const eb=$('exportBtn');
+  if(eb) eb.onclick=()=>{
+    try{
+      const payload={app:'vietnamese-a1-drill',version:1,exportedAt:new Date().toISOString(),hist,ttsRate,ttsVoiceName};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url; a.download='vietnamese_a1_backup_'+new Date().toISOString().slice(0,10)+'.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      showToast('已导出 '+hist.length+' 条记录');
+    }catch(e){ showToast('导出失败'); }
+  };
+  const ib=$('importBtn'), ifile=$('importFile');
+  if(ib && ifile){
+    ib.onclick=()=>ifile.click();
+    ifile.onchange=e=>{
+      const f=e.target.files&&e.target.files[0]; if(!f) return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        try{
+          const d=JSON.parse(String(reader.result||'{}'));
+          if(!Array.isArray(d.hist)) throw new Error('bad format');
+          const valid=d.hist.filter(x=>x&&typeof x==='object'&&x.ts&&x.t);
+          const merged=[...valid,...hist];
+          const seen=new Set(), dedup=[];
+          merged.sort((a,b)=>(b.ts||0)-(a.ts||0)).forEach(x=>{
+            const k=(x.ts||0)+'|'+(x.std||'')+'|'+(x.val||'');
+            if(seen.has(k)) return;
+            seen.add(k); dedup.push(x);
+          });
+          hist=dedup.slice(0,300);
+          try{localStorage.setItem(HIST_KEY,JSON.stringify(hist))}catch(err){}
+          if(typeof d.ttsRate==='number'&&d.ttsRate>=0.7&&d.ttsRate<=1.4){
+            ttsRate=d.ttsRate;
+            try{localStorage.setItem(TTS_RATE_KEY,String(ttsRate))}catch(err){}
+          }
+          if(typeof d.ttsVoiceName==='string'&&d.ttsVoiceName){
+            ttsVoiceName=d.ttsVoiceName;
+            try{localStorage.setItem(TTS_VOICE_KEY,ttsVoiceName)}catch(err){}
+          }
+          showToast('已恢复 '+valid.length+' 条记录');
+          renderMine(); updateTopPills();
+        }catch(err){ showToast('文件格式不对，导入失败'); }
+      };
+      reader.readAsText(f);
+    };
+  }
+  const cb=$('clearbtn');
+  if(cb) cb.onclick=()=>{
+    if(!hist.length){ showToast('暂无记录可清空'); return; }
+    openModal({
+      title:'清空所有回看记录？',
+      desc:'清空后无法恢复，错题记录也会一并清零。',
+      confirmText:'清空',
+      danger:true,
+      onConfirm:()=>{ clearHistoryData(); renderMine(); updateTopPills(); }
+    });
+  };
+}
+
+document.querySelectorAll('#tabbar .tab').forEach(t=>t.onclick=()=>nav(t.dataset.v));
+
+function renderChips(){
+  $('chips').innerHTML = mode==='sentence'
+    ? [1,2,3,4,5,6,7,8,9,0].map(l=>`<button class="chip ${l===lesson?'on':''}" data-l="${l}">${l===0?'混合':('Bài '+l)}</button>`).join('')
+    : mode==='reading'
+      ? [1,2,3,4,5,6,7,8,9,0].map(l=>`<button class="chip ${l===readLesson?'on':''}" data-rl="${l}">${l===0?'全部':('Bài '+l)}</button>`).join('')
+    : mode==='vocab'
+      ? Object.keys(THEMES).map(k=>`<button class="chip ${k===theme?'on':''}" data-th="${k}">${THEMES[k]}</button>`).join('')
+      : mode==='vocablist'
+        ? [`<button class="chip ${listTheme==='all'?'on':''}" data-lth="all">全部 ${VOCAB.length}</button>`]
+            .concat(Object.keys(THEMES).map(k=>`<button class="chip ${listTheme===k?'on':''}" data-lth="${k}">${THEMES[k]}</button>`))
+            .join('')
+      : mode==='grammar'
+        ? [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18].map(l=>`<button class="chip ${l===gLesson?'on':''}" data-gl="${l}">${l===0?'全部':('Bài '+l)}</button>`).join('')
+      : mode==='history'
+        ? `<button class="chip ${histFilter==='all'?'on':''}" data-hf="all">全部 ${hist.length}</button>`+
+          `<button class="chip ${histFilter==='wrong'?'on':''}" data-hf="wrong">只看错的 ${hist.filter(h=>!h.ok).length}</button>`+
+          (getWrongPool().length?`<button class="chip" data-hr="1" style="color:var(--ok)">↻ 重练错题</button>`:'')+
+          `<button class="chip" data-hc="1">清空</button>`
+        : '';
+
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    if(b.dataset.hf!==undefined){ histFilter=b.dataset.hf; renderChips(); renderHistory(); return; }
+    if(b.dataset.hr!==undefined){ startWrongDrill(); return; }
+    if(b.dataset.lth!==undefined){ listTheme=b.dataset.lth; listQuery=''; renderChips(); renderVocabList(); return; }
+    if(b.dataset.gl!==undefined){ gLesson=+b.dataset.gl; renderChips(); renderGrammar(); return; }
+    if(b.dataset.rl!==undefined){ readLesson=+b.dataset.rl; renderChips(); buildOrder(); return; }
+    if(b.dataset.hc!==undefined){
+      if(!hist.length){ showToast('暂无记录'); return; }
+      openModal({
+        title:'清空所有回看记录？',
+        desc:'清空后无法恢复，错题记录也会一并清零。',
+        confirmText:'清空',
+        danger:true,
+        onConfirm:()=>{ clearHistoryData(); renderChips(); renderHistory(); updateTopPills(); }
+      });
+      return;
+    }
+    if(b.dataset.l!==undefined) lesson=+b.dataset.l;
+    else theme=b.dataset.th;
+    renderChips(); buildOrder();
+  });
+  const wrap=$('chipsWrap'), more=$('chipsMore');
+  if(wrap && more){
+    const many=(mode==='vocab'||mode==='vocablist'||mode==='grammar'||mode==='sentence'||mode==='reading');
+    more.style.display=many?'inline-block':'none';
+    if(!many) wrap.classList.remove('open');
+    more.textContent=wrap.classList.contains('open')?'收起 ▴':'展开 ▾';
+    more.onclick=()=>{
+      wrap.classList.toggle('open');
+      more.textContent=wrap.classList.contains('open')?'收起 ▴':'展开 ▾';
+    };
+  }
+}
+
+function renderPassageCard(q, showZh){
+  const fullText=(q.passageLines||[]).map(ln=>(ln.sp?ln.sp+': ':'')+ln.vi).join(' ');
+  const linesHtml=(q.passageLines||[]).map(ln=>
+    `<div class="passage-line">${ln.sp?`<b>${esc(ln.sp)}:</b>`:''}${esc(ln.vi)}</div>`
+  ).join('');
+  return `<div class="passage-box">
+    <div class="passage-head">
+      <span class="passage-title">📖 ${esc(q.passageTitle||'短文')}</span>
+      ${spkBtn(fullText,'全文朗读')}
+    </div>
+    <div class="passage-lines">${linesHtml}</div>
+    ${showZh && q.passageZh ? `<div class="passage-zh"><b>参考译文：</b><br>${esc(q.passageZh).replace(/\n/g,'<br>')}</div>` : ''}
+  </div>`;
+}
+
+function render(){
+  answered=false;typing='';currentOpts=[];
+  const q=order[idx];
+  if(!q){return;}
+  $('mainbtn').style.display='block';
+  $('lessonName').textContent = mode==='sentence' ? NAMES[lesson]
+    : mode==='vocab' ? ('生词默写 · '+THEMES[theme])
+    : mode==='reading' ? ('短文阅读 · '+(readLesson===0?'全部 9 课':'Bài '+readLesson))
+    : mode==='wrong' ? '错题重练'
+    : ('AI 出题 · '+NAMES[aiLesson]);
+  $('pos').textContent=idx+1;$('tot').textContent=order.length;
+  $('right').textContent=right;$('streak').textContent=streak;
+  $('pbar').style.width=(idx/order.length*100)+'%';
+
+  if(q.t==='zh2vi'||q.t==='vocab'){
+    $('promptSpk').innerHTML='';
+    if(q.t==='vocab'){
+      $('kicker').textContent='生词默写 · '+(THEMES[q.th]||'生词');
+      $('prompt').innerHTML=`<span style="font-size:40px;vertical-align:-6px;margin-right:6px">${q.em}</span>${esc(q.zh)}`;
+      $('sub').textContent='看中文写出越南语（量词可省略，Enter 提交）';
+    }else{
+      $('kicker').textContent='译成越南语';
+      $('prompt').textContent=q.zh;
+      $('sub').textContent='手打越南语，声调符号要打对（Enter 提交）';
+    }
+    $('stage').innerHTML=`
+      <div class="field"><textarea id="ta" placeholder="在这里输入越南语…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div>
+      <button type="button" class="kbtoggle" id="kbtoggle">声调键盘（含 đ）</button>
+      <div class="kb" id="kb">
+        <div class="lbl">元音与特殊字母</div><div class="kbrow" id="vowels"></div>
+        <div class="lbl">声调变体</div><div class="kbrow" id="tones"></div>
+      </div>`;
+    drawKB();
+    $('kbtoggle').onclick=()=>$('kb').classList.toggle('on');
+    $('ta').addEventListener('input',e=>{typing=e.target.value;syncBtn();});
+  }else if(q.t==='reading'){
+    $('kicker').textContent='短文阅读 · Bài '+(q.l||'');
+    $('prompt').textContent=q.vi;
+    $('promptSpk').innerHTML=spkBtn(q.vi,'读题');
+    $('sub').textContent='结合上方短文选出正确答案（可按 1-4 选择）';
+    currentOpts=shuffle((q.opts||[]).slice());
+    $('stage').innerHTML=renderPassageCard(q,false)+`<div class="opts">${currentOpts.map((o,i)=>
+      `<button type="button" class="opt" data-i="${i}"><span class="in"><span class="kk">${'ABCD'[i]}</span><span class="tt">${esc(o)}</span><span class="mk"></span></span></button>`).join('')}</div>`;
+    $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOption(+b.dataset.i,currentOpts));
+  }else{
+    $('kicker').textContent='译成中文';
+    $('prompt').textContent=q.vi;
+    $('promptSpk').innerHTML=spkBtn(q.vi,'朗读');
+    $('sub').textContent='选出对应的中文意思（可按 1-4 选择）';
+    currentOpts=makeOptions(q);
+    $('stage').innerHTML=`<div class="opts">${currentOpts.map((o,i)=>
+      `<button type="button" class="opt" data-i="${i}"><span class="in"><span class="kk">${'ABCD'[i]}</span><span class="tt">${esc(o)}</span><span class="mk"></span></span></button>`).join('')}</div>`;
+    $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOption(+b.dataset.i,currentOpts));
+  }
+  const b=$('mainbtn');b.disabled=true;b.textContent='先作答';b.onclick=submit;
+  chrome();
+}
+
+function makeOptions(q){
+  const targetLen=(q.std||'').length;
+  const localPool=order.filter(x=>x.std!==q.std).map(x=>x.t==='vi2zh'?x.std:x.zh).filter(Boolean);
+  const qsPool=QS.filter(x=>x.t==='vi2zh'&&x.std!==q.std).map(x=>x.std);
+  const uniq=[...new Set([...localPool,...qsPool])].filter(s=>s && s!==q.std);
+  const byLen=shuffle(uniq).sort((a,b)=>{
+    const la=localPool.includes(a)?0:1, lb=localPool.includes(b)?0:1;
+    if(la!==lb) return la-lb;
+    return Math.abs(a.length-targetLen)-Math.abs(b.length-targetLen);
+  });
+  const topPool=shuffle(byLen.slice(0,8));
+  return shuffle([q.std,...topPool.slice(0,3)]);
+}
+
+function drawKB(){
+  $('vowels').innerHTML=VOWELS.map(v=>`<button type="button" data-v="${v}" class="${v===sel?'sel':''}">${v}</button>`).join('')
+    +`<button type="button" data-c="đ" class="spec">đ</button>`
+    +`<button type="button" data-c="Đ" class="spec">Đ</button>`;
+  $('vowels').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    if(b.dataset.c){ insert(b.dataset.c); return; }
+    sel=b.dataset.v;drawKB();
+  });
+  $('tones').innerHTML=TONE[sel].map(ch=>`<button type="button" data-c="${ch}">${ch}</button>`).join('')+'<button type="button" data-del="1" style="min-width:52px">⌫</button>';
+  $('tones').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.del){back();}else{insert(b.dataset.c);} });
+}
+function back(){
+  const ta=$('ta');if(!ta)return;
+  const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??ta.value.length;
+  if(s===e&&s>0){ta.value=ta.value.slice(0,s-1)+ta.value.slice(e);}
+  else{ta.value=ta.value.slice(0,s)+ta.value.slice(e);}
+  ta.focus();const p=(s===e?Math.max(0,s-1):s);ta.selectionStart=ta.selectionEnd=p;
+  typing=ta.value;syncBtn();
+}
+function insert(ch){
+  const ta=$('ta');if(!ta)return;
+  const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??ta.value.length;
+  ta.value=ta.value.slice(0,s)+ch+ta.value.slice(e);
+  ta.focus();ta.selectionStart=ta.selectionEnd=s+ch.length;typing=ta.value;syncBtn();
+}
+function syncBtn(){const b=$('mainbtn');b.disabled=!typing.trim();b.textContent=typing.trim()?'提交':'先作答';}
+
+function pickOption(i,opts){
+  if(answered)return;answered=true;
+  const q=order[idx],ok=opts[i]===q.std;
+  if(ok){right++;streak++;}else{streak=0;}
+  $('stage').querySelectorAll('.opt').forEach((b,j)=>{
+    b.disabled=true;
+    if(opts[j]===q.std){b.classList.add('ok');b.querySelector('.mk').textContent='✓'}
+    else if(j===i){b.classList.add('bad');b.querySelector('.mk').textContent='✕'}
+    else b.classList.add('dim');
+  });
+  feedback(ok,q);
+  pushHist(q,ok,opts[i]);
+}
+
+function submit(){
+  if(answered)return;
+  const q=order[idx];if(q.t==='vi2zh'||q.t==='reading')return;
+  const ta=$('ta'); if(!ta) return;
+  const val=ta.value;if(!val.trim())return;
+  answered=true;
+  let target=norm(val).replace(/[–—~　]/g,' ').replace(/\s+/g,' ').trim();
+  if(q.t==='vocab') target=target.replace(/^(quả|trái|cái|chiếc|con|quyển|cuốn|đôi|tờ|bức|hòn|ngôi|cây|củ)\s+/,'');
+  const ok=[q.std,...(q.acc||[])].some(c=>norm(c)===target);
+  if(ok){right++;streak++;}else{streak=0;}
+  feedback(ok,q,val);
+  pushHist(q,ok,val);
+}
+
+/* ---------- 键盘快捷键（桌面端刷题提速） ---------- */
+document.addEventListener('keydown',e=>{
+  if(!isQuizActive() || $('modalBg').classList.contains('on')) return;
+  const q=order[idx]; if(!q) return;
+  if(answered){
+    if(e.key==='Enter' && !e.isComposing){
+      e.preventDefault();
+      next();
+    }
+    return;
+  }
+  if((q.t==='vi2zh'||q.t==='reading') && currentOpts.length){
+    const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3,'A':0,'B':1,'C':2,'D':3};
+    if(e.key in map && map[e.key]<currentOpts.length){
+      e.preventDefault();
+      pickOption(map[e.key],currentOpts);
+    }
+  }else if((q.t==='zh2vi'||q.t==='vocab') && e.key==='Enter' && !e.shiftKey && !e.isComposing){
+    const ta=$('ta');
+    if(ta && document.activeElement===ta && ta.value.trim()){
+      e.preventDefault();
+      submit();
+    }
+  }
+});
+
+function rowTime(ts){
+  const d=new Date(ts),p=n=>String(n).padStart(2,'0');
+  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function histDetail(h){
+  if(h.t==='reading'){
+    return `<div style="padding-top:10px">
+      <p style="margin:0;font-size:13px;color:var(--ink2)">你的选择：
+        <b style="color:${h.ok?'var(--ok)':'var(--accent)'}">${esc(h.val)||'—'}</b></p>
+      <div class="panel" style="margin-top:10px">
+        <p class="lb"><span>正确答案</span>${spkBtn(h.std,'朗读')}</p>
+        <p class="sent">${esc(h.std)}</p>
+      </div>
+      ${h.passageLines?renderPassageCard(h,true):''}
+      ${h.note?`<div class="note"><b>解析　</b>${esc(h.note)}</div>`:''}
+    </div>`;
+  }
+  const vi=h.t==='vi2zh'?h.vi:h.std;
+  const words=(h.t==='vocab'&&h.py)
+    ? `<li><span class="wrd">${esc(h.std)}</span><span class="py2">${esc(h.py)}</span><span class="mean">${esc(h.zh||'')}</span></li>`
+    : explain(vi).map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+  const lab=h.t==='vi2zh'?'中文意思':'标准答案';
+  return `<div style="padding-top:10px">
+    <p style="margin:0;font-size:13px;color:var(--ink2)">你的作答：
+      <b style="color:${h.ok?'var(--ok)':'var(--accent)'}">${esc(h.val)||'—'}</b></p>
+    <div class="panel" style="margin-top:10px">
+      <p class="lb"><span>${lab}</span>${spkBtn(vi,'朗读')}</p>
+      <p class="sent">${h.t==='vocab'?(h.em||'')+' ':''}${esc(h.std)}</p>
+    </div>
+    <div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>
+    ${h.note?`<div class="note"><b>${h.t==='vocab'?'提示':'语法点'}　</b>${esc(h.note)}</div>`:''}
+  </div>`;
+}
+
+function renderGrammar(){
+  $('mainbtn').style.display='none';
+  $('pbar').style.width='0%';
+  $('lessonName').textContent='语法';
+  $('kicker').textContent='语法 · 句型 + 中文意思';
+  const list=gLesson===0?GRAMMAR:GRAMMAR.filter(g=>g.l===gLesson);
+  $('prompt').textContent=(gLesson===0?'全部 18 课':'Bài '+gLesson)+' · '+list.length+' 条';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent='每条：句型 → 中文用法 → 例句（点击 🔊 可朗读）';
+  let html='', last=null, n=0;
+  list.forEach(g=>{
+    if(g.l!==last){
+      last=g.l; n=0;
+      if(gLesson===0){
+        html+=`<div class="sect"><span>Bài ${g.l} · ${esc(NAMES[g.l].split('· ')[1]||'')}</span><i></i></div>`;
+      }
+    }
+    n++;
+    html+=`<div class="panel" style="margin-top:10px">
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em;min-width:14px">${n}</span>
+        <div style="font-size:16.5px;font-weight:700;line-height:1.42;letter-spacing:-.005em">${esc(g.pat)}</div>
+      </div>
+      <div style="font-size:13.5px;color:var(--ink2);margin-top:7px;line-height:1.55">${esc(g.zh)}</div>
+      <div style="margin-top:11px;padding-top:10px;border-top:1px solid var(--line-soft);display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+        <div>
+          <div style="font-size:14.5px;line-height:1.5">${esc(g.ex)}</div>
+          <div style="font-size:12.5px;color:var(--ink3);margin-top:4px">${esc(g.exZh)}</div>
+        </div>
+        ${spkBtn(g.ex)}
+      </div>
+      ${g.ans?`<div style="margin-top:10px;padding:11px 12px;border-radius:14px;background:rgba(52,199,123,.10)">
+        <span style="font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#1E8F5C">回答</span>
+        <div style="font-size:14.5px;line-height:1.5;margin-top:4px">${esc(g.ans)}</div>
+        <div style="font-size:12.5px;color:var(--ink3);margin-top:3px">${esc(g.ansZh)}</div>
+      </div>`:''}
+    </div>`;
+  });
+  if(!list.length){ html=`<div class="panel" style="margin-top:14px"><p style="margin:0;font-size:14px;color:var(--ink2)">本课为综合复习课（Ôn tập），无新增独立语法条目，可切换到「全部」或前面各课复习。</p></div>`; }
+  $('stage').innerHTML=html;
+}
+
+function renderVocabList(){
+  $('mainbtn').style.display='none';
+  $('pbar').style.width='0%';
+  $('lessonName').textContent='生词表';
+  $('kicker').textContent='生词表 · 看图记词';
+  $('prompt').textContent=(listTheme==='all'?'全部':THEMES[listTheme])+' '+VOCAB.filter(v=>listTheme==='all'||v.th===listTheme).length+' 词';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent='点主题筛选，或在下面搜中文 / 越南语，点 🔊 听发音';
+  $('stage').innerHTML=`<div class="vsearch-bar" style="display:flex;gap:8px;align-items:center">
+      <input id="vsearch" placeholder="搜中文或越南语，如 苹果 / táo" autocomplete="off" autocapitalize="off" spellcheck="false"
+        style="flex:1;min-width:0;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);outline:none;box-shadow:var(--sh-sm)">
+      <button type="button" id="vToggleAll" class="btn-soft" style="height:44px;padding:0 12px;white-space:nowrap;display:${listTheme==='all'?'inline-flex':'none'}">全部展开</button>
+    </div>
+    <div id="vlist"></div>`;
+  const ta=$('vToggleAll');
+  if(ta) ta.onclick=()=>{
+    const keys=Object.keys(THEMES);
+    if(openThemes.size>=keys.length) openThemes.clear();
+    else keys.forEach(k=>openThemes.add(k));
+    drawVList();
+  };
+  const si=$('vsearch');
+  si.value=listQuery;
+  si.addEventListener('input',e=>{listQuery=e.target.value;drawVList();});
+  drawVList();
+}
+
+function drawVList(){
+  const box=$('vlist'); if(!box) return;
+  const q=norm(listQuery);
+  let arr=VOCAB.filter(v=>listTheme==='all'||v.th===listTheme);
+  if(q) arr=arr.filter(v=>norm(v.zh).includes(q)||norm(v.vi).includes(q)||norm(v.py||'').includes(q)||(v.alt||[]).some(a=>norm(a).includes(q)));
+  $('prompt').textContent=(listTheme==='all'?'全部':THEMES[listTheme])+' '+arr.length+' 词'+(q?'（搜「'+listQuery.trim()+'」）':'');
+  const ta=$('vToggleAll');
+  if(ta){
+    ta.style.display=(listTheme==='all'&&!q)?'inline-flex':'none';
+    ta.textContent=openThemes.size>=Object.keys(THEMES).length?'全部收起':'全部展开';
+  }
+  if(!arr.length){ box.innerHTML=`<div class="panel" style="margin-top:14px"><p style="margin:0;font-size:14px;color:var(--ink2)">没找到「${esc(listQuery)}」</p></div>`; return; }
+  const themes=listTheme==='all'?Object.keys(THEMES):[listTheme];
+  const collapsible=(listTheme==='all'&&!q);
+  let html='';
+  themes.forEach(k=>{
+    const items=arr.filter(v=>v.th===k); if(!items.length) return;
+    const isOpen=!collapsible || openThemes.has(k);
+    if(collapsible){
+      html+=`<button type="button" class="vgroup-hd" data-vg="${k}"><span>${THEMES[k]}<span class="cnt">${items.length} 词</span></span><span class="arr">${isOpen?'收起 ▴':'展开 ▾'}</span></button>`;
+    }else{
+      html+=`<div class="sect"><span>${THEMES[k]} · ${items.length}</span><i></i></div>`;
+    }
+    if(isOpen){
+      items.forEach(v=>{
+        html+=`<div style="display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line-soft)">
+          <div style="font-size:22px;width:28px;text-align:center;line-height:1.25">${v.em||'·'}</div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
+              <b style="font-size:17px;letter-spacing:-.01em">${esc(v.vi)}</b>
+              <span style="font-size:13.5px;color:var(--ink2)">${esc(v.zh)}</span>
+            </div>
+            <div style="font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.4">${esc(v.py||'')}${v.note?'　·　'+esc(v.note):''}</div>
+          </div>
+          ${spkBtn(v.vi)}
+        </div>`;
+      });
+    }
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('.vgroup-hd').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.vg;
+    if(openThemes.has(k)) openThemes.delete(k);
+    else openThemes.add(k);
+    drawVList();
+  });
+}
+
+function renderHistory(){
+  $('lessonName').textContent='回看 · 刷过的题';
+  $('kicker').textContent=`共 ${hist.length} 条 · 错 ${hist.filter(h=>!h.ok).length} 条`;
+  $('prompt').textContent=hist.length?'点一条看完整讲解':'还没有记录';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent='记录只存在这台设备上，最多留 300 条';
+  $('pbar').style.width='0%';
+  $('mainbtn').style.display='none';
+  histView = histFilter==='wrong' ? hist.filter(h=>!h.ok) : hist;
+  if(!histView.length){
+    $('stage').innerHTML=`<div class="panel" style="margin-top:16px"><p style="margin:0;font-size:14px;color:var(--ink2)">${hist.length?'没有错题，全对。':'去刷几题，回来就能看到记录。'}</p></div>`;
+    return;
+  }
+  $('stage').innerHTML=histView.map((h,i)=>{
+    const title=(h.t==='vi2zh'||h.t==='reading')?h.vi:(h.em?h.em+' '+h.zh:h.zh);
+    return `<div class="hitem" data-i="${i}" style="border:1px solid var(--line-soft);background:var(--card);border-radius:16px;padding:13px 15px;margin-top:10px;box-shadow:var(--sh-sm)">
+      <div class="hhead" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
+        <span style="font-size:14px;font-weight:800;color:${h.ok?'var(--ok)':'var(--accent)'}">${h.ok?'✓':'✕'}</span>
+        <span style="flex:1;font-size:14.5px;line-height:1.45">${esc(title)}</span>
+        <span style="font-size:11px;color:var(--ink3);white-space:nowrap">${rowTime(h.ts)}</span>
+      </div>
+      <div class="hbody" style="display:none"></div>
+    </div>`;
+  }).join('');
+  $('stage').querySelectorAll('.hitem').forEach(el=>{
+    const h=histView[+el.dataset.i], body=el.querySelector('.hbody');
+    el.querySelector('.hhead').onclick=()=>{
+      if(body.style.display==='none'){ body.innerHTML=histDetail(h); body.style.display='block'; }
+      else{ body.style.display='none'; body.innerHTML=''; }
+    };
+  });
+}
+
+function renderDiffPanel(val, q){
+  const diff=analyzeTypingDiff(val, [q.std, ...(q.acc||[])]);
+  const hasToneOnly=diff.items.some(it=>it.status==='tone');
+  const chips=diff.items.map(it=>
+    `<span class="dtok ${it.status}"><span>${esc(it.tok)}</span><small>${esc(it.tip)}</small></span>`
+  ).join('');
+  return `<div class="panel" style="border-color:rgba(190,59,43,.28);background:rgba(255,253,249,.82)">
+    <p class="lb"><span>逐词拼写与声调检查</span><span style="font-weight:600;color:${hasToneOnly?'var(--warn)':'var(--accent)'}">${hasToneOnly?'注意声调/变音符':'拼写有差异'}</span></p>
+    <div class="diff-tokens">${chips}</div>
+  </div>`;
+}
+
+function feedback(ok,q,val){
+  $('right').textContent=right;$('streak').textContent=streak;
+  const taEl=document.getElementById('ta');
+  if(taEl){ taEl.disabled=true; taEl.style.opacity='.55'; }
+  const kbEl=document.getElementById('kb'); if(kbEl) kbEl.classList.remove('on');
+  const kbBtn=document.getElementById('kbtoggle'); if(kbBtn) kbBtn.style.display='none';
+
+  const std=q.t==='vi2zh'?q.vi:q.std;
+  const words=explain(std).map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+  const yourAns=(!ok && val!==undefined)?renderDiffPanel(val,q):'';
+  let body='';
+  if(q.t==='vocab'){
+    body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p>
+        <p class="sent">${esc(q.em)} ${esc(q.std)}</p>
+        <p style="margin:6px 0 0;color:var(--accent);font-weight:600">${esc(q.py)}</p></div>
+      <div class="note"><b>提示　</b>${esc(q.note)}</div>`;
+  }else if(q.t==='zh2vi'){
+    body=`${yourAns}<div class="panel"><p class="lb"><span>标准答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${esc(q.std)}</p></div>
+      <div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>
+      <div class="note"><b>语法点　</b>${esc(q.note)}</div>`;
+  }else if(q.t==='reading'){
+    const pBox=$('stage').querySelector('.passage-box');
+    if(pBox) pBox.outerHTML=renderPassageCard(q,true);
+    body=`<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${esc(q.std)}</p></div>
+      <div class="note"><b>阅读解析　</b>${esc(q.note)}</div>`;
+  }else{
+    body=`<div class="panel"><p class="lb"><span>原句</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${esc(q.vi)}</p></div>
+      <div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>
+      <div class="note"><b>说明　</b>${esc(q.note)}</div>`;
+  }
+  const box=document.createElement('div');
+  box.innerHTML=`<div class="verdict ${ok?'good':'bad'}">${ok?'✓ 正确':'✕ 不对'}<small>${q.t==='zh2vi'?' · 标准答案见下':''}</small></div>${body}`;
+  $('stage').appendChild(box);
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const b=$('mainbtn');
+  b.disabled=false;b.textContent=idx===order.length-1?'看结果':'下一题';b.onclick=next;
+}
+
+function next(){
+  if(idx<order.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}
+  else finish();
+}
+function finish(){
+  $('pbar').style.width='100%';
+  $('stats').style.display='none';
+  const extraBtn = mode==='ai'
+    ? `<button type="button" id="reAi" class="btn-soft" style="height:48px;padding:0 22px;border-radius:14px">重新出题</button>`
+    : mode==='wrong'
+    ? `<button type="button" id="goHist" class="btn-soft" style="height:48px;padding:0 22px;border-radius:14px">回到回看</button>`
+    : '';
+  $('stage').innerHTML=`<div style="text-align:center;padding:52px 8px">
+    <div style="font-size:52px;font-weight:700;letter-spacing:-.03em">${right} / ${order.length}</div>
+    <p style="color:var(--ink2);margin-top:8px">正确率 ${Math.round(right/order.length*100)}%</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+      <button type="button" id="again" style="height:48px;padding:0 28px;border:0;border-radius:14px;
+        background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer">再来一轮</button>
+      ${extraBtn}
+    </div></div>`;
+  $('mainbtn').style.display='none';
+  $('again').onclick=()=>{$('mainbtn').style.display='';buildOrder();};
+  const ra=$('reAi'); if(ra) ra.onclick=()=>renderAI();
+  const gh=$('goHist'); if(gh) gh.onclick=()=>nav('drill',{mode:'history'});
+}
+
+VOCAB.forEach(v=>{
+  const k=String(v.vi||'').normalize('NFC').toLowerCase();
+  if(k && !DICT[k]) DICT[k]=[v.py||'—', v.zh||''];
+});
+const toTopBtn=$('toTop');
+if(toTopBtn){
+  toTopBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+  window.addEventListener('scroll',()=>{
+    const longView=(view==='book'||view==='gram'||(view==='drill'&&mode==='history'));
+    toTopBtn.classList.toggle('on', longView && window.scrollY>360);
+  },{passive:true});
+}
+nav('home');
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
