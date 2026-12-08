@@ -559,10 +559,10 @@ const QS=[
   {l:4,t:'vi2zh',vi:'Cô ấy rất dễ thương.',std:'她很可爱。',note:'dễ thương 可爱。'},
   {l:4,t:'zh2vi',zh:'我是越南学专业的学生。',std:'Tôi là sinh viên khoa Việt Nam học.',acc:['Tôi là sinh viên Khoa Việt Nam học.'],note:'khoa = 系/学院。'},
   {l:4,t:'zh2vi',zh:'我要在越南学四年越南语。',std:'Tôi sẽ học tiếng Việt ở Việt Nam bốn năm.',note:'sẽ 表将来；bốn năm 四年。'},
-  {l:4,t:'zh2vi',zh:'我养两只狗。',std:'Tôi nuôi hai con chó.',acc:['Tôi nuôi hai con chó.'],note:'nuôi = 养（现在持续），不加 đã；“养过”才用 đã nuôi。'},
+  {l:4,t:'zh2vi',zh:'我养两只狗。',std:'Tôi nuôi hai con chó.',acc:[],note:'nuôi = 养（现在持续），不加 đã；“养过”才用 đã nuôi。'},
   {l:4,t:'zh2vi',zh:'毕业后我想当导游。',std:'Sau khi tốt nghiệp, tôi muốn làm hướng dẫn viên du lịch.',acc:['Sau khi tốt nghiệp tôi muốn làm hướng dẫn viên.'],note:'sau khi tốt nghiệp = 毕业后。'},
   {l:4,t:'zh2vi',zh:'我住在河内。',std:'Tôi sống ở Hà Nội.',acc:['Tôi ở Hà Nội.'],note:'sống ở = 住在。'},
-  {l:4,t:'zh2vi',zh:'那是什么？那是蝴蝶。',std:'Kia là con gì? Đó là con bướm.',acc:['Kia là con gì? Đó là con bướm.'],note:'con gì = 什么动物。'},
+  {l:4,t:'zh2vi',zh:'那是什么？那是蝴蝶。',std:'Kia là con gì? Đó là con bướm.',acc:[],note:'con gì = 什么动物。'},
   {l:4,t:'vi2zh',vi:'Tôi là sinh viên khoa tiếng Anh.',std:'我是英语系学生。',note:'khoa tiếng Anh 英语系。'},
   {l:4,t:'vi2zh',vi:'Cô ấy là người Huế.',std:'她是顺化人。',note:'người Huế = 顺化人。'},
   {l:4,t:'vi2zh',vi:'Sau khi tốt nghiệp, tôi sẽ làm hướng dẫn viên.',std:'毕业后我要当导游。',note:'hướng dẫn viên 导游。'},
@@ -1791,6 +1791,10 @@ function nav(v,opt){
   opt=opt||{};
   view=v;
   order=[];
+  window.scrollTo(0,0);
+  if($('toTop')) $('toTop').classList.remove('on');
+  if($('chipsMore')) $('chipsMore').style.display='none';
+  if($('chipsWrap')) $('chipsWrap').classList.remove('open');
   if(view==='drill'){
     if(opt.mode) mode=opt.mode;
     renderChips();
@@ -1818,8 +1822,6 @@ function renderHome(){
   $('sub').textContent=`${QS.length} 道句子题 · ${READINGS.length} 篇短文 · ${VOCAB.length} 个生词 · ${GRAMMAR.length} 条语法`;
   $('pbar').style.width='0%';
   $('chips').innerHTML='';
-  if($('chipsMore')) $('chipsMore').style.display='none';
-  if($('chipsWrap')) $('chipsWrap').classList.remove('open');
   if($('chipsMore')) $('chipsMore').style.display='none';
   if($('chipsWrap')) $('chipsWrap').classList.remove('open');
   const themeCnt=Object.keys(THEMES).length;
@@ -2173,9 +2175,14 @@ function submit(){
   const ta=$('ta'); if(!ta) return;
   const val=ta.value;if(!val.trim())return;
   answered=true;
+  const stripClf=s=>s.replace(/^(quả|trái|cái|chiếc|con|quyển|cuốn|đôi|tờ|bức|tấm|hòn|ngôi|cây|củ)\s+/,'');
   let target=norm(val).replace(/[–—~　]/g,' ').replace(/\s+/g,' ').trim();
-  if(q.t==='vocab') target=target.replace(/^(quả|trái|cái|chiếc|con|quyển|cuốn|đôi|tờ|bức|hòn|ngôi|cây|củ)\s+/,'');
-  const ok=[q.std,...(q.acc||[])].some(c=>norm(c)===target);
+  const targetNoClf=q.t==='vocab'?stripClf(target):target;
+  const ok=[q.std,...(q.acc||[])].some(c=>{
+    const nc=norm(c);
+    if(nc===target) return true;
+    return q.t==='vocab' && stripClf(nc)===targetNoClf;
+  });
   if(ok){right++;streak++;}else{streak=0;}
   feedback(ok,q,val);
   pushHist(q,ok,val);
