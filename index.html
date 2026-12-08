@@ -1518,6 +1518,20 @@ function speakVi(text, btn){
     }
   }catch(e){ run(); }
 }
+function extractViSpeech(primary, fallback){
+  const clean = s => String(s || '')
+    .replace(/（[^）]*）|\([^)]*\)/g, '')
+    .replace(/[\u4e00-\u9fff]+.*$/g, '')
+    .replace(/\s*[+/…]\s*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (primary && !/[\u4e00-\u9fff+…]/.test(primary)) return primary.trim();
+  const fb = clean(fallback);
+  if (fb && /[a-zA-ZÀ-ỹ]/.test(fb)) return fb;
+  const pr = clean(primary);
+  return /[a-zA-ZÀ-ỹ]/.test(pr) ? pr : '';
+}
+
 function spkBtn(text, label){
   return `<button type="button" class="spk" data-spk="${esc(text)}">🔊${label?' '+esc(label):''}</button>`;
 }
@@ -2043,8 +2057,11 @@ function renderChips(){
 
 function renderPassageCard(q, showZh){
   const fullText=(q.passageLines||[]).map(ln=>(ln.sp?ln.sp+': ':'')+ln.vi).join(' ');
-  const linesHtml=(q.passageLines||[]).map(ln=>
-    `<div class="passage-line">${ln.sp?`<b>${esc(ln.sp)}:</b>`:''}${esc(ln.vi)}</div>`
+  const linesHtml = (q.passageLines || []).map(ln =>
+    `<div class="passage-line" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+      <span>${ln.sp ? `<b>${esc(ln.sp)}:</b>` : ''}${esc(ln.vi)}</span>
+      ${spkBtn(ln.vi)}
+    </div>`
   ).join('');
   return `<div class="passage-box">
     <div class="passage-head">
@@ -2267,7 +2284,9 @@ function renderGrammar(){
       }
     }
     n++;
-    html+=`<div class="panel" style="margin-top:10px">
+    const qVi = extractViSpeech(g.ex, '');
+    const aVi = extractViSpeech(g.ans, g.ansZh);
+    html += `<div class="panel" style="margin-top:10px">
       <div style="display:flex;gap:10px;align-items:baseline">
         <span style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.06em;min-width:14px">${n}</span>
         <div style="font-size:16.5px;font-weight:700;line-height:1.42;letter-spacing:-.005em">${esc(g.pat)}</div>
@@ -2278,13 +2297,16 @@ function renderGrammar(){
           <div style="font-size:14.5px;line-height:1.5">${esc(g.ex)}</div>
           <div style="font-size:12.5px;color:var(--ink3);margin-top:4px">${esc(g.exZh)}</div>
         </div>
-        ${spkBtn(g.ex)}
+        ${qVi ? spkBtn(qVi, '问') : ''}
       </div>
-      ${g.ans?`<div style="margin-top:10px;padding:11px 12px;border-radius:14px;background:rgba(52,199,123,.10)">
-        <span style="font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#1E8F5C">回答</span>
-        <div style="font-size:14.5px;line-height:1.5;margin-top:4px">${esc(g.ans)}</div>
-        <div style="font-size:12.5px;color:var(--ink3);margin-top:3px">${esc(g.ansZh)}</div>
-      </div>`:''}
+      ${g.ans ? `<div style="margin-top:10px;padding:11px 12px;border-radius:14px;background:rgba(52,199,123,.10);display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+        <div>
+          <span style="font-size:10.5px;font-weight:800;letter-spacing:.12em;color:#1E8F5C">回答</span>
+          <div style="font-size:14.5px;line-height:1.5;margin-top:4px">${esc(g.ans)}</div>
+          <div style="font-size:12.5px;color:var(--ink3);margin-top:3px">${esc(g.ansZh)}</div>
+        </div>
+        ${aVi ? spkBtn(aVi, '答') : ''}
+      </div>` : ''}
     </div>`;
   });
   if(!list.length){ html=`<div class="panel" style="margin-top:14px"><p style="margin:0;font-size:14px;color:var(--ink2)">本课为综合复习课（Ôn tập），无新增独立语法条目，可切换到「全部」或前面各课复习。</p></div>`; }
