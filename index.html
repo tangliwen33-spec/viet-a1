@@ -22,22 +22,21 @@
     --glass-strong:rgba(255,253,249,.78);
     --glass-brd:rgba(255,255,255,.72);
     --glass-hi:inset 0 1px 0 rgba(255,255,255,.9);
-    --blur:saturate(180%) blur(18px);
+    --blur:saturate(150%) blur(10px);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   html{-webkit-text-size-adjust:100%}
-  body{color:var(--ink);
+  body{color:var(--ink);background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Songti SC","Noto Sans SC",sans-serif;
+    font-size:16px;line-height:1.55;padding-bottom:calc(104px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
     background:
       radial-gradient(58% 46% at 6% 2%, rgba(219,178,118,.26), transparent 72%),
       radial-gradient(52% 42% at 98% 0%, rgba(190,59,43,.16), transparent 70%),
       radial-gradient(70% 55% at 50% 104%, rgba(120,148,132,.18), transparent 72%),
-      radial-gradient(120% 80% at 50% -20%, #FFFCF7 0%, rgba(255,252,247,0) 58%),
-      var(--bg);
-    background-attachment:fixed;
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Songti SC","Noto Sans SC",sans-serif;
-    font-size:16px;line-height:1.55;padding-bottom:calc(104px + env(safe-area-inset-bottom));
-    -webkit-font-smoothing:antialiased}
+      radial-gradient(120% 80% at 50% -20%, #FFFCF7 0%, rgba(255,252,247,0) 58%)}
   .top{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 20px 4px}
   .row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:700}
@@ -155,9 +154,16 @@
   .dtok{display:inline-flex;flex-direction:column;padding:4px 9px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.3}
   .dtok small{font-size:10.5px;font-weight:600;opacity:.88;margin-top:1px}
   .dtok.ok{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(44,102,80,.28)}
+  .verdict.warn{color:var(--warn)}
   .dtok.tone{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(138,106,34,.32)}
+  .dtok.order{background:rgba(91,141,239,.13);color:#2D5AB8;border:1px solid rgba(91,141,239,.34)}
   .dtok.bad{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(190,59,43,.28)}
   .dtok.miss{background:rgba(23,19,15,.05);color:var(--ink2);border:1px dashed rgba(23,19,15,.22)}
+  .today-card{margin-top:14px;padding:15px 16px;border-radius:22px;background:var(--glass-strong);
+    border:1px solid var(--glass-brd);box-shadow:var(--glass-hi),0 14px 32px -26px rgba(23,19,15,.55)}
+  .today-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .today-meta{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:6px}
+  .today-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   /* 短文阅读卡片与朗读段落 */
   .passage-box{background:var(--glass-strong);border:1px solid var(--glass-brd);border-radius:22px;padding:18px;
     margin-top:14px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
@@ -388,7 +394,33 @@ const DICT={
  'phục vụ':['福 武','服务'],'hàng không':['航 空','航空'],'thợ':['特','匠人'],
  'hoa kỳ':['哇 基','美国（另一说法）'],'thích':['提克','喜欢'],'uống':['翁','喝'],'ăn':['安','吃'],
  'cà phê':['嘎 飞','咖啡'],'sách':['萨克','书'],'bàn':['班','桌子'],'trên':['真','上'],'dưới':['兹伊','下'],
- 'trong':['中','里'],'cạnh':['甘','旁边'],'màu':['毛','颜色'],'đỏ':['朵','红色'],'xanh':['桑','蓝/绿色']
+ 'trong':['中','里'],'cạnh':['甘','旁边'],'màu':['毛','颜色'],'đỏ':['朵','红色'],'xanh':['桑','蓝/绿色'],
+ /* 补全高频功能词与 1-18 课常用短语 */
+ 'này':['奈','这、这个'],'kia':['基阿','那（较远）'],'đó':['多','那、那个'],'đây':['得','这里、这'],
+ 'đi':['迪','去、走'],'học':['霍克','学习'],'rồi':['若伊','了、已经'],'và':['瓦','和、与'],
+ 'từ':['斯','从'],'đến':['灯','到'],'khi':['基','当……时候'],'sau khi':['扫 基','……之后'],
+ 'trước khi':['卓克 基','……之前'],'làm':['兰','做'],'trường':['张','学校'],'gọi':['果伊','叫、称作'],
+ 'gọi là':['果伊 拉','叫做'],'nào':['闹','哪、哪个'],'tiền':['电','钱'],'cho':['卓','给'],
+ 'trời':['折伊','天、天气'],'sao':['扫','怎么、为什么'],'vì sao':['维 扫','为什么'],'tại sao':['带 扫','为什么'],
+ 'vì':['维','因为'],'bởi vì':['伯伊 维','因为'],'nhà':['雅','家、房子'],'ngôi nhà':['俄伊 雅','一栋房子'],
+ 'mất':['马特','花费、丢失'],'khoảng':['躺','大约'],'trai':['柴','男的'],'gái':['盖','女的'],
+ 'anh trai':['英 柴','哥哥'],'chị gái':['季 盖','姐姐'],'lần':['冷','次、回'],'mùa':['姆阿','季节'],
+ 'sắp':['萨普','快要、即将'],'muộn':['姆恩','晚、迟'],'mươi':['梅','十（用于二十至九十）'],
+ 'muốn':['姆恩','想、想要'],'giống':['仲','像'],'từ điển':['斯 典','词典'],'điển':['典','典'],
+ 'chỉ':['记','只'],'thôi':['托伊','而已'],'mặc':['马克','穿'],'mặc thử':['马克 特','试穿'],
+ 'bia':['毕阿','啤酒'],'hạ long':['哈 龙','下龙湾'],'thứ':['特','星期（前缀）'],'nữa':['呢阿','再、还'],
+ 'kết hôn':['给特 洪','结婚'],'làm ơn':['兰 恩','劳驾、请问'],'hỏi':['霍伊','问'],
+ 'hồ hoàn kiếm':['霍 环 剑','还剑湖'],'bao xa':['包 萨','多远'],'xa':['萨','远'],
+ 'để':['德','为了'],'bảo vệ':['保 卫','保护'],'cầu long biên':['勾 龙 边','龙边桥'],
+ 'cầu':['勾','桥'],'lớp':['勒普','班级'],'túi':['图伊','包、口袋'],'cửa sổ':['格阿 索','窗户'],
+ 'cửa hàng':['格阿 航','商店'],'đang':['当','正在'],'một chút':['莫特 卓特','一点儿'],'chút':['卓特','一点儿'],
+ 'máy':['买','机器'],'mùng':['蒙','初（1-10号前缀）'],'mồng':['蒙','初（1-10号前缀）'],
+ 'miền nam':['免 南','南部'],'miền bắc':['免 巴克','北部'],'cuối':['乖','末尾、底'],
+ 'bị':['毕','被、遭受（病痛等）'],'nhiều':['纽','多'],'nghỉ ngơi':['宜 俄伊','休息'],'nghỉ':['宜','休息'],
+ 'cơm':['干','米饭'],'thì':['提','就、那么'],'sốt':['索特','发烧'],'nhẹ':['涅','轻、微'],
+ 'áo':['奥','上衣、衣服'],'quần':['滚','裤子'],'bằng gì':['邦 兹','用什么（方式）'],'bao nhiêu tiền':['包 妞 电','多少钱'],
+ 'được không':['得克 空','行吗、可以吗'],'đúng giờ':['东 兹','按时'],'hằng ngày':['航 艾','每天'],
+ 'tắc xi':['打西','出租车'],'không phải là':['空 派 拉','不是'],'có phải là':['果 派 拉','是不是']
 };
 
 function explain(s){
@@ -405,10 +437,9 @@ function explain(s){
 const norm=s=>String(s).normalize('NFC').toLowerCase()
   .replace(/[.,?!;:。，？！；：“”"']/g,' ').replace(/\s+/g,' ').trim();
 
-/* 去除越南语声调与特殊字母变体以检测「仅声调/符号误差」 */
+/* 仅去除越南语五个声调符号（玄/锐/跌/问/重），保留 ă、â、ê、ô、ơ、ư、đ 等独立字母 */
 const stripDiacritics=s=>String(s).normalize('NFD')
-  .replace(/[\u0300-\u036f]/g,'')
-  .replace(/đ/g,'d').replace(/Đ/g,'D')
+  .replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'')
   .normalize('NFC');
 
 /* 逐词拼写与声调对比分析（选择最接近的标准答案作为基准） */
@@ -446,7 +477,7 @@ function analyzeTypingDiff(userRaw, candidates){
     const exactIdx=rTokens.findIndex((rt,j)=>!usedRef[j] && rt===ut);
     if(exactIdx!==-1){
       usedRef[exactIdx]=true;
-      items.push({tok:ut, status:'tone', tip:'词序偏移'});
+      items.push({tok:ut, status:'order', tip:'词序偏移'});
       return;
     }
     const toneIdx=rTokens.findIndex((rt,j)=>!usedRef[j] && stripDiacritics(rt)===stripDiacritics(ut));
@@ -583,11 +614,11 @@ const QS=[
   {l:5,t:'vi2zh',vi:'Cái này tiếng Việt gọi là gì?',std:'这个越南语叫什么？',note:'gọi là = 叫做。'},
   {l:5,t:'vi2zh',vi:'Tôi nuôi hai con mèo và bốn con chó.',std:'我养两只猫和四只狗。',note:'nuôi = 养；con 动物量词。'},
   /* ============ BÀI 6 ============ */
-  {l:6,t:'zh2vi',zh:'你好，我叫阿南。',std:'Chào anh. Tôi tên là Nam.',note:'复习：问候 + 自我介绍。'},
-  {l:6,t:'zh2vi',zh:'你是哪国人？',std:'Bạn là người nước nào?',note:'复习：问国籍。'},
-  {l:6,t:'zh2vi',zh:'你做什么工作？',std:'Anh làm nghề gì?',note:'复习：问职业。'},
-  {l:6,t:'zh2vi',zh:'这是我妈妈。',std:'Đây là mẹ tôi.',note:'复习：介绍家人。'},
-  {l:6,t:'zh2vi',zh:'我养两只猫。',std:'Tôi nuôi hai con mèo.',note:'复习：量词 con。'},
+  {l:6,t:'zh2vi',zh:'你好，我叫阿南。',std:'Chào anh. Tôi tên là Nam.',acc:['Chào chị. Tôi tên là Nam.','Chào bạn. Mình tên là Nam.'],note:'复习：问候 + 自我介绍。'},
+  {l:6,t:'zh2vi',zh:'你是哪国人？',std:'Bạn là người nước nào?',acc:['Anh là người nước nào?','Chị là người nước nào?'],note:'复习：问国籍。'},
+  {l:6,t:'zh2vi',zh:'你做什么工作？',std:'Anh làm nghề gì?',acc:['Chị làm nghề gì?','Bạn làm nghề gì?'],note:'复习：问职业。'},
+  {l:6,t:'zh2vi',zh:'这是我妈妈。',std:'Đây là mẹ tôi.',acc:['Đây là mẹ của tôi.','Đây là mẹ mình.'],note:'复习：介绍家人。'},
+  {l:6,t:'zh2vi',zh:'我养两只猫。',std:'Tôi nuôi hai con mèo.',acc:['Mình nuôi hai con mèo.'],note:'复习：量词 con。'},
   {l:6,t:'vi2zh',vi:'Rất vui được gặp bạn.',std:'很高兴见到你。',note:'复习：问候语。'},
   {l:6,t:'vi2zh',vi:'Tôi là người Việt Nam.',std:'我是越南人。',note:'复习：国籍。'},
   /* ============ BÀI 7 ============ */
@@ -901,7 +932,7 @@ const GRAMMAR=[ {l:1,pat:'Chào + 称谓语',zh:'向某人问好（chào 也可�
  {l:17,pat:'Sau khi / trước khi + ĐT …；Sau / trước + DT …',zh:'表示时间先后（在…之后 / 在…之前）',ex:'Em ấy đánh răng trước khi đi ngủ.',exZh:'他睡觉前刷牙。'}
 ];
 
-/* ---------- 生词表（17主题，含核心句型高频词汇，河内近似音已统一） ---------- */
+/* ---------- 生词表（22主题，含核心句型高频词汇，河内近似音已统一） ---------- */
 const THEMES={core:'核心高频',fruit:'水果',veg:'蔬菜',transport:'交通',object:'生活物品',job:'职业',country:'国家',place:'地点',animal:'动物',body:'身体',color:'颜色',time:'时间',position:'方位',room:'房间',adj:'形容词',number:'数字',family:'亲属',shop:'购物价格',activity:'休闲频率',weather:'季节天气',direction:'问路出行',health:'身体医疗'};
 const VOCAB=[
  /* 核心高频（来自第1-9课句型） */
@@ -930,7 +961,7 @@ const VOCAB=[
  {th:'fruit',vi:'chuối',zh:'香蕉',em:'🍌',py:'醋伊',note:'量词 quả：quả chuối'},
  {th:'fruit',vi:'cam',zh:'橙子',em:'🍊',py:'甘',note:'量词 quả：quả cam'},
  {th:'fruit',vi:'xoài',zh:'芒果',em:'🥭',py:'帅',note:'量词 quả：quả xoài'},
- {th:'fruit',vi:'dưa hấu',zh:'西瓜',em:'🍉',py:'滋阿 豪',note:'hấu 重声，别读成 hậu'},
+ {th:'fruit',vi:'dưa hấu',zh:'西瓜',em:'🍉',py:'滋阿 豪',note:'hấu 锐声（sắc），别读成重声 hậu'},
  {th:'fruit',vi:'dứa',zh:'菠萝',em:'🍍',py:'滋阿',note:'南方也说 thơm',alt:['thơm']},
  {th:'fruit',vi:'nho',zh:'葡萄',em:'🍇',py:'纽',note:'nh 读近“尼”'},
  {th:'fruit',vi:'dâu tây',zh:'草莓',em:'🍓',py:'油 泰',note:'tây 也指“西方”'},
@@ -1034,10 +1065,10 @@ const VOCAB=[
  {th:'time',vi:'buổi tối',zh:'晚上',em:'🌙',py:'布伊 多伊',note:'tối 锐声'},
  /* 职业 */
  {th:'job',vi:'giáo viên',zh:'老师',em:'👩‍🏫',py:'造 维恩',note:'viên 连读成“维恩”；gi 读近“z”'},
- {th:'job',vi:'bác sĩ',zh:'医生',em:'🩺',py:'巴 西',note:'sĩ 锐声，别读成 sì'},
+ {th:'job',vi:'bác sĩ',zh:'医生',em:'🩺',py:'巴 西',note:'sĩ 跌声（ngã），带喉塞音上扬，别读成 sì'},
  {th:'job',vi:'y tá',zh:'护士',em:'💉',py:'伊 大',note:'y 单用读“伊”；tá 锐声'},
  {th:'job',vi:'luật sư',zh:'律师',em:'⚖️',py:'律 斯',note:'luật 尾音 -t 短促收'},
- {th:'job',vi:'kĩ sư',zh:'工程师',em:'🛠️',py:'基 斯',note:'kĩ 问声+短；写 kỹ sư 也对',alt:['kỹ sư']},
+ {th:'job',vi:'kĩ sư',zh:'工程师',em:'🛠️',py:'基 斯',note:'kĩ 跌声（ngã）；写 kỹ sư 也对',alt:['kỹ sư']},
  {th:'job',vi:'sinh viên',zh:'大学生',em:'🎓',py:'辛 维恩',note:'học sinh 是中小学生，别混'},
  {th:'job',vi:'học sinh',zh:'学生（中小学）',em:'🎒',py:'霍克 辛',note:'học 尾音 -c 短促'},
  {th:'job',vi:'nhân viên',zh:'职员',em:'🧑‍💼',py:'恩 维恩',note:'nhân 的 â 读“恩”'},
@@ -1076,7 +1107,7 @@ const VOCAB=[
  /* 国家 */
  {th:'country',vi:'Việt Nam',zh:'越南',em:'🇻🇳',py:'越 南',note:'người Việt Nam 越南人'},
  {th:'country',vi:'Trung Quốc',zh:'中国',em:'🇨🇳',py:'中 国克',note:'Quốc 尾音 -c 短促'},
- {th:'country',vi:'Mỹ',zh:'美国',em:'🇺🇸',py:'米',note:'Mỹ 锐声；书面也说 Hoa Kỳ',alt:['Hoa Kỳ']},
+ {th:'country',vi:'Mỹ',zh:'美国',em:'🇺🇸',py:'米',note:'Mỹ 跌声（ngã）；书面也说 Hoa Kỳ',alt:['Hoa Kỳ']},
  {th:'country',vi:'Nhật Bản',zh:'日本',em:'🇯🇵',py:'尼 班',note:'口语常省成 Nhật',alt:['Nhật']},
  {th:'country',vi:'Hàn Quốc',zh:'韩国',em:'🇰🇷',py:'韩 国克',note:'Hàn 玄声'},
  {th:'country',vi:'Anh',zh:'英国',em:'🇬🇧',py:'英',note:'Anh 也指“哥哥/你”，看语境'},
@@ -1223,7 +1254,7 @@ const VOCAB=[
  {th:'shop',vi:'trà đá',zh:'冰茶',em:'🧊',py:'茶 达',note:'uống trà đá 喝冰茶'},
  {th:'shop',vi:'nước ngọt',zh:'汽水、甜饮料',em:'🥤',py:'呢克 俄特',note:'nước ngọt 甜饮料'},
  {th:'shop',vi:'bánh ngọt',zh:'蛋糕、甜点',em:'🍰',py:'班 俄特',note:'bánh ga-tô 蛋糕'},
- {th:'shop',vi:'bánh mỳ trứng',zh:'鸡蛋面包',em:'🥖',py:'班 米 张',note:'bánh mỳ trứng 鸡蛋法棍'},
+ {th:'shop',vi:'bánh mỳ trứng',zh:'鸡蛋面包',em:'🥖',py:'班 米 张',note:'也常写作 bánh mì trứng（鸡蛋法棍）',alt:['bánh mì trứng']},
  {th:'shop',vi:'nem rán',zh:'炸春卷',em:'🥟',py:'念 然',note:'nem rán 越南炸春卷'},
  {th:'shop',vi:'hải sản',zh:'海鲜',em:'🦞',py:'海 散',note:'nhà hàng hải sản 海鲜餐厅'},
  {th:'shop',vi:'tôm',zh:'虾',em:'🦐',py:'东',note:'ăn tôm 吃虾'},
@@ -1481,36 +1512,197 @@ const NAMES={1:'Bài 1 · Rất vui được gặp anh!',2:'Bài 2 · Bà là ng
 let mode='sentence', lesson=1, theme='core', readLesson=1, idx=0, right=0, streak=0, answered=false, sel='a', typing='', order=[];
 let aiLesson=1, aiCount=10, aiType='both', aiQuestions=[];
 const LESSON_THEMES={
-  1:['core'],
-  2:['country','number','core'],
+  1:[],
+  2:['country','number'],
   3:['job','place'],
-  4:['family','adj','core'],
+  4:['family'],
   5:['object','animal','fruit'],
-  6:['core','country','job','family','object'],
+  6:['country','job','family','object'],
   7:['adj','veg','fruit'],
   8:['adj','body'],
   9:['position','room','color'],
-  10:['shop','fruit','veg','place'],
-  11:['activity','core'],
+  10:['shop','fruit','veg'],
+  11:['activity'],
   12:['shop','activity','adj','position'],
   13:['time','number'],
   14:['weather','time'],
-  15:['weather','core'],
-  16:['direction','transport','place'],
+  15:['weather'],
+  16:['direction','transport'],
   17:['health','body'],
   18:['time','weather','direction','health']
 };
-let courseSource='ai';
+/* 将 core 主题里的词按真实教材课次归位，防止选低课次时混入高课次词汇 */
+const CORE_VOCAB_LESSON={
+  'khỏe':1,'bình thường':1,'dạo này':1,'làm quen':1,
+  'người':2,'nước':2,'tuổi':2,
+  'làm việc':3,
+  'gia đình':4,'thích':4,'đẹp trai':4,'dễ thương':4,'vui tính':4,'tốt nghiệp':4,'du lịch':4,'nấu ăn':4,'xem phim':4,
+  'hơn':8,'nhất':8,'giống nhau':8,
+  'đi làm':13,'đi học':13,'họp':13,'nghỉ trưa':13,'đi ngủ':13,'về nhà':13,'đi công tác':13,'bắt đầu':13,'kết thúc':13,
+  'kéo dài':14,'về nước':14,'nghỉ hè':14,'nghỉ Tết':14,
+  'nghỉ học':15,'mất điện':15,'mặc áo mưa':15,'tức giận':15,'chia tay':15,'bữa tiệc':15,'thịt nướng':15,
+  'rẽ nhầm':16,'để quên':16,
+  'say':17,'làm biếng':17
+};
+const LESSON_BASE_WORDS={
+  1:'chào, cảm ơn, ông, bà, anh, chị, em, bạn, thầy, cô, cháu, tôi, mình, chúng em, các bạn, tên, là, gì, khỏe, dạo này, thế nào, bình thường, vẫn, cũng, rất vui được gặp, làm quen với, đây là, bố, mẹ, bố mẹ, em gái, anh ấy, chị ấy, ông ấy, bà ấy, cô ấy, phải không, ạ, hẹn gặp lại',
+  2:'người, nước nào, Việt Nam, Trung Quốc, Mỹ, Nhật Bản, Hàn Quốc, Anh, Pháp, Úc, Đức, Thái Lan, tuổi, mấy tuổi, bao nhiêu tuổi, năm nay, số điện thoại, của, không phải là, đều, một~mười lăm, hai mươi~bảy mươi',
+  3:'làm nghề gì, làm việc ở đâu, sinh viên, học sinh, giáo viên, bác sĩ, y tá, kĩ sư, luật sư, nhân viên công ty, nông dân, công nhân, họa sĩ, ca sĩ, lái xe, bệnh viện, ngân hàng, công ty, nhà máy, trường học, văn phòng, sân bay, siêu thị, học tiếng Việt',
+  4:'ai, gia đình, đã…chưa, chưa, đã, sẽ, có thích…không, xem phim, nấu ăn, uống cà phê, bạn trai, bạn gái, là người thế nào, cao, gầy, đẹp, đẹp trai, dễ thương, vui tính, khó tính, trầm tính, thông minh, rất, và, nhưng, nuôi, sống ở, tốt nghiệp, muốn, khoa, hướng dẫn viên du lịch',
+  5:'cái gì, con gì, cái, con, quả, quyển, cuốn, chiếc, đôi, này, kia, đó, của, tiếng Việt gọi là gì, sách, giày, xe đạp, chó, mèo, voi, chim, táo, cam, bàn, ghế, bút',
+  6:'复习第 1–5 课全部已学词汇与句型（问候、国籍、年龄、职业、家庭性格、量词）',
+  7:'rất, quá, lắm, có + 形容词 + không, đẹp, xấu, đắt, rẻ, hay, ngon, to, nhỏ, dài, ngắn, cũ, mới, khó, dễ, đông, phở, món ăn, bộ phim, xe ô tô, đi du lịch',
+  8:'hơn, không…bằng, nhất, giống, giống nhau, cao, thấp, trẻ, già, dày, mỏng, rộng, lớn, thành phố, hồ, từ điển, mắt',
+  9:'ở đâu, trên, dưới, trong, ngoài, cạnh, gần, giữa, trước, sau, bên phải, bên trái, đối diện, màu gì, đỏ, xanh, vàng, trắng, đen, tím, hồng, phòng khách, phòng ngủ, bàn, giường, lọ hoa, điện thoại, chỉ…thôi',
+  10:'bao nhiêu tiền, giá bao nhiêu, bán thế nào, được không, mặc thử, cho, đồng, nghìn, triệu, cân, suất, đĩa, chai, bộ, cỡ, chợ, giảm giá, bớt, lấy, áo, quần, táo, cam, bún chả, cơm rang',
+  11:'biết, không biết, có thể, được không, luôn luôn, thường xuyên, thường, hay, thỉnh thoảng, đôi khi, ít khi, hiếm khi, không bao giờ, đã…lần nào chưa, đã…bao giờ chưa, bơi, chơi piano, lái xe máy, tập thể dục, hút thuốc',
+  12:'复习第 7–11 课词汇与句型（形容词感叹、比较级、方位颜色、购物价格、能力频率）',
+  13:'bây giờ, mấy giờ, giờ, phút, đúng, rưỡi, kém, thứ hai~chủ nhật, ngày mùng 1~10, tháng, tuần, hôm kia, hôm qua, hôm nay, ngày mai, ngày kia, năm ngoái, năm nay, năm sau, đi làm, đi học, họp, nghỉ trưa, đi ngủ, đi công tác',
+  14:'mùa gì, mùa xuân, mùa hè, mùa thu, mùa đông, mùa mưa, mùa khô, bao lâu, bao lâu rồi, bao lâu nữa, khi nào, bao giờ, kéo dài, về nước, nghỉ hè, nghỉ Tết, ấm áp, mát mẻ',
+  15:'thời tiết, nóng, lạnh, nắng, mưa, mưa rào, bão, nhiều mây, gió, tuyết, sắp…chưa, sắp…rồi, vì sao, tại sao, vì, bởi vì, nghỉ học, bị ốm, mặc áo mưa, mất điện',
+  16:'làm ơn cho…hỏi…ở đâu ạ, đi thẳng, rẽ phải, rẽ trái, ngã ba, ngã tư, đèn giao thông, quay lại, đi qua, sang đường, đi bộ, đi bằng gì, xe máy, xe buýt, taxi, bao xa, cây số, mét, mất bao lâu, mất bao nhiêu tiền',
+  17:'bị làm sao, bị đau ở đâu, đau đầu, đau bụng, đau răng, đau họng, bị ốm, bị sốt, bị ho, khám bệnh, uống thuốc, nên, không nên, cần, phải, trước khi, sau khi, đánh răng, đi ngủ, thức khuya, sức khỏe',
+  18:'复习第 13–17 课词汇与句型（时间日期、季节时长、天气原因、问路交通、看病建议）'
+};
+
+function getLessonVocab(lsArr){
+  const lsSet=new Set(lsArr);
+  const thSet=new Set();
+  lsArr.forEach(l=>(LESSON_THEMES[l]||[]).forEach(th=>thSet.add(th)));
+  return VOCAB.filter(v=>{
+    if(v.th==='core'){
+      const cl=CORE_VOCAB_LESSON[v.vi];
+      return cl ? lsSet.has(cl) : false;
+    }
+    return thSet.has(v.th);
+  });
+}
+let courseSource='local';
 let courseLessons=new Set([1]);
 let courseTypes=new Set(['zh2vi','vi2zh','vocab']);
 let courseIncludeGrammar=true;
 let courseCount=10;
 let courseStrategy='smart';
 let courseQuestions=[];
+let finished=false;
+let aiReqId=0;
 const HIST_KEY='vn_a1_hist';
+const PROG_KEY='vn_a1_prog_v1';
+const SRS_KEY='vn_a1_srs_v1';
+const SRS_DAYS=[1,3,7];
+const DAY_MS=86400000;
+let lastStorageWarn=0;
+function safeSetItem(k, v){
+  try{
+    localStorage.setItem(k, v);
+    return true;
+  }catch(e){
+    const now=Date.now();
+    if(now-lastStorageWarn>5000){
+      lastStorageWarn=now;
+      setTimeout(()=>showToast('⚠️ 本地存储失败（空间不足或无痕模式），进度可能无法保存'), 0);
+    }
+    return false;
+  }
+}
+function safeRemoveItem(k){
+  try{ localStorage.removeItem(k); }catch(e){}
+}
 let hist=[];try{hist=JSON.parse(localStorage.getItem(HIST_KEY)||'[]')||[]}catch(e){hist=[]}
 if(!Array.isArray(hist)) hist=[];
 hist=hist.filter(x=>x&&typeof x==='object'&&x.ts);
+
+let srsMap={};
+try{ srsMap=JSON.parse(localStorage.getItem(SRS_KEY)||'{}')||{}; }catch(e){ srsMap={}; }
+if(!srsMap || typeof srsMap!=='object' || Array.isArray(srsMap)) srsMap={};
+
+let savedSession=null;
+function loadProgress(){
+  try{
+    const p=JSON.parse(localStorage.getItem(PROG_KEY)||'null');
+    if(!p || typeof p!=='object') return;
+    if(typeof p.lesson==='number' && p.lesson>=0 && p.lesson<=18) lesson=p.lesson;
+    if(typeof p.theme==='string' && THEMES[p.theme]) theme=p.theme;
+    if(typeof p.readLesson==='number' && p.readLesson>=0 && p.readLesson<=9) readLesson=p.readLesson;
+    if(p.courseSource==='ai' || p.courseSource==='local') courseSource=p.courseSource;
+    if(Array.isArray(p.courseLessons) && p.courseLessons.length) courseLessons=new Set(p.courseLessons.filter(n=>n>=1&&n<=18));
+    if(p.session && Array.isArray(p.session.order) && p.session.order.length && typeof p.session.idx==='number' && p.session.idx<p.session.order.length){
+      savedSession=p.session;
+    }
+  }catch(e){}
+}
+function getSessionLabel(m){
+  if(m==='sentence') return lesson===0?'全部混合':('Bài '+lesson+' · 句子');
+  if(m==='vocab') return '生词默写 · '+(THEMES[theme]||theme);
+  if(m==='reading') return '短文阅读 · '+(readLesson===0?'全部':'Bài '+readLesson);
+  if(m==='course') return formatCourseTitle();
+  if(m==='daily5') return '今天只练 5 句';
+  if(m==='wrong') return '错题间隔复习';
+  if(m==='ai') return 'AI 出题 · Bài '+aiLesson;
+  return '随练';
+}
+function saveProgress(clearSess){
+  if(clearSess){
+    savedSession=null;
+  }else if(view==='drill' && !finished && mode!=='history' && Array.isArray(order) && order.length && idx<order.length){
+    savedSession={
+      mode, lesson, theme, readLesson, courseSource,
+      idx, right, streak,
+      label:getSessionLabel(mode),
+      order:order.slice(),
+      ts:Date.now()
+    };
+  }
+  const payload={
+    lesson, theme, readLesson, courseSource,
+    courseLessons:[...courseLessons],
+    session:savedSession
+  };
+  safeSetItem(PROG_KEY, JSON.stringify(payload));
+}
+function resumeSavedSession(){
+  if(!savedSession || !Array.isArray(savedSession.order) || !savedSession.order.length){
+    showToast('暂无可继续的进度');
+    return;
+  }
+  view='drill';
+  mode=savedSession.mode||'sentence';
+  if(typeof savedSession.lesson==='number') lesson=savedSession.lesson;
+  if(typeof savedSession.theme==='string' && THEMES[savedSession.theme]) theme=savedSession.theme;
+  if(typeof savedSession.readLesson==='number') readLesson=savedSession.readLesson;
+  if(savedSession.courseSource==='ai'||savedSession.courseSource==='local') courseSource=savedSession.courseSource;
+  order=savedSession.order.slice();
+  idx=Math.max(0, Math.min(savedSession.idx||0, order.length-1));
+  right=savedSession.right||0;
+  streak=savedSession.streak||0;
+  finished=false;
+  renderChips();
+  render();
+  setTab('home');
+  chrome();
+}
+function startDailyFive(){
+  const poolCur=QS.filter(q=>q.l===lesson);
+  const basePool=poolCur.length>=5 ? poolCur : QS;
+  const latestStatus=new Map();
+  hist.forEach(h=>{
+    const k=h.t+'|'+norm(h.vi||h.zh||'')+'|'+norm(h.std||'');
+    if(!latestStatus.has(k)) latestStatus.set(k, h.ok?'ok':'wrong');
+  });
+  const wrongL=[], freshL=[], okL=[];
+  shuffle(basePool).forEach(q=>{
+    const k=q.t+'|'+norm(q.vi||q.zh||'')+'|'+norm(q.std||'');
+    const st=latestStatus.get(k);
+    if(st==='wrong') wrongL.push({...q});
+    else if(!st) freshL.push({...q});
+    else okL.push({...q});
+  });
+  const picked=[...wrongL, ...freshL, ...okL].slice(0,5);
+  view='drill'; mode='daily5';
+  order=shuffle(picked); idx=0; right=0; streak=0; finished=false;
+  saveProgress(false);
+  renderChips(); render(); setTab('home'); chrome();
+}
 let histFilter='all', histView=[], listTheme='all', listQuery='', gLesson=0, openThemes=new Set();
 let currentOpts=[];
 const $=id=>document.getElementById(id);
@@ -1591,6 +1783,7 @@ function speakVi(text, btn){
   if(!text) return;
   if(!('speechSynthesis' in window)){ showToast('当前浏览器不支持语音朗读'); return; }
   clearTimeout(ttsTimer);
+  const synth=window.speechSynthesis;
   const run=()=>{
     try{
       let cleanTxt=String(text).normalize('NFC').trim();
@@ -1607,17 +1800,17 @@ function speakVi(text, btn){
         const done=()=>btn.classList.remove('playing');
         u.onend=done; u.onerror=done;
       }
-      window.speechSynthesis.speak(u);
+      if(synth.paused){ try{ synth.resume(); }catch(err){} }
+      synth.speak(u);
     }catch(e){ showToast('暂时无法播放语音'); }
   };
   try{
-    if(window.speechSynthesis.speaking || window.speechSynthesis.pending){
-      window.speechSynthesis.cancel();
-      ttsTimer=setTimeout(run,45);
-    }else if(!cachedVoices.length){
-      refreshVoices();
-      ttsTimer=setTimeout(run,60);
+    if(synth.speaking || synth.pending){
+      synth.cancel();
+      // iOS Safari 在 cancel() 后立即 speak() 容易吞掉首句，留出 120ms 缓冲
+      ttsTimer=setTimeout(run,120);
     }else{
+      if(!cachedVoices.length) refreshVoices();
       run();
     }
   }catch(e){ run(); }
@@ -1647,7 +1840,67 @@ document.addEventListener('click',e=>{
   }
 });
 
-/* ---------- 历史与错题 ---------- */
+/* ---------- 历史与错题（1/3/7 天间隔复习 SRS） ---------- */
+function qKey(q){
+  return (q.t||'')+'|'+(q.vi||q.zh||'')+'|'+(q.std||'');
+}
+function initSrsFromHist(){
+  if(Object.keys(srsMap).length || !hist.length) return;
+  const seen=new Set();
+  hist.forEach(h=>{
+    const k=qKey(h);
+    if(seen.has(k)) return;
+    seen.add(k);
+    if(!h.ok){
+      srsMap[k]={
+        stage:0, nextDue:Date.now(), wrongCount:1, lastWrong:h.ts||Date.now(),
+        q:{
+          t:h.t, zh:h.zh||'', vi:h.vi||'', em:h.em||'', py:h.py||'',
+          std:h.std||'', acc:Array.isArray(h.acc)?h.acc.slice():[], note:h.note||'', l:h.l||0, th:h.th||'',
+          passageTitle:h.passageTitle||'', passageLines:h.passageLines||null, passageZh:h.passageZh||'', opts:h.opts||null
+        }
+      };
+    }
+  });
+  if(Object.keys(srsMap).length) safeSetItem(SRS_KEY, JSON.stringify(srsMap));
+}
+function updateSrs(q, ok){
+  const k=qKey(q);
+  const now=Date.now();
+  const payload={
+    t:q.t, zh:q.zh||'', vi:q.vi||'', em:q.em||'', py:q.py||'',
+    std:q.std||'', acc:Array.isArray(q.acc)?q.acc.slice():[], note:q.note||'', l:q.l||0, th:q.th||'',
+    passageTitle:q.passageTitle||'', passageLines:q.passageLines||null, passageZh:q.passageZh||'', opts:q.opts||null
+  };
+  if(!ok){
+    const prev=srsMap[k];
+    srsMap[k]={
+      stage:0,
+      nextDue:now, // 答错立即可复习；复习答对后依次进入 1 天 → 3 天 → 7 天间隔
+      wrongCount:(prev?prev.wrongCount:0)+1,
+      lastWrong:now,
+      q:payload
+    };
+    safeSetItem(SRS_KEY, JSON.stringify(srsMap));
+  }else if(srsMap[k]){
+    const cur=srsMap[k];
+    const nextStage=(cur.stage||0)+1;
+    if(nextStage>SRS_DAYS.length){
+      delete srsMap[k]; // 通过 1/3/7 天全部复习，正式出库
+    }else{
+      cur.stage=nextStage;
+      cur.nextDue=now + SRS_DAYS[nextStage-1]*DAY_MS;
+      cur.q=payload;
+    }
+    safeSetItem(SRS_KEY, JSON.stringify(srsMap));
+  }
+}
+function getSrsStats(){
+  const now=Date.now();
+  const all=Object.values(srsMap).filter(x=>x&&x.q);
+  const due=all.filter(x=>(x.nextDue||0)<=now);
+  return {due, all, upcoming:all.length-due.length};
+}
 function pushHist(q,ok,val){
   const rec={
     t:q.t, zh:q.zh||'', vi:q.vi||'', em:q.em||'', py:q.py||'',
@@ -1656,34 +1909,36 @@ function pushHist(q,ok,val){
     ok:!!ok, val:String(val||''), ts:Date.now()
   };
   hist.unshift(rec); if(hist.length>300) hist.length=300;
-  try{localStorage.setItem(HIST_KEY,JSON.stringify(hist))}catch(e){}
+  safeSetItem(HIST_KEY,JSON.stringify(hist));
+  updateSrs(q, !!ok);
 }
 function clearHistoryData(){
   hist=[];
-  try{localStorage.removeItem(HIST_KEY)}catch(e){}
-  showToast('已清空回看记录');
+  srsMap={};
+  safeRemoveItem(HIST_KEY);
+  safeRemoveItem(SRS_KEY);
+  showToast('已清空回看与错题记录');
 }
-function getWrongPool(){
-  const seen=new Set();
-  const out=[];
-  hist.forEach(h=>{
-    const key=h.t+'|'+(h.vi||h.zh)+'|'+h.std;
-    if(seen.has(key)) return;
-    seen.add(key);
-    if(h.ok) return;
-    out.push({
-      t:h.t, zh:h.zh, vi:h.vi, em:h.em, py:h.py, std:h.std, note:h.note, l:h.l, th:h.th,
-      passageTitle:h.passageTitle, passageLines:h.passageLines, passageZh:h.passageZh, opts:h.opts,
-      acc:Array.isArray(h.acc)?h.acc.slice():[]
-    });
-  });
-  return out;
+function getWrongPool(includeUpcoming){
+  const st=getSrsStats();
+  const list=includeUpcoming ? st.all : (st.due.length ? st.due : []);
+  return list.map(x=>({
+    ...x.q,
+    _srsStage:x.stage||0,
+    _srsDue:x.nextDue||0,
+    acc:Array.isArray(x.q.acc)?x.q.acc.slice():[]
+  }));
 }
-function startWrongDrill(){
-  const pool=getWrongPool();
-  if(!pool.length){ showToast('目前没有错题'); return; }
+function startWrongDrill(includeUpcoming){
+  const st=getSrsStats();
+  const pool=getWrongPool(includeUpcoming || !st.due.length);
+  if(!pool.length){ showToast('目前没有待复习错题'); return; }
+  if(!st.due.length && st.all.length){
+    showToast('今日到期错题已清空，为你提前复习计划中的 '+pool.length+' 题');
+  }
   view='drill'; mode='wrong';
-  order=shuffle(pool); idx=0; right=0; streak=0;
+  order=shuffle(pool); idx=0; right=0; streak=0; finished=false;
+  saveProgress(false);
   renderChips(); render(); setTab('home'); chrome();
 }
 
@@ -1708,12 +1963,23 @@ function readingPool(){
 }
 
 function buildOrder(){
+  finished=false;
   if(mode==='ai'){
     order=shuffle(aiQuestions);
   }else if(mode==='course'){
     order = courseSource==='ai' ? shuffle(courseQuestions) : buildCourseQuestions(true);
+  }else if(mode==='daily5'){
+    startDailyFive();
+    return;
   }else if(mode==='wrong'){
-    order=shuffle(getWrongPool());
+    order=shuffle(getWrongPool(false));
+    if(!order.length){
+      const st=getSrsStats();
+      showToast(st.upcoming?`🎉 今日到期错题已清空（还有 ${st.upcoming} 题在 1/3/7 天计划中）`:'🎉 错题已全部消灭！');
+      saveProgress(true);
+      nav('drill',{mode:'history'});
+      return;
+    }
   }else if(mode==='reading'){
     order=readingPool();
   }else{
@@ -1722,7 +1988,9 @@ function buildOrder(){
       : vocabPool();
     order=shuffle(pool);
   }
+  if(!order.length){ showToast('当前没有可用题目'); nav('home'); return; }
   idx=0;right=0;streak=0;
+  saveProgress(false);
   render();
 }
 
@@ -1750,7 +2018,9 @@ function getCoursePool(){
 
   if(courseIncludeGrammar && (courseTypes.has('zh2vi') || courseTypes.has('vi2zh'))){
     GRAMMAR.filter(g=>lsSet.has(g.l) && g.ex && g.exZh).forEach((g, idxG)=>{
-      const wantZh2Vi = courseTypes.has('zh2vi') && (!courseTypes.has('vi2zh') || idxG % 2 === 0);
+      const hasSlash = g.ex.includes('/') || g.exZh.includes('/');
+      if(hasSlash && !courseTypes.has('vi2zh')) return;
+      const wantZh2Vi = !hasSlash && courseTypes.has('zh2vi') && (!courseTypes.has('vi2zh') || idxG % 2 === 0);
       const qObj = wantZh2Vi
         ? {l:g.l, t:'zh2vi', zh:g.exZh, std:g.ex, acc:[], note:`[Bài ${g.l} 语法] ${g.pat}：${g.zh}`}
         : {l:g.l, t:'vi2zh', vi:g.ex, std:g.exZh, note:`[Bài ${g.l} 语法] ${g.pat}：${g.zh}`};
@@ -1759,9 +2029,7 @@ function getCoursePool(){
   }
 
   if(courseTypes.has('vocab')){
-    const thSet=new Set();
-    ls.forEach(l=>(LESSON_THEMES[l]||[]).forEach(th=>thSet.add(th)));
-    VOCAB.filter(v=>thSet.has(v.th)).forEach(v=>{
+    getLessonVocab(ls).forEach(v=>{
       const qObj={t:'vocab', zh:v.zh, std:v.vi, py:v.py, em:v.em, note:v.note, th:v.th, acc:(v.alt||[])};
       if(addUnique(qObj, 'voc')) voc++;
     });
@@ -1928,6 +2196,7 @@ function drawCourseBuilder(){
   ].map(s=>`<button type="button" class="chip ${courseSource===s.k?'on':''}" data-src="${s.k}">${s.label}</button>`).join('');
   $('cb-source').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
     courseSource=b.dataset.src;
+    saveProgress(false);
     if($('cb-status')) $('cb-status').textContent='';
     drawCourseBuilder();
   });
@@ -2007,10 +2276,64 @@ function drawCourseBuilder(){
     mb.onclick=()=>{
       order=buildCourseQuestions();
       if(!order.length){ showToast('没有匹配到题目'); return; }
-      idx=0; right=0; streak=0;
+      idx=0; right=0; streak=0; finished=false;
+      saveProgress(false);
       render(); chrome();
     };
   }
+}
+
+function buildStrictSyllabusPrompt(picked, count, activeTypes){
+  const maxL=Math.max(...picked);
+  const lsSet=new Set(picked);
+  const lessonDesc=picked.map(l=>`Bài ${l}（${LESSON_TOPICS[l]||'基础'}）`).join('；');
+
+  // 1) 本次所选课次的语法
+  const gPicked=GRAMMAR.filter(g=>lsSet.has(g.l));
+  const gText=shuffle(gPicked).slice(0,14).map(g=>`[Bài ${g.l}] ${g.pat}（${g.zh}，例：${g.ex}）`).join('；');
+
+  // 2) 本次所选课次的教材原句样本（用来锚定难度和句长）
+  const qSamples=shuffle(QS.filter(q=>lsSet.has(q.l))).slice(0,8)
+    .map(q=>q.t==='zh2vi'?`${q.zh} -> ${q.std}`:`${q.vi} -> ${q.std}`).join('；');
+
+  // 3) 仅限所选课次的词汇白名单
+  const baseWords=picked.map(l=>`Bài ${l}: ${LESSON_BASE_WORDS[l]||''}`).join(' | ');
+  const extraVoc=shuffle(getLessonVocab(picked)).slice(0,24).map(v=>`${v.vi}=${v.zh}`).join('、');
+
+  // 4) 明确列出所有高于 maxL 的课程主题作为严禁超纲黑名单
+  const forbidden=[];
+  for(let l=maxL+1;l<=18;l++){
+    if(LESSON_TOPICS[l] && !LESSON_TOPICS[l].startsWith('复习')){
+      forbidden.push(`Bài ${l}(${LESSON_TOPICS[l]})`);
+    }
+  }
+  const forbiddenText=forbidden.length
+    ? `【严禁超纲黑名单】当前最高只学到第 ${maxL} 课，绝对禁止出现以下高课次语法或词汇：${forbidden.slice(0,8).join('；')}。`
+    : '';
+
+  const recentAvoid=hist.slice(0,10).map(h=>h.vi||h.std||h.zh).filter(Boolean).slice(0,6).join(' / ');
+  const randSeed=Math.floor(100000+Math.random()*900000);
+
+  const typeDescMap={
+    zh2vi:'"zh2vi"（中译越句子：给中文打越南语）',
+    vi2zh:'"vi2zh"（越译中句子：给越南语选中文）',
+    vocab:'"vocab"（生词默写：只考上述所选课次词汇表里的单个词或短语，附河内近似中文注音 py 和 1 个 emoji em）'
+  };
+  const typeInstruction=activeTypes.length===1
+    ? `全部出 ${typeDescMap[activeTypes[0]]}`
+    : `请将以下题型均匀混合分布：${activeTypes.map(k=>typeDescMap[k]).join('、')}`;
+
+  return `你是严格的越南语 A1 教材老师（随机编号 #${randSeed}）。`+
+    `请严格围绕【所选课程】：${lessonDesc}，现场新编 ${count} 道练习题。`+
+    `【题型要求】${typeInstruction}。`+
+    (gText?`【本课核心语法】${gText}。`:'')+
+    (baseWords?`【本课允许词汇范围】${baseWords}。`:'')+
+    (extraVoc?`【本课补充词表】${extraVoc}。`:'')+
+    (qSamples?`【难度与长度参考（请照此难度替换人名/称谓/本课词汇进行随机改写，切勿拉长变难）】${qSamples}。`:'')+
+    forbiddenText+
+    `【核心铁律】1. 严禁超纲！每道题必须 100% 落在第 ${maxL} 课及以前已学词汇和句型内，宁可简短地道，绝不出现任何未学词汇、未学时态或未学句式；2. 通过替换人名（Nam, Lan, Hà, Minh, Hải, Mai, Hoa, David, Noriko 等）、称谓（anh/chị/em/ông/bà/bạn/thầy/cô）和本课词表内词语来保证随机性；3. 越南语声调保留 NFC；4. zh2vi 和 vocab 题请在 acc 数组里给 1-3 个同课次可接受写法。`+
+    (recentAvoid?`尽量避开这些刚做过的原句：${recentAvoid}。`:'')+
+    `请严格返回 JSON 对象：{"questions":[{"type":"zh2vi"|"vi2zh"|"vocab","zh":"中文","vi":"越南语","acc":["可选说法"],"py":"仅vocab题填河内近似读音","em":"仅vocab题填1个emoji","note":"中文一句话语法或词汇提示"}]}`;
 }
 
 async function generateCourseAI(){
@@ -2035,40 +2358,12 @@ async function generateCourseAI(){
   const b=$('mainbtn');
   const prevTxt=b?b.textContent:'';
   if(b){ b.disabled=true; b.textContent='AI 随机出题中…'; }
-  setStatus(`正在联系 ${esc(cfg.name)} 按所选 ${picked.length} 课随机生成 ${courseCount} 道新题…`);
+  setStatus(`正在联系 ${esc(cfg.name)} 按所选 ${picked.length} 课（严格不超纲）生成 ${courseCount} 道新题…`);
 
-  const lsSet=new Set(picked);
-  const lessonDesc=picked.map(l=>`Bài ${l}（${LESSON_TOPICS[l]||'基础'}）`).join('；');
-  const gPool=shuffle(GRAMMAR.filter(g=>lsSet.has(g.l))).slice(0,12)
-    .map(g=>`[Bài ${g.l}] ${g.pat}（${g.zh}）`).join('；');
-  const thSet=new Set();
-  picked.forEach(l=>(LESSON_THEMES[l]||['core']).forEach(th=>thSet.add(th)));
-  const vPool=shuffle(VOCAB.filter(v=>thSet.has(v.th))).slice(0,26)
-    .map(v=>`${v.vi}=${v.zh}`).join('、');
-
-  const scenes=shuffle(['日常寒暄','校园课堂','河内咖啡馆','家庭生活','同事交流','周末旅行','市场购物','问路出行','看病问诊']).slice(0,3).join('、');
-  const recentAvoid=hist.slice(0,12).map(h=>h.vi||h.std||h.zh).filter(Boolean).slice(0,8).join(' / ');
-  const randSeed=Math.floor(100000+Math.random()*900000);
-
-  const typeDescMap={
-    zh2vi:'"zh2vi"（中译越句子：给中文打越南语）',
-    vi2zh:'"vi2zh"（越译中句子：给越南语选中文）',
-    vocab:'"vocab"（生词默写：给单个或短语中文写越南语，并附河内近似中文注音 py 和 1 个 emoji em）'
-  };
-  const typeInstruction=activeTypes.length===1
-    ? `全部出 ${typeDescMap[activeTypes[0]]}`
-    : `请将以下题型随机均匀混合分布：${activeTypes.map(k=>typeDescMap[k]).join('、')}`;
-
-  const prompt = `你是越南语 A1 老师（随机种子 #${randSeed}）。请根据以下所选课程现场随机新编 ${courseCount} 道练习题：${lessonDesc}。`+
-    `题型要求：${typeInstruction}。`+
-    (gPool?`重点覆盖以下语法：${gPool}。`:'')+
-    (vPool?`重点融入以下参考词汇：${vPool}。`:'')+
-    `场景灵感：${scenes}。请尽量造自然地道、多样化的新句子，不要照抄模板。`+
-    (recentAvoid?`避免与近期做过的这些题重复：${recentAvoid}。`:'')+
-    `要求：只使用不超纲的 A1 词汇与句型，越南语声调保持 NFC。对于 zh2vi 和 vocab 题，请在 acc 数组里给 1-3 个同样地道的可接受写法（如换称谓、等价语序或南方说法）。`+
-    `请严格返回 JSON 对象：{"questions":[{"type":"zh2vi"|"vi2zh"|"vocab","zh":"中文","vi":"越南语","acc":["可选说法"],"py":"仅vocab题填河内近似读音","em":"仅vocab题填1个emoji","note":"中文一句话语法或词汇提示"}]}`;
-
-  const {parsed, lastErr}=await callAIWithPrompt(prompt, 0.85);
+  const reqId=++aiReqId;
+  const prompt=buildStrictSyllabusPrompt(picked, courseCount, activeTypes);
+  const {parsed, lastErr}=await callAIWithPrompt(prompt, 0.5);
+  if(reqId!==aiReqId) return;
   if(b){ b.disabled=false; b.textContent=prevTxt||`⚡ AI 随机出题（${courseCount} 题）`; }
   if(!parsed){
     setStatus('<span style="color:var(--accent)">'+esc(lastErr?lastErr.message:'生成失败，请检查网络或 Key 后重试')+'</span>');
@@ -2098,7 +2393,8 @@ async function generateCourseAI(){
     setStatus('<span style="color:var(--accent)">没生成出有效题目，请换个课次或题数再试。</span>');
     return;
   }
-  order=shuffle(courseQuestions); idx=0; right=0; streak=0;
+  order=shuffle(courseQuestions); idx=0; right=0; streak=0; finished=false;
+  saveProgress(false);
   render(); chrome();
 }
 
@@ -2146,11 +2442,14 @@ async function callAIWithPrompt(prompt, temp){
   let parsed=null, lastErr=null;
   for(let n=0;n<cfg.models.length && !parsed;n++){
     const m=cfg.models[n];
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(), 25000);
     try{
       let r, raw='';
       if(aiProvider==='gemini'){
         r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{
-          method:'POST', headers:{'content-type':'application/json','x-goog-api-key':key},
+          method:'POST', signal:ctrl.signal,
+          headers:{'content-type':'application/json','x-goog-api-key':key},
           body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
             generationConfig:{response_mime_type:'application/json',response_schema:AI_SCHEMA,temperature:temp||0.7}})
         });
@@ -2159,7 +2458,7 @@ async function callAIWithPrompt(prompt, temp){
         if(aiProvider==='openrouter'){ headers['HTTP-Referer']='https://viet-drill.local'; headers['X-Title']='Viet A1 Drill'; }
         const body={model:m,messages:[{role:'user',content:prompt}],temperature:temp||0.7};
         if(aiProvider==='groq') body.response_format={type:'json_object'};
-        r=await fetch(cfg.url,{method:'POST',headers,body:JSON.stringify(body)});
+        r=await fetch(cfg.url,{method:'POST',signal:ctrl.signal,headers,body:JSON.stringify(body)});
       }
       if(!r.ok){
         const t=await r.text();
@@ -2174,7 +2473,11 @@ async function callAIWithPrompt(prompt, temp){
       const cleaned=raw.replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();
       const sIdx=cleaned.indexOf('{'), eIdx=cleaned.lastIndexOf('}');
       parsed=JSON.parse(sIdx>=0&&eIdx>sIdx?cleaned.slice(sIdx,eIdx+1):cleaned);
-    }catch(e){ lastErr=e; }
+    }catch(e){
+      lastErr = e.name==='AbortError' ? new Error(cfg.name+' 请求超时（25秒），请重试') : e;
+    }finally{
+      clearTimeout(timer);
+    }
   }
   return {parsed, lastErr};
 }
@@ -2220,16 +2523,11 @@ async function generateAI(){
   if(!key){ $('ai-status').innerHTML=`<span style="color:var(--accent)">先粘贴并保存 ${esc(cfg.name)} API Key。</span>`; return; }
   const b=$('mainbtn'); b.disabled=true; b.textContent='生成中…';
   $('ai-status').textContent=`正在联系 ${cfg.name} 生成练习…`;
-  const typeHint = aiType==='both'?'中译越和越译中各占一半':aiType==='zh2vi'?'全部中译越（给中文打越南语）':'全部越译中（给越南语选中文）';
-  const gSample=GRAMMAR.filter(g=>g.l===aiLesson).map(g=>`${g.pat}（${g.zh}）`).slice(0,8).join('；');
-  const vThemes=LESSON_THEMES[aiLesson]||['core'];
-  const vSample=VOCAB.filter(v=>vThemes.includes(v.th)).slice(0,18).map(v=>`${v.vi}=${v.zh}`).join('、');
-  const prompt = `你是越南语 A1 老师。为教材第 ${aiLesson} 课（${LESSON_TOPICS[aiLesson]||'基础'}）出 ${aiCount} 道练习，${typeHint}。`+
-    (gSample?`本课重点语法：${gSample}。`:'')+
-    (vSample?`本课参考词汇：${vSample}。`:'')+
-    `只用本课及之前的词和句型，声调保留 NFC。中译越题请在 acc 数组里额外给 2-3 个同样地道的可接受说法（如换人称或等价语序）。`+
-    `请严格返回 JSON 对象：{"questions":[{"type":"zh2vi"|"vi2zh","zh":"中文","vi":"越南语","acc":["可选说法1","可选说法2"],"note":"中文一句话语法点"}]}`;
-  const {parsed, lastErr}=await callAIWithPrompt(prompt, 0.75);
+  const reqId=++aiReqId;
+  const activeTypes = aiType==='both' ? ['zh2vi','vi2zh'] : [aiType];
+  const prompt = buildStrictSyllabusPrompt([aiLesson], aiCount, activeTypes);
+  const {parsed, lastErr}=await callAIWithPrompt(prompt, 0.5);
+  if(reqId!==aiReqId) return;
   b.disabled=false; b.textContent='⚡ 生成题目';
   if(!parsed){ $('ai-status').innerHTML='<span style="color:var(--accent)">'+esc(lastErr?lastErr.message:'生成失败，请检查网络或 Key 后重试')+'</span>'; return; }
   aiQuestions=(parsed.questions||[]).filter(q=>q&&q.zh&&q.vi).map(q=>({
@@ -2239,14 +2537,15 @@ async function generateAI(){
     note:q.note||'AI 生成'
   }));
   if(!aiQuestions.length){ $('ai-status').innerHTML='<span style="color:var(--accent)">没生成出题目，换个课或题数再试。</span>'; return; }
-  order=shuffle(aiQuestions); idx=0; right=0; streak=0;
+  order=shuffle(aiQuestions); idx=0; right=0; streak=0; finished=false;
+  saveProgress(false);
   render(); chrome();
 }
 
 /* ---------- 首页 / 底部标签栏 ---------- */
 let view='home';
 function isQuizActive(){
-  return view==='drill' && mode!=='history' && !((mode==='ai'||mode==='course') && !order.length);
+  return view==='drill' && !finished && mode!=='history' && !((mode==='ai'||mode==='course') && !order.length);
 }
 function chrome(){
   const drill=view==='drill';
@@ -2264,7 +2563,7 @@ function updateTopPills(){
   if(isQuizActive()){
     $('topPills').innerHTML=rateBtn;
   }else{
-    const wrongCnt=getWrongPool().length;
+    const wrongCnt=getSrsStats().due.length;
     const statPills=hist.length
       ? `<span class="pill">✓ ${Math.round(hist.filter(h=>h.ok).length/hist.length*100)}%</span>`+(wrongCnt?`<span class="pill" style="color:var(--accent)">错 ${wrongCnt}</span>`:'')
       : '';
@@ -2279,10 +2578,35 @@ function updateTopPills(){
 function setTab(v){
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
 }
+function exportBackup(){
+  try{
+    const payload={app:'vietnamese-a1-drill',version:2,exportedAt:new Date().toISOString(),hist,srsMap,ttsRate,ttsVoiceName};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='vietnamese_a1_backup_'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    showToast('已导出 '+hist.length+' 条记录');
+  }catch(e){ showToast('导出失败'); }
+}
+
+function getTodayStats(){
+  const d0=new Date(); d0.setHours(0,0,0,0);
+  const startTs=d0.getTime();
+  const todayList=hist.filter(h=>(h.ts||0)>=startTs);
+  const todayOk=todayList.filter(h=>h.ok).length;
+  return {total:todayList.length, ok:todayOk};
+}
+
 function nav(v,opt){
   opt=opt||{};
+  aiReqId++;
+  // 离开刷题页前先持久化当前轮次进度，绝不悄悄清空当前题序
+  if(view==='drill' && !finished && mode!=='history' && order.length && idx<order.length){
+    saveProgress(false);
+  }
   view=v;
-  order=[];
   window.scrollTo(0,0);
   if($('toTop')) $('toTop').classList.remove('on');
   if($('chipsMore')) $('chipsMore').style.display='none';
@@ -2293,6 +2617,8 @@ function nav(v,opt){
     if(mode==='ai'){ renderAI(); }
     else if(mode==='course'){ renderCourseBuilder(); }
     else if(mode==='history'){ renderHistory(); }
+    else if(mode==='daily5'){ startDailyFive(); return; }
+    else if(mode==='wrong'){ startWrongDrill(false); return; }
     else{ buildOrder(); }
   }else if(view==='book'){
     mode='vocablist'; renderChips(); renderVocabList();
@@ -2318,22 +2644,54 @@ function renderHome(){
   if($('chipsMore')) $('chipsMore').style.display='none';
   if($('chipsWrap')) $('chipsWrap').classList.remove('open');
   const themeCnt=Object.keys(THEMES).length;
-  const wrongCnt=getWrongPool().length;
+  const srsSt=getSrsStats();
+  const wrongDueCnt=srsSt.due.length;
+  const wrongAllCnt=srsSt.all.length;
   const sentDone=hist.filter(h=>h.t==='zh2vi'||h.t==='vi2zh').length;
   const vocDone=hist.filter(h=>h.t==='vocab').length;
+  const today=getTodayStats();
+  const curLessonPool=lesson===0?QS:QS.filter(q=>q.l===lesson);
+  const doneKeys=new Set(hist.filter(h=>h.ok).map(h=>qKey(h)));
+  const curLessonLeft=curLessonPool.filter(q=>!doneKeys.has(qKey(q))).length;
+
+  let stopLine='';
+  if(savedSession && savedSession.order && savedSession.order.length){
+    const leftInSess=Math.max(1, savedSession.order.length - (savedSession.idx||0));
+    stopLine=`上次停在：<b>${esc(savedSession.label||'上次练习')}</b> · 第 ${(savedSession.idx||0)+1}/${savedSession.order.length} 题（本轮还剩 <b>${leftInSess}</b> 题）`;
+  }else{
+    stopLine=`当前课次：<b>${lesson===0?'全部混合':'Bài '+lesson}</b>（未练 <b>${curLessonLeft}</b>/${curLessonPool.length} 句）`;
+  }
+  const todayLine=`今日已练 <b>${today.total}</b> 题`
+    + (today.total ? ` · 正确率 <b>${Math.round(today.ok/today.total*100)}%</b>` : ' · 还没开始，先来 5 句热热身')
+    + (wrongDueCnt ? ` · 到期错题 <b style="color:var(--accent)">${wrongDueCnt}</b> 题` : '');
+
+  const todayCardHtml=`<div class="today-card">
+    <div class="today-top">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent)">TODAY · 学习进度</span>
+      <button type="button" id="homeExportBtn" class="spk">📤 导出记录</button>
+    </div>
+    <div class="today-meta">${todayLine}<br>${stopLine}</div>
+    <div class="today-acts">
+      ${savedSession?`<button type="button" id="homeResumeBtn" class="btn-soft" style="background:var(--ink);color:#fff">▶ 一键继续</button>`:''}
+      <button type="button" id="homeDaily5Btn" class="btn-soft btn-ok">🌱 今天只练 5 句</button>
+      ${wrongDueCnt?`<button type="button" id="homeDueWrongBtn" class="btn-soft btn-accent">↻ 复习到期错题（${wrongDueCnt}）</button>`:''}
+    </div>
+  </div>`;
+
   const cards=[
-    {v:'drill',m:'course',ic:'🎯',bg:'rgba(190,59,43,.16)',go:'#BE3B2B',t:'按课出题',d:'自选第 1-18 课 · 支持 AI 随机出题与离线题库'},
-    {v:'drill',m:'sentence',ic:'📝',bg:'rgba(242,85,90,.15)',go:'#F2555A',t:'句子翻译',d:`第 1-18 课 · 中译越手打 / 越译中四选一`+(sentDone?` · 已练 ${sentDone} 次`:'')},
+    {v:'drill',m:'course',ic:'🎯',bg:'rgba(190,59,43,.16)',go:'#BE3B2B',t:'按课出题',d:'自选第 1-18 课 · 默认离线题库，也可切 AI 随机出题'},
+    {v:'drill',m:'sentence',ic:'📝',bg:'rgba(242,85,90,.15)',go:'#F2555A',t:'句子翻译',d:`第 1-18 课 · 当前 ${lesson===0?'混合':'Bài '+lesson} 还剩 ${curLessonLeft} 句`+(sentDone?` · 累计 ${sentDone} 次`:'')},
     {v:'drill',m:'vocab',ic:'🖼️',bg:'rgba(52,199,123,.16)',go:'#2FBF74',t:'生词默写',d:`看图写词 · ${themeCnt} 个主题`+(vocDone?` · 已练 ${vocDone} 次`:'')},
     {v:'drill',m:'reading',ic:'🎧',bg:'rgba(232,126,53,.16)',go:'#E87E35',t:'短文阅读',d:'第 1-9 课情景对话与短文 · 全文朗读 + 理解题'},
-    {v:'drill',m:'ai',ic:'⚡',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'AI 出题',d:'支持 Gemini / Groq / OpenRouter'},
-    {v:'drill',m:'history',ic:'🕘',bg:'rgba(155,109,243,.16)',go:'#9B6DF3',t:'回看与错题',d:wrongCnt?`待巩固错题 ${wrongCnt} 道 · 点此查看`:'刷过的题与完整讲解'}
+    {v:'drill',m:'ai',ic:'⚡',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'AI 出题',d:'支持 Gemini / Groq / OpenRouter（防超纲）'},
+    {v:'drill',m:'history',ic:'🕘',bg:'rgba(155,109,243,.16)',go:'#9B6DF3',t:'回看与错题',d:wrongAllCnt?`1/3/7天复习：到期 ${wrongDueCnt} 题 · 共 ${wrongAllCnt} 题`:'刷过的题与完整讲解'}
   ];
   const minis=[
-    {v:'book',ic:'📖',t:'生词表',d:`${VOCAB.length} 词 · ${themeCnt} 主题`},
+    {v:'book',ic:'📖',t:'生词表',d:`${VOCAB.length} 词 · 去声调搜索`},
     {v:'gram',ic:'✍️',t:'语法库',d:`${GRAMMAR.length} 条句型 · 18 课`}
   ];
-  $('stage').innerHTML=cards.map((c,i)=>`<div class="hcard" data-i="${i}">
+  $('stage').innerHTML=todayCardHtml
+  + cards.map((c,i)=>`<div class="hcard" data-i="${i}">
     <div class="hicon" style="background:${c.bg}">${c.ic}</div>
     <div class="htxt"><div class="htitle">${c.t}</div><div class="hdesc">${c.d}</div></div>
     <span class="go" style="display:grid;place-items:center;background:${c.go}">GO</span>
@@ -2342,6 +2700,10 @@ function renderHome(){
       <span class="ic">${m.ic}</span>
       <div><b>${m.t}</b><span>${m.d}</span></div>
     </div>`).join('')}</div>`;
+  const rb=$('homeResumeBtn'); if(rb) rb.onclick=resumeSavedSession;
+  const d5=$('homeDaily5Btn'); if(d5) d5.onclick=startDailyFive;
+  const dw=$('homeDueWrongBtn'); if(dw) dw.onclick=()=>startWrongDrill(false);
+  const he=$('homeExportBtn'); if(he) he.onclick=exportBackup;
   $('stage').querySelectorAll('.hcard').forEach(el=>{
     const c=cards[+el.dataset.i];
     el.onclick=()=>nav(c.v,c.m?{mode:c.m}:undefined);
@@ -2361,7 +2723,7 @@ function renderMine(){
   $('pbar').style.width='0%';
   $('chips').innerHTML='';
   const okAll=hist.filter(h=>h.ok).length, bad=hist.length-okAll;
-  const wrongCnt=getWrongPool().length;
+  const srsStMine=getSrsStats(), wrongCnt=srsStMine.all.length;
   const savedProvs=Object.keys(AI_PROVIDERS).filter(p=>!!getProviderKey(p)).map(p=>AI_PROVIDERS[p].name);
   const hasKey=savedProvs.length>0;
   $('stage').innerHTML=`
@@ -2415,27 +2777,18 @@ function renderMine(){
   const mr=$('mineRates');
   if(mr) mr.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ setTtsRate(+c.dataset.r); renderMine(); });
   const rw=$('retryWrongMine');
-  if(rw) rw.onclick=startWrongDrill;
+  if(rw) rw.onclick=()=>startWrongDrill(false);
   const ck=$('clearKeyBtn');
   if(ck) ck.onclick=()=>{ Object.keys(AI_PROVIDERS).forEach(p=>{try{localStorage.removeItem(AI_PROVIDERS[p].key)}catch(e){}}); showToast('已清除全部 AI Key'); renderMine(); };
   const eb=$('exportBtn');
-  if(eb) eb.onclick=()=>{
-    try{
-      const payload={app:'vietnamese-a1-drill',version:1,exportedAt:new Date().toISOString(),hist,ttsRate,ttsVoiceName};
-      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
-      const url=URL.createObjectURL(blob);
-      const a=document.createElement('a');
-      a.href=url; a.download='vietnamese_a1_backup_'+new Date().toISOString().slice(0,10)+'.json';
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(()=>URL.revokeObjectURL(url),1000);
-      showToast('已导出 '+hist.length+' 条记录');
-    }catch(e){ showToast('导出失败'); }
-  };
+  if(eb) eb.onclick=exportBackup;
   const ib=$('importBtn'), ifile=$('importFile');
   if(ib && ifile){
     ib.onclick=()=>ifile.click();
     ifile.onchange=e=>{
-      const f=e.target.files&&e.target.files[0]; if(!f) return;
+      const f=e.target.files&&e.target.files[0];
+      e.target.value='';
+      if(!f) return;
       const reader=new FileReader();
       reader.onload=()=>{
         try{
@@ -2450,7 +2803,11 @@ function renderMine(){
             seen.add(k); dedup.push(x);
           });
           hist=dedup.slice(0,300);
-          try{localStorage.setItem(HIST_KEY,JSON.stringify(hist))}catch(err){}
+          safeSetItem(HIST_KEY,JSON.stringify(hist));
+          if(d.srsMap && typeof d.srsMap==='object' && !Array.isArray(d.srsMap)){
+            srsMap=Object.assign({}, srsMap, d.srsMap);
+            safeSetItem(SRS_KEY, JSON.stringify(srsMap));
+          }
           if(typeof d.ttsRate==='number'&&d.ttsRate>=0.7&&d.ttsRate<=1.4){
             ttsRate=d.ttsRate;
             try{localStorage.setItem(TTS_RATE_KEY,String(ttsRate))}catch(err){}
@@ -2497,7 +2854,7 @@ function renderChips(){
       : mode==='history'
         ? `<button class="chip ${histFilter==='all'?'on':''}" data-hf="all">全部 ${hist.length}</button>`+
           `<button class="chip ${histFilter==='wrong'?'on':''}" data-hf="wrong">只看错的 ${hist.filter(h=>!h.ok).length}</button>`+
-          (getWrongPool().length?`<button class="chip" data-hr="1" style="color:var(--ok)">↻ 重练错题</button>`:'')+
+          (getSrsStats().all.length?`<button class="chip" data-hr="1" style="color:var(--ok)">↻ 错题复习（到期 ${getSrsStats().due.length}/${getSrsStats().all.length}）</button>`:'')+
           `<button class="chip" data-hc="1">清空</button>`
         : '';
 
@@ -2506,7 +2863,7 @@ function renderChips(){
     if(b.dataset.hr!==undefined){ startWrongDrill(); return; }
     if(b.dataset.lth!==undefined){ listTheme=b.dataset.lth; listQuery=''; renderChips(); renderVocabList(); return; }
     if(b.dataset.gl!==undefined){ gLesson=+b.dataset.gl; renderChips(); renderGrammar(); return; }
-    if(b.dataset.rl!==undefined){ readLesson=+b.dataset.rl; renderChips(); buildOrder(); return; }
+    if(b.dataset.rl!==undefined){ readLesson=+b.dataset.rl; saveProgress(false); renderChips(); buildOrder(); return; }
     if(b.dataset.hc!==undefined){
       if(!hist.length){ showToast('暂无记录'); return; }
       openModal({
@@ -2520,6 +2877,7 @@ function renderChips(){
     }
     if(b.dataset.l!==undefined) lesson=+b.dataset.l;
     else theme=b.dataset.th;
+    saveProgress(false);
     renderChips(); buildOrder();
   });
   const wrap=$('chipsWrap'), more=$('chipsMore');
@@ -2554,7 +2912,7 @@ function renderPassageCard(q, showZh){
 }
 
 function render(){
-  answered=false;typing='';currentOpts=[];
+  answered=false;finished=false;typing='';currentOpts=[];
   const q=order[idx];
   if(!q){return;}
   $('mainbtn').style.display='block';
@@ -2562,7 +2920,8 @@ function render(){
     : mode==='vocab' ? ('生词默写 · '+THEMES[theme])
     : mode==='reading' ? ('短文阅读 · '+(readLesson===0?'全部 9 课':'Bài '+readLesson))
     : mode==='course' ? formatCourseTitle()
-    : mode==='wrong' ? '错题重练'
+    : mode==='daily5' ? '🌱 今天只练 5 句'
+    : mode==='wrong' ? '错题间隔复习'
     : ('AI 出题 · '+NAMES[aiLesson]);
   $('pos').textContent=idx+1;$('tot').textContent=order.length;
   $('right').textContent=right;$('streak').textContent=streak;
@@ -2614,7 +2973,7 @@ function render(){
 
 function makeOptions(q){
   const targetLen=(q.std||'').length;
-  const localPool=order.filter(x=>x.std!==q.std).map(x=>x.t==='vi2zh'?x.std:x.zh).filter(Boolean);
+  const localPool=order.filter(x=>(x.t==='vi2zh'||x.t==='zh2vi') && x.std!==q.std).map(x=>x.t==='vi2zh'?x.std:x.zh).filter(Boolean);
   const qsPool=QS.filter(x=>x.t==='vi2zh'&&x.std!==q.std).map(x=>x.std);
   const uniq=[...new Set([...localPool,...qsPool])].filter(s=>s && s!==q.std);
   const byLen=shuffle(uniq).sort((a,b)=>{
@@ -2626,16 +2985,33 @@ function makeOptions(q){
   return shuffle([q.std,...topPool.slice(0,3)]);
 }
 
+const VOWEL_FAMILIES={
+  a:['a','ă','â'], 'ă':['a','ă','â'], 'â':['a','ă','â'],
+  e:['e','ê'], 'ê':['e','ê'],
+  i:['i'],
+  o:['o','ô','ơ'], 'ô':['o','ô','ơ'], 'ơ':['o','ô','ơ'],
+  u:['u','ư'], 'ư':['u','ư'],
+  y:['y']
+};
+function vowelBaseLetter(ch){
+  return String(ch||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+}
 function drawKB(){
   $('vowels').innerHTML=VOWELS.map(v=>`<button type="button" data-v="${v}" class="${v===sel?'sel':''}">${v}</button>`).join('')
     +`<button type="button" data-c="đ" class="spec">đ</button>`
     +`<button type="button" data-c="Đ" class="spec">Đ</button>`;
-  $('vowels').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    if(b.dataset.c){ insert(b.dataset.c); return; }
-    sel=b.dataset.v;drawKB();
+  $('vowels').querySelectorAll('button').forEach(b=>{
+    b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{
+      if(b.dataset.c){ replaceOrInsert(b.dataset.c); return; }
+      sel=b.dataset.v; drawKB();
+    };
   });
   $('tones').innerHTML=TONE[sel].map(ch=>`<button type="button" data-c="${ch}">${ch}</button>`).join('')+'<button type="button" data-del="1" style="min-width:52px">⌫</button>';
-  $('tones').querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(b.dataset.del){back();}else{insert(b.dataset.c);} });
+  $('tones').querySelectorAll('button').forEach(b=>{
+    b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{ if(b.dataset.del){back();}else{replaceOrInsert(b.dataset.c);} };
+  });
 }
 function back(){
   const ta=$('ta');if(!ta)return;
@@ -2645,9 +3021,45 @@ function back(){
   ta.focus();const p=(s===e?Math.max(0,s-1):s);ta.selectionStart=ta.selectionEnd=p;
   typing=ta.value;syncBtn();
 }
-function insert(ch){
+function replaceOrInsert(ch){
   const ta=$('ta');if(!ta)return;
-  const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??ta.value.length;
+  const s=ta.selectionStart??ta.value.length, e=ta.selectionEnd??ta.value.length;
+  if(s!==e){
+    ta.value=ta.value.slice(0,s)+ch+ta.value.slice(e);
+    ta.focus();ta.selectionStart=ta.selectionEnd=s+ch.length;typing=ta.value;syncBtn();
+    return;
+  }
+  const before=ta.value.slice(0,s);
+  let start=s;
+  while(start>0 && /[a-zA-ZÀ-ỹĐđ]/.test(before[start-1])) start--;
+  const syl=before.slice(start);
+  const targetLow=ch.toLowerCase();
+
+  if(targetLow==='đ'){
+    for(let i=syl.length-1;i>=0;i--){
+      if(syl[i]==='d'||syl[i]==='D'||syl[i]==='đ'||syl[i]==='Đ'){
+        const rep=(syl[i]===syl[i].toUpperCase() && ch==='đ')?'Đ':ch;
+        const pos=start+i;
+        ta.value=ta.value.slice(0,pos)+rep+ta.value.slice(pos+1);
+        ta.focus();ta.selectionStart=ta.selectionEnd=s;typing=ta.value;syncBtn();
+        return;
+      }
+    }
+  }else{
+    const base=vowelBaseLetter(ch);
+    const fam=VOWEL_FAMILIES[base]||[base];
+    for(let i=syl.length-1;i>=0;i--){
+      const cb=vowelBaseLetter(syl[i]);
+      if(fam.includes(cb)){
+        const isUpper=syl[i]!==syl[i].toLowerCase() && syl[i]===syl[i].toUpperCase();
+        const rep=isUpper?ch.toUpperCase():ch;
+        const pos=start+i;
+        ta.value=ta.value.slice(0,pos)+rep+ta.value.slice(pos+1);
+        ta.focus();ta.selectionStart=ta.selectionEnd=s;typing=ta.value;syncBtn();
+        return;
+      }
+    }
+  }
   ta.value=ta.value.slice(0,s)+ch+ta.value.slice(e);
   ta.focus();ta.selectionStart=ta.selectionEnd=s+ch.length;typing=ta.value;syncBtn();
 }
@@ -2667,6 +3079,40 @@ function pickOption(i,opts){
   pushHist(q,ok,opts[i]);
 }
 
+const SYNONYM_GROUPS=[
+  ['phóng viên','nhà báo'],
+  ['khi nào','bao giờ'],
+  ['vì sao','tại sao'],
+  ['quyển','cuốn'],
+  ['kĩ sư','kỹ sư'],
+  ['thư ký','thư kí'],
+  ['hàng ngày','hằng ngày'],
+  ['hoa kỳ','mỹ'],
+  ['ô tô','xe hơi'],
+  ['tàu hỏa','xe lửa'],
+  ['tắc xi','xe taxi','taxi'],
+  ['mùng','mồng'],
+  ['năm sau','sang năm'],
+  ['dứa','thơm'],
+  ['lợn','heo'],
+  ['cốc','ly'],
+  ['bắp cải','cải bắp'],
+  ['ngô','bắp'],
+  ['bánh mỳ','bánh mì'],
+  ['bên cạnh','cạnh']
+];
+function canonicalizeSynonyms(s){
+  let out=' '+s+' ';
+  SYNONYM_GROUPS.forEach(grp=>{
+    const canon=grp[0];
+    for(let i=1;i<grp.length;i++){
+      const alt=grp[i];
+      out=out.split(' '+alt+' ').join(' '+canon+' ');
+    }
+  });
+  return out.trim().replace(/\s+/g,' ');
+}
+
 function submit(){
   if(answered)return;
   const q=order[idx];if(q.t==='vi2zh'||q.t==='reading')return;
@@ -2675,14 +3121,24 @@ function submit(){
   answered=true;
   const stripClf=s=>s.replace(/^(quả|trái|cái|chiếc|con|quyển|cuốn|đôi|tờ|bức|tấm|hòn|ngôi|cây|củ)\s+/,'');
   let target=norm(val).replace(/[–—~　]/g,' ').replace(/\s+/g,' ').trim();
-  const targetNoClf=q.t==='vocab'?stripClf(target):target;
-  const ok=[q.std,...(q.acc||[])].some(c=>{
-    const nc=norm(c);
-    if(nc===target) return true;
+  const targetSyn=canonicalizeSynonyms(target);
+  const targetNoClf=q.t==='vocab'?stripClf(targetSyn):targetSyn;
+  const targetNoTone=stripDiacritics(targetNoClf);
+  const cands=[q.std,...(q.acc||[])];
+
+  const exactOk=cands.some(c=>{
+    const nc=canonicalizeSynonyms(norm(c));
+    if(nc===targetSyn) return true;
     return q.t==='vocab' && stripClf(nc)===targetNoClf;
   });
+  const toneOnlyOk=!exactOk && cands.some(c=>{
+    const nc=canonicalizeSynonyms(norm(c));
+    const candNoClf=q.t==='vocab'?stripClf(nc):nc;
+    return stripDiacritics(candNoClf)===targetNoTone;
+  });
+  const ok=exactOk || toneOnlyOk;
   if(ok){right++;streak++;}else{streak=0;}
-  feedback(ok,q,val);
+  feedback(ok,q,val,toneOnlyOk);
   pushHist(q,ok,val);
 }
 
@@ -2731,9 +3187,9 @@ function histDetail(h){
     </div>`;
   }
   const vi=h.t==='vi2zh'?h.vi:h.std;
-  const words=(h.t==='vocab'&&h.py)
+  const words=(h.t==='vocab'&&h.py&&h.py!=='—')
     ? `<li><span class="wrd">${esc(h.std)}</span><span class="py2">${esc(h.py)}</span><span class="mean">${esc(h.zh||'')}</span></li>`
-    : explain(vi).map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+    : explain(vi).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
   const lab=h.t==='vi2zh'?'中文意思':'标准答案';
   return `<div style="padding-top:10px">
     <p style="margin:0;font-size:13px;color:var(--ink2)">你的作答：
@@ -2742,7 +3198,7 @@ function histDetail(h){
       <p class="lb"><span>${lab}</span>${spkBtn(vi,'朗读')}</p>
       <p class="sent">${h.t==='vocab'?(h.em||'')+' ':''}${esc(h.std)}</p>
     </div>
-    <div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>
+    ${words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:''}
     ${h.note?`<div class="note"><b>${h.t==='vocab'?'提示':'语法点'}　</b>${esc(h.note)}</div>`:''}
   </div>`;
 }
@@ -2825,7 +3281,14 @@ function drawVList(){
   const box=$('vlist'); if(!box) return;
   const q=norm(listQuery);
   let arr=VOCAB.filter(v=>listTheme==='all'||v.th===listTheme);
-  if(q) arr=arr.filter(v=>norm(v.zh).includes(q)||norm(v.vi).includes(q)||norm(v.py||'').includes(q)||(v.alt||[]).some(a=>norm(a).includes(q)));
+  const qNoTone=stripDiacritics(q);
+  if(q) arr=arr.filter(v=>{
+    const viN=norm(v.vi);
+    return norm(v.zh).includes(q)
+      || viN.includes(q) || stripDiacritics(viN).includes(qNoTone)
+      || norm(v.py||'').includes(q)
+      || (v.alt||[]).some(a=>{ const aN=norm(a); return aN.includes(q)||stripDiacritics(aN).includes(qNoTone); });
+  });
   $('prompt').textContent=(listTheme==='all'?'全部':THEMES[listTheme])+' '+arr.length+' 词'+(q?'（搜「'+listQuery.trim()+'」）':'');
   const ta=$('vToggleAll');
   if(ta){
@@ -2904,17 +3367,25 @@ function renderHistory(){
 
 function renderDiffPanel(val, q){
   const diff=analyzeTypingDiff(val, [q.std, ...(q.acc||[])]);
-  const hasToneOnly=diff.items.some(it=>it.status==='tone');
+  const hasBad=diff.items.some(it=>it.status==='bad'||it.status==='miss');
+  const hasOrder=diff.items.some(it=>it.status==='order');
+  const hasTone=diff.items.some(it=>it.status==='tone');
+  const label = hasBad ? '拼写有差异'
+    : (hasOrder && hasTone) ? '词序偏移 + 注意声调'
+    : hasOrder ? '词序偏移'
+    : hasTone ? '注意声调/变音符'
+    : '已对照标准答案';
+  const labelColor = hasBad ? 'var(--accent)' : hasOrder ? '#2D5AB8' : 'var(--warn)';
   const chips=diff.items.map(it=>
     `<span class="dtok ${it.status}"><span>${esc(it.tok)}</span><small>${esc(it.tip)}</small></span>`
   ).join('');
   return `<div class="panel" style="border-color:rgba(190,59,43,.28);background:rgba(255,253,249,.82)">
-    <p class="lb"><span>逐词拼写与声调检查</span><span style="font-weight:600;color:${hasToneOnly?'var(--warn)':'var(--accent)'}">${hasToneOnly?'注意声调/变音符':'拼写有差异'}</span></p>
+    <p class="lb"><span>逐词拼写与声调检查</span><span style="font-weight:600;color:${labelColor}">${label}</span></p>
     <div class="diff-tokens">${chips}</div>
   </div>`;
 }
 
-function feedback(ok,q,val){
+function feedback(ok,q,val,toneWarn){
   $('right').textContent=right;$('streak').textContent=streak;
   const taEl=document.getElementById('ta');
   if(taEl){ taEl.disabled=true; taEl.style.opacity='.55'; }
@@ -2922,17 +3393,18 @@ function feedback(ok,q,val){
   const kbBtn=document.getElementById('kbtoggle'); if(kbBtn) kbBtn.style.display='none';
 
   const std=q.t==='vi2zh'?q.vi:q.std;
-  const words=explain(std).map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
-  const yourAns=(!ok && val!==undefined)?renderDiffPanel(val,q):'';
+  const words=explain(std).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+  const yourAns=((!ok || toneWarn) && val!==undefined)?renderDiffPanel(val,q):'';
+  const wordsPanel=words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:'';
   let body='';
   if(q.t==='vocab'){
+    const pyHtml=(q.py && q.py!=='—')?`<p style="margin:6px 0 0;color:var(--accent);font-weight:600">${esc(q.py)}</p>`:'';
     body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p>
-        <p class="sent">${esc(q.em)} ${esc(q.std)}</p>
-        <p style="margin:6px 0 0;color:var(--accent);font-weight:600">${esc(q.py)}</p></div>
+        <p class="sent">${esc(q.em)} ${esc(q.std)}</p>${pyHtml}</div>
       <div class="note"><b>提示　</b>${esc(q.note)}</div>`;
   }else if(q.t==='zh2vi'){
     body=`${yourAns}<div class="panel"><p class="lb"><span>标准答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${esc(q.std)}</p></div>
-      <div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>
+      ${wordsPanel}
       <div class="note"><b>语法点　</b>${esc(q.note)}</div>`;
   }else if(q.t==='reading'){
     const pBox=$('stage').querySelector('.passage-box');
@@ -2941,11 +3413,13 @@ function feedback(ok,q,val){
       <div class="note"><b>阅读解析　</b>${esc(q.note)}</div>`;
   }else{
     body=`<div class="panel"><p class="lb"><span>原句</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${esc(q.vi)}</p></div>
-      <div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>
+      ${wordsPanel}
       <div class="note"><b>说明　</b>${esc(q.note)}</div>`;
   }
+  const vClass = ok ? (toneWarn ? 'warn' : 'good') : 'bad';
+  const vText = ok ? (toneWarn ? '✓ 算对（注意声调）' : '✓ 正确') : '✕ 不对';
   const box=document.createElement('div');
-  box.innerHTML=`<div class="verdict ${ok?'good':'bad'}">${ok?'✓ 正确':'✕ 不对'}<small>${q.t==='zh2vi'?' · 标准答案见下':''}</small></div>${body}`;
+  box.innerHTML=`<div class="verdict ${vClass}">${vText}<small>${q.t==='zh2vi'?' · 标准答案见下':''}</small></div>${body}`;
   $('stage').appendChild(box);
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
   const b=$('mainbtn');
@@ -2953,12 +3427,16 @@ function feedback(ok,q,val){
 }
 
 function next(){
-  if(idx<order.length-1){idx++;render();window.scrollTo({top:0,behavior:'smooth'});}
+  if(idx<order.length-1){idx++;saveProgress(false);render();window.scrollTo({top:0,behavior:'smooth'});}
   else finish();
 }
 function finish(){
+  finished=true;
+  saveProgress(true);
   $('pbar').style.width='100%';
+  $('pbarWrap').style.display='none';
   $('stats').style.display='none';
+  updateTopPills();
   const isCourseAI = mode==='course' && courseSource==='ai';
   const primaryTxt = isCourseAI ? '⚡ AI 再随机出新一轮' : '再来一轮';
   const extraBtn = mode==='ai'
@@ -3013,6 +3491,8 @@ if(toTopBtn){
     toTopBtn.classList.toggle('on', longView && window.scrollY>360);
   },{passive:true});
 }
+initSrsFromHist();
+loadProgress();
 nav('home');
 </script>
 <script>
