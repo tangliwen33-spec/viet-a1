@@ -4562,28 +4562,69 @@ function renderDictView(){
 function drawDictResults(q){
   const box=$('dictResults'); if(!box) return;
   dictQuery=q||'';
-  const res=vzSearch(q);
+  const wireDictClicks=()=>{
+    box.querySelectorAll('.dict-item[data-di]').forEach(el=>{
+      el.onclick=ev=>{
+        if(ev.target.closest('.spk')) return;
+        const e=VZ_DICT[+el.dataset.di];
+        if(e) openWordDetail(e[0], {zh:e[1], hz:e[2]||''});
+      };
+    });
+  };
   if(!q.trim()){
+    const groups=getVzAllLessonGroups();
+    const allOpen=dictOpenLessons.size>=groups.length;
+    let listHtml=`<div style="display:flex;align-items:center;justify-content:space-between;margin:16px 2px 4px;gap:8px">
+        <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink2)">全部词条 · 按 Bài 1–16 与常用分组</span>
+        <button type="button" id="dictToggleAll" class="btn-soft" style="height:32px;padding:0 11px;font-size:12px">${allOpen?'全部收起':'全部展开'}</button>
+      </div>`;
+    groups.forEach(g=>{
+      const isOpen=dictOpenLessons.has(g.l);
+      listHtml+=`<button type="button" class="vgroup-hd" data-dl="${g.l}"><span>${esc(g.label)}<span class="cnt">${g.items.length} 词</span></span><span class="arr">${isOpen?'收起 ▴':'展开 ▾'}</span></button>`;
+      if(isOpen){
+        const sliceItems=(g.l===0 && g.items.length>dictCommonLimit) ? g.items.slice(0, dictCommonLimit) : g.items;
+        listHtml+=`<div class="dict-drop" style="position:static;max-height:none;box-shadow:none;margin-top:6px;border-radius:14px">${sliceItems.map(i=>vzItemHtml(i)).join('')}</div>`;
+        if(g.l===0 && g.items.length>sliceItems.length){
+          listHtml+=`<div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+            <button type="button" class="btn-soft" id="dictMoreCommon" style="height:36px;padding:0 14px;font-size:12.5px">再看 200 条（已显示 ${sliceItems.length}/${g.items.length}）</button>
+            <button type="button" class="btn-soft" id="dictAllCommon" style="height:36px;padding:0 14px;font-size:12.5px">显示全部</button>
+          </div>`;
+        }
+      }
+    });
     box.innerHTML=`<div class="panel" style="margin-top:12px"><p class="lb">大家常查</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${DICT_HOT.map(w=>`<button type="button" class="chip" data-hot="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${DICT_HOT.map(w=>`<button type="button" class="chip" data-hot="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`
+      + listHtml;
     box.querySelectorAll('[data-hot]').forEach(b=>b.onclick=()=>{ const i=$('dictQ'); i.value=b.dataset.hot; drawDictResults(b.dataset.hot); });
+    const tAll=$('dictToggleAll');
+    if(tAll) tAll.onclick=()=>{
+      if(dictOpenLessons.size>=groups.length) dictOpenLessons.clear();
+      else groups.forEach(g=>dictOpenLessons.add(g.l));
+      drawDictResults('');
+    };
+    box.querySelectorAll('.vgroup-hd[data-dl]').forEach(b=>b.onclick=()=>{
+      const l=+b.dataset.dl;
+      if(dictOpenLessons.has(l)) dictOpenLessons.delete(l); else dictOpenLessons.add(l);
+      drawDictResults('');
+    });
+    const mc=$('dictMoreCommon'); if(mc) mc.onclick=()=>{ dictCommonLimit+=200; drawDictResults(''); };
+    const ac=$('dictAllCommon'); if(ac) ac.onclick=()=>{ dictCommonLimit=VZ_DICT.length; drawDictResults(''); };
+    wireDictClicks();
     return;
   }
+  const res=vzSearch(q);
   if(!res.length){
     box.innerHTML=`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">没找到「${esc(q.trim())}」。</p>
       <p style="margin:8px 0 0;font-size:13px;color:var(--ink3);line-height:1.6">提示：越南语可以不带声调再试一次，比如查 <b>cam on</b> 能找到 <b>cảm ơn</b>；也可以只输入一个汉字，比如查 <b>学</b>。</p></div>`;
     return;
   }
-  const shown=res.slice(0,80);
-  box.innerHTML=`<p class="hnote" style="margin:12px 2px 0">找到 ${res.length} 条${res.length>shown.length?'，先显示前 '+shown.length+' 条，可以多输入几个字缩小范围':''} · 点词条看详情</p>
-    <div class="dict-drop" style="position:static;max-height:none;box-shadow:none;margin-top:6px;border-radius:14px">${shown.map(r=>vzItemHtml(r[1])).join('')}</div>`;
-  box.querySelectorAll('.dict-item[data-di]').forEach(el=>{
-    el.onclick=ev=>{
-      if(ev.target.closest('.spk')) return;
-      const e=VZ_DICT[+el.dataset.di];
-      if(e) openWordDetail(e[0], {zh:e[1], hz:e[2]||''});
-    };
-  });
+  const sorted=res.slice().sort((a,b)=>compareByLessonVi(VZ_DICT[a[1]][0], VZ_DICT[b[1]][0]));
+  const shown=sorted.slice(0,120);
+  const grouped=groupItemsByLesson(shown, r=>VZ_DICT[r[1]][0]);
+  box.innerHTML=`<p class="hnote" style="margin:12px 2px 0">找到 ${res.length} 条${res.length>shown.length?'，先按课号显示前 '+shown.length+' 条，可多输入几个字缩小范围':''} · 按 Bài 1–16 与常用排序 · 点词条看详情</p>`
+    + grouped.map(g=>`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>
+      <div class="dict-drop" style="position:static;max-height:none;box-shadow:none;margin-top:6px;border-radius:14px">${g.items.map(r=>vzItemHtml(r[1])).join('')}</div>`).join('');
+  wireDictClicks();
 }
 
 /* ---------- 四选一（汉越词练习、AI 课小测共用）：题型 hv_vi / hv_zh / lesson_vi / lesson_zh ---------- */
@@ -4673,18 +4714,22 @@ function renderHvView(){
     const qn=norm(hvQuery), qnt=stripDiacritics(qn);
     let arr=words.filter(w=>!qn||norm(w[1]).includes(qn)||norm(w[2]).includes(qn)||vzNoTone(w[2]).includes(qn.replace(/\s+/g,''))||norm(w[3]).includes(qn));
     body=`<div class="dict-bar"><span class="di">🔍</span><input id="hvQ" placeholder="搜汉字或越南语，如 学 / hoc" value="${esc(hvQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-      <div id="hvList">${arr.length?arr.map(hvRowHtml).join(''):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`}</div>
+      <div id="hvList">${arr.length?renderHvGroupedHtml(arr):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`}</div>
       <div class="rowbtns">
         <button type="button" id="hvAllBtn" class="btn-soft">✓ 全部标为已学</button>
         <button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">✍️ 练习本组（${Math.min(20,words.length*2)} 题）</button>
         <button type="button" id="hvSpeakAll" class="btn-soft">🔊 连读本组</button>
       </div>
-      <p class="hnote">点左边圆圈标记已学。每组学完点「练习本组」，答错的词会自动进错题本和 1/3/7 天复习。</p>`;
+      <p class="hnote">按 Bài 1–16 与常用分组排序，同课内按越南语字母顺序。点左边圆圈标记已学；答错自动进错题本和 1/3/7 天复习。</p>`;
   }else{
-    body=`<div class="panel" style="margin-top:12px"><p class="lb">本组练习</p>
+    const revWords=words.filter(w=>isHvLearned(w[2]));
+    const revList=revWords.length?revWords:words;
+    body=`<div class="panel" style="margin-top:12px"><p class="lb">本组练习与复习</p>
         <p style="margin:0;font-size:14px;color:var(--ink2);line-height:1.65">随机 ${Math.min(20,words.length*2)} 题四选一：一半看汉字选越南语，一半看越南语选意思。${sc?`上次 <b>${sc.r}/${sc.t}</b>。`:''}答错进错题本和 SRS。</p></div>
       <div class="rowbtns"><button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">✍️ 开始练习</button></div>
-      <p class="hnote">已学 ${learned}/${words.length} 词。想巩固已学单词，直接再练一遍本组即可。</p>`;
+      <div class="sect-h"><span>${revWords.length?`已学生词复习列表 · ${revWords.length} 词`:`本组生词复习列表 · ${words.length} 词`}</span><i></i></div>
+      <div id="hvList">${renderHvGroupedHtml(revList)}</div>
+      <p class="hnote">已学 ${learned}/${words.length} 词。以上按 Bài 1–16 与常用分组排好，方便按课次复习巩固。</p>`;
   }
   $('stage').innerHTML=seg+body;
   $('stage').querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{ hvTab=b.dataset.ht; renderHvView(); });
@@ -4692,10 +4737,10 @@ function renderHvView(){
   const qi=$('hvQ');
   if(qi) qi.addEventListener('input',()=>{ hvQuery=qi.value; const arr=hvGroupWords(g); const qn=norm(hvQuery), qnt=stripDiacritics(qn);
     const list=arr.filter(w=>!qn||norm(w[1]).includes(qn)||norm(w[2]).includes(qn)||vzNoTone(w[2]).includes(qn.replace(/\s+/g,''))||norm(w[3]).includes(qn));
-    $('hvList').innerHTML=list.length?list.map(hvRowHtml).join(''):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`;
+    $('hvList').innerHTML=list.length?renderHvGroupedHtml(list):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`;
     wireHvRows(); });
   const ab=$('hvAllBtn'); if(ab) ab.onclick=()=>{ hvGroupWords(g).forEach(w=>{ hvProgress.learned[norm(w[2])]=Date.now(); }); saveHvProgress(); showToast('已把「'+g+'」全部标为已学'); renderHvView(); };
-  const sa=$('hvSpeakAll'); if(sa) sa.onclick=()=>{ const list=hvGroupWords(g).slice(0,12); list.forEach((w,i)=>setTimeout(()=>speakVi(w[2]),i*900)); showToast('连读前 12 个词'); };
+  const sa=$('hvSpeakAll'); if(sa) sa.onclick=()=>{ const list=hvGroupWords(g).slice().sort((a,b)=>compareByLessonVi(a[2],b[2])).slice(0,12); list.forEach((w,i)=>setTimeout(()=>speakVi(w[2]),i*900)); showToast('连读前 12 个词'); };
   wireHvRows();
 }
 function hvRowHtml(w){
@@ -4721,17 +4766,41 @@ function renderHvHome(){
   $('kicker').textContent=`${HV_GROUPS.length} 组 · ${HV_WORDS.length} 个常用汉越词`;
   $('prompt').textContent='汉越词：汉字 → 越南语';
   $('sub').textContent='越南语里三成多的词来自汉语，记汉字就能猜读音。已学 '+hvTotalLearned()+' 词';
+  const hvLessonGroups=groupItemsByLesson(HV_WORDS, w=>w[2]);
+  const hvAllOpen=hvHomeOpenLessons.size>=hvLessonGroups.length;
+  let hvAllHtml=`<div style="display:flex;align-items:center;justify-content:space-between;margin:18px 2px 4px;gap:8px">
+      <span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--ink2)">全部汉越词 · 按 Bài 1–16 与常用分组</span>
+      <button type="button" id="hvHomeToggleAll" class="btn-soft" style="height:32px;padding:0 11px;font-size:12px">${hvAllOpen?'全部收起':'全部展开'}</button>
+    </div>`;
+  hvLessonGroups.forEach(g=>{
+    const isOpen=hvHomeOpenLessons.has(g.l);
+    hvAllHtml+=`<button type="button" class="vgroup-hd" data-hvl="${g.l}"><span>${esc(g.label)}<span class="cnt">${g.items.length} 词</span></span><span class="arr">${isOpen?'收起 ▴':'展开 ▾'}</span></button>`;
+    if(isOpen) hvAllHtml+=`<div>${g.items.map(hvRowHtml).join('')}</div>`;
+  });
   $('stage').innerHTML=`<div class="big2">
       <button type="button" class="bigbtn" id="hvLearnNext" style="background:linear-gradient(135deg,#BE3B2B,#E0674F)"><div class="bi">📘</div><div class="bt">学新单词</div><div class="bd">从「${esc(hvNewGroup())}」继续 · 已学 ${hvTotalLearned()}/${HV_WORDS.length}</div></button>
       <button type="button" class="bigbtn" id="hvReviewBtn" style="background:linear-gradient(135deg,#2C6650,#3F8A6E)"><div class="bi">🔁</div><div class="bt">复习已学</div><div class="bd">到期错题 ${getSrsStats().due.length} 题 · 点进回看选组重练</div></button>
     </div>
     <div class="sect-h"><span>词书 · 按组闯关</span><i></i></div>
     <div class="gscroll">${HV_GROUPS.map((g,i)=>{ const c=hvLearnedCount(g), n=hvGroupWords(g).length, s=hvScore(g);
-      return `<div class="gcard" data-g="${i}"><b>${esc(g)}</b><span class="gs">${n} 词 · 已学 ${c}/${n}${s?`<br>练习 ${s.r}/${s.t}`:'<br>还没练习'}</span><span class="gbar"><i style="width:${Math.round(c/n*100)}%"></i></span></div>`; }).join('')}</div>
-    <p class="hnote">每组 30 词左右：学习页可以搜汉字或越南语、逐词点读；练习页四选一，答错的词进错题本，按 1/3/7 天复习。</p>`;
+      return `<div class="gcard" data-g="${i}"><b>${esc(g)}</b><span class="gs">${n} 词 · 已学 ${c}/${n}${s?`<br>练习 ${s.r}/${s.t}`:'<br>还没练习'}</span><span class="gbar"><i style="width:${Math.round(c/n*100)}%"></i></span></div>`; }).join('')}</div>`
+    + hvAllHtml
+    + `<p class="hnote">全部汉越词按 Bài 1–16 一节课接一节课排，常用排最后，同课内按越南语字母顺序。</p>`;
   $('hvLearnNext').onclick=()=>{ hvGrp=hvNewGroup(); hvTab='learn'; renderHvView(); };
   $('hvReviewBtn').onclick=()=>{ const due=getSrsStats().due.length; if(due){ startWrongDrill(false); } else { showToast('现在没有到期错题，点一个词书再练一遍也算复习'); } };
   $('stage').querySelectorAll('.gcard').forEach(c=>c.onclick=()=>{ hvGrp=HV_GROUPS[+c.dataset.g]; hvQuery=''; hvTab='learn'; renderHvView(); });
+  const ta=$('hvHomeToggleAll');
+  if(ta) ta.onclick=()=>{
+    if(hvHomeOpenLessons.size>=hvLessonGroups.length) hvHomeOpenLessons.clear();
+    else hvLessonGroups.forEach(g=>hvHomeOpenLessons.add(g.l));
+    renderHvHome();
+  };
+  $('stage').querySelectorAll('.vgroup-hd[data-hvl]').forEach(b=>b.onclick=()=>{
+    const l=+b.dataset.hvl;
+    if(hvHomeOpenLessons.has(l)) hvHomeOpenLessons.delete(l); else hvHomeOpenLessons.add(l);
+    renderHvHome();
+  });
+  wireHvRows();
 }
 
 /* ---------- AI 课：12 节 A1 场景对话 ---------- */
@@ -4756,7 +4825,7 @@ function renderAiCourseView(){
         ${aiShowZh?`<div class="zh">${esc(x[2])}</div>`:''}
         <div class="ops">${spkBtn(x[1],'读整句')}<button type="button" class="spk2" data-slow="${esc(x[1])}">🐢 慢读</button></div></div>`).join('')}</div>
     <div class="sect-h"><span>生词表 · ${l[4].length}</span><i></i></div>
-    <div id="aiVocabList">${l[4].map(v=>`<div class="hv-row" data-avi="${esc(v[0])}" data-azh="${esc(v[1])}" style="cursor:pointer"><span class="hz2" style="font-size:12px;font-weight:600;color:var(--ink3)">${esc(VZ_HZ[norm(v[0])]||'·')}</span><span class="mid"><span class="vi" lang="vi">${renderWordTap(v[0])}${lessonBadgeHtml(v[0])}</span><span class="mn">${esc(v[1])}</span></span>${spkBtn(v[0])}</div>`).join('')}</div>
+    <div id="aiVocabList">${groupItemsByLesson(l[4], v=>v[0]).map(g=>`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`+g.items.map(v=>`<div class="hv-row" data-avi="${esc(v[0])}" data-azh="${esc(v[1])}" style="cursor:pointer"><span class="hz2" style="font-size:12px;font-weight:600;color:var(--ink3)">${esc(VZ_HZ[norm(v[0])]||'·')}</span><span class="mid"><span class="vi" lang="vi">${renderWordTap(v[0])}${lessonBadgeHtml(v[0])}</span><span class="mn">${esc(v[1])}</span></span>${spkBtn(v[0])}</div>`).join('')).join('')}</div>
     <div class="rowbtns"><button type="button" id="lsQuizBtn" class="btn-soft btn-ok">📝 课后小测（${buildLessonQuestions(l[0]).length} 题）</button>${sc?`<span style="align-self:center;font-size:13px;color:var(--ok);font-weight:700">上次 ${sc.r}/${sc.t}</span>`:''}</div>
     <p class="hnote">小测四选一：对话句看越南语选中文，生词看中文选越南语。答错的进错题本和 1/3/7 天复习。</p>`;
   $('lsToggleZh').onclick=()=>{ aiShowZh=!aiShowZh; renderAiCourseView(); };
@@ -4801,9 +4870,9 @@ function renderShadowView(){
       <button type="button" data-ss="lesson" class="${useLesson?'on':''}">📖 Bài ${lesson} 生词</button>
       <button type="button" data-ss="hv" class="${useLesson?'':'on'}">汉字词 · ${esc(shadowHvGrp)}</button>
       <button type="button" id="ssPrev">‹</button><button type="button" id="ssNext">›</button></div>
-    ${list.length?list.map(x=>`<div class="shadow-row"><span class="vi" lang="vi">${renderWordTap(x.vi)}</span>
+    ${list.length?groupItemsByLesson(list, x=>x.vi).map(g=>`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`+g.items.map(x=>`<div class="shadow-row"><span class="vi" lang="vi">${renderWordTap(x.vi)}${lessonBadgeHtml(x.vi)}</span>
         <span style="flex:none;text-align:right;max-width:42%"><span class="zh" style="display:block">${esc(x.zh||'')}</span>${x.py&&x.py!=='—'?`<span class="zh" style="color:var(--ink3)">${esc(x.py)}</span>`:''}</span>
-        <button type="button" class="spk2" data-n="${esc(x.vi)}">🔊</button><button type="button" class="spk2" data-s="${esc(x.vi)}">🐢</button></div>`).join('')
+        <button type="button" class="spk2" data-n="${esc(x.vi)}">🔊</button><button type="button" class="spk2" data-s="${esc(x.vi)}">🐢</button></div>`).join('')).join('')
       :`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">Bài ${lesson} 暂无核心生词，换个分组试试。</p></div>`}`;
   $('stage').querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>{ shadowSrc=b.dataset.ss; renderShadowView(); });
   const pv=$('ssPrev'), nx=$('ssNext');
@@ -4924,6 +4993,51 @@ function lessonBadgeHtml(vi){
   const l=getWordLesson(vi);
   return l ? `<span class="ltag b">Bài ${l}</span>` : `<span class="ltag c">常用</span>`;
 }
+
+/* ---------- 统一按课号（Bài 1→16，常用排最后）+ 同课内越南语字母顺序排序与分组 ---------- */
+function viCompare(a, b){
+  const sa=String(a||'').normalize('NFC').trim(), sb=String(b||'').normalize('NFC').trim();
+  return sa.localeCompare(sb, 'vi', {sensitivity:'base'}) || sa.localeCompare(sb, 'vi');
+}
+function lessonOrderKey(vi){
+  const l=getWordLesson(vi);
+  return (l>=1 && l<=16) ? l : 999;
+}
+function compareByLessonVi(viA, viB){
+  const d=lessonOrderKey(viA)-lessonOrderKey(viB);
+  return d!==0 ? d : viCompare(viA, viB);
+}
+function groupItemsByLesson(items, getVi){
+  const buckets=new Map();
+  items.forEach(item=>{
+    const vi=getVi(item);
+    const l=getWordLesson(vi);
+    const key=(l>=1 && l<=16) ? l : 0;
+    if(!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(item);
+  });
+  const keys=[...buckets.keys()].sort((a,b)=>(a===0?999:a)-(b===0?999:b));
+  return keys.map(l=>{
+    const list=buckets.get(l).slice().sort((a,b)=>viCompare(getVi(a), getVi(b)));
+    return {l, label:l?('Bài '+l):'常用', items:list};
+  });
+}
+function renderHvGroupedHtml(words){
+  return groupItemsByLesson(words, w=>w[2]).map(g=>
+    `<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`
+    + g.items.map(hvRowHtml).join('')
+  ).join('');
+}
+let dictOpenLessons=new Set([1]), dictCommonLimit=200, _vzAllLessonGroups=null;
+function getVzAllLessonGroups(){
+  if(!_vzAllLessonGroups){
+    const allIdx=VZ_DICT.map((_,i)=>i);
+    _vzAllLessonGroups=groupItemsByLesson(allIdx, i=>VZ_DICT[i][0]);
+  }
+  return _vzAllLessonGroups;
+}
+let hvHomeOpenLessons=new Set([1]);
+let openVocabLessons=new Set([1]);
 
 /* ---------- 查词详情页（百越南词风：仅展示真实存在的数据，缺项不显示、不编造） ---------- */
 let wordDetailCur=null, wordDetailPrev=null;
@@ -5312,9 +5426,9 @@ function renderVocabList(){
     <div id="vlist"></div>`;
   const ta=$('vToggleAll');
   if(ta) ta.onclick=()=>{
-    const keys=Object.keys(THEMES);
-    if(openThemes.size>=keys.length) openThemes.clear();
-    else keys.forEach(k=>openThemes.add(k));
+    const allLs=groupItemsByLesson(VOCAB, v=>v.vi).map(g=>g.l);
+    if(openVocabLessons.size>=allLs.length) openVocabLessons.clear();
+    else allLs.forEach(l=>openVocabLessons.add(l));
     drawVList();
   };
   const si=$('vsearch');
@@ -5336,30 +5450,30 @@ function drawVList(){
       || (v.alt||[]).some(a=>{ const aN=norm(a); return aN.includes(q)||stripDiacritics(aN).includes(qNoTone); });
   });
   $('prompt').textContent=(listTheme==='all'?'全部':THEMES[listTheme])+' '+arr.length+' 词'+(q?'（搜「'+listQuery.trim()+'」）':'');
+  const groups=groupItemsByLesson(arr, v=>v.vi);
   const ta=$('vToggleAll');
   if(ta){
     ta.style.display=(listTheme==='all'&&!q)?'inline-flex':'none';
-    ta.textContent=openThemes.size>=Object.keys(THEMES).length?'全部收起':'全部展开';
+    ta.textContent=openVocabLessons.size>=groups.length?'全部收起':'全部展开';
   }
   if(!arr.length){ box.innerHTML=`<div class="panel" style="margin-top:14px"><p style="margin:0;font-size:14px;color:var(--ink2)">没找到「${esc(listQuery)}」</p></div>`; return; }
-  const themes=listTheme==='all'?Object.keys(THEMES):[listTheme];
   const collapsible=(listTheme==='all'&&!q);
   let html='';
-  themes.forEach(k=>{
-    const items=arr.filter(v=>v.th===k); if(!items.length) return;
-    const isOpen=!collapsible || openThemes.has(k);
+  groups.forEach(g=>{
+    const isOpen=!collapsible || openVocabLessons.has(g.l);
     if(collapsible){
-      html+=`<button type="button" class="vgroup-hd" data-vg="${k}"><span>${THEMES[k]}<span class="cnt">${items.length} 词</span></span><span class="arr">${isOpen?'收起 ▴':'展开 ▾'}</span></button>`;
+      html+=`<button type="button" class="vgroup-hd" data-vg="${g.l}"><span>${esc(g.label)}<span class="cnt">${g.items.length} 词</span></span><span class="arr">${isOpen?'收起 ▴':'展开 ▾'}</span></button>`;
     }else{
-      html+=`<div class="sect"><span>${THEMES[k]} · ${items.length}</span><i></i></div>`;
+      html+=`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`;
     }
     if(isOpen){
-      items.forEach(v=>{
+      g.items.forEach(v=>{
         html+=`<div style="display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line-soft)">
           <div style="font-size:22px;width:28px;text-align:center;line-height:1.25">${v.em||'·'}</div>
           <div style="flex:1;min-width:0">
-            <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap">
+            <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
               <b style="font-size:17px;letter-spacing:-.01em">${esc(v.vi)}</b>
+              ${lessonBadgeHtml(v.vi)}
               <span style="font-size:13.5px;color:var(--ink2)">${esc(v.zh)}</span>
             </div>
             <div style="font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.4">${esc(v.py||'')}${v.note?'　·　'+esc(v.note):''}</div>
@@ -5371,9 +5485,9 @@ function drawVList(){
   });
   box.innerHTML=html;
   box.querySelectorAll('.vgroup-hd').forEach(b=>b.onclick=()=>{
-    const k=b.dataset.vg;
-    if(openThemes.has(k)) openThemes.delete(k);
-    else openThemes.add(k);
+    const l=+b.dataset.vg;
+    if(openVocabLessons.has(l)) openVocabLessons.delete(l);
+    else openVocabLessons.add(l);
     drawVList();
   });
 }
@@ -5565,7 +5679,7 @@ const toTopBtn=$('toTop');
 if(toTopBtn){
   toTopBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
   window.addEventListener('scroll',()=>{
-    const longView=(view==='book'||view==='gram'||(view==='drill'&&mode==='history'));
+    const longView=(view==='book'||view==='gram'||view==='dict'||view==='hv'||view==='aicourse'||view==='shadow'||(view==='drill'&&mode==='history'));
     toTopBtn.classList.toggle('on', longView && window.scrollY>360);
   },{passive:true});
 }
