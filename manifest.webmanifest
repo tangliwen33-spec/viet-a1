@@ -1,7 +1,7 @@
 {
-  "name": "Tiếng Việt A1 · 随练",
-  "short_name": "越南语 A1",
-  "description": "越南语 A1 随练：句子翻译、生词、语法与短文阅读",
+  "name": "越词斩 · 越词斩",
+  "short_name": "越词斩",
+  "description": "越词斩 随练：句子翻译、生词、语法与短文阅读",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

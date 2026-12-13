@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>Tiếng Việt A1 · 随练</title>
-<meta name="description" content="越南语 A1 离线随练：句子翻译、生词默写、单词默写、短文阅读、听力盲听选意思、数字专项（数字/日期/时间/钱/电话）、AI 出题与 1/3/7 天错题复习，支持逐词点读、河内音朗读与 0.6/0.75 慢速。">
+<title>越词斩 · 越南语 A1</title>
+<meta name="description" content="越南语 A1 离线随练：句子翻译、生词默写、单词默写、短文阅读、听力盲听选意思、数字专项（数字/日期/时间/钱/电话）、AI 出题与 1/3/7 天错题复习，支持逐词点读、河内音朗读与 0.6/0.75 慢速。、汉越词专项、中越词典、AI 课场景对话">
 <style>
   :root{
     --bg:#F6F2EC; --card:#FFFDFA; --ink:#17130F; --ink2:#6B665F; --ink3:#A79F96;
@@ -297,6 +297,80 @@
   .listen-veil{font-size:14px;color:var(--ink2);padding:20px 16px;text-align:center;border:1px dashed var(--line);
     border-radius:18px;margin:0 0 4px;background:rgba(255,255,255,.4);line-height:1.9}
   .listen-veil[data-on="1"]{color:var(--ink);font-size:17px;font-weight:700;border-style:solid}
+  /* ---- 汉越词专项 · 查字典 · AI 课 ---- */
+  .dict-bar{display:flex;align-items:center;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:16px;background:var(--card);box-shadow:var(--sh-sm);position:relative}
+  .dict-bar input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
+  .dict-bar .di{font-size:18px}
+  .dict-drop{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;box-shadow:var(--sh-md);overflow:hidden;max-height:270px;overflow-y:auto}
+  .dict-drop[hidden]{display:none}
+  .dict-item{display:flex;align-items:baseline;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line-soft);cursor:pointer}
+  .dict-item:last-child{border-bottom:0}
+  .dict-item:active{background:var(--accent-soft)}
+  .dict-item b{font-size:16px;letter-spacing:-.01em}
+  .dict-item .zh{font-size:13.5px;color:var(--ink2);flex:1;min-width:0}
+  .dict-item .hz{font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:0 5px;white-space:nowrap}
+  .dict-more{display:block;width:100%;border:0;background:transparent;font:inherit;font-size:13px;color:var(--accent);
+    padding:10px;cursor:pointer;font-weight:700}
+  .hz{font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:6px;padding:0 5px;white-space:nowrap;line-height:1.7}
+  .sect-h{display:flex;align-items:center;gap:10px;margin:20px 0 4px;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ink2)}
+  .sect-h i{flex:1;height:1px;background:var(--line)}
+  .big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .bigbtn{border:0;border-radius:18px;padding:16px 14px;text-align:left;font:inherit;color:#fff;cursor:pointer;box-shadow:var(--sh-sm)}
+  .bigbtn:active{transform:scale(.985)}
+  .bigbtn .bt{font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .bigbtn .bd{font-size:12px;opacity:.9;margin-top:4px;line-height:1.45}
+  .bigbtn .bi{font-size:24px;margin-bottom:6px}
+  .gscroll{display:flex;gap:10px;overflow-x:auto;margin-top:10px;padding:2px 0 4px;scrollbar-width:none}
+  .gscroll::-webkit-scrollbar{display:none}
+  .gcard{flex:0 0 136px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 12px 11px;cursor:pointer;box-shadow:var(--sh-sm)}
+  .gcard:active{background:var(--accent-soft)}
+  .gcard b{display:block;font-size:15px;letter-spacing:-.01em}
+  .gcard .gs{display:block;font-size:11.5px;color:var(--ink2);margin-top:5px;line-height:1.5}
+  .gbar{height:4px;border-radius:99px;background:var(--line-soft);margin-top:8px;overflow:hidden}
+  .gbar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+  .seg{display:flex;gap:6px;margin:12px 0 4px}
+  .seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 6px;font:inherit;font-size:13.5px;
+    font-weight:700;color:var(--ink2);cursor:pointer}
+  .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .hv-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+  .hv-row .hz2{width:58px;flex:none;text-align:center;font-size:17px;font-weight:700;letter-spacing:.02em}
+  .hv-row .mid{flex:1;min-width:0}
+  .hv-row .vi{font-size:17px;font-weight:700;letter-spacing:-.01em}
+  .hv-row .mn{font-size:13px;color:var(--ink2);margin-top:1px}
+  .hv-row .py{font-size:12px;color:var(--ink3);margin-top:1px}
+  .hv-row.learned .vi{color:var(--ok)}
+  .hv-chk{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;
+    font-size:14px;color:transparent;cursor:pointer;padding:0}
+  .hv-row.learned .hv-chk{background:var(--ok);border-color:var(--ok);color:#fff}
+  .dlg{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 13px;margin-top:10px;box-shadow:var(--sh-sm)}
+  .dlg-line{padding:8px 0;border-bottom:1px solid var(--line-soft)}
+  .dlg-line:last-child{border-bottom:0}
+  .dlg-line .who{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    font-size:11px;font-weight:800;margin-right:6px;vertical-align:-5px}
+  .dlg-line .vi{font-size:16.5px;font-weight:600;line-height:1.6}
+  .dlg-line .zh{font-size:13px;color:var(--ink2);margin-top:3px;padding-left:28px}
+  .dlg-line .ops{margin-left:28px;margin-top:2px}
+  .lesson-card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:13px 14px;margin-top:10px;box-shadow:var(--sh-sm);cursor:pointer}
+  .lesson-card:active{background:var(--accent-soft)}
+  .lesson-card .lt{display:flex;align-items:baseline;gap:8px}
+  .lesson-card .num{font-size:12px;font-weight:800;color:#fff;background:var(--accent);border-radius:8px;padding:1px 7px}
+  .lesson-card b{font-size:16px}
+  .lesson-card .lvi{font-size:12.5px;color:var(--ink2)}
+  .lesson-card .ls{font-size:12px;color:var(--ink3);margin-top:4px}
+  .lesson-card .ls em{font-style:normal;color:var(--ok);font-weight:700}
+  .hz-big{font-size:30px;font-weight:800;letter-spacing:.06em;line-height:1.35}
+  .hz-sub{display:block;font-size:13px;font-weight:400;color:var(--ink2);letter-spacing:0;margin-top:4px}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .rowbtns .btn-soft{height:42px;padding:0 14px;border-radius:13px;font-size:14px}
+  .shadow-row{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line-soft)}
+  .shadow-row .vi{flex:1;min-width:0;font-size:17px;font-weight:600}
+  .shadow-row .zh{font-size:12.5px;color:var(--ink2);margin-top:1px}
+  .spk2{flex:none;border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:6px 9px;font:inherit;font-size:12.5px;
+    font-weight:700;cursor:pointer}
+  .spk2.playing{background:var(--accent);color:#fff}
+  .hnote{font-size:12.5px;color:var(--ink3);margin-top:10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -1686,6 +1760,8 @@ function getSessionLabel(m){
   if(m==='daily5') return '今天只练 5 句';
   if(m==='wrong') return '错题间隔复习';
   if(m==='ai') return 'AI 出题 · Bài '+aiLesson;
+  if(m==='hv') return '汉越词专项 · '+(hvPracticeGrp||HV_GROUPS[0]);
+  if(m==='lesson') return 'AI 课小测 · '+(AI_LESSON_TITLE[lessonDrillId]||'');
   return '随练';
 }
 function saveProgress(clearSess){
@@ -2792,6 +2868,10 @@ function buildOrder(){
       nav('drill',{mode:'history'});
       return;
     }
+  }else if(mode==='hv'){
+    order=buildHvQuestions(hvPracticeGrp);
+  }else if(mode==='lesson'){
+    order=buildLessonQuestions(lessonDrillId);
   }else if(mode==='dictation'){
     order=buildDictationOrder();
   }else if(mode==='reading'){
@@ -3367,13 +3447,15 @@ function isQuizActive(){
 }
 function chrome(){
   const drill=view==='drill';
+  const aux=view==='dict'||view==='hv'||view==='aicourse'||view==='shadow';
   const showQuizBar=isQuizActive() && idx < order.length;
   $('stats').style.display=showQuizBar?'flex':'none';
   $('pbarWrap').style.display=showQuizBar?'block':'none';
   document.querySelector('.action').style.display=(drill && mode!=='history')?'block':'none';
-  $('tabbar').style.display=drill?'none':'flex';
-  $('backbar').innerHTML=drill?'<button id="backbtn">‹ 返回首页</button>':'';
+  $('tabbar').style.display=(drill||aux)?'none':'flex';
+  $('backbar').innerHTML=(drill||aux)?'<button id="backbtn">‹ '+(aux?'返回':'返回首页')+'</button>':'';
   if(drill) $('backbtn').onclick=()=>nav('home');
+  else if(aux) $('backbtn').onclick=backFromAux;
   updateTopPills();
 }
 function updateTopPills(){
@@ -3405,7 +3487,7 @@ function setTab(v){
 }
 function exportBackup(){
   try{
-    const payload={app:'vietnamese-a1-drill',version:2,exportedAt:new Date().toISOString(),hist,srsMap,ttsRate,ttsVoiceName,ttsSlowRate};
+    const payload={app:'vietnamese-a1-drill',version:2,exportedAt:new Date().toISOString(),hist,srsMap,ttsRate,ttsVoiceName,ttsSlowRate,hvProgress,aiCourseProgress};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
@@ -3438,6 +3520,8 @@ function nav(v,opt){
   if($('chipsWrap')) $('chipsWrap').classList.remove('open');
   if(view==='drill'){
     if(opt.mode) mode=opt.mode;
+    if(opt.grp!==undefined) hvPracticeGrp=opt.grp;
+    if(opt.lid!==undefined) lessonDrillId=opt.lid;
     renderChips();
     if(mode==='ai'){ renderAI(); }
     else if(mode==='course'){ renderCourseBuilder(); }
@@ -3449,6 +3533,21 @@ function nav(v,opt){
     mode='vocablist'; renderChips(); renderVocabList();
   }else if(view==='gram'){
     mode='grammar'; renderChips(); renderGrammar();
+  }else if(view==='dict'){
+    mode='dict';
+    if(typeof opt.q==='string') dictQuery=opt.q;
+    renderChips(); renderDictView();
+  }else if(view==='hv'){
+    mode='hv';
+    if(opt.grp!==undefined){ hvGrp=opt.grp; hvQuery=''; hvTab='learn'; }
+    renderChips(); renderHvView();
+  }else if(view==='aicourse'){
+    mode='aicourse';
+    if(opt.lid!==undefined) aiLessonViewId=opt.lid;
+    renderChips(); renderAiCourseView();
+  }else if(view==='shadow'){
+    mode='shadow';
+    renderChips(); renderShadowView();
   }else if(view==='mine'){
     renderMine();
   }else{
@@ -3507,65 +3606,64 @@ function renderHome(){
     </div>
   </div>`;
 
-  const cards=[
-    {v:'drill',m:'course',ic:'🎯',bg:'rgba(190,59,43,.16)',go:'#BE3B2B',t:'按课出题',d:'自选第 1-18 课 · 默认离线题库，也可切 AI 随机出题'},
-    {v:'drill',m:'sentence',ic:'📝',bg:'rgba(242,85,90,.15)',go:'#F2555A',t:'句子翻译',d:`第 1-18 课 · 当前 ${lesson===0?'混合':'Bài '+lesson} 还剩 ${curLessonLeft} 句`+(sentDone?` · 累计 ${sentDone} 次`:'')},
-    {v:'drill',m:'vocab',ic:'🖼️',bg:'rgba(52,199,123,.16)',go:'#2FBF74',t:'生词默写',d:`看图写词 · ${themeCnt} 个主题`+(vocDone?` · 已练 ${vocDone} 次`:'')},
-    {v:'drill',m:'dictation',ic:'🔤',bg:'rgba(44,102,80,.15)',go:'#2C6650',t:'单词默写',d:`随机抽句（${buildDictationPool(0).length} 句）· 挖空填空 / 整句默写`+(dictDone?` · 已练 ${dictDone} 次`:'')},
-    {v:'drill',m:'reading',ic:'🎧',bg:'rgba(232,126,53,.16)',go:'#E87E35',t:'短文阅读',d:'第 1-9 课情景对话与短文 · 全文朗读 + 理解题'},
-    {v:'drill',m:'listen',ic:'👂',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'听力盲听',d:`听句子选中文意思 · 句库随机 ${LISTEN_POOL.length} 句 · 可重播慢播`+(listenDone?` · 已练 ${listenDone} 次`:'')},
-    {v:'drill',m:'number',ic:'🔢',bg:'rgba(201,138,30,.16)',go:'#C98A1E',t:'数字专项',d:'数字 · 日期 · 时间 · 钱 · 电话 自动出题'+(numDone?` · 已练 ${numDone} 次`:'')},
-    {v:'drill',m:'ai',ic:'⚡',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'AI 出题',d:'支持 Gemini / Groq / OpenRouter（防超纲）'},
-    {v:'drill',m:'history',ic:'🕘',bg:'rgba(155,109,243,.16)',go:'#9B6DF3',t:'回看与错题',d:wrongAllCnt?`1/3/7天复习：到期 ${wrongDueCnt} 题 · 共 ${wrongAllCnt} 题`:'刷过的题与完整讲解'}
-  ];
-  const minis=[
-    {v:'book',ic:'📖',t:'生词表',d:`${VOCAB.length} 词 · 去声调搜索`},
-    {v:'gram',ic:'✍️',t:'语法库',d:`${GRAMMAR.length} 条句型 · 18 课`}
-  ];
-  $('stage').innerHTML=todayCardHtml
-  + cards.map((c,i)=>`<div class="hcard" data-i="${i}">
+  const sec=(t,cards)=>`<div class="sect-h"><span>${t}</span><i></i></div>`+cards.map((c,i)=>`<div class="hcard" data-i="${c.i}">
     <div class="hicon" style="background:${c.bg}">${c.ic}</div>
     <div class="htxt"><div class="htitle">${c.t}</div><div class="hdesc">${c.d}</div></div>
     <span class="go" style="display:grid;place-items:center;background:${c.go}">GO</span>
-  </div>`).join('')
+  </div>`).join('');
+  const hvLearnt=hvTotalLearned();
+  const aiDone=AI_LESSONS.filter(l=>lessonScore(l[0])).length;
+  const listen=[
+    {i:0,v:'drill',m:'listen',ic:'👂',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'听力盲听',d:`听句子选中文意思 · 句库随机 ${LISTEN_POOL.length} 句 · 可重播慢播`+(listenDone?` · 已练 ${listenDone} 次`:'')},
+    {i:1,v:'drill',m:'reading',ic:'🎧',bg:'rgba(232,126,53,.16)',go:'#E87E35',t:'短文阅读',d:'第 1-9 课情景对话与短文 · 全文朗读 + 理解题'},
+    {i:2,v:'drill',m:'number',ic:'🔢',bg:'rgba(201,138,30,.16)',go:'#C98A1E',t:'数字专项',d:'数字 · 日期 · 时间 · 钱 · 电话 听音出题'+(numDone?` · 已练 ${numDone} 次`:'')}
+  ];
+  const speak=[
+    {i:3,v:'aicourse',ic:'🗣',bg:'rgba(242,85,90,.15)',go:'#F2555A',t:'AI 课 · 场景对话',d:`${AI_LESSONS.length} 节 A1 对话课 · 逐句点读 · 生词 · 课后小测`+(aiDone?` · 已测 ${aiDone} 节`:'')},
+    {i:4,v:'shadow',ic:'🐢',bg:'rgba(52,199,123,.16)',go:'#2FBF74',t:'逐词跟读',d:`Bài ${lesson} 生词 + 汉越词 · 正常速 / 慢速 ${ttsSlowRate}x 跟读`},
+    {i:5,v:'drill',m:'dictation',ic:'🔤',bg:'rgba(44,102,80,.15)',go:'#2C6650',t:'单词默写',d:`随机抽句（${buildDictationPool(0).length} 句）· 挖空填空 / 整句默写`+(dictDone?` · 已练 ${dictDone} 次`:'')}
+  ];
+  const write=[
+    {i:6,v:'drill',m:'sentence',ic:'📝',bg:'rgba(242,85,90,.15)',go:'#F2555A',t:'句子翻译',d:`第 1-18 课 · 当前 ${lesson===0?'混合':'Bài '+lesson} 还剩 ${curLessonLeft} 句`+(sentDone?` · 累计 ${sentDone} 次`:'')},
+    {i:7,v:'drill',m:'vocab',ic:'🖼️',bg:'rgba(52,199,123,.16)',go:'#2FBF74',t:'生词默写',d:`看图写词 · ${themeCnt} 个主题`+(vocDone?` · 已练 ${vocDone} 次`:'')},
+    {i:8,v:'drill',m:'course',ic:'🎯',bg:'rgba(190,59,43,.16)',go:'#BE3B2B',t:'按课出题',d:'自选第 1-18 课 · 默认离线题库，也可切 AI 随机出题'},
+    {i:9,v:'drill',m:'ai',ic:'⚡',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'AI 出题',d:'支持 Gemini / Groq / OpenRouter（防超纲）'}
+  ];
+  const allCards=listen.concat(speak,write);
+  const dictBox=`<div class="dict-bar" id="homeDictWrap"><span class="di">🔍</span>
+      <input id="homeDictQ" placeholder="查字典：输入中文或越南语" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" class="spk" id="homeDictGo">查字典</button>
+      <div class="dict-drop" id="homeDictDrop" hidden></div></div>`;
+  const bookCards=HV_GROUPS.map((g,i)=>{ const c=hvLearnedCount(g), n=hvGroupWords(g).length;
+      return `<div class="gcard" data-g="${i}"><b>${esc(g)}</b><span class="gs">${n} 词 · 已学 ${c}/${n}</span><span class="gbar"><i style="width:${Math.round(c/n*100)}%"></i></span></div>`; }).join('');
+  const minis=[
+    {v:'book',ic:'📖',t:'生词表',d:`${VOCAB.length} 词 · 去声调搜索`},
+    {v:'gram',ic:'✍️',t:'语法库',d:`${GRAMMAR.length} 条句型 · 18 课`},
+    {v:'drill',m:'history',ic:'🕘',t:'回看与错题',d:wrongAllCnt?`1/3/7天复习：到期 ${wrongDueCnt} 题 · 共 ${wrongAllCnt} 题`:'刷过的题与完整讲解'}
+  ];
+  $('stage').innerHTML=dictBox
+  + todayCardHtml
+  + `<div class="big2">
+      <button type="button" class="bigbtn" id="homeLearnBtn" style="background:linear-gradient(135deg,#BE3B2B,#E0674F)"><div class="bi">📘</div><div class="bt">学习</div><div class="bd">学新单词 · 汉越词已学 ${hvLearnt}/${HV_WORDS.length} · AI 课已测 ${aiDone}/${AI_LESSONS.length}</div></button>
+      <button type="button" class="bigbtn" id="homeReviewBtn" style="background:linear-gradient(135deg,#2C6650,#3F8A6E)"><div class="bi">🔁</div><div class="bt">复习</div><div class="bd">巩固已学单词 · 到期错题 ${wrongDueCnt} 题 · 已学 ${hvLearnt} 词可重练</div></button>
+    </div>`
+  + `<div class="sect-h"><span>词书 · 汉越词 ${HV_GROUPS.length} 组</span><i></i></div><div class="gscroll">${bookCards}</div>`
+  + sec('🎧 听力',listen)+sec('🗣 口语',speak)+sec('✍️ 写',write)
   + `<div class="hgrid2">${minis.map((m,i)=>`<div class="hmini" data-mi="${i}">
       <span class="ic">${m.ic}</span>
       <div><b>${m.t}</b><span>${m.d}</span></div>
     </div>`).join('')}</div>`;
-  const rb=$('homeResumeBtn'); if(rb) rb.onclick=resumeSavedSession;
-  const d5=$('homeDaily5Btn'); if(d5) d5.onclick=startDailyFive;
-  const dw=$('homeDueWrongBtn'); if(dw) dw.onclick=()=>startWrongDrill(false);
-  const he=$('homeExportBtn'); if(he) he.onclick=exportBackup;
-  const hvr=$('homeVoiceRow');
-  if(hvr){
-    const viListH=getViVoices(), viVoiceH=pickViVoice();
-    if(viListH.length){
-      const optsH=[`<option value="" ${!ttsVoiceName?'selected':''}>🎙️ 语音：自动优选河内（${esc(viVoiceH?viVoiceH.name:'默认')}）</option>`]
-        .concat(viListH.map(v=>`<option value="${esc(v.name)}" ${ttsVoiceName===v.name?'selected':''}>🎙️ ${esc(v.name)} (${esc(v.lang)})</option>`))
-        .join('');
-      hvr.innerHTML=`<div style="display:flex;gap:6px;align-items:center">
-        <select id="homeVoiceSelect" aria-label="选择越南语发音人" style="flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:6px 9px;font:inherit;font-size:12px;background:rgba(255,255,255,.85);color:var(--ink2)">${optsH}</select>
-        ${spkBtn('Xin chào!','试听')}
-      </div>`;
-      const hvs=$('homeVoiceSelect');
-      if(hvs) hvs.onchange=()=>{
-        ttsVoiceName=hvs.value;
-        try{
-          if(ttsVoiceName) localStorage.setItem(TTS_VOICE_KEY,ttsVoiceName);
-          else localStorage.removeItem(TTS_VOICE_KEY);
-        }catch(e){}
-        renderHome();
-        speakVi('Xin chào, tôi là người Việt Nam.');
-      };
-    }
-  }
+  wireHomeDict();
+  $('homeLearnBtn').onclick=()=>{ view='hv'; mode='hv'; hvGrp=null; hvTab='learn'; renderChips(); renderHvView(); setTab('home'); chrome(); };
+  $('homeReviewBtn').onclick=()=>{ if(wrongDueCnt){ startWrongDrill(false); } else { hvGrp=hvNewGroup(); hvTab='practice'; view='hv'; mode='hv'; renderChips(); renderHvView(); setTab('home'); chrome(); } };
+  $('stage').querySelectorAll('.gcard').forEach(el=>el.onclick=()=>{ view='hv'; mode='hv'; hvGrp=HV_GROUPS[+el.dataset.g]; hvQuery=''; hvTab='learn'; renderChips(); renderHvView(); setTab('home'); chrome(); });
   $('stage').querySelectorAll('.hcard').forEach(el=>{
-    const c=cards[+el.dataset.i];
+    const c=allCards[+el.dataset.i];
     el.onclick=()=>nav(c.v,c.m?{mode:c.m}:undefined);
   });
   $('stage').querySelectorAll('.hmini').forEach(el=>{
     const m=minis[+el.dataset.mi];
-    el.onclick=()=>nav(m.v);
+    el.onclick=()=>nav(m.v,m.m?{mode:m.m}:undefined);
   });
 }
 
@@ -3674,6 +3772,8 @@ function renderMine(){
             srsMap=Object.assign({}, srsMap, d.srsMap);
             safeSetItem(SRS_KEY, JSON.stringify(srsMap));
           }
+          if(d.hvProgress && typeof d.hvProgress==='object' && d.hvProgress.learned && d.hvProgress.score){ hvProgress.learned=Object.assign({},hvProgress.learned,d.hvProgress.learned); hvProgress.score=Object.assign({},hvProgress.score,d.hvProgress.score); saveHvProgress(); }
+          if(d.aiCourseProgress && typeof d.aiCourseProgress==='object' && d.aiCourseProgress.quiz){ aiCourseProgress.quiz=Object.assign({},aiCourseProgress.quiz,d.aiCourseProgress.quiz); saveAiCourseProgress(); }
           if(typeof d.ttsRate==='number'&&d.ttsRate>=0.7&&d.ttsRate<=1.4){
             ttsRate=d.ttsRate;
             try{localStorage.setItem(TTS_RATE_KEY,String(ttsRate))}catch(err){}
@@ -3798,6 +3898,8 @@ function render(){
     : mode==='wrong' ? '错题间隔复习'
     : mode==='listen' ? '听力 · 盲听选意思'
     : mode==='number' ? '数字专项'
+    : mode==='hv' ? ('汉越词专项 · '+(hvPracticeGrp||HV_GROUPS[0]))
+    : mode==='lesson' ? ('AI 课小测 · '+AI_LESSON_TITLE[lessonDrillId])
     : ('AI 出题 · '+NAMES[aiLesson]);
   $('pos').textContent=idx+1;$('tot').textContent=order.length;
   $('right').textContent=right;$('streak').textContent=streak;
@@ -3880,6 +3982,8 @@ function render(){
     $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOption(+b.dataset.i,currentOpts));
     wireListenBar(q);
     try{ speakVi(q.vi,$('lsPlay')); }catch(e){}
+  }else if(isPickQ(q)){
+    renderPickQ(q);
   }else if(q.t==='reading'){
     $('kicker').textContent='短文阅读 · Bài '+(q.l||'');
     $('prompt').innerHTML=renderWordTap(q.vi);
@@ -4313,6 +4417,373 @@ function submit(){
 }
 
 /* ---------- 键盘快捷键（桌面端刷题提速） ---------- */
+let dictQuery='';
+function recordSessionScore(){
+  if(view!=='drill' || !order.length || idx<order.length-1 || order.some(q=>!q)) return;
+  if(mode==='hv') saveHvScore(hvPracticeGrp,right,order.length);
+  else if(mode==='lesson') saveLessonScore(lessonDrillId,right,order.length);
+}
+
+/* ================= 汉越词专项 · 查字典 · AI 课（新增存储只用新 key，不动旧 key） ================= */
+const HV_GROUPS=["学习","工作","生活","时间","地点","社会","经济","情感性格","抽象常用","交通自然"];
+const HV_WORDS=[["学习","大学","đại học","大学","代 霍克"],["学习","学生","học sinh","学生（中小学）","霍克 辛"],["学习","教师","giáo viên","教师","遭 维恩"],["学习","教授","giáo sư","教授","遭 斯"],["学习","学校","trường học","学校","张 霍克"],["学习","教室","phòng học","教室","丰 霍克"],["学习","书","sách","书","萨克"],["学习","笔","bút","笔","布特"],["学习","铅笔","bút chì","铅笔","布特 基"],["学习","墨水","mực","墨水","穆克"],["学习","课程","chương trình","课程、节目","庄 准"],["学习","学期","học kỳ","学期","霍克 基"],["学习","毕业","tốt nghiệp","毕业","多特 聂"],["学习","复习","ôn tập","复习","翁 塔普"],["学习","练习","luyện tập","练习","连 塔普"],["学习","考试","kỳ thi","考试","基 梯"],["学习","开学","khai giảng","开学、开课","开 藏"],["学习","文化","văn hóa","文化","文 花"],["学习","文学","văn học","文学","文 霍克"],["学习","科学","khoa học","科学","科 霍克"],["学习","数学","toán học","数学","端 霍克"],["学习","历史","lịch sử","历史","利克 斯"],["学习","外语","ngoại ngữ","外语","外 宜"],["学习","语法","ngữ pháp","语法","宜 法普"],["学习","词汇","từ vựng","词汇","多 翁"],["学习","文章","văn chương","文章","文 庄"],["学习","教育","giáo dục","教育","遭 德克"],["学习","知识","tri thức","知识","基 图克"],["学习","学问","học vấn","学问","霍克 文"],["学习","答案","đáp án","答案","达普 安"],["学习","进步","tiến bộ","进步","电 波"],["工作","职业","nghề nghiệp","职业","宜 聂"],["工作","公司","công ty","公司","贡 堤"],["工作","办公室","văn phòng","办公室","文 丰"],["工作","经理","giám đốc","经理、总经理","扎姆 多克"],["工作","职员","nhân viên","职员、员工","恩 维恩"],["工作","工人","công nhân","工人","贡 恩"],["工作","工程师","kỹ sư","工程师","基 斯"],["工作","医生","bác sĩ","医生","巴克 西"],["工作","护士","y tá","护士","伊 达"],["工作","律师","luật sư","律师","鲁特 斯"],["工作","会计","kế toán","会计","盖 端"],["工作","银行","ngân hàng","银行","恩 航"],["工作","合作","hợp tác","合作","合 达克"],["工作","计划","kế hoạch","计划","盖 花克"],["工作","成功","thành công","成功","坦 贡"],["工作","责任","trách nhiệm","责任","扎克 念"],["工作","管理","quản lý","管理","关 李"],["工作","决定","quyết định","决定","桂特 定"],["工作","内容","nội dung","内容","内 总"],["工作","继续","tiếp tục","继续","贴 多克"],["工作","完成","hoàn thành","完成","欢 坦"],["工作","秘书","thư ký","秘书、书记","图 基"],["工作","军队","quân đội","军队","关 堆"],["工作","政府","chính phủ","政府","京 夫"],["工作","警察","công an","公安、警察","贡 安"],["工作","职务","chức vụ","职务","朱克 武"],["工作","报告","báo cáo","报告","包 高"],["工作","讨论","thảo luận","讨论","涛 伦"],["工作","批准","phê duyệt","批准","飞 堆特"],["工作","成绩","thành tích","成绩","坦 提克"],["生活","衣服","quần áo","衣服","关 奥"],["生活","袜子","tất","袜子","塔特"],["生活","旅馆","khách sạn","旅馆、酒店","卡克 山"],["生活","医院","bệnh viện","医院","本 维恩"],["生活","药","thuốc","药","托克"],["生活","超市","siêu thị","超市","休 梯"],["生活","公园","công viên","公园","贡 维恩"],["生活","电影","điện ảnh","电影","电 英"],["生活","电视","truyền hình","电视","专 形"],["生活","音乐","âm nhạc","音乐","庵 雅克"],["生活","乐器","nhạc cụ","乐器","雅克 古"],["生活","图书馆","thư viện","图书馆","图 维恩"],["生活","邮局","bưu điện","邮局","包 电"],["生活","体育","thể thao","体育","泰 涛"],["生活","运动","vận động","运动","文 东"],["生活","旅行","du lịch","旅行","祖 利克"],["生活","行李","hành lý","行李","恒 李"],["生活","房屋","phòng ốc","房屋","丰 奥克"],["生活","水果","hoa quả","水果","花 瓜"],["生活","食品","thực phẩm","食品","图克 凡"],["生活","茶","trà","茶","查"],["生活","糖","đường","糖","东"],["生活","油","dầu","油","兜"],["生活","酱油","xì dầu","酱油","西 兜"],["生活","书信","thư tín","书信、信件","图 丁"],["生活","电","điện","电","电"],["生活","电话","điện thoại","电话","电 泰"],["生活","手机","điện thoại di động","手机","电 泰 济 东"],["生活","生日","sinh nhật","生日","辛 尼特"],["生活","结婚","kết hôn","结婚","盖特 昏"],["生活","家庭","gia đình","家庭","扎 定"],["生活","生活","sinh hoạt","生活","辛 欢特"],["时间","时间","thời gian","时间","泰伊 赞"],["时间","时刻","thời điểm","时刻、时候","泰伊 店"],["时间","分钟","phút","分钟","普特"],["时间","星期","tuần","星期","敦"],["时间","日历","lịch","日历","利克"],["时间","过去","quá khứ","过去","瓜 库"],["时间","现在","hiện tại","现在","显 台"],["时间","未来","tương lai","未来","通 来"],["时间","时期","thời kỳ","时期","泰伊 基"],["时间","时代","thời đại","时代","泰伊 代"],["时间","世纪","thế kỷ","世纪","泰 基"],["时间","暂时","tạm thời","暂时","塔姆 泰伊"],["时间","平常","bình thường","平常、一般","平 汤"],["时间","立即","lập tức","立即","拉普 多克"],["时间","突然","đột nhiên","突然","多特 年"],["时间","始终","thủy chung","始终、忠诚","推 中"],["时间","首先","thủ tiên","首先","图 电"],["时间","次序","thứ tự","次序","图 多"],["时间","期限","thời hạn","期限","泰伊 汉"],["时间","节日","lễ hội","节日、庙会","雷 会"],["时间","纪念","kỷ niệm","纪念","基 念"],["时间","礼","lễ","礼、典礼","雷"],["时间","每天","hằng ngày","每天","哼 挨"],["时间","每年","hằng năm","每年","哼 南"],["时间","春","xuân","春天","宣"],["时间","夏","hạ","夏天","哈"],["时间","秋","thu","秋天","图"],["时间","冬","đông","冬天","东"],["时间","机会","cơ hội","机会","哥 会"],["时间","结束","kết thúc","结束","盖特 图克"],["地点","地方","địa phương","地方","地 方"],["地点","地点","địa điểm","地点","地 店"],["地点","地址","địa chỉ","地址","地 基"],["地点","国家","quốc gia","国家","瓜克 扎"],["地点","首都","thủ đô","首都","图 多"],["地点","城市","thành phố","城市","坦 坡"],["地点","区域","khu vực","区域","库 维克"],["地点","世界","thế giới","世界","泰 载"],["地点","亚洲","châu Á","亚洲","邹 阿"],["地点","越南","Việt Nam","越南","越 南"],["地点","中国","Trung Quốc","中国","忠 瓜克"],["地点","日本","Nhật Bản","日本","尼特 班"],["地点","韩国","Hàn Quốc","韩国","汉 瓜克"],["地点","美国","Hoa Kỳ","美国","花 基"],["地点","法国","Pháp","法国","法普"],["地点","英国","Anh Quốc","英国","英 瓜克"],["地点","德国","Đức","德国","德克"],["地点","印度","Ấn Độ","印度","安 多"],["地点","河内","Hà Nội","河内","河 内"],["地点","港口","cảng","港口","刚"],["地点","边界","biên giới","边界、国界","边 载"],["地点","海","biển","海","边"],["地点","湖","hồ","湖","豪"],["地点","岛","đảo","岛","道"],["地点","中心","trung tâm","中心","忠 塔姆"],["地点","西","tây","西边","泰"],["地点","南","nam","南边","南"],["地点","北","bắc","北边","巴克"],["地点","海外","hải ngoại","海外","海 外"],["社会","社会","xã hội","社会","萨 会"],["社会","人民","nhân dân","人民","恩 丹"],["社会","公民","công dân","公民","贡 丹"],["社会","法律","luật pháp","法律","鲁特 法普"],["社会","权利","quyền lợi","权利","圈 罗"],["社会","义务","nghĩa vụ","义务","雅 武"],["社会","和平","hòa bình","和平","花 平"],["社会","战争","chiến tranh","战争","煎 张"],["社会","安全","an toàn","安全","安 端"],["社会","秩序","trật tự","秩序","扎特 多"],["社会","自由","tự do","自由","多 佐"],["社会","民主","dân chủ","民主","丹 朱"],["社会","政治","chính trị","政治","京 基"],["社会","政策","chính sách","政策","京 萨克"],["社会","国际","quốc tế","国际","瓜克 泰"],["社会","民族","dân tộc","民族","丹 多克"],["社会","人口","dân số","人口","丹 索"],["社会","公共","công cộng","公共","贡 贡"],["社会","共同体","cộng đồng","社区、共同体","贡 东"],["社会","集体","tập thể","集体","塔普 泰"],["社会","组织","tổ chức","组织","多 朱克"],["社会","机关","cơ quan","机关、单位","哥 关"],["社会","领导","lãnh đạo","领导","朗 道"],["社会","统一","thống nhất","统一","通 尼特"],["社会","独立","độc lập","独立","多克 拉普"],["社会","革命","cách mạng","革命","嘎克 忙"],["社会","利益","lợi ích","利益","罗 依克"],["社会","关系","quan hệ","关系","关 夏"],["社会","婚姻","hôn nhân","婚姻","昏 恩"],["社会","家族","gia tộc","家族","扎 多克"],["社会","人物","nhân vật","人物","恩 维克"],["社会","男女","nam nữ","男女","南 女"],["社会","行为","hành vi","行为","恒 维"],["经济","经济","kinh tế","经济","京 泰"],["经济","发展","phát triển","发展","发特 煎"],["经济","商业","thương mại","商业","汤 买"],["经济","市场","thị trường","市场","梯 张"],["经济","价格","giá","价格","扎"],["经济","货币","tiền tệ","货币","电 泰"],["经济","产品","sản phẩm","产品","山 凡"],["经济","工业","công nghiệp","工业","贡 聂"],["经济","农业","nông nghiệp","农业","农 聂"],["经济","服务","phục vụ","服务","福 武"],["经济","贸易","mậu dịch","贸易","茂 济克"],["经济","出口","xuất khẩu","出口","宣特 考"],["经济","进口","nhập khẩu","进口","聂 考"],["经济","投资","đầu tư","投资","兜 多"],["经济","利润","lợi nhuận","利润","罗 嫩"],["经济","资本","vốn","本钱、资本","温"],["经济","收入","thu nhập","收入","图 聂"],["经济","费用","chi phí","费用","基 飞"],["经济","财产","tài sản","财产","台 山"],["经济","金钱","tiền bạc","金钱","电 巴克"],["经济","税","thuế","税","退"],["经济","工资","tiền lương","工资","电 龙"],["经济","商家","thương gia","商家","汤 扎"],["经济","消费","tiêu dùng","消费","丢 总"],["情感性格","幸福","hạnh phúc","幸福","恒 福"],["情感性格","悲伤","bi thương","悲伤","笔 汤"],["情感性格","感情","tình cảm","感情","定 甘"],["情感性格","感动","cảm động","感动","甘 东"],["情感性格","热情","nhiệt tình","热情","聂 定"],["情感性格","冷静","bình tĩnh","冷静、平静","平 定"],["情感性格","勇敢","dũng cảm","勇敢","总 甘"],["情感性格","聪明","thông minh","聪明","通 明"],["情感性格","严肃","nghiêm túc","严肃、认真","捏姆 多克"],["情感性格","严格","nghiêm khắc","严格","捏姆 卡克"],["情感性格","热心","nhiệt tâm","热心","聂 塔姆"],["情感性格","希望","hy vọng","希望","希 翁"],["情感性格","失望","thất vọng","失望","达特 翁"],["情感性格","兴趣","hứng thú","兴趣","烘 图"],["情感性格","忧愁","ưu sầu","忧愁","优 扫"],["情感性格","苦","khổ","苦","克"],["情感性格","烦恼","phiền não","烦恼","翻 闹"],["情感性格","愤怒","phẫn nộ","愤怒","潘 诺"],["情感性格","友谊","hữu nghị","友谊","休 宜"],["情感性格","亲密","thân mật","亲密","森 马特"],["情感性格","礼貌","lịch sự","礼貌","利克 斯"],["情感性格","道德","đạo đức","道德","道 德克"],["情感性格","善良","thiện lương","善良","天 龙"],["情感性格","勤俭","cần kiệm","勤俭","根 坚"],["情感性格","愚蠢","ngu xuẩn","愚蠢","吴 宣"],["情感性格","谦虚","khiêm tốn","谦虚","谢姆 宗"],["情感性格","骄傲","kiêu ngạo","骄傲","交 熬"],["情感性格","自豪","tự hào","自豪","多 浩"],["情感性格","坚持","kiên trì","坚持","坚 基"],["情感性格","温和","ôn hòa","温和","翁 花"],["抽象常用","注意","chú ý","注意","朱 伊"],["抽象常用","重要","quan trọng","重要","关 中"],["抽象常用","正确","chính xác","正确","京 萨克"],["抽象常用","例如","ví dụ","例如","维 祖"],["抽象常用","解释","giải thích","解释","载 梯克"],["抽象常用","理由","lý do","理由","李 佐"],["抽象常用","原因","nguyên nhân","原因","捏 恩"],["抽象常用","结果","kết quả","结果","盖特 瓜"],["抽象常用","影响","ảnh hưởng","影响","英 欢"],["抽象常用","问题","vấn đề","问题","文 得"],["抽象常用","方法","phương pháp","方法","方 法普"],["抽象常用","简单","đơn giản","简单","敦 赞"],["抽象常用","复杂","phức tạp","复杂","福 塔普"],["抽象常用","特别","đặc biệt","特别","达克 别"],["抽象常用","普通","phổ thông","普通","坡 通"],["抽象常用","相同","tương đồng","相同","通 东"],["抽象常用","全部","toàn bộ","全部","端 波"],["抽象常用","部分","bộ phận","部分","波 潘"],["抽象常用","数量","số lượng","数量","索 龙"],["抽象常用","质量","chất lượng","质量","察特 龙"],["抽象常用","程度","trình độ","程度、水平","准 多"],["抽象常用","标准","tiêu chuẩn","标准","丢 准"],["抽象常用","目标","mục tiêu","目标","穆克 丢"],["抽象常用","目的","mục đích","目的","穆克 地克"],["抽象常用","失败","thất bại","失败","达特 拜"],["抽象常用","经验","kinh nghiệm","经验","京 捏姆"],["抽象常用","必然","tất nhiên","必然、当然","塔特 年"],["抽象常用","当然","đương nhiên","当然","东 年"],["抽象常用","自然","tự nhiên","自然","多 年"],["抽象常用","谨慎","cẩn thận","谨慎、小心","根 森"],["抽象常用","主要","chủ yếu","主要","朱 优"],["抽象常用","基本","cơ bản","基本","哥 班"],["抽象常用","意义","ý nghĩa","意义","伊 雅"],["抽象常用","价值","giá trị","价值","扎 基"],["抽象常用","现实","hiện thực","现实","显 图克"],["抽象常用","理想","lý tưởng","理想","李 通"],["交通自然","交通","giao thông","交通","遭 通"],["交通自然","线路","tuyến đường","线路","敦 东"],["交通自然","启程","khởi hành","出发、启程","快 恒"],["交通自然","通过","thông qua","通过","通 瓜"],["交通自然","方向","phương hướng","方向","方 欢"],["交通自然","速度","tốc độ","速度","多克 多"],["交通自然","金属","kim loại","金属","金 罗"],["交通自然","矿产","khoáng sản","矿产","光 山"],["交通自然","植物","thực vật","植物","图克 维克"],["交通自然","动物","động vật","动物","东 维克"],["交通自然","资源","tài nguyên","资源","台 捏"],["交通自然","能量","năng lượng","能量","能 龙"],["交通自然","原子","nguyên tử","原子","捏 多"],["交通自然","物质","vật chất","物质","维克 察特"],["交通自然","温度","nhiệt độ","温度","聂 多"],["交通自然","天气","thời tiết","天气","泰伊 贴特"],["交通自然","气候","khí hậu","气候","喜 后"],["交通自然","海洋","hải dương","海洋","海 东"],["交通自然","陆地","lục địa","陆地","鲁克 地"],["交通自然","空气","không khí","空气","孔 喜"],["交通自然","地球","địa cầu","地球","地 勾"],["交通自然","声音","âm thanh","声音","庵 坦"],["交通自然","形态","hình thái","形态","形 泰"],["交通自然","颜色","màu sắc","颜色","茂 萨克"],["交通自然","尺寸","kích thước","尺寸、大小","给克 托克"],["交通自然","宇宙","vũ trụ","宇宙","武 朱"],["交通自然","空间","không gian","空间","孔 赞"],["经济","企业","doanh nghiệp","企业","瓦恩 聂"],["经济","经营","kinh doanh","经营、做生意","京 瓦恩"],["经济","财政","tài chính","财政","台 京"],["经济","成本","giá thành","成本","扎 坦"],["经济","产量","sản lượng","产量","山 龙"],["经济","奖金","tiền thưởng","奖金、赏钱","电 汤"],["经济","佣金","hoa hồng","佣金、回扣","花 洪"]];            // [组名, 汉字, 越南语, 中文意思, 近似音]
+const AI_LESSONS=[[1,"打招呼","Chào hỏi",[["A","Chào anh! Anh khỏe không?","你好！你身体好吗？"],["B","Tôi khỏe. Cảm ơn chị. Còn chị ạ?","我很好。谢谢姐姐。您呢？"],["A","Tôi cũng khỏe. Chị tên là gì?","我也很好。姐姐叫什么名字？"],["B","Tôi tên là Lan. Còn anh tên là gì?","我叫阿兰。哥哥叫什么名字？"],["A","Tôi tên là Nam. Tôi là người Trung Quốc.","我叫阿南。我是中国人。"],["B","Rất vui được gặp anh.","很高兴认识你。"],["A","Rất vui được gặp chị. Chào chị, hẹn gặp lại!","很高兴认识姐姐。再见，回头见！"]],[["chào","你好；再见"],["khỏe","健康"],["cảm ơn","谢谢"],["tên","名字"],["người","人"],["Trung Quốc","中国"],["vui","高兴"],["gặp","遇见"],["hẹn gặp lại","回头见"]]],[2,"买东西","Mua sắm",[["A","Chào chị. Tôi muốn mua táo.","你好，姐姐。我想买苹果。"],["B","Dạ, táo này ngon lắm. Anh mua bao nhiêu?","好的，这苹果很好吃。你买多少？"],["A","Tôi mua hai ký. Một ký bao nhiêu tiền?","我买两公斤。一公斤多少钱？"],["B","Một ký là ba mươi nghìn đồng.","一公斤是三万盾。"],["A","Đắt quá! Bớt chút được không?","太贵了！能便宜一点吗？"],["B","Vậy anh lấy hai ký, tôi bớt năm nghìn.","那你买两公斤，我便宜五千。"],["A","Được ạ. Đây là tiền. Cảm ơn chị.","好的。这是钱。谢谢姐姐。"],["B","Cảm ơn anh. Hẹn gặp lại!","谢谢。回头见！"]],[["mua","买"],["ký","公斤"],["bao nhiêu","多少"],["tiền","钱"],["nghìn","千"],["đồng","盾"],["đắt","贵"],["bớt","减少；便宜一点"]]],[3,"问路","Hỏi đường",[["A","Chào anh. Cho tôi hỏi, bưu điện ở đâu ạ?","你好。请问，邮局在哪里？"],["B","Bưu điện à? Đi thẳng, rồi rẽ phải.","邮局吗？直走，然后右转。"],["A","Đi thẳng, rồi rẽ phải. Phải không ạ?","直走，然后右转。对吗？"],["B","Đúng rồi. Bưu điện ở bên trái, cạnh ngân hàng.","对了。邮局在左边，银行旁边。"],["A","Từ đây đến đó có xa không?","从这里到那里远吗？"],["B","Không xa. Đi bộ khoảng mười phút.","不远。走路大约十分钟。"],["A","Cảm ơn anh nhiều.","非常感谢你。"],["B","Không có chi.","不客气。"]],[["hỏi","问"],["bưu điện","邮局"],["ở đâu","在哪里"],["đi thẳng","直走"],["rẽ phải","右转"],["rẽ trái","左转"],["ngân hàng","银行"],["xa","远"],["đi bộ","步行"],["phút","分钟"]]],[4,"吃饭","Ăn cơm",[["A","Chào chị. Cho tôi xem thực đơn.","你好，姐姐。请给我看菜单。"],["B","Dạ, đây ạ. Anh muốn ăn món gì?","好的，请看。你想吃什么菜？"],["A","Tôi muốn ăn phở bò. Ở đây có nước gì?","我想吃牛肉粉。这里有什么饮料？"],["B","Có nước cam, trà và cà phê.","有橙汁、茶和咖啡。"],["A","Cho tôi một bát phở bò và một ly nước cam.","请给我一碗牛肉粉和一杯橙汁。"],["B","Vâng. Anh dùng gì nữa ạ?","好的。你还要什么吗？"],["A","Thôi, đủ rồi. Bao nhiêu tiền?","不要了，够了。多少钱？"],["B","Tổng cộng là bốn mươi nghìn đồng.","一共是四万盾。"]],[["ăn","吃"],["phở","河粉"],["bò","牛肉"],["món","菜"],["nước","水；饮料"],["nước cam","橙汁"],["trà","茶"],["cà phê","咖啡"],["bát","碗"],["ly","杯"],["tổng cộng","一共"]]],[5,"学校","Ở trường",[["A","Chào Lan. Hôm nay chúng ta học bài mấy?","你好，阿兰。今天我们学第几课？"],["B","Hôm nay học bài năm.","今天学第五课。"],["A","Bài này khó không?","这一课难吗？"],["B","Không khó lắm, nhưng từ mới nhiều lắm.","不太难，但是生词很多。"],["A","Em có từ điển không? Cho mình mượn.","你有词典吗？借我用一下。"],["B","Có, đây. Chiều nay em có đi học không?","有，给你。今天下午你去上学吗？"],["A","Có, tôi có tiết học lúc hai giờ.","去，我两点有课。"],["B","Vậy mình đi cùng nhé!","那我们一起去吧！"]],[["trường","学校"],["học","学习"],["bài","课"],["từ mới","生词"],["từ điển","词典"],["mượn","借"],["chiều","下午"],["tiết học","一节课"],["cùng","一起"]]],[6,"医院","Ở bệnh viện",[["A","Chào bác sĩ. Tôi bị đau đầu.","你好，医生。我头疼。"],["B","Anh bị đau từ bao giờ?","你从什么时候开始疼的？"],["A","Từ hôm qua. Tôi cũng bị ho.","从昨天开始。我还咳嗽。"],["B","Anh có bị sốt không?","你发烧吗？"],["A","Dạ, hơi sốt.","是的，有一点发烧。"],["B","Vậy tôi kê cho anh thuốc. Ngày uống ba lần, sau khi ăn.","那我给你开药。每天吃三次，饭后吃。"],["A","Uống bao nhiêu ngày ạ?","吃多少天？"],["B","Ba ngày. Nếu vẫn đau, anh hãy quay lại.","三天。如果还疼，你就回来复诊。"]],[["bệnh viện","医院"],["bác sĩ","医生"],["đau","疼"],["đau đầu","头疼"],["ho","咳嗽"],["sốt","发烧"],["thuốc","药"],["uống","喝；吃（药）"],["lần","次"],["sau khi","在……之后"],["quay lại","返回"]]],[7,"交通","Đi lại",[["A","Xin chào. Tôi muốn đi đến sân bay.","你好。我想去机场。"],["B","Từ đây đến sân bay khá xa. Anh đi taxi hay xe buýt?","从这里到机场挺远。你坐出租车还是坐公交车？"],["A","Xe buýt giá bao nhiêu? Còn taxi thì bao nhiêu?","公交车多少钱？出租车呢？"],["B","Xe buýt tám nghìn, taxi khoảng hai trăm nghìn.","公交车八千，出租车大约二十万。"],["A","Taxi đắt quá. Tôi đi xe buýt.","出租车太贵了。我坐公交车。"],["B","Trạm xe buýt ở đằng kia, cạnh cây xăng.","公交车站在那边，加油站旁边。"],["A","Cảm ơn anh!","谢谢你！"]],[["sân bay","机场"],["đi","去"],["bằng","用；乘坐"],["xe buýt","公交车"],["taxi","出租车"],["trạm","车站"],["giá","价格"],["cây xăng","加油站"],["cạnh","旁边"]]],[8,"租房","Thuê nhà",[["A","Chào anh. Tôi nghe nói anh có phòng cho thuê.","你好。听说您有房间出租。"],["B","Vâng. Phòng ở tầng ba, rộng mười lăm mét vuông.","是的。房间在三楼，十五平米。"],["A","Phòng có điều hòa và tủ lạnh không?","房间有空调和冰箱吗？"],["B","Có. Còn có mạng internet.","有。还有网络。"],["A","Thuê một tháng bao nhiêu tiền?","租一个月多少钱？"],["B","Ba triệu đồng, đã có tiền điện và tiền nước.","三百万盾，已包含电费和水费。"],["A","Được. Khi nào tôi có thể chuyển đến?","好的。我什么时候可以搬过来？"],["B","Ngày mai cũng được. Đây là chìa khóa.","明天也可以。这是钥匙。"]],[["thuê","租"],["phòng","房间"],["tầng","楼层"],["mét vuông","平方米"],["điều hòa","空调"],["tủ lạnh","冰箱"],["mạng","网络"],["tháng","月"],["triệu","百万"],["chuyển đến","搬到"],["chìa khóa","钥匙"]]],[9,"打电话","Gọi điện thoại",[["A","Alo, xin chào. Cho tôi gặp chị Lan ạ.","喂，你好。请让阿兰姐姐接电话。"],["B","Xin lỗi, chị Lan đang họp. Anh là ai ạ?","对不起，阿兰姐姐在开会。您是哪位？"],["A","Tôi là Nam, bạn học của chị ấy.","我是阿南，是她的同学。"],["B","Anh có muốn nhắn tin không?","您想留言吗？"],["A","Vâng. Mong anh nói với chị ấy gọi lại cho tôi.","好的。请您告诉她给我回电话。"],["B","Được ạ. Anh cho tôi số điện thoại.","好的。请把您的电话号码告诉我。"],["A","Số của tôi là không chín bốn hai, hai ba bốn năm.","我的号码是0942-2345。"]],[["alo","喂"],["gọi điện","打电话"],["gặp","见"],["họp","开会"],["bạn học","同学"],["nhắn tin","发短信"],["nhắn","留言；发"],["nói","说"],["gọi lại","回电话"],["số điện thoại","电话号码"]]],[10,"天气","Thời tiết",[["A","Trời hôm nay đẹp quá!","今天天气真好！"],["B","Vâng, trời nắng và mát.","是的，天气晴朗又凉快。"],["A","Nghe nói chiều nay có mưa.","听说今天下午有雨。"],["B","Vậy mình mang ô theo nhé.","那我们带上伞吧。"],["A","Ở Hà Nội mùa nào mưa nhiều?","在河内哪个季节雨多？"],["B","Mùa hè mưa rất nhiều.","夏天雨很多。"],["A","Còn mùa đông thì thế nào?","那冬天怎么样呢？"],["B","Mùa đông lạnh và khô.","冬天又冷又干。"]],[["thời tiết","天气"],["trời","天"],["nắng","晴"],["mát","凉快"],["mưa","下雨"],["ô","伞"],["mùa","季节"],["mùa hè","夏天"],["mùa đông","冬天"],["lạnh","冷"],["khô","干"]]],[11,"朋友","Bạn bè",[["A","Nam, chiều nay bạn có rảnh không?","阿南，今天下午你有空吗？"],["B","Có. Có việc gì vậy?","有空。有什么事？"],["A","Mình muốn mời bạn đi xem phim.","我想请你去看电影。"],["B","Vui quá! Mấy giờ?","太好了！几点？"],["A","Bốn giờ rưỡi, ở rạp chiếu phim gần trường.","四点半，在学校附近的电影院。"],["B","Rồi. Ai đi cùng mình?","好的。谁和我们一起去？"],["A","Có Lan và Mai.","有阿兰和阿梅。"],["B","Tuyệt! Vậy hẹn gặp ở rạp.","太棒了！那我们在电影院见。"]],[["bạn","朋友"],["rảnh","有空"],["mời","邀请"],["xem phim","看电影"],["phim","电影"],["rạp chiếu phim","电影院"],["gần","近"],["cùng","一起"],["hẹn","约"],["gặp","见面"]]],[12,"考试","Thi cử",[["A","Mai chúng ta thi rồi. Bạn đã ôn bài chưa?","明天我们就要考试了。你复习功课了吗？"],["B","Rồi. Tôi ôn tối qua. Còn bạn?","复习了。我昨天晚上复习的。你呢？"],["A","Tôi chưa ôn phần ngữ pháp.","我还没有复习语法部分。"],["B","Vậy để mình giúp bạn.","那我来帮你。"],["A","Cảm ơn bạn. Thi có khó không?","谢谢你。考试难吗？"],["B","Không khó lắm. Có nghe, đọc và viết.","不太难。有听力、阅读和写作。"],["A","Thi bắt đầu lúc mấy giờ?","考试几点开始？"],["B","Lúc tám giờ sáng. Đừng đến trễ nhé!","早上八点。不要迟到哦！"]],[["thi","考试"],["ôn","复习"],["ngữ pháp","语法"],["giúp","帮助"],["khó","难"],["nghe","听"],["đọc","读"],["viết","写"],["bắt đầu","开始"],["trễ","迟到"]]]];        // [编号, 中文名, 越南语名, 对话行[角色,越,中], 生词[越,中]]
+const AI_LESSON_TITLE={}; AI_LESSONS.forEach(l=>{ AI_LESSON_TITLE[l[0]]=l[1]; });
+const HV_KEY='vn_a1_hv_progress_v1';
+const AI_COURSE_KEY='vn_a1_ai_course_progress_v1';
+let hvProgress={learned:{},score:{}}, aiCourseProgress={quiz:{}};
+try{
+  const p=JSON.parse(localStorage.getItem(HV_KEY)||'null');
+  if(p && typeof p==='object'){ hvProgress.learned=(p.learned&&typeof p.learned==='object')?p.learned:{}; hvProgress.score=(p.score&&typeof p.score==='object')?p.score:{}; }
+}catch(e){}
+try{
+  const p=JSON.parse(localStorage.getItem(AI_COURSE_KEY)||'null');
+  if(p && typeof p==='object' && p.quiz && typeof p.quiz==='object') aiCourseProgress.quiz=p.quiz;
+}catch(e){}
+function saveHvProgress(){ safeSetItem(HV_KEY, JSON.stringify(hvProgress)); }
+function saveAiCourseProgress(){ safeSetItem(AI_COURSE_KEY, JSON.stringify(aiCourseProgress)); }
+function hvGroupWords(g){ return HV_WORDS.filter(w=>w[0]===g); }
+function hvLearnedCount(g){ return hvGroupWords(g).filter(w=>hvProgress.learned[norm(w[2])]).length; }
+function hvTotalLearned(){ return HV_WORDS.filter(w=>hvProgress.learned[norm(w[2])]).length; }
+function hvNewGroup(){ return HV_GROUPS.find(g=>hvLearnedCount(g)<hvGroupWords(g).length)||HV_GROUPS[0]; }
+function isHvLearned(w){ return !!hvProgress.learned[norm(w)]; }
+function toggleHvLearned(vi){
+  const k=norm(vi);
+  if(hvProgress.learned[k]) delete hvProgress.learned[k]; else hvProgress.learned[k]=Date.now();
+  saveHvProgress();
+}
+function hvScore(g){ const s=hvProgress.score[g]; return (s&&typeof s.r==='number'&&typeof s.t==='number')?s:null; }
+function saveHvScore(g,r,t){
+  const old=hvScore(g);
+  if(!old || r/t>old.r/old.t || (r/t===old.r/old.t && t>old.t)) hvProgress.score[g]={r,t,ts:Date.now()};
+  saveHvProgress();
+}
+
+/* ---------- 查字典：内置中越词典（越南语、中文意思、汉越汉字如有） ---------- */
+const VZ_DICT=[["chào","你好；再见",""],["xin chào","你好",""],["chào buổi sáng","早上好",""],["chào buổi trưa","中午好",""],["chào buổi chiều","下午好",""],["chào buổi tối","晚上好",""],["cảm ơn","谢谢",""],["cảm ơn nhiều","多谢",""],["cảm ơn anh","谢谢（对哥哥/男士）",""],["cảm ơn chị","谢谢（对姐姐/女士）",""],["không có chi","不客气",""],["không sao","没关系",""],["xin lỗi","对不起；打扰一下",""],["vâng","是；好的（应答）",""],["dạ","是；好的（礼貌应答）",""],["dạ vâng","是的",""],["dạ thưa","是的（回话）",""],["ạ","礼貌语气词（句尾）",""],["nhé","语气词（表示提议/确认）",""],["nha","语气词（表示商量）",""],["đi","去吧（祈使）",""],["vâng ạ","是的",""],["tạm biệt","再见",""],["hẹn gặp lại","回头见",""],["hẹn gặp lại sau","待会儿见",""],["chúc ngủ ngon","晚安",""],["chúc ngon miệng","祝你胃口好",""],["chúc may mắn","祝你好运",""],["chúc mừng","祝贺",""],["chúc sức khỏe","祝健康",""],["tôi","我",""],["tôi tên là","我叫……",""],["bạn","你；朋友",""],["anh","哥哥；你（对年轻男性）",""],["chị","姐姐；你（对年轻女性）",""],["em","弟妹；我（对长辈）",""],["ông","爷爷；您（对老年男性）",""],["bà","奶奶；您（对老年女性）",""],["cô","姑姑；女老师；你（对年轻女性）",""],["thầy","男老师",""],["chú","叔叔",""],["cô chú","叔叔阿姨",""],["bác","伯伯；大娘；医生（口语）",""],["bác trai","大伯",""],["bác gái","大娘",""],["anh trai","哥哥",""],["chị gái","姐姐",""],["em trai","弟弟",""],["em gái","妹妹",""],["bố","爸爸",""],["bố ơi","爸爸（呼唤）",""],["mẹ","妈妈",""],["mẹ ơi","妈妈（呼唤）",""],["cha","父亲",""],["cha mẹ","父母",""],["bố mẹ","父母",""],["ông bà","爷爷奶奶；祖父母",""],["anh chị em","兄弟姐妹",""],["em bé","婴儿；小宝宝",""],["con","孩子；孩子（父母称子女）；动物量词",""],["con trai","儿子",""],["con gái","女儿",""],["cháu","孙辈；我（对长辈）",""],["cháu trai","孙子",""],["cháu gái","孙女",""],["anh họ","堂/表哥",""],["chị họ","堂/表姐",""],["em họ","堂/表弟妹",""],["họ hàng","亲戚",""],["gia đình","家庭","家庭"],["nhà","家；房子",""],["người","人",""],["người Việt Nam","越南人",""],["người nước ngoài","外国人",""],["người lớn","大人",""],["trẻ con","小孩",""],["trẻ em","儿童",""],["bé","小孩；小的",""],["bé trai","小男孩",""],["bé gái","小女孩",""],["bạn trai","男朋友",""],["bạn gái","女朋友",""],["bạn học","同学",""],["bạn cùng lớp","同班同学",""],["bạn cùng phòng","室友",""],["bạn thân","好朋友",""],["cô bạn","女性朋友",""],["cậu bạn","男性朋友",""],["mình","我（同辈）；自己",""],["tớ","我（亲密）",""],["cậu","你（对同辈男性）",""],["chúng ta","咱们",""],["chúng tôi","我们（不包括对方）",""],["chúng mình","咱们（亲密）",""],["chúng em","我们（对长辈）",""],["các anh chị","各位哥哥姐姐",""],["các bạn","各位；你们",""],["mọi người","大家",""],["ai","谁",""],["ai vậy","是谁呀",""],["gì","什么",""],["đâu","哪里",""],["sao","为什么；怎样",""],["thế nào","怎么样",""],["bao giờ","什么时候",""],["khi nào","什么时候",""],["ở đâu","在哪里",""],["bao xa","多远",""],["bao lâu","多久",""],["bao nhiêu","多少",""],["mấy","几",""],["vì sao","为什么",""],["tại sao","为什么",""],["nào","哪",""],["thế này","这样",""],["thế","那样；这样",""],["đây","这里",""],["đó","那里",""],["kia","那边",""],["đây rồi","到了；就是这里",""],["này","这",""],["ấy","那；那位",""],["kia kìa","那边",""],["nào đó","某个",""],["người nào đó","某人",""],["khách","客人",""],["khách du lịch","游客",""],["khách quen","熟客",""],["người quen","熟人",""],["hàng xóm","邻居",""],["người yêu","恋人",""],["cặp đôi","情侣",""],["độc thân","单身",""],["kết hôn","结婚","结婚"],["đám cưới","婚礼",""],["đám hỏi","订婚礼",""],["lễ cưới","婚礼",""],["cưới","娶；嫁；结婚",""],["cưới vợ","娶妻",""],["lấy chồng","出嫁",""],["ly hôn","离婚",""],["chia tay","分手；告别",""],["sống","生活；住",""],["sống chung","同居",""],["chết","死",""],["sinh ra","出生",""],["sinh","生",""],["mất","去世；丢失",""],["chào đời","出生",""],["sinh nhật","生日","生日"],["tuổi","岁",""],["tuổi tác","年纪",""],["bao nhiêu tuổi","几岁",""],["họ","姓",""],["tên","名字",""],["họ tên","姓名",""],["tên là","名叫",""],["tên gì","叫什么名字",""],["giới tính","性别",""],["nam","男","南"],["nữ","女",""],["nam nữ","男女","男女"],["quốc tịch","国籍",""],["quốc gia","国家","国家"],["nước","国家；水",""],["nước nào","哪个国家",""],["người nước nào","哪国人",""],["địa chỉ","地址","地址"],["số điện thoại","电话号码",""],["số nhà","门牌号",""],["số phòng","房间号",""],["số","数字；号码",""],["số mấy","几号",""],["đếm","数（数数）",""],["một","一",""],["hai","二",""],["ba","三",""],["bốn","四",""],["năm","五",""],["sáu","六",""],["bảy","七",""],["tám","八",""],["chín","九",""],["mười","十",""],["mười một","十一",""],["mười hai","十二",""],["mười lăm","十五",""],["mười sáu","十六",""],["hai mươi","二十",""],["hai mươi mốt","二十一",""],["hai mươi lăm","二十五",""],["ba mươi","三十",""],["bốn mươi","四十",""],["năm mươi","五十",""],["sáu mươi","六十",""],["bảy mươi","七十",""],["tám mươi","八十",""],["chín mươi","九十",""],["trăm","百",""],["một trăm","一百",""],["một nghìn","一千",""],["một nghìn không trăm lẻ năm","一千零五",""],["nghìn","千",""],["vạn","万",""],["triệu","百万",""],["một triệu","一百万",""],["một nửa","一半",""],["một phần hai","二分之一",""],["một phần ba","三分之一",""],["số không","零",""],["đếm tiền","数钱",""],["đồng","盾（货币单位）",""],["nghìn đồng","千盾",""],["trăm nghìn","十万",""],["một triệu đồng","一百万盾",""],["giá bao nhiêu","多少钱",""],["bao nhiêu tiền","多少钱",""],["đắt","贵",""],["rẻ","便宜",""],["tiền","钱",""],["tiền lẻ","零钱",""],["tiền mặt","现金",""],["thẻ","卡",""],["thẻ ngân hàng","银行卡",""],["quẹt thẻ","刷卡",""],["chuyển khoản","转账",""],["thanh toán","支付",""],["trả tiền","付钱",""],["mua","买",""],["bán","卖",""],["mua sắm","购物",""],["chợ","市场",""],["chợ trời","露天集市",""],["cửa hàng","商店",""],["quầy","柜台",""],["cửa hàng tiện lợi","便利店",""],["quán","小馆；店",""],["quán ăn","小饭馆",""],["quán cà phê","咖啡馆",""],["quán trà","茶馆",""],["nhà hàng","餐厅",""],["nhà hàng lớn","大餐厅",""],["tiệm","小店",""],["tiệm bánh","蛋糕店",""],["tiệm cắt tóc","理发店",""],["siêu thị","超市","超市"],["trung tâm thương mại","商场",""],["chợ đêm","夜市",""],["phố","街",""],["phố cổ","古街",""],["ngõ","巷子",""],["đường","路；糖","糖"],["đường phố","街道",""],["quảng trường","广场",""],["cầu","桥",""],["cổng","大门",""],["cửa","门",""],["cửa sổ","窗户",""],["khóa","锁；锁上",""],["chìa khóa","钥匙",""],["bảng hiệu","招牌",""],["tòa nhà","大楼",""],["tầng","层",""],["lầu","层（南方用法）",""],["lầu một","一楼",""],["tầng hai","二楼",""],["nhà cao tầng","高层建筑",""],["căn nhà","一所房子",""],["căn hộ","公寓",""],["phòng","房间",""],["phòng ngủ","卧室",""],["phòng khách","客厅",""],["phòng ăn","饭厅",""],["phòng tắm","浴室",""],["phòng vệ sinh","卫生间",""],["phòng học","教室","教室"],["phòng làm việc","办公室",""],["văn phòng","办公室","办公室"],["công ty","公司","公司"],["xí nghiệp","企业",""],["nhà máy","工厂",""],["xưởng","车间",""],["trụ sở","总部",""],["cơ quan","机关；单位","机关"],["trường","学校",""],["trường học","学校","学校"],["trường tiểu học","小学",""],["trường trung học","中学",""],["trường đại học","大学",""],["đại học","大学","大学"],["lớp học","班级",""],["lớp","班",""],["học sinh","学生","学生"],["sinh viên","大学生",""],["giáo viên","教师","教师"],["giáo viên chủ nhiệm","班主任",""],["cô giáo","女老师",""],["thầy giáo","男老师",""],["giáo sư","教授","教授"],["hiệu trưởng","校长",""],["khóa học","课程",""],["bài học","功课",""],["bài","课；篇",""],["tiết học","一节课",""],["giờ học","上课时间",""],["học kỳ","学期","学期"],["năm học","学年",""],["học bổng","奖学金",""],["học phí","学费",""],["kiểm tra","考试；检查",""],["thi","考试",""],["thi hết môn","期末考试",""],["kỳ thi","考试","考试"],["điểm","分数；点",""],["điểm số","分数",""],["điểm cao","高分",""],["điểm thấp","低分",""],["chấm điểm","打分",""],["chấm thi","阅卷",""],["đỗ","及格；考上",""],["rớt","不及格；落榜",""],["đỗ đạt","及格",""],["tốt nghiệp","毕业","毕业"],["bằng tốt nghiệp","毕业证",""],["bằng đại học","大学文凭",""],["chứng chỉ","证书",""],["bằng","文凭",""],["đi học","上学",""],["đến trường","到校",""],["tan học","放学",""],["tan làm","下班",""],["nghỉ học","停课；缺课",""],["nghỉ hè","放暑假",""],["nghỉ đông","放寒假",""],["nghỉ Tết","过春节放假",""],["học","学习",""],["học bài","学习功课",""],["ôn bài","复习功课",""],["ôn tập","复习","复习"],["luyện tập","练习","练习"],["làm bài tập","做作业",""],["bài tập","作业",""],["bài tập về nhà","家庭作业",""],["chép","抄写",""],["viết","写",""],["đọc","读",""],["nói","说",""],["nghe","听",""],["hiểu","懂；理解",""],["khó hiểu","难懂",""],["dễ hiểu","容易懂",""],["nhớ","记住",""],["quên","忘记",""],["thuộc bài","背课文",""],["thuộc lòng","背熟",""],["nhớ lâu","记得久",""],["quên nhanh","忘得快",""],["câu hỏi","问题",""],["câu trả lời","回答",""],["trả lời","回答",""],["đáp án","答案","答案"],["câu","句子",""],["từ","词",""],["chữ","字",""],["chữ cái","字母",""],["bảng chữ cái","字母表",""],["ngữ pháp","语法","语法"],["từ vựng","词汇","词汇"],["từ mới","生词",""],["từ điển","词典",""],["tra từ điển","查词典",""],["dịch","翻译",""],["dịch thuật","翻译",""],["phiên âm","注音",""],["phiên âm quốc tế","国际音标",""],["nguyên âm","元音",""],["phụ âm","辅音",""],["thanh điệu","声调",""],["dấu","符号；声调符号",""],["dấu hỏi","问号",""],["dấu chấm","句号",""],["dấu phẩy","逗号",""],["dấu hai chấm","冒号",""],["dấu chấm than","叹号",""],["dấu ngoặc","括号",""],["chấm","点",""],["gạch chân","下划线",""],["in đậm","加粗",""],["viết hoa","大写",""],["chữ thường","小写",""],["chữ in hoa","大写字母",""],["chữ viết tay","手写体",""],["chữ số","数字",""],["sáng","早晨",""],["buổi sáng","早上",""],["trưa","中午",""],["buổi trưa","中午",""],["chiều","下午",""],["buổi chiều","下午",""],["tối","晚上",""],["buổi tối","晚上",""],["đêm","夜里",""],["nửa đêm","半夜",""],["khuya","深夜",""],["rạng sáng","凌晨",""],["hôm nay","今天",""],["hôm qua","昨天",""],["hôm kia","前天",""],["ngày mai","明天",""],["ngày kia","后天",""],["ngày mốt","后天",""],["ngày","天；日",""],["tuần","周","星期"],["tuần này","这周",""],["tuần trước","上周",""],["tuần sau","下周",""],["tháng","月",""],["tháng này","这个月",""],["tháng trước","上个月",""],["tháng sau","下个月",""],["năm nay","今年",""],["năm ngoái","去年",""],["năm trước","去年",""],["năm sau","明年",""],["năm rồi","去年",""],["giờ","小时；点",""],["giờ đồng hồ","钟表",""],["mấy giờ","几点",""],["bây giờ","现在",""],["hiện tại","现在","现在"],["lúc này","此刻",""],["bấy giờ","那时候",""],["khi đó","那时",""],["trước","以前；先",""],["sau","之后；后",""],["trước đây","以前",""],["sau này","以后",""],["sau này nữa","以后",""],["trước khi","在……之前",""],["sau khi","在……之后",""],["trong khi","当……的时候",""],["khi","当……时",""],["lúc","时候",""],["thời gian","时间","时间"],["khoảng","大约",""],["khoảng hai giờ","大约两点",""],["giờ rưỡi","一点半",""],["hai giờ rưỡi","两点半",""],["ba giờ kém","两点多",""],["ba giờ kém năm","两点五十五",""],["ba giờ kém mười lăm","两点四十五",""],["ba giờ hai mươi","三点二十",""],["bảy giờ bốn mươi lăm","七点四十五",""],["phút","分钟","分钟"],["giây","秒",""],["đồng hồ","钟；表",""],["đồng hồ treo tường","挂钟",""],["đồng hồ đeo tay","手表",""],["đồng hồ báo thức","闹钟",""],["kim","指针",""],["mặt đồng hồ","表盘",""],["công cộng","公共","公共"],["thứ hai","星期一",""],["thứ ba","星期二",""],["thứ tư","星期三",""],["thứ năm","星期四",""],["thứ sáu","星期五",""],["thứ bảy","星期六",""],["chủ nhật","星期日",""],["ngày nghỉ","休息日",""],["cuối tuần","周末",""],["ngày lễ","节日",""],["ngày làm việc","工作日",""],["Tết","春节",""],["Tết Nguyên Đán","春节",""],["Tết Trung Thu","中秋节",""],["lễ hội","节日；庙会","节日"],["ngày cưới","结婚日子",""],["ngày kỷ niệm","纪念日",""],["cuối năm","年末",""],["đầu năm","年初",""],["giữa năm","年中",""],["đầu tháng","月初",""],["giữa tháng","月中",""],["cuối tháng","月末",""],["mùa","季节",""],["mùa xuân","春天",""],["mùa hè","夏天",""],["mùa thu","秋天",""],["mùa đông","冬天",""],["mùa mưa","雨季",""],["mùa khô","旱季",""],["mùa gặt","收获季",""],["thời tiết","天气","天气"],["trời","天空；天气",""],["nắng","晴；阳光",""],["trời nắng","晴天",""],["nóng","热",""],["nóng bức","酷热",""],["ấm","温暖",""],["ấm áp","暖和",""],["mát mẻ","凉爽",""],["mát","凉快",""],["lạnh","冷",""],["se lạnh","微冷",""],["rét","严寒",""],["mưa","下雨",""],["mưa rào","阵雨",""],["mưa to","大雨",""],["mưa nhỏ","小雨",""],["mưa phùn","毛毛雨",""],["trời mưa","下雨天",""],["bão","风暴",""],["gió","风",""],["gió to","大风",""],["gió mạnh","大风",""],["nhiều mây","多云",""],["âm u","阴沉",""],["trời âm u","阴天",""],["mây","云",""],["tuyết","雪",""],["sương mù","雾",""],["sương","露水",""],["độ ẩm","湿度",""],["nhiệt độ","温度","温度"],["bao nhiêu độ","多少度",""],["dự báo thời tiết","天气预报",""],["bầu trời","天空",""],["mặt trời","太阳",""],["mặt trăng","月亮",""],["ngôi sao","星星",""],["bầu trời trong","晴朗天空",""],["trời tối","天黑",""],["trời sáng","天亮",""],["hoàng hôn","黄昏",""],["bình minh","黎明",""],["ban ngày","白天",""],["ban đêm","夜里",""],["cả ngày","整天",""],["cả đêm","整夜",""],["sáng sớm","一大早",""],["dậy","起床",""],["thức dậy","起床",""],["đi ngủ","去睡觉",""],["ngủ","睡",""],["ngủ ngon","睡得好",""],["mệt","累",""],["mệt mỏi","疲惫",""],["buồn ngủ","困",""],["ngủ quên","睡过头",""],["thức khuya","熬夜",""],["dậy trễ","起晚了",""],["rửa mặt","洗脸",""],["đánh răng","刷牙",""],["tắm","洗澡",""],["gội đầu","洗头",""],["chải đầu","梳头",""],["cạo râu","刮胡子",""],["thay quần áo","换衣服",""],["mặc","穿（衣服）",""],["cởi","脱",""],["đi giày","穿鞋",""],["thắt dây giày","系鞋带",""],["cất đồ","收拾东西",""],["dọn nhà","打扫房间",""],["giặt","洗（衣服）",""],["giặt quần áo","洗衣服",""],["ủi","熨",""],["phơi","晾晒",""],["quét nhà","扫地",""],["lau nhà","拖地",""],["rửa bát","洗碗",""],["nấu ăn","做饭",""],["nấu cơm","煮饭",""],["đun nước","烧水",""],["hấp","蒸",""],["chiên","煎",""],["xào","炒",""],["luộc","煮",""],["nướng","烤",""],["thái","切",""],["cắt","切；剪",""],["băm","剁",""],["trộn","拌",""],["nếm","尝",""],["đổ","倒",""],["đựng","盛装",""],["bày","摆",""],["dọn bàn","摆桌子",""],["ăn cơm","吃饭",""],["ăn sáng","吃早饭",""],["ăn trưa","吃午饭",""],["ăn tối","吃晚饭",""],["ăn gì","吃什么",""],["đói","饿",""],["no","饱",""],["khát","渴",""],["chán ăn","没胃口",""],["ngon","好吃",""],["dở","难吃；差",""],["chua","酸",""],["ngọt","甜",""],["mặn","咸",""],["cay","辣",""],["đắng","苦",""],["béo","肥；油腻",""],["khô","干",""],["lỏng","稀",""],["đặc","稠；浓",""],["tươi","新鲜",""],["cơm","米饭",""],["bát cơm","一碗饭",""],["cơm trắng","白米饭",""],["cơm chiên","炒饭",""],["xôi","糯米饭",""],["bánh chưng","粽子",""],["bánh tét","粽子（南方）",""],["phở","河粉",""],["bún","米粉",""],["miến","粉丝",""],["bánh phở","河粉（生）",""],["mì","面条",""],["hủ tiếu","粿条",""],["cháo","粥",""],["bánh mì","面包；法棍",""],["bánh","饼；糕点",""],["bánh bao","包子",""],["bánh cuốn","卷粉",""],["bánh xèo","煎饼",""],["bánh tráng","米纸",""],["nem","春卷",""],["chả giò","炸春卷",""],["gỏi cuốn","鲜春卷",""],["chả","肉饼；肉串",""],["chả cá","鱼饼",""],["thịt","肉",""],["thịt bò","牛肉",""],["thịt heo","猪肉",""],["thịt lợn","猪肉",""],["thịt gà","鸡肉",""],["thịt cừu","羊肉",""],["thịt dê","山羊肉",""],["thịt chó","狗肉",""],["thịt vịt","鸭肉",""],["thịt ngỗng","鹅肉",""],["thịt hun khói","熏肉",""],["xúc xích","香肠",""],["lạp xưởng","腊肠",""],["trứng","蛋",""],["trứng gà","鸡蛋",""],["trứng vịt","鸭蛋",""],["cá","鱼",""],["cá chiên","煎鱼",""],["tôm","虾",""],["tôm hùm","龙虾",""],["cua","螃蟹",""],["cua đồng","田蟹",""],["ghẹ","梭子蟹",""],["mực","墨鱼；墨水","墨水"],["sò","蛤",""],["hàu","牡蛎",""],["ốc","螺",""],["ếch","青蛙",""],["gà","鸡",""],["gà ta","土鸡",""],["gà rán","炸鸡",""],["vịt","鸭",""],["ngỗng","鹅",""],["chim","鸟",""],["bồ câu","鸽子",""],["thỏ","兔子",""],["dê","山羊",""],["bò","牛",""],["bò sữa","奶牛",""],["trâu","水牛",""],["heo","猪",""],["lợn","猪",""],["chó","狗",""],["mèo","猫",""],["chuột","老鼠",""],["gấu","熊",""],["hổ","虎",""],["voi","象",""],["hươu","鹿",""],["khỉ","猴子",""],["rắn","蛇",""],["thằn lằn","蜥蜴",""],["đom đóm","萤火虫",""],["bướm","蝴蝶",""],["muỗi","蚊子",""],["ruồi","苍蝇",""],["kiến","蚂蚁",""],["gián","蟑螂",""],["nhện","蜘蛛",""],["ong","蜜蜂",""],["ve","蝉",""],["giun","虫",""],["sâu","虫子",""],["rau","蔬菜",""],["rau xanh","青菜",""],["rau muống","空心菜",""],["rau cải","小白菜",""],["cải bắp","卷心菜",""],["bắp cải","卷心菜",""],["cà chua","番茄",""],["cà tím","茄子",""],["cà pháo","小茄子",""],["khoai tây","土豆",""],["khoai lang","红薯",""],["khoai","薯",""],["sắn","木薯",""],["ngô","玉米",""],["bắp","玉米",""],["lúa","稻子",""],["gạo","大米",""],["gạo nếp","糯米",""],["nếp","糯米",""],["đậu","豆",""],["đậu xanh","绿豆",""],["đậu đỏ","红豆",""],["đậu nành","黄豆",""],["đậu tương","黄豆",""],["đậu phụ","豆腐",""],["nấm","蘑菇",""],["hành","葱",""],["hành tây","洋葱",""],["tỏi","蒜",""],["gừng","姜",""],["ớt","辣椒",""],["tiêu","胡椒",""],["rau mùi","香菜",""],["mùi","香菜",""],["thì là","茴香",""],["sả","香茅",""],["nghệ","姜黄",""],["riêng","榴莲",""],["măng","竹笋",""],["dưa","瓜",""],["dưa hấu","西瓜",""],["dưa chuột","黄瓜",""],["dưa gang","甜瓜",""],["bí","瓜",""],["bí đỏ","南瓜",""],["su hào","苤蓝",""],["củ","根茎；块",""],["củ cải","萝卜",""],["cà rốt","胡萝卜",""],["củ sen","莲藕",""],["quả","果子；个（水果量词）",""],["trái","个（水果量词）",""],["hoa quả","水果","水果"],["trái cây","水果",""],["táo","苹果",""],["táo tây","苹果",""],["cam","橙子",""],["quýt","橘子",""],["chanh","柠檬；青柠",""],["bưởi","柚子",""],["thanh long","火龙果",""],["xoài","芒果",""],["chuối","香蕉",""],["nhãn","龙眼",""],["vải","荔枝",""],["mít","菠萝蜜",""],["sầu riêng","榴莲",""],["dứa","菠萝",""],["thơm","菠萝",""],["mận","李子",""],["đào","桃",""],["lê","梨",""],["nho","葡萄",""],["dâu","草莓",""],["dâu tây","草莓",""],["mọng","莓",""],["việt quất","蓝莓",""],["cherry","樱桃",""],["anh đào","樱桃",""],["mơ","杏",""],["đu đủ","木瓜",""],["quất","金桔",""],["hồng","柿子",""],["mãng cầu","番荔枝",""],["na","番荔枝",""],["sapoche","人心果",""],["óc chó","核桃",""],["hạt","籽；仁",""],["hạt dẻ","板栗",""],["lạc","花生",""],["đậu phộng","花生",""],["hạt điều","腰果",""],["hạt bí","瓜子",""],["hạt hướng dương","葵花籽",""],["mùa quả","果季",""],["chín rồi","熟了",""],["xanh","绿；生的",""],["lô hội","芦荟",""],["nước lọc","白开水",""],["nước sạch","干净的水",""],["nước đá","冰块",""],["nước nóng","热水",""],["nước lạnh","凉水",""],["nước sôi","开水",""],["nước suối","泉水",""],["nước khoáng","矿泉水",""],["nước ngọt","饮料",""],["nước ép","果汁",""],["nước cam","橙汁",""],["nước chanh","柠檬水",""],["nước dừa","椰子水",""],["trà","茶","茶"],["trà nóng","热茶",""],["cà phê","咖啡",""],["cà phê sữa","奶咖",""],["cà phê đen","黑咖啡",""],["sữa","牛奶；奶",""],["sữa tươi","鲜奶",""],["sữa bò","牛奶",""],["sữa chua","酸奶",""],["bơ","黄油；牛油果",""],["mật ong","蜂蜜",""],["muối","盐",""],["nước mắm","鱼露",""],["xì dầu","酱油","酱油"],["tương ớt","辣椒酱",""],["tương cà","番茄酱",""],["giấm","醋",""],["bột canh","粉盐",""],["hạt nêm","味精",""],["bột ngọt","味精",""],["dầu","油","油"],["dầu ăn","食用油",""],["dầu ô liu","橄榄油",""],["mỡ","油脂",""],["súp","汤",""],["canh","汤",""],["canh chua","酸汤",""],["lẩu","火锅",""],["bún chả","烤肉米粉",""],["bún bò","牛肉米粉",""],["bún riêu","螺蛳米粉",""],["cơm tấm","碎米饭",""],["cơm gà","鸡饭",""],["mì Quảng","广南面",""],["phở bò","牛肉粉",""],["phở gà","鸡肉粉",""],["gỏi","凉拌菜",""],["gỏi ngó sen","凉拌藕芽",""],["nem rán","炸春卷",""],["bánh mì kẹp","夹心面包",""],["bánh ngọt","蛋糕",""],["kẹo","糖果",""],["sô cô la","巧克力",""],["kem","冰淇淋",""],["bánh kem","奶油蛋糕",""],["tráng miệng","甜点",""],["trái cây tráng miệng","餐后水果",""],["món","菜；道",""],["món ăn","菜肴",""],["món ngon","美食",""],["món Việt","越南菜",""],["món Trung","中国菜",""],["món ăn vặt","零食",""],["đồ ăn vặt","零食",""],["đồ ăn","食物",""],["thức ăn","食物",""],["thực phẩm","食品","食品"],["đồ uống","饮料",""],["bữa","餐",""],["bữa ăn","一餐",""],["bữa sáng","早餐",""],["bữa trưa","午餐",""],["bữa tối","晚餐",""],["bữa phụ","加餐",""],["đãi","款待",""],["mời","请；邀请",""],["mời anh","请您",""],["mời ngồi","请坐",""],["mời ăn cơm","请吃饭",""],["xin mời","请",""],["dùng bữa","用餐",""],["ăn uống","吃喝",""],["cỗ","宴席",""],["tiệc","宴会",""],["tiệc cưới","婚宴",""],["tiệc sinh nhật","生日会",""],["tiệc nhỏ","小型聚会",""],["mời khách","请客",""],["đi chợ","去市场",""],["đi mua đồ","去买东西",""],["giá","价格","价格"],["tính tiền","结账",""],["hóa đơn","发票；账单",""],["đồ ăn nhanh","快餐",""],["giao đồ ăn","送餐",""],["đặt món","点餐",""],["đặt","预订",""],["đặt bàn","订位",""],["đặt vé","订票",""],["đặt phòng","订房",""],["đặt hàng","订购",""],["giao hàng","送货",""],["ship","送货",""],["tải","下载",""],["cơ thể","身体",""],["thân thể","身体",""],["sức khỏe","健康",""],["khỏe","健康",""],["khỏe mạnh","健壮",""],["yếu","弱",""],["ốm","生病",""],["bị ốm","生病",""],["bệnh","病",""],["bệnh tật","疾病",""],["bệnh viện","医院","医院"],["bệnh nhân","病人",""],["mắc bệnh","患病",""],["đau","疼",""],["đau đầu","头痛",""],["đau bụng","肚子痛",""],["đau răng","牙疼",""],["đau họng","喉咙痛",""],["đau lưng","腰痛",""],["đau chân","腿疼",""],["sốt","发烧",""],["bị sốt","发烧",""],["ho","咳嗽",""],["hắt hơi","打喷嚏",""],["sổ mũi","流鼻涕",""],["cảm","感冒",""],["cảm cúm","感冒",""],["cảm lạnh","着凉",""],["viêm","炎",""],["viêm họng","咽喉炎",""],["viêm phổi","肺炎",""],["viêm dạ dày","胃炎",""],["tiêu chảy","腹泻",""],["táo bón","便秘",""],["chóng mặt","头晕",""],["buồn nôn","恶心",""],["nôn","呕吐",""],["kiệt sức","精疲力尽",""],["say nắng","中暑",""],["phỏng","烫伤",""],["bong gân","扭伤",""],["gãy","折断",""],["gãy tay","手臂骨折",""],["vết thương","伤口",""],["vết cắt","割伤",""],["chảy máu","流血",""],["băng","绷带；包扎",""],["băng bó","包扎",""],["thuốc","药","药"],["thuốc men","药品",""],["uống thuốc","吃药",""],["tiêm","注射",""],["tiêm phòng","打预防针",""],["khám bệnh","看病",""],["khám","检查",""],["hẹn khám","预约看病",""],["bác sĩ","医生","医生"],["y tá","护士","护士"],["y bác sĩ","医护人员",""],["nhà thuốc","药店",""],["quầy thuốc","药柜",""],["toa thuốc","处方",""],["đơn thuốc","药方",""],["uống","喝",""],["ăn","吃",""],["nghỉ","休息",""],["nghỉ ngơi","休息",""],["nghỉ phép","请假",""],["nghỉ làm","停工",""],["nghỉ việc","辞职",""],["thôi việc","辞职",""],["thôi","罢了；停止",""],["tiếp tục","继续","继续"],["bắt đầu","开始",""],["kết thúc","结束","结束"],["bắt","抓；被",""],["bị","被（遭受）",""],["bị làm sao","怎么了",""],["làm sao","怎么了",""],["sao thế","怎么了",""],["có sao không","没事吧",""],["vết","处；痕迹",""],["vết bẩn","污渍",""],["sẹo","疤痕",""],["mụn","痘痘",""],["nốt ruồi","痣",""],["dị ứng","过敏",""],["ngứa","痒",""],["sưng","肿",""],["sưng tấy","红肿",""],["bầm","淤青",""],["chảy máu cam","流鼻血",""],["mồ hôi","汗",""],["đổ mồ hôi","出汗",""],["thở","呼吸",""],["thở dốc","喘气",""],["hơi thở","呼吸",""],["tim","心脏",""],["tim đập","心跳",""],["mạch","脉搏",""],["huyết áp","血压",""],["đo huyết áp","量血压",""],["đo","测量",""],["cân nặng","体重",""],["cân","秤；称",""],["cao","高",""],["thấp","矮",""],["gầy","瘦",""],["mập","胖",""],["khỏo","壮实",""],["trắng","白",""],["đen","黑",""],["da","皮肤",""],["da trắng","白皮肤",""],["tóc","头发",""],["tóc dài","长发",""],["tóc ngắn","短发",""],["tóc đen","黑发",""],["tóc bạc","白发",""],["tóc xoăn","卷发",""],["tóc thẳng","直发",""],["mái tóc","发型",""],["cắt tóc","理发",""],["chải tóc","梳头",""],["buộc tóc","扎头发",""],["mắt","眼睛",""],["mắt đen","黑眼睛",""],["mắt kính","眼镜",""],["đeo kính","戴眼镜",""],["kính râm","太阳镜",""],["kính cận","近视镜",""],["lông mày","眉毛",""],["mi","睫毛",""],["mũi","鼻子",""],["cái mũi","鼻子",""],["tai","耳朵",""],["cái tai","耳朵",""],["nghe rõ","听得清",""],["nghe không rõ","听不清",""],["điếc","聋",""],["mồm","嘴",""],["miệng","嘴",""],["môi","嘴唇",""],["răng","牙齿",""],["lưỡi","舌头",""],["cằm","下巴",""],["má","脸颊",""],["trán","额头",""],["gáy","后颈",""],["cổ","脖子",""],["cổ tay","袖口",""],["vai","肩膀",""],["cánh tay","手臂",""],["bàn tay","手",""],["ngón tay","手指",""],["ngón tay cái","拇指",""],["ngón trỏ","食指",""],["móng tay","指甲",""],["bàn chân","脚",""],["ngón chân","脚趾",""],["gót chân","脚后跟",""],["bụng","肚子",""],["lưng","背",""],["ngực","胸",""],["hông","臀部",""],["mông","屁股",""],["chân","腿；脚",""],["đùi","大腿",""],["đầu gối","膝盖",""],["cẳng chân","小腿",""],["khuỷu tay","手肘",""],["xương","骨头",""],["máu","血",""],["gan","肝",""],["phổi","肺",""],["dạ dày","胃",""],["ruột","肠",""],["thận","肾",""],["óc","脑",""],["não","脑",""],["thần kinh","神经",""],["nội tạng","内脏",""],["cơ bắp","肌肉",""],["đầu","头",""],["face","脸",""],["khuôn mặt","脸",""],["cười","笑",""],["cười to","大笑",""],["cười khúc khích","咯咯笑",""],["khóc","哭",""],["nói to","大声说",""],["nói nhỏ","小声说",""],["nói chuyện","聊天",""],["trò chuyện","聊天",""],["nói dối","说谎",""],["nói thật","说实话",""],["nói dốt","胡说",""],["im lặng","安静；沉默",""],["im","安静",""],["lặng","安静",""],["ngắt lời","打断",""],["hỏi","问",""],["hỏi lại","再问",""],["đáp","回答",""],["thì thầm","耳语",""],["la","大喊",""],["hét","尖叫",""],["gọi","叫；打电话",""],["gọi điện","打电话",""],["gọi tên","叫名字",""],["hát","唱歌",""],["nhảy","跳舞",""],["nhảy múa","跳舞",""],["nhảy cao","跳高",""],["nhảy xa","跳远",""],["chạy","跑",""],["chạy bộ","跑步",""],["đi bộ","步行",""],["đi lại","来往；走动",""],["đi nhanh","走快",""],["đi chậm","走慢",""],["chạy nhanh","跑快",""],["leo","爬",""],["leo cầu thang","爬楼梯",""],["leo núi","爬山",""],["ngồi","坐",""],["ngồi xuống","坐下",""],["đứng","站",""],["đứng dậy","站起来",""],["nằm","躺",""],["nằm xuống","躺下",""],["cúi","弯腰；低头",""],["cúi đầu","低头",""],["quay","旋转",""],["quay lại","返回",""],["quay đầu","回头",""],["vươn","伸展",""],["khuỵu","蹲",""],["chồm dậy","猛地起身",""],["bước","迈步",""],["bước đi","迈步走",""],["giẫm","踩",""],["đá","踢",""],["đá bóng","踢球",""],["ném","扔",""],["quăng","抛",""],["vứt","扔掉",""],["bỏ","扔掉；放弃",""],["đưa","递；送",""],["đưa cho","给",""],["cho","给",""],["cho tôi","给我",""],["nhận","收",""],["nhận được","收到",""],["cầm","拿",""],["cầm lấy","拿起来",""],["xách","提",""],["vác","扛",""],["gánh","挑",""],["mang","携带",""],["mang theo","随身带",""],["đeo","戴",""],["đeo túi","背包",""],["đeo dây chuyền","戴项链",""],["cởi áo","脱衣",""],["thay","换",""],["thay đồ","换衣服",""],["mặc thử","试穿",""],["dọn","整理",""],["sắp xếp","整理",""],["cất","收起来",""],["lấy","取",""],["lấy ra","取出",""],["để","放置",""],["treo","挂",""],["móc","钩",""],["gắn","固定；安装",""],["lắp","安装",""],["tháo","拆卸",""],["sửa","修理",""],["sửa chữa","修理",""],["hỏng","坏了",""],["hỏng rồi","坏了",""],["bị hỏng","坏了",""],["chạy tốt","运转正常",""],["vận hành","运转",""],["dùng","使用",""],["sử dụng","使用",""],["dùng thử","试用",""],["xài","使用（口语）",""],["làm","做",""],["làm việc","工作",""],["làm gì","做什么",""],["làm ăn","做生意",""],["làm nghề gì","做什么职业",""],["làm đến","做到",""],["làm xong","做完",""],["làm tốt","做得好",""],["làm sai","做错",""],["lại","再",""],["làm lại","重做",""],["sai","错",""],["đúng","对",""],["đúng rồi","对了",""],["đúng vậy","是的",""],["chính xác","正确","正确"],["thật","真的",""],["thật không","真的吗",""],["thật ra","其实",""],["thật sự","真的",""],["sự thật","真相",""],["trả lời đúng","答对",""],["trả lời sai","答错",""],["đúng không","对吗",""],["phải không","对吗",""],["có phải không","是不是",""],["vậy à","是吗",""],["ồ","哦",""],["à","啊",""],["ơ","咦",""],["ừ","嗯",""],["ừ đúng","嗯，对",""],["không","不；不是",""],["không phải","不是",""],["không đúng","不对",""],["không có","没有",""],["chưa","还没",""],["chưa có","还没有",""],["chưa xong","还没完",""],["chưa từng","从未",""],["chưa bao giờ","从未",""],["đã","已经",""],["đã rồi","已经",""],["đã xong","已经完成",""],["đã từng","曾经",""],["đã bao giờ","曾经",""],["vừa","刚刚",""],["vừa mới","刚",""],["mới","刚；新",""],["mới đây","最近",""],["hồi đó","那时候",""],["lúc đó","那时",""],["ngày xưa","从前",""],["xưa","从前",""],["ngày trước","以前",""],["hiện nay","如今",""],["đang","正在",""],["đang làm","正在做",""],["sẽ","将要",""],["sẽ làm","将要做",""],["có thể","可以；可能",""],["không thể","不能",""],["có","有",""],["có được","能得到",""],["được","得以；可以",""],["được không","可以吗",""],["được rồi","行了",""],["không được","不行",""],["bắt buộc","必须",""],["phải","必须",""],["nên","应该",""],["không nên","不应该",""],["cần","需要",""],["cẩn thận","小心","谨慎"],["thận trọng","谨慎",""],["cẩn trọng","谨慎",""],["vui vẻ","愉快",""],["vui","高兴",""],["buồn","难过",""],["buồn chán","无聊",""],["buồn cười","好笑",""],["mừng","高兴",""],["vui mừng","高兴",""],["hạnh phúc","幸福","幸福"],["tuyệt","棒极了",""],["tuyệt vời","精彩",""],["hay","好；经常",""],["hài lòng","满意",""],["thích","喜欢",""],["yêu","爱",""],["yêu thích","喜爱",""],["không thích","不喜欢",""],["ghét","讨厌",""],["ghê","可怕",""],["sợ","害怕",""],["sợ hãi","恐惧",""],["lo","担心",""],["lo lắng","担心",""],["lo sợ","担忧",""],["bực","恼火",""],["bực mình","生气",""],["giận","生气",""],["tức","生气",""],["tức giận","愤怒",""],["nổi nóng","发火",""],["nổi giận","发怒",""],["khó chịu","不舒服",""],["khó ở","难相处",""],["khó tính","难相处",""],["dễ tính","随和",""],["dễ thương","可爱",""],["dễ","容易",""],["khó","难",""],["khó khăn","困难",""],["khó nói","难说",""],["phức tạp","复杂","复杂"],["đơn giản","简单","简单"],["rắc rối","复杂",""],["nhanh","快",""],["chậm","慢",""],["sớm","早",""],["muộn","晚",""],["trễ","迟到",""],["đi trễ","迟到",""],["đến trễ","到晚了",""],["gấp","急",""],["khẩn cấp","紧急",""],["kịp","及时",""],["kịp thời","及时",""],["đúng giờ","准时",""],["trễ giờ","迟到",""],["sạch","干净",""],["sạch sẽ","干净",""],["bẩn","脏",""],["bẩn thỉu","肮脏",""],["dơ","脏",""],["bừa bộn","凌乱",""],["gọn gàng","整齐",""],["ngăn nắp","有条理",""],["thứ tự","顺序","次序"],["trật tự","秩序","秩序"],["đẹp","漂亮",""],["xấu","丑",""],["đẹp trai","帅",""],["xinh","漂亮（指女性）",""],["dễ nhìn","好看",""],["khó nhìn","难看",""],["trông","看起来",""],["nhìn","看",""],["xem","看",""],["xem phim","看电影",""],["xem tivi","看电视",""],["coi","看（口语）",""],["trông như","看起来像",""],["như","像；如",""],["như thế","像那样",""],["giống","像",""],["giống nhau","相似",""],["khác","不同",""],["khác nhau","不同",""],["điểm khác biệt","不同点",""],["cùng","一起；也",""],["cùng nhau","一起",""],["chung chung","笼统",""],["chung","共同",""],["chung cư","公寓楼",""],["riêng tư","私人的",""],["tư","私人的",""],["công","公",""],["to","大",""],["nhỏ","小",""],["to lớn","巨大",""],["nhỏ bé","细小",""],["nhỏ xíu","很小",""],["rộng","宽",""],["hẹp","窄",""],["rộng rãi","宽敞",""],["dài","长",""],["ngắn","短",""],["nông","浅",""],["dày","厚",""],["mỏng","薄",""],["nặng","重",""],["nhẹ","轻",""],["nhiều","多",""],["ít","少",""],["một ít","一点",""],["một chút","一点",""],["chút","一点",""],["chút xíu","一点点",""],["tất cả","全部",""],["cả","全部",""],["hết","完；全部",""],["hết rồi","用完了",""],["còn","还",""],["còn lại","剩下",""],["thêm","再；添",""],["bớt","减少",""],["đủ","够",""],["thiếu","缺",""],["vừa đủ","刚好够",""],["quá","太；过于",""],["quá nhiều","太多",""],["quá ít","太少",""],["lắm","很",""],["nhiều lắm","很多",""],["đẹp lắm","很漂亮",""],["rất","很",""],["hơi","有点",""],["khá","相当",""],["lạ","奇怪；陌生",""],["quen","熟悉",""],["quen biết","认识",""],["biết","知道",""],["không biết","不知道",""],["không hiểu","不理解",""],["tin","相信",""],["không tin","不相信",""],["nghi","怀疑",""],["nghi ngờ","怀疑",""],["chắc","确定",""],["chắc chắn","肯定",""],["có lẽ","可能",""],["biết ơn","感激",""],["cảm kích","感激",""],["trân trọng","尊重",""],["tôn trọng","尊重",""],["kính","敬重",""],["kính trọng","敬重",""],["thương","疼爱",""],["thương mến","亲爱",""],["quý","珍爱",""],["xe","车",""],["xe hơi","汽车",""],["ô tô","汽车",""],["xe buýt","公共汽车",""],["xe khách","长途客车",""],["xe máy","摩托车",""],["xe đạp","自行车",""],["xe điện","电动车",""],["xe ôm","摩的",""],["taxi","出租车",""],["tàu","火车；船",""],["tàu hỏa","火车",""],["tàu điện","电车",""],["tàu thuyền","船舶",""],["thuyền","船",""],["ghe","小船",""],["máy bay","飞机",""],["sân bay","机场",""],["nhà ga","车站",""],["ga tàu","火车站",""],["bến xe","汽车站",""],["bến tàu","码头",""],["cảng","港口","港口"],["cảng hàng không","航空港",""],["cảng biển","海港",""],["đường lớn","大路",""],["đường nhỏ","小路",""],["đường cao tốc","高速公路",""],["đường quốc lộ","国道",""],["đường làng","乡间小路",""],["hẻm","小巷",""],["ngã tư","十字路口",""],["ngã ba","三岔路口",""],["đèn giao thông","红绿灯",""],["đèn đỏ","红灯",""],["đèn xanh","绿灯",""],["đèn vàng","黄灯",""],["vạch kẻ đường","道路标线",""],["vạch qua đường","人行横道",""],["cầu vượt","天桥",""],["hầm chui","地下通道",""],["vỉa hè","人行道",""],["lề đường","路边",""],["cột mốc","里程碑",""],["biển chỉ dẫn","路标",""],["biển báo","标志牌",""],["biển tên","名牌",""],["cây xăng","加油站",""],["trạm xăng","加油站",""],["trạm","站",""],["trạm xe buýt","公交站",""],["trạm dừng","停靠站",""],["bãi đỗ xe","停车场",""],["đỗ xe","停车",""],["gửi xe","寄存车",""],["lối đi","通道",""],["lối ra","出口",""],["lối vào","入口",""],["cửa ra vào","出入口",""],["thang máy","电梯",""],["cầu thang","楼梯",""],["thang cuốn","扶梯",""],["hành lang","走廊",""],["lan can","栏杆",""],["khách sạn","旅馆","旅馆"],["nhà nghỉ","小旅馆",""],["nhà trọ","出租屋",""],["phòng trọ","出租房",""],["ký túc xá","宿舍",""],["kí túc xá","宿舍",""],["nhà ăn","食堂",""],["căng tin","小卖部",""],["quầy thu ngân","收银台",""],["quầy hàng","货架",""],["kệ","架子",""],["tủ","柜子",""],["tủ quần áo","衣柜",""],["tủ sách","书柜",""],["tủ lạnh","冰箱",""],["máy lạnh","空调",""],["máy điều hòa","空调",""],["quạt điện","电扇",""],["quạt","扇子",""],["đèn","灯",""],["đèn bàn","台灯",""],["đèn trần","吊灯",""],["bóng đèn","灯泡",""],["đèn pin","手电筒",""],["công tắc","开关",""],["ổ điện","插座",""],["dây điện","电线",""],["điện","电","电"],["mất điện","停电",""],["cúp điện","断电",""],["điện nước","水电",""],["tiền điện","电费",""],["mất nước","停水",""],["vòi nước","水龙头",""],["vòi","龙头",""],["bồn","盆；缸",""],["bồn cầu","马桶",""],["bồn tắm","浴缸",""],["bồn rửa","水槽",""],["gương","镜子",""],["khăn","毛巾",""],["khăn tắm","浴巾",""],["khăn mặt","毛巾",""],["xà phòng","肥皂",""],["sữa tắm","沐浴露",""],["dầu gội","洗发水",""],["bàn chải","刷子",""],["bàn chải đánh răng","牙刷",""],["kem đánh răng","牙膏",""],["lược","梳子",""],["phấn","粉",""],["son","口红",""],["mỹ phẩm","化妆品",""],["nước hoa","香水",""],["kéo","剪刀",""],["chỉ","线",""],["khâu","缝",""],["đồ khâu","缝纫用品",""],["máy may","缝纫机",""],["giường","床",""],["nệm","床垫",""],["gối","枕头",""],["chăn","被子",""],["ga giường","床单",""],["mền","被子",""],["chăn màn","被褥",""],["bàn","桌子",""],["ghế","椅子",""],["ghế dài","长凳",""],["sofa","沙发",""],["kệ sách","书架",""],["thảm","地毯",""],["tranh","画",""],["tranh ảnh","照片；图画",""],["rèm","窗帘",""],["rèm cửa","窗帘",""],["bình","瓶；花瓶",""],["bình hoa","花瓶",""],["cốc","杯子",""],["ly","杯子",""],["bát","碗",""],["đĩa","盘子",""],["chén","小碗",""],["đũa","筷子",""],["thìa","勺子",""],["dĩa","盘子",""],["dao","刀",""],["muỗng","勺子",""],["nồi","锅",""],["chảo","炒锅",""],["ấm chén","茶壶茶杯",""],["cái","个；物品量词",""],["chiếc","个（器物量词）",""],["cái ghế","一把椅子",""],["quyển","本（书量词）",""],["cuốn","本",""],["tờ","张",""],["bức","幅",""],["bức tranh","一幅画",""],["bức ảnh","一张照片",""],["bức thư","一封信",""],["tấm","张（板材）",""],["tấm ván","一块木板",""],["viên","粒；颗",""],["viên thuốc","一粒药",""],["hạt gạo","一粒米",""],["bộ","套",""],["đôi","双；对",""],["cặp","双；对",""],["đôi giày","一双鞋",""],["đôi mắt","一双眼睛",""],["chục","一打",""],["tá","一打",""],["cuộn","卷",""],["gói","包",""],["bịch","袋",""],["thùng","箱；桶",""],["can","桶",""],["chai","瓶（量词）",""],["lon","罐",""],["hộp","盒",""],["túi","袋",""],["cái túi","袋子",""],["bông","朵",""],["bông hoa","一朵花",""],["cành","枝",""],["cây","棵；株",""],["búp bê","娃娃",""],["đồ chơi","玩具",""],["quà","礼物",""],["quà tặng","礼品",""],["món quà","一份礼物",""],["vật dụng","物品",""],["đồ","东西",""],["đồ đạc","东西；器具",""],["đồ dùng","用品",""],["đồ gia dụng","家居用品",""],["vật","物",""],["vật chất","物质","物质"],["trang trí","装饰",""],["sơn","油漆；涂",""],["thợ sơn","油漆工",""],["thợ","工匠",""],["thợ máy","机修工",""],["thợ hồ","泥水匠",""],["thợ điện","电工",""],["thợ ống nước","水管工",""],["thợ cắt tóc","理发师",""],["thợ may","裁缝",""],["thợ mộc","木匠",""],["thợ rèn","铁匠",""],["thợ xây","建筑工",""],["nghề","职业",""],["nghề nghiệp","职业","职业"],["công việc","工作；事情",""],["việc","事情",""],["việc gì","什么事",""],["có việc","有事",""],["bận","忙",""],["rảnh","有空",""],["rảnh rỗi","闲暇",""],["bận rộn","繁忙",""],["lao động","劳动",""],["làm công","打工",""],["làm thêm","加班",""],["tăng ca","加班",""],["làm ngoài giờ","加班",""],["tan tầm","下班",""],["đi làm","上班",""],["đến công ty","到公司",""],["về nhà","回家",""],["về","回",""],["về nước","回国",""],["về quê","回乡",""],["đi công tác","出差",""],["công tác","工作；出差",""],["cuộc họp","会议",""],["họp","开会",""],["họp nhóm","小组开会",""],["thảo luận","讨论","讨论"],["báo cáo","报告","报告"],["kế hoạch","计划","计划"],["dự án","项目",""],["ngân sách","预算",""],["kinh phí","经费",""],["chi phí","费用","费用"],["lợi nhuận","利润","利润"],["thu nhập","收入","收入"],["lương","工资",""],["tiền lương","工资","工资"],["thưởng","奖金",""],["tiền thưởng","奖金","奖金"],["phụ cấp","补贴",""],["trợ cấp","补助",""],["bảo hiểm","保险",""],["bảo hiểm xã hội","社会保险",""],["hợp đồng","合同",""],["ký","签",""],["ký tên","签名",""],["ký hợp đồng","签合同",""],["đồng ý","同意",""],["không đồng ý","不同意",""],["phản đối","反对",""],["tán thành","赞成",""],["thỏa thuận","协议",""],["thương lượng","商量",""],["bàn bạc","商量",""],["quyết định","决定","决定"],["quyết","决定",""],["chủ trương","主张",""],["chủ","主；老板",""],["chủ nhà","房东",""],["chủ cửa hàng","店主",""],["ông chủ","老板",""],["bà chủ","女老板",""],["sếp","上司",""],["cấp trên","上级",""],["cấp dưới","下级",""],["cấp","级",""],["đồng nghiệp","同事",""],["cùng làm","共事",""],["công nhân","工人","工人"],["nhân viên","员工","职员"],["nhân viên bán hàng","售货员",""],["nhân viên phục vụ","服务员",""],["nhân viên văn phòng","办公室职员",""],["thuê","租",""],["thuê nhà","租房",""],["cho thuê","出租",""],["mướn","租",""],["trả","还；付",""],["trả nợ","还债",""],["nợ","债",""],["mượn","借入",""],["cho mượn","借出",""],["đi vệ sinh","上厕所",""],["vệ sinh","卫生",""],["dọn vệ sinh","打扫卫生",""],["nhà vệ sinh","卫生间",""],["nhà cửa","家宅",""],["mái nhà","屋顶",""],["mái","顶",""],["tường","墙",""],["sàn","地板",""],["trần nhà","天花板",""],["nền","地面",""],["cột","柱子",""],["gạch","砖",""],["xi măng","水泥",""],["cát","沙",""],["sỏi","砾石",""],["gỗ","木头",""],["tre","竹子",""],["nứa","竹",""],["sắt","铁",""],["thép","钢",""],["nhôm","铝",""],["bạc","银",""],["vàng","金；黄金",""],["kim cương","钻石",""],["ngọc","玉",""],["đá quý","宝石",""],["pha lê","水晶",""],["thủy tinh","玻璃",""],["mica","有机玻璃",""],["nhựa","塑料",""],["cao su","橡胶",""],["lụa","丝绸",""],["len","毛线",""],["sợi","纤维；丝",""],["dây","绳；线",""],["dây nịt","腰带",""],["dây chuyền","项链",""],["vòng","圈；环",""],["vòng tay","手镯",""],["vòng cổ","项圈",""],["nhẫn","戒指",""],["bông tai","耳环",""],["trang sức","首饰",""],["gương mặt","面容",""],["mặt","脸；面",""],["mặt đất","地面",""],["bơi","游泳",""],["lặn","潜水",""],["trèo","爬",""],["đạp xe","骑自行车",""],["lái xe","开车",""],["dừng lại","停下",""],["chờ đợi","等候",""],["rời đi","离去",""],["lên","上；登上",""],["xuống","下；下去",""],["gặp gỡ","会面",""],["hỏi thăm","问候",""],["thăm","拜访；探望",""],["tham quan","参观",""],["đi dạo","散步",""],["chơi","玩",""],["chơi đùa","玩耍",""],["đùa","开玩笑",""],["kể chuyện","讲故事",""],["viết thư","写信",""],["gửi thư","寄信",""],["gửi tin nhắn","发短信",""],["soạn","撰写",""],["soạn tin","编写短信",""],["đánh máy","打字",""],["gõ","敲（键盘）",""],["lưu","保存",""],["xóa","删除",""],["sao chép","复制",""],["dán","粘贴",""],["in","打印",""],["tải về","下载",""],["tải lên","上传",""],["mở","打开",""],["tắt","关掉",""],["bật","打开（电器）",""],["đóng","关；合上",""],["mở khóa","解锁",""],["cài đặt","安装；设置",""],["cập nhật","更新",""],["kết nối","连接",""],["sạc","充电",""],["sạc pin","充电",""],["hết pin","没电",""],["pin","电池",""],["máy","机器",""],["điện thoại","电话","电话"],["điện thoại di động","手机","手机"],["điện thoại thông minh","智能手机",""],["máy tính","电脑",""],["máy tính bảng","平板电脑",""],["máy ảnh","相机",""],["máy quay","摄像机",""],["loa","音箱",""],["tai nghe","耳机",""],["sạc dự phòng","充电宝",""],["màn hình","屏幕",""],["bàn phím","键盘",""],["mạng","网",""],["mạng internet","互联网",""],["internet","互联网",""],["wifi","无线网络",""],["trang web","网页",""],["website","网站",""],["tài khoản","账户",""],["mật khẩu","密码",""],["đăng nhập","登录",""],["đăng xuất","退出登录",""],["đăng ký","注册",""],["ứng dụng","应用程序",""],["phần mềm","软件",""],["thư điện tử","电子邮件",""],["email","电子邮件",""],["hộp thư","邮箱",""],["tin nhắn","短信；消息",""],["tin tức","新闻",""],["báo","报纸",""],["tạp chí","杂志",""],["truyền hình","电视","电视"],["radio","收音机",""],["kênh","频道",""],["chương trình","节目","课程"],["video","视频",""],["hình ảnh","图片",""],["ảnh","照片",""],["chụp ảnh","拍照",""],["quay phim","拍视频",""],["bản tin","新闻播报",""],["bài báo","文章",""],["cuộc gọi","通话",""],["nhấc máy","接电话",""],["ngắt máy","挂电话",""],["nhắn tin","发短信",""],["thư","信",""],["bưu điện","邮局","邮局"],["bưu phẩm","包裹",""],["gửi","寄",""],["thư từ","信件",""],["lời","话语",""],["lời nói","言语",""],["lời khuyên","劝告",""],["khuyên","劝",""],["đề nghị","建议；请求",""],["đề xuất","提出",""],["gợi ý","建议",""],["nghĩ","想；思考",""],["nghĩ rằng","认为",""],["nghĩ về","思考关于",""],["suy nghĩ","思考",""],["dự định","打算",""],["mục tiêu","目标","目标"],["mục đích","目的","目的"],["ý định","意图",""],["ý kiến","意见",""],["ý tưởng","想法；理想",""],["ý nghĩ","想法",""],["cảm nghĩ","感想",""],["cảm giác","感觉",""],["cảm nhận","感受",""],["cảm xúc","情绪",""],["tâm trạng","心情",""],["tâm","心",""],["lòng","心；内心",""],["tình cảm","感情","感情"],["tình","情",""],["hờn","怄气",""],["dỗi","赌气",""],["tủi thân","委屈",""],["xót","心疼",""],["tiếc","惋惜",""],["hối tiếc","后悔",""],["hối hận","悔恨",""],["day dứt","内疚",""],["thú vị","有趣",""],["vui nhộn","滑稽",""],["hài hước","幽默",""],["dí dỏm","俏皮",""],["hài","滑稽",""],["thông minh","聪明","聪明"],["khéo","灵巧；擅长",""],["khéo léo","灵巧",""],["nhanh trí","机敏",""],["khôn","聪明",""],["khôn ngoan","聪明",""],["ngu","笨",""],["ngu ngốc","愚笨",""],["dại","傻",""],["dại dột","傻乎乎",""],["mất trí","失去理智",""],["khờ","憨",""],["tâm hồn","心灵",""],["nhặt","捡",""],["lượm","捡起",""],["hà","拾",""],["bới","翻找",""],["tìm","寻找",""],["tìm kiếm","搜索",""],["kiếm","找；谋生",""],["thấy","看见",""],["nhìn thấy","看见",""],["ngắm","凝视",""],["chiêm ngưỡng","瞻仰",""],["quan sát","观察",""],["chú ý","注意","注意"],["chú tâm","关注",""],["để ý","留意",""],["bỏ qua","忽略",""],["lơ","不理",""],["phớt lờ","漠视",""],["làm ngơ","装作没看见",""],["che giấu","隐瞒",""],["giấu","藏",""],["giấu giếm","隐瞒",""],["che","遮盖",""],["che chắn","遮挡",""],["đậy","盖上",""],["bóc","剥",""],["gọt","削（皮）",""],["bóc vỏ","剥皮",""],["lột","剥",""],["lột da","剥皮",""],["bẻ","折",""],["vò","揉",""],["nặn","捏",""],["đập","砸碎",""],["đập vỡ","砸碎",""],["làm vỡ","打碎",""],["làm rơi","弄掉",""],["rơi","掉落",""],["rơi xuống","落下",""],["ngã","摔倒",""],["vấp","绊倒",""],["trượt","滑",""],["lăn","滚",""],["chui","钻",""],["chui vào","钻进",""],["chui ra","钻出",""],["chạy trốn","逃跑",""],["trốn","躲",""],["nấp","藏身",""],["né","闪避",""],["tránh","避开",""],["né tránh","躲避",""],["nắm","握住",""],["bóp","捏；挤",""],["siết","紧握",""],["buông","松手",""],["thả","放；放生",""],["buông tha","放过",""],["buông bỏ","放弃",""],["từ bỏ","放弃",""],["từ chối","拒绝",""],["chối","否认",""],["phủ nhận","否认",""],["thừa nhận","承认",""],["thừa","承认",""],["nhận ra","认出",""],["nhận diện","识别",""],["phân biệt","区分",""],["phân loại","分类",""],["chia","分",""],["chia ra","分开",""],["chia sẻ","分享",""],["tách","分离",""],["tách ra","分开",""],["ghép","拼合",""],["nối","连接",""],["kết","连接",""],["kết hợp","结合",""],["hợp","合并",""],["hợp nhất","合并",""],["đoàn kết","团结",""],["liên kết","联结",""],["buộc","绑",""],["thắt","系",""],["xâu","穿（串）",""],["xâu chuỗi","串成串",""],["tính","计算",""],["tính toán","计算",""],["so sánh","比较",""],["so","比较",""],["kém","少于",""],["hơn","比……更；多于",""],["chi","花费（钱）",""],["tốn","耗费",""],["tiêu dùng","消费","消费"],["và","和；与",""],["hoặc","或者",""],["hay là","还是",""],["nhưng","但是",""],["nhưng mà","可是",""],["mà","而",""],["thì","就（连接词）",""],["vậy","那么",""],["vậy thì","那么",""],["bởi vì","因为",""],["vì","因为",""],["do","由于",""],["do đó","因此",""],["cho nên","所以",""],["tuy","虽然",""],["tuy nhiên","然而",""],["dù","即使",""],["dù rằng","虽然",""],["mặc dù","尽管",""],["hơn nữa","此外",""],["ngoài ra","此外",""],["thêm vào đó","另外",""],["đặc biệt","特别","特别"],["chẳng hạn","例如",""],["ví dụ","例如","例如"],["nghĩa là","意思是",""],["tức là","也就是说",""],["thậm chí","甚至",""],["cũng vậy","也一样",""],["cứ","一直",""],["luôn","总是",""],["luôn luôn","总是",""],["thường xuyên","经常",""],["hằng ngày","每天","每天"],["mọi","所有的",""],["các","各位；这些",""],["những","这些",""],["vài","几（个）",""],["một vài","几个",""],["một số","一些",""],["ra sao","如何",""],["lúc nào","什么时候",""],["ngày nào","哪天",""],["năm nào","哪年",""],["từ đâu","从哪里",""],["của ai","谁的",""],["của","的",""],["với","和；与",""],["cùng với","连同",""],["ở","在",""],["tại","在（处所）",""],["trong","在……里",""],["ngoài","在……外",""],["trên","在……上",""],["dưới","在……下",""],["bên","边",""],["bên cạnh","在……旁边",""],["bên trái","左边",""],["bên phải","右边",""],["bên trong","里面",""],["bên ngoài","外面",""],["giữa","在……之间",""],["gần","靠近",""],["xa","远",""],["xung quanh","周围",""],["quanh","围绕",""],["đối diện","对面",""],["trên dưới","上下",""],["trong ngoài","内外",""],["đông","东","冬"],["tây","西","西"],["bắc","北","北"],["phía","方向",""],["hướng","方向",""],["phía trước","前方",""],["phía sau","后方",""],["cuối","末尾；最后",""],["đầu tiên","首先",""],["cuối cùng","最后",""],["rồi","已经",""],["sau đó","之后",""],["trước đó","在此之前",""],["ngay lập tức","立刻",""],["ngay","马上",""],["ngay bây giờ","现在立刻",""],["đúng lúc","及时",""],["chậm trễ","延误",""],["trễ nải","拖拉",""],["nửa","一半",""],["một phần","一部分",""],["toàn bộ","全部","全部"],["toàn","全",""],["hết sạch","全部用完",""],["đôi khi","有时",""],["thường","常常",""],["hằng","每",""],["mỗi","每",""],["chút chút","一点点",""],["đỏ","红色",""],["xanh lá","绿色",""],["xanh dương","蓝色",""],["xanh da trời","天蓝色",""],["tím","紫色",""],["nâu","棕色",""],["xám","灰色",""],["be","米色",""],["đỏ tươi","鲜红",""],["đỏ sẫm","深红",""],["đỏ thẫm","深红",""],["xanh non","嫩绿",""],["xanh đậm","深绿",""],["nhạt","浅的",""],["sẫm","深的",""],["đậm","浓的",""],["đậm màu","颜色深",""],["nhạt màu","颜色浅",""],["trong suốt","透明的",""],["đục","浑浊的",""],["mờ","模糊的",""],["mờ mờ","朦朦胧胧",""],["sáng sủa","明亮",""],["tối tăm","漆黑",""],["tối om","黑漆漆",""],["nhẵn","光滑的",""],["thô","粗糙的",""],["sắc","锋利的",""],["bén","锋利",""],["cùn","钝的",""],["mềm","柔软的",""],["cứng","硬的",""],["dai","韧的",""],["giòn","脆的",""],["ướt","湿的",""],["ẩm","潮湿的",""],["ẩm ướt","湿漉漉",""],["bóng","光滑发亮",""],["nhẵn bóng","光滑",""],["non","嫩的",""],["già","老的；旧的",""],["trẻ","年轻的",""],["trẻ trung","年轻",""],["trẻ nhỏ","年幼",""],["trung niên","中年",""],["lớn tuổi","年长的",""],["nhỏ tuổi","年幼的",""],["già cả","年老",""],["mới toanh","崭新的",""],["cũ","旧的",""],["cũ kỹ","很旧",""],["cũ nát","破旧",""],["hiện đại","现代的",""],["cổ xưa","古老的",""],["lâu đời","悠久的",""],["lâu","久的",""],["sang trọng","豪华的",""],["giản dị","简朴的",""],["bình dân","平民的",""],["đắt đỏ","昂贵的",""],["hào nhoáng","华丽的",""],["lộng lẫy","绚丽的",""],["lấp lánh","闪闪发光",""],["rực rỡ","灿烂的",""],["héo","枯萎的",""],["úa","枯黄的",""],["thật thà","老实的",""],["trung thực","诚实的",""],["ngay thẳng","直率的",""],["vị tha","无私的",""],["vị kỷ","自私的",""],["rộng lượng","宽容的",""],["hà tiện","吝啬的",""],["keo kiệt","小气的",""],["vui tính","开朗的",""],["trầm tính","内向的",""],["lạc quan","乐观的",""],["bi quan","悲观的",""],["mạnh mẽ","强壮的",""],["yếu đuối","虚弱的",""],["lười","懒的",""],["chăm chỉ","勤奋的",""],["siêng năng","勤勉的",""],["cần cù","勤劳的",""],["nhanh nhẹn","敏捷的",""],["chậm chạp","迟钝的",""],["vụng về","笨拙的",""],["khéo tay","手巧的",""],["tỉ mỉ","细致的",""],["cẩu thả","马虎的",""],["ẩu","草率的",""],["liều","鲁莽的",""],["nhút nhát","胆怯的",""],["nóng tính","急性子的",""],["dễ nổi nóng","易怒的",""],["hiền lành","温顺的",""],["dữ","凶的",""],["dữ dội","凶猛的",""],["ghê gớm","可怕的",""],["hiền","温和的",""],["ngoan","乖的",""],["hư","坏的（孩子）",""],["nghịch","顽皮的",""],["bướng bỉnh","固执的（孩子）",""],["ương ngạnh","倔强的",""],["kiên cường","坚强的",""],["bền bỉ","持久的",""],["bảo thủ","保守的",""],["cởi mở","开放的",""],["kín đáo","谨慎的",""],["bạo dạn","大胆的",""],["e ngại","胆怯的",""],["xấu hổ","害羞的",""],["ngại","不好意思",""],["tự tin","自信的",""],["tự ti","自卑的",""],["kiêu căng","骄傲的",""],["đáng yêu","可爱的",""],["đáng sợ","可怕的",""],["đáng tin","可信的",""],["đáng","值得",""],["tham gia","参加",""],["tham dự","出席",""],["dự","参加",""],["ghi danh","报名",""],["ghi tên","登记名字",""],["kê khai","申报",""],["khai","申报；开",""],["khai báo","申报",""],["thông báo","通知",""],["báo tin","报信",""],["cho biết","告知",""],["nói rõ","说清楚",""],["giới thiệu","介绍",""],["trình bày","陈述",""],["tóm tắt","概括",""],["ghi chú","备注",""],["nhắc","提醒",""],["nhắc nhở","提醒",""],["nhắc lại","重说",""],["lặp lại","重复",""],["thử","尝试",""],["thử lại","再试",""],["cố gắng","努力",""],["nỗ lực","努力",""],["phấn đấu","奋斗",""],["đấu tranh","斗争",""],["tranh luận","争论",""],["cãi","顶嘴；争论",""],["cãi nhau","吵架",""],["tranh cãi","争吵",""],["mâu thuẫn","矛盾",""],["bất đồng","分歧",""],["hòa giải","调解",""],["hòa thuận","和解",""],["làm lành","和好",""],["hoãn","推迟",""],["trì hoãn","拖延",""],["hủy","取消",""],["hủy bỏ","废除",""],["tạm dừng","暂停",""],["ngừng","停止",""],["dừng","停止",""],["giải thích","解释","解释"],["thu dọn","收拾",""],["dọn dẹp","打扫",""],["lau chùi","擦拭",""],["rửa","洗",""],["sấy","烘干",""],["hong","晾干",""],["gấp quần áo","叠衣服",""],["xếp","叠；排列",""],["bọc","裹",""],["bung","剥开",""],["vặn","拧",""],["xoay","旋转",""],["lật","翻转",""],["úp","倒扣",""],["lộn","翻倒",""],["rót","倒（水）",""],["múc","舀",""],["hứng","承接",""],["bưng","端",""],["rắc","撒",""],["rưới","浇",""],["tưới","浇水",""],["phun","喷",""],["xịt","喷射",""],["hun","熏",""],["rim","红烧",""],["kho","炖",""],["hầm","焖",""],["rang","炒（干）",""],["đánh trứng","打蛋",""],["khuấy","搅拌",""],["quậy","搅动",""],["nghiền","碾碎",""],["xay","磨碎",""],["giã","捣",""],["bào","刨",""],["xắt","切（薄片）",""],["may","缝（衣）",""],["vá","缝补",""],["thêu","刺绣",""],["đan","编织",""],["dệt","织（布）",""],["trải","铺",""],["lót","垫",""],["chải chuốt","修饰",""],["trang điểm","化妆",""],["điểm trang","化妆",""],["đánh phấn","扑粉",""],["xã hội","社会","社会"],["cộng đồng","社区","共同体"],["người dân","居民",""],["công dân","公民","公民"],["quyền","权利",""],["nghĩa vụ","义务","义务"],["luật","法律",""],["luật lệ","法规",""],["luật sư","律师","律师"],["án","判决",""],["tòa","法院",""],["tòa án","法院",""],["thẩm phán","法官",""],["công an","公安","警察"],["cảnh sát","警察",""],["nhà tù","监狱",""],["tội","罪",""],["tội phạm","罪犯",""],["tù","坐牢",""],["phạt","处罚",""],["phạt tiền","罚款",""],["cấm","禁止",""],["bầu cử","选举",""],["bầu","选举；抱",""],["chính trị","政治","政治"],["chính phủ","政府","政府"],["chính sách","政策","政策"],["chính quyền","政权",""],["quốc hội","国会",""],["độc lập","独立","独立"],["tự do","自由","自由"],["hòa bình","和平","和平"],["chiến tranh","战争","战争"],["quân đội","军队","军队"],["binh sĩ","士兵",""],["sĩ quan","军官",""],["vũ khí","武器",""],["khủng hoảng","危机",""],["kinh tế","经济","经济"],["phát triển","发展","发展"],["tiến bộ","进步","进步"],["thay đổi","变化",""],["cải cách","改革",""],["cách mạng","革命","革命"],["lịch sử","历史","历史"],["văn hóa","文化","文化"],["nghệ thuật","艺术",""],["tôn giáo","宗教",""],["chùa","寺庙",""],["nhà thờ","教堂",""],["đền","祠堂",""],["đình","亭（村庙）",""],["thần","神",""],["phật","佛",""],["cầu nguyện","祈祷",""],["lễ","礼；节日","礼"],["nghỉ lễ","放假",""],["kỳ nghỉ","假期",""],["du lịch","旅游","旅行"],["hướng dẫn viên","导游",""],["danh lam thắng cảnh","名胜古迹",""],["danh thắng","名胜",""],["di tích","遗迹",""],["bảo tàng","博物馆",""],["cung điện","宫殿",""],["lâu đài","城堡",""],["đền thờ","庙宇",""],["khu phố","街区",""],["thành phố","城市","城市"],["thị trấn","镇",""],["làng","村庄",""],["thôn","村落",""],["nông thôn","农村",""],["đô thị","都市",""],["nông dân","农民",""],["dân","民",""],["dân tộc","民族","民族"],["dân số","人口","人口"],["đông dân","人口稠密",""],["thưa dân","人口稀少",""],["người Kinh","京族",""],["thiểu số","少数民族",""],["tiếng","语言",""],["tiếng Việt","越南语",""],["tiếng Anh","英语",""],["tiếng Trung","中文",""],["tiếng Pháp","法语",""],["ngoại ngữ","外语","外语"],["thứ tiếng","语言",""],["phương ngữ","方言",""],["giọng","口音",""],["giọng Hà Nội","河内口音",""],["chữ viết","文字",""],["chữ Hán","汉字",""],["chữ Nôm","喃字",""],["từ Hán Việt","汉越词",""],["Hán Việt","汉越",""],["từ loại","词类",""],["danh từ","名词",""],["động từ","动词",""],["tính từ","形容词",""],["trạng từ","副词",""],["đại từ","代词",""],["giới từ","介词",""],["liên từ","连词",""],["số từ","数词",""],["lượng từ","量词",""],["phó từ","副词",""],["câu kể","陈述句",""],["câu cảm","感叹句",""],["câu cầu khiến","祈使句",""],["câu đơn","简单句",""],["câu ghép","复合句",""],["câu chủ động","主动句",""],["câu bị động","被动句",""],["vế","分句",""],["mệnh đề","从句",""],["chủ ngữ","主语",""],["vị ngữ","谓语",""],["bổ ngữ","补语",""],["định ngữ","定语",""],["trạng ngữ","状语",""],["ngữ âm","语音",""],["vần","韵母",""],["thanh","声调",""],["thanh mẫu","声母",""],["âm tiết","音节",""],["trọng âm","重音",""],["ngắt nghỉ","停顿",""],["ngữ điệu","语调",""],["bách khoa toàn thư","百科全书",""],["sách","书","书"],["sách giáo khoa","教科书",""],["truyện","故事",""],["truyện tranh","漫画",""],["tiểu thuyết","小说",""],["thơ","诗",""],["văn","文",""],["thể loại","体裁",""],["tác giả","作者",""],["tác phẩm","作品",""],["nhà văn","作家",""],["nhà thơ","诗人",""],["nhà bác học","学者",""],["nhà khoa học","科学家",""],["nghệ sĩ","艺人",""],["ca sĩ","歌手",""],["nhạc sĩ","音乐家",""],["họa sĩ","画家",""],["diễn viên","演员",""],["đạo diễn","导演",""],["nhà sản xuất","制片人",""],["kịch","戏剧",""],["rạp","影院",""],["rạp chiếu phim","电影院",""],["rạp hát","剧院",""],["sân khấu","舞台",""],["diễn","表演",""],["biểu diễn","演出",""],["buổi diễn","演出",""],["múa","舞",""],["nhạc","音乐",""],["nhạc cụ","乐器","乐器"],["đàn","琴",""],["đàn guitar","吉他",""],["đàn piano","钢琴",""],["đàn violin","小提琴",""],["sáo","笛",""],["trống","鼓",""],["nhạc pop","流行音乐",""],["nhạc dân ca","民歌",""],["nhạc cổ truyền","传统音乐",""],["nhạc trẻ","流行乐",""],["ca khúc","歌曲",""],["lời bài hát","歌词",""],["bài hát","歌曲",""],["bản nhạc","乐谱",""],["nốt","音符",""],["giai điệu","旋律",""],["âm thanh","声音","声音"],["âm","音",""],["hình","形",""],["màu","颜色",""],["màu sắc","颜色","颜色"],["ánh sáng","光",""],["mặt nước","水面",""],["đất nước","国土",""],["đất","土地",""],["núi","山",""],["đồi","丘陵",""],["thung lũng","山谷",""],["đồng bằng","平原",""],["cao nguyên","高原",""],["biển","海","海"],["sông","江；河",""],["hồ","湖","湖"],["ao","池塘",""],["suối","溪",""],["thác","瀑布",""],["rừng","森林",""],["lá","叶子",""],["hoa","花",""],["cỏ","草",""],["rễ","根",""],["thân","身；干",""],["vỏ","皮；壳",""],["khí hậu","气候","气候"],["khí","气",""],["hơi nước","水汽",""],["không khí","空气","空气"],["lũ","洪水",""],["lụt","水灾",""],["hạn hán","旱灾",""],["động đất","地震",""],["sét","闪电",""],["sấm","雷",""],["dông","雷雨",""],["chớp","闪电",""],["quần","裤子",""],["quần dài","长裤",""],["quần đùi","短裤",""],["quần jean","牛仔裤",""],["quần Tây","西裤",""],["váy","裙子",""],["váy liền","连衣裙",""],["áo","上衣",""],["áo sơ mi","衬衫",""],["áo thun","T恤",""],["áo len","毛衣",""],["áo khoác","外套",""],["áo gió","风衣",""],["áo ấm","棉衣",""],["áo phao","羽绒服",""],["áo dài","长袄（奥黛）",""],["áo vest","西装",""],["áo cộc","短袖衫",""],["áo tay dài","长袖衫",""],["cộc tay","短袖",""],["tay dài","长袖",""],["mũ","帽子",""],["mũ lá","斗笠",""],["nón","帽；斗笠",""],["nón lá","斗笠",""],["mũ bảo hiểm","头盔",""],["giày","鞋",""],["giày thể thao","运动鞋",""],["giày cao gót","高跟鞋",""],["xăng đan","凉鞋",""],["dép","拖鞋",""],["tất","袜子","袜子"],["găng tay","手套",""],["khăn quàng","围巾",""],["khăn giấy","纸巾",""],["giấy","纸",""],["giấy vệ sinh","卫生纸",""],["thắt lưng","腰带",""],["dây đeo","带子",""],["kính mát","太阳镜",""],["túi xách","手提包",""],["ba lô","背包",""],["ví","钱包",""],["cặp sách","书包",""],["cặp mắt","双目",""],["vali","行李箱",""],["lọ","小瓶",""],["giỏ","篮",""],["bó","束",""],["set","套",""],["hòn","块（量词）",""],["miếng","块；片（量词）",""],["lát","片（量词）",""],["bộ bát đĩa","碗碟套装",""],["bát đĩa","碗碟",""],["nĩa","叉",""],["mổ","操作（手术）",""],["cối","臼",""],["cối xay","研钵",""],["cái chảo","平底锅",""],["bếp","灶",""],["bếp ga","燃气灶",""],["bếp điện","电磁炉",""],["bếp từ","电磁炉",""],["lò","烤箱",""],["lò nướng","烤箱",""],["lò vi sóng","微波炉",""],["nồi cơm điện","电饭煲",""],["ấm super","热水壶",""],["bình thủy","保温瓶",""],["máy giặt","洗衣机",""],["máy sấy","烘干机",""],["điều hòa","空调",""],["đèn ngủ","夜灯",""],["hộp điện","配电箱",""],["cầu chì","保险丝",""],["lavabo","洗手池",""],["tủ đầu giường","床头柜",""],["giường đôi","双人床",""],["giường đơn","单人床",""],["drap","床单",""],["mùng","蚊帐",""],["màn","帘；帐",""],["màn cửa","窗帘",""],["cửa đi","房门",""],["khóa cửa","门锁",""],["tay nắm","把手",""],["bàn ăn","餐桌",""],["bàn học","书桌",""],["bàn làm việc","办公桌",""],["ghế tựa","靠背椅",""],["ghế xoay","转椅",""],["ghế sô pha","沙发",""],["tranh treo tường","挂画",""],["lịch","日历","日历"],["lịch để bàn","台历",""],["lịch treo tường","挂历",""],["thùng rác","垃圾桶",""],["nắp","盖子",""],["chổi","扫帚",""],["cây chổi","扫帚",""],["giẻ lau","抹布",""],["bột giặt","洗衣粉",""],["nước giặt","洗衣液",""],["nước rửa chén","洗洁精",""],["băng keo","胶带",""],["keo","胶水",""],["đinh","钉子",""],["vít","螺丝",""],["búa","锤子",""],["kìm","钳子",""],["tuốc nơ vít","螺丝刀",""],["cờ lê","扳手",""],["cưa","锯",""],["khoan","钻",""],["máy khoan","电钻",""],["thang","梯子",""],["bậc","台阶",""],["bậc thang","台阶",""],["ban công","阳台",""],["sân","院子",""],["sân sau","后院",""],["vườn","园子",""],["vườn hoa","花园",""],["hàng rào","栅栏",""],["cửa chính","正门",""],["cửa sau","后门",""],["mái tôn","铁皮顶",""],["tường gạch","砖墙",""],["nền nhà","地板",""],["sàn gỗ","木地板",""],["trần","天花板",""],["văn phòng phẩm","办公用品",""],["bút bi","圆珠笔",""],["bút mực","钢笔",""],["bút lông","毛笔；记号笔",""],["bút dạ quang","荧光笔",""],["tẩy","橡皮",""],["thước kẻ","尺子",""],["thước","尺子",""],["hộp bút","笔盒",""],["bảng","板",""],["bảng đen","黑板",""],["bảng trắng","白板",""],["giấy trắng","白纸",""],["giấy note","便签纸",""],["giấy than","复写纸",""],["vở","练习本",""],["sổ tay","笔记本",""],["sổ ghi chép","记事本",""],["tập","本；练习",""],["sách vở","书本",""],["sách bài tập","练习册",""],["thẻ học sinh","学生证",""],["thẻ từ","磁卡",""],["hồ sơ","档案",""],["đơn","表格；申请",""],["đơn xin","申请书",""],["mẫu đơn","申请表模板",""],["chữ ký","签名",""],["đóng dấu","盖章",""],["con dấu","公章",""],["biên lai","收据",""],["phiếu","票；单据",""],["vé xe","车票",""],["vé xem phim","电影票",""],["vé máy bay","机票",""],["vé tàu","火车票",""],["vé","票",""],["bảng lương","工资表",""],["bhxh","社会保险",""],["bảo hiểm y tế","医疗保险",""],["thuế","税","税"],["thuế thu nhập","所得税",""],["số tài khoản","账号",""],["gửi tiết kiệm","存钱",""],["rút tiền","取钱",""],["gửi tiền","汇款",""],["đổi tiền","换钱",""],["tỷ giá","汇率",""],["tỷ giá hối đoái","外汇汇率",""],["thẻ tín dụng","信用卡",""],["thẻ ghi nợ","借记卡",""],["atm","自动取款机",""],["máy atm","自动取款机",""],["rút","提取",""],["ngân hàng","银行","银行"],["chi nhánh","分行",""],["ngân hàng trung ương","中央银行",""],["lãi suất","利率",""],["lãi","利息",""],["vay","借（入）",""],["cho vay","放贷",""],["nợ nần","负债",""],["dư nợ","欠款",""],["hết nợ","还清",""],["trả góp","分期付款",""],["mua trả góp","分期购买",""],["giá cả","物价",""],["giá thị trường","市场价",""],["báo giá","报价",""],["đàm phán","谈判",""],["ký kết","签订",""],["cam kết","承诺",""],["hủy hợp đồng","解除合同",""],["gia hạn","延期",""],["hạn","期限",""],["đáo hạn","到期",""],["quá hạn","过期",""],["trong hạn","在期限内",""],["hiệu lực","效力",""],["có hiệu lực","有效",""],["mất hiệu lực","失效",""],["điều khoản","条款",""],["điều kiện","条件",""],["nội dung","内容","内容"],["quy định","规定",""],["pháp luật","法律",""],["áp dụng","应用；适用",""],["hình thức","形式",""],["thủ tục","手续",""],["làm thủ tục","办手续",""],["giấy tờ","证件",""],["giấy phép","许可证",""],["giấy chứng nhận","证明",""],["giấy khai sinh","出生证明",""],["giấy hôn thú","结婚证",""],["chứng minh nhân dân","身份证",""],["hộ chiếu","护照",""],["thị thực","签证",""],["visa","签证",""],["xuất cảnh","出境",""],["nhập cảnh","入境",""],["hải quan","海关",""],["an ninh","安全（治安）",""],["bảo vệ","保卫",""],["vệ sĩ","保镖",""],["sự cố","事故；故障",""],["tai nạn","事故",""],["tai nạn giao thông","交通事故",""],["cứu hộ","救护",""],["cấp cứu","急救",""],["cứu trợ","救助",""],["tình nguyện","志愿",""],["tình nguyện viên","志愿者",""],["quyên góp","捐款",""],["từ thiện","慈善",""],["đóng góp","贡献",""],["cống hiến","奉献",""],["phục vụ","服务","服务"],["giúp đỡ","帮助",""],["giúp","帮",""],["cứu","救",""],["hỗ trợ","支持；协助",""],["hợp tác","合作","合作"],["cá nhân","个人",""],["tập thể","集体","集体"],["tư nhân","私人",""],["nhân dân","人民","人民"],["con người","人类",""],["loài người","人类",""],["loài","种类",""],["loại","种类；类",""],["loài vật","生物",""],["sinh vật","生物",""],["thực vật","植物","植物"],["động vật","动物","动物"],["năng lượng","能量","能量"],["nguyên tử","原子","原子"],["nguyên tố","元素",""],["hóa","化学",""],["lý","理",""],["toán","数学",""],["sử","历史",""],["địa","地",""],["sinh học","生物学",""],["vật lý","物理",""],["toán học","数学","数学"],["văn học","文学","文学"],["địa lý","地理",""],["giáo dục","教育","教育"],["hóa học","化学",""],["dạy học","教书",""],["dạy","教",""],["học hành","学业",""],["học tập","学习",""],["ôn","复习",""],["thi cử","考试",""],["thi vấn đáp","口试",""],["thi viết","笔试",""],["bảng điểm","成绩单",""],["học lực","学习能力",""],["học sinh giỏi","优秀学生",""],["giỏi","优秀；擅长",""],["trung bình","中等；一般",""],["xuất sắc","出色",""],["tài năng","才能",""],["tài","才能；才",""],["năng khiếu","天赋",""],["năng lực","能力",""],["năng","能；能量",""],["khả năng","能力",""],["khả","可以；可能",""],["khả thi","可行",""],["nhiệm vụ","任务",""],["việc làm","工作（岗位）",""],["tuyển","招聘",""],["tuyển dụng","招聘",""],["xin việc","求职",""],["tìm việc","找工作",""],["phỏng vấn","面试；采访",""],["ứng viên","应聘者",""],["chủ tịch","主席",""],["giám đốc","经理；总监","经理"],["trưởng","长；首领",""],["phó","副",""],["quản lý","管理；经理","管理"],["lãnh đạo","领导","领导"],["khách hàng","客户；顾客",""],["đối tác","合作伙伴",""],["trao đổi","交流；交换",""],["chủ đề","主题",""],["thông tin","信息",""],["dữ liệu","数据",""],["số liệu","数据；统计数字",""],["báo chí","新闻界",""],["nhà báo","记者",""],["phóng viên","记者",""],["phát thanh","广播",""],["phát","播；发射",""],["phát sóng","播出",""],["trực tiếp","直播",""],["trực tuyến","在线",""],["trên mạng","在网上",""],["lướt mạng","上网",""],["lướt","浏览",""],["duyệt","浏览",""],["duyệt web","浏览网页",""],["tra cứu","查询",""],["tra","查",""],["tìm hiểu","了解",""],["hiểu biết","知识；了解",""],["ghi","记",""],["ghi nhớ","记住",""],["gợi","提示",""],["kiến nghị","建议",""],["yêu cầu","要求",""],["đòi hỏi","要求",""],["đòi","要求",""],["xịn","棒（口语）",""],["ok","行；好的",""],["xong","完成；好了",""],["xong xuôi","完成；妥当",""],["ổn","没问题（口语）",""],["ổn định","稳定",""],["an","安；平安",""],["an tâm","安心",""],["an toàn","安全","安全"],["bình an","平安",""],["nguy hiểm","危险",""],["nguy","危险",""],["gym","健身房",""],["thể dục","体操；锻炼",""],["tập thể dục","做操；锻炼",""],["tập gym","去健身房",""],["thể hình","健美",""],["bóng đá","足球",""],["bóng rổ","篮球",""],["bóng chuyền","排球",""],["bóng bàn","乒乓球",""],["cầu lông","羽毛球",""],["tennis","网球",""],["bơi lội","游泳",""],["đánh","打",""],["đánh bóng","打球",""],["đấu","比赛",""],["trận","场（比赛）",""],["trận đấu","比赛",""],["đội","队",""],["đội bóng","球队",""],["cầu thủ","球员",""],["vận động viên","运动员",""],["huấn luyện viên","教练",""],["trọng tài","裁判",""],["sân bóng","足球场",""],["sân vận động","体育场",""],["sân golf","高尔夫球场",""],["giải","届；联赛",""],["giải đấu","锦标赛",""],["vô địch","冠军",""],["giải vô địch","锦标赛",""],["huy chương","奖牌",""],["cúp","奖杯",""],["thắng","赢",""],["thua","输",""],["tỉ số","比分",""],["hiệp","半场",""],["hiệp một","上半场",""],["hiệp hai","下半场",""],["bàn thắng","进球",""],["ghi bàn","进球",""],["đá phạt","点球",""],["thẻ đỏ","红牌",""],["thẻ vàng","黄牌",""],["thể lực","体力",""],["sức","力气",""],["ốm yếu","体弱",""],["sức mạnh","力量",""],["mạnh","强",""],["thư giãn","放松",""],["giải trí","娱乐",""],["giải lao","休息（工间）",""],["ngủ đủ","睡足",""],["thức","醒着",""],["đi ngủ sớm","早睡",""],["ngủ nướng","睡懒觉",""],["hẹn","约",""],["hẹn giờ","约时间",""],["hẹn gặp","约见",""],["hẹn hò","约会",""],["cuộc hẹn","约会",""],["chỗ hẹn","见面地点",""],["chỗ","地方；座位",""],["hòa","平局；和解",""],["thể thao","体育","体育"],["chỗ ngồi","座位",""],["chỗ để","放置处",""],["chỗ để xe","停车场",""],["chỗ ở","住处",""],["chủ trọ","房东",""],["trọ","出租房",""],["cư xá","宿舍",""],["ktx","宿舍",""],["ở chung","合住",""],["ở một mình","独居",""],["ở riêng","单独住",""],["ở với","和……住",""],["cuộc sống","生活",""],["đời sống","生活",""],["đời","一生",""],["cả đời","一辈子",""],["suốt đời","终生",""],["bấm","按（按钮）",""],["nhấn","按下",""],["chạm","触摸",""],["vuốt","滑动",""],["gõ chữ","打字",""],["chỉnh sửa","编辑",""],["chỉnh","调整",""],["yen lặng","寂静",""],["yên bình","安宁",""],["êm","平静",""],["yên tĩnh","安静",""],["yên","安宁",""],["êm ả","平静",""],["ồn ào","喧闹",""],["ồn","吵闹",""],["náo nhiệt","热闹",""],["náo","热闹",""],["im ắng","静悄悄",""],["vắng","冷清",""],["vắng vẻ","冷清",""],["đông đúc","拥挤",""],["thưa","稀疏",""],["thưa thớt","稀疏",""],["dày đặc","密集",""],["chật hẹp","狭窄",""],["chật","狭窄",""],["lớn","大",""],["khổng lồ","巨大",""],["vĩ đại","伟大",""],["vi diệu","微妙",""],["vi","微；小",""],["ti","微（极小）",""],["bút","笔","笔"],["bút chì","铅笔","铅笔"],["khai giảng","开学、开课","开学"],["khoa học","科学","科学"],["văn chương","文章","文章"],["tri thức","知识","知识"],["học vấn","学问","学问"],["kỹ sư","工程师","工程师"],["kế toán","会计","会计"],["thành công","成功","成功"],["trách nhiệm","责任","责任"],["hoàn thành","完成","完成"],["thư ký","秘书、书记","秘书"],["chức vụ","职务","职务"],["phê duyệt","批准","批准"],["thành tích","成绩","成绩"],["quần áo","衣服","衣服"],["công viên","公园","公园"],["điện ảnh","电影","电影"],["âm nhạc","音乐","音乐"],["thư viện","图书馆","图书馆"],["vận động","运动","运动"],["hành lý","行李","行李"],["phòng ốc","房屋","房屋"],["thư tín","书信、信件","书信"],["sinh hoạt","生活","生活"],["thời điểm","时刻、时候","时刻"],["quá khứ","过去","过去"],["tương lai","未来","未来"],["thời kỳ","时期","时期"],["thời đại","时代","时代"],["thế kỷ","世纪","世纪"],["tạm thời","暂时","暂时"],["bình thường","平常、一般","平常"],["lập tức","立即","立即"],["đột nhiên","突然","突然"],["thủy chung","始终、忠诚","始终"],["thủ tiên","首先","首先"],["thời hạn","期限","期限"],["kỷ niệm","纪念","纪念"],["hằng năm","每年","每年"],["xuân","春天","春"],["hạ","夏天","夏"],["thu","秋天","秋"],["cơ hội","机会","机会"],["địa phương","地方","地方"],["địa điểm","地点","地点"],["thủ đô","首都","首都"],["khu vực","区域","区域"],["thế giới","世界","世界"],["châu Á","亚洲","亚洲"],["Việt Nam","越南","越南"],["Trung Quốc","中国","中国"],["Nhật Bản","日本","日本"],["Hàn Quốc","韩国","韩国"],["Hoa Kỳ","美国","美国"],["Pháp","法国","法国"],["Anh Quốc","英国","英国"],["Đức","德国","德国"],["Ấn Độ","印度","印度"],["Hà Nội","河内","河内"],["biên giới","边界、国界","边界"],["đảo","岛","岛"],["trung tâm","中心","中心"],["hải ngoại","海外","海外"],["luật pháp","法律","法律"],["quyền lợi","权利","权利"],["dân chủ","民主","民主"],["quốc tế","国际","国际"],["tổ chức","组织","组织"],["thống nhất","统一","统一"],["lợi ích","利益","利益"],["quan hệ","关系","关系"],["hôn nhân","婚姻","婚姻"],["gia tộc","家族","家族"],["nhân vật","人物","人物"],["hành vi","行为","行为"],["thương mại","商业","商业"],["thị trường","市场","市场"],["tiền tệ","货币","货币"],["sản phẩm","产品","产品"],["công nghiệp","工业","工业"],["nông nghiệp","农业","农业"],["mậu dịch","贸易","贸易"],["xuất khẩu","出口","出口"],["nhập khẩu","进口","进口"],["đầu tư","投资","投资"],["vốn","本钱、资本","资本"],["tài sản","财产","财产"],["tiền bạc","金钱","金钱"],["thương gia","商家","商家"],["bi thương","悲伤","悲伤"],["cảm động","感动","感动"],["nhiệt tình","热情","热情"],["bình tĩnh","冷静、平静","冷静"],["dũng cảm","勇敢","勇敢"],["nghiêm túc","严肃、认真","严肃"],["nghiêm khắc","严格","严格"],["nhiệt tâm","热心","热心"],["hy vọng","希望","希望"],["thất vọng","失望","失望"],["hứng thú","兴趣","兴趣"],["ưu sầu","忧愁","忧愁"],["khổ","苦","苦"],["phiền não","烦恼","烦恼"],["phẫn nộ","愤怒","愤怒"],["hữu nghị","友谊","友谊"],["thân mật","亲密","亲密"],["lịch sự","礼貌","礼貌"],["đạo đức","道德","道德"],["thiện lương","善良","善良"],["cần kiệm","勤俭","勤俭"],["ngu xuẩn","愚蠢","愚蠢"],["khiêm tốn","谦虚","谦虚"],["kiêu ngạo","骄傲","骄傲"],["tự hào","自豪","自豪"],["kiên trì","坚持","坚持"],["ôn hòa","温和","温和"],["quan trọng","重要","重要"],["lý do","理由","理由"],["nguyên nhân","原因","原因"],["kết quả","结果","结果"],["ảnh hưởng","影响","影响"],["vấn đề","问题","问题"],["phương pháp","方法","方法"],["phổ thông","普通","普通"],["tương đồng","相同","相同"],["bộ phận","部分","部分"],["số lượng","数量","数量"],["chất lượng","质量","质量"],["trình độ","程度、水平","程度"],["tiêu chuẩn","标准","标准"],["thất bại","失败","失败"],["kinh nghiệm","经验","经验"],["tất nhiên","必然、当然","必然"],["đương nhiên","当然","当然"],["tự nhiên","自然","自然"],["chủ yếu","主要","主要"],["cơ bản","基本","基本"],["ý nghĩa","意义","意义"],["giá trị","价值","价值"],["hiện thực","现实","现实"],["lý tưởng","理想","理想"],["giao thông","交通","交通"],["tuyến đường","线路","线路"],["khởi hành","出发、启程","启程"],["thông qua","通过","通过"],["phương hướng","方向","方向"],["tốc độ","速度","速度"],["kim loại","金属","金属"],["khoáng sản","矿产","矿产"],["tài nguyên","资源","资源"],["hải dương","海洋","海洋"],["lục địa","陆地","陆地"],["địa cầu","地球","地球"],["hình thái","形态","形态"],["kích thước","尺寸、大小","尺寸"],["vũ trụ","宇宙","宇宙"],["không gian","空间","空间"],["doanh nghiệp","企业","企业"],["kinh doanh","经营、做生意","经营"],["tài chính","财政","财政"],["giá thành","成本","成本"],["sản lượng","产量","产量"],["hoa hồng","佣金、回扣","佣金"],["dạo này","最近",""],["làm quen","结识、认识",""],["nhất","最（最高级）",""],["dừa","椰子",""],["xích lô","三轮车",""],["xe tải","卡车",""],["tivi","电视",""],["ô","雨伞",""],["tờ báo","报纸（张）",""],["tấm bản đồ","地图（张）",""],["cây cam","橙子树（棵）",""],["ngựa","马",""],["tay","手",""],["kĩ sư","工程师",""],["nhân viên công ty","公司职员",""],["hướng dẫn viên du lịch","导游",""],["đầu bếp","厨师",""],["tiếp viên hàng không","空乘",""],["phi công","飞行员",""],["lễ tân","前台",""],["nội trợ","家庭主妇",""],["cánh đồng","田野",""],["nhà hát","剧院",""],["Mỹ","美国",""],["Úc","澳大利亚",""],["Nga","俄罗斯",""],["Thái Lan","泰国",""],["Lào","老挝",""],["Campuchia","柬埔寨",""],["Singapore","新加坡",""],["Ý","意大利",""],["Canada","加拿大",""],["Tây Ban Nha","西班牙",""],["cạnh","旁边",""],["phòng bếp","厨房",""],["lọ hoa","花瓶",""],["bản đồ","地图",""],["giá sách","书架",""],["giàu","富",""],["nghèo","穷",""],["ông nội","爷爷",""],["bà nội","奶奶",""],["ông ngoại","外公",""],["bà ngoại","外婆",""],["vợ","妻子",""],["chồng","丈夫",""],["dì","阿姨",""],["suất","份（饭菜）",""],["cỡ","尺码、号",""],["hàng hóa","货物、商品",""],["mặc cả","讲价、砍价",""],["giảm giá","降价、打折",""],["nói thách","要高价、漫天要价",""],["đúng giá","一口价、实价",""],["khuyến mại","促销、优惠",""],["bảo hành","保修",""],["người bán hàng","售货员、卖家",""],["đồ lưu niệm","纪念品",""],["áo phông","T恤衫",""],["quần bò","牛仔裤",""],["tem","邮票",""],["máy tính xách tay","笔记本电脑",""],["cơm rang","炒饭",""],["sinh tố","冰沙、奶昔",""],["trà đá","冰茶",""],["bánh mỳ trứng","鸡蛋面包",""],["hải sản","海鲜",""],["hiệu sách","书店",""],["cửa hàng hoa","花店",""],["cửa hàng hoa quả","水果店",""],["cửa hàng điện máy","电器店",""],["cửa hàng quần áo","服装店",""],["bể bơi","游泳池",""],["thỉnh thoảng","偶尔",""],["ít khi","很少",""],["hiếm khi","极少、难得",""],["không bao giờ","从不",""],["hát karaoke","唱卡拉OK",""],["hút thuốc","抽烟",""],["uống rượu","喝酒",""],["chơi bài","打牌",""],["chơi đàn piano","弹钢琴",""],["chơi ghi ta","弹吉他",""],["chơi bóng rổ","打篮球",""],["chơi bóng bàn","打乒乓球",""],["chơi bóng chuyền","打排球",""],["chơi cờ vua","下国际象棋",""],["cưỡi ngựa","骑马",""],["thổi sáo","吹笛子",""],["đánh trống","打鼓",""],["tự tắm","自己洗澡",""],["trượt tuyết","滑雪",""],["xem múa rối nước","看水上木偶戏",""],["làm gỏi cuốn","做春卷",""],["ăn bánh chưng","吃粽子",""],["vẽ tranh","画画",""],["nhảy Hip Hop","跳街舞",""],["ngủ dậy","起床、睡醒",""],["nhật ký","日记",""],["đi xem xiếc","看马戏",""],["đi biển","去海边",""],["chơi golf","打高尔夫",""],["câu cá","钓鱼",""],["chơi game","玩游戏",""],["nổi tiếng","有名、著名",""],["thoải mái","舒服、自在",""],["dễ gần","平易近人",""],["tốt bụng","善良、好心",""],["rưỡi","半",""],["hàng ngày","每天",""],["hàng tuần","每周",""],["lúc nãy","刚才",""],["lát nữa","一会儿后",""],["nhiệt đới","热带",""],["ôn đới","温带",""],["khô ráo","干燥",""],["mưa xuân","春雨",""],["gió mùa đông bắc","东北季风",""],["hoa nở","花开",""],["lá vàng rơi","黄叶飘落",""],["ít mây","少云",""],["giông","雷雨、暴风雨",""],["mưa đá","冰雹",""],["mưa nhẹ","小雨",""],["gió nhẹ","微风",""],["oi bức","闷热",""],["nóng nực","炎热",""],["dễ chịu","舒适",""],["dã ngoại","郊游、野餐",""],["đi thẳng","直走",""],["rẽ phải","右转",""],["rẽ trái","左转",""],["đi qua","经过、穿过",""],["sang đường","过马路",""],["tắc đường","堵车",""],["khoảng cách","距离",""],["cây số","公里",""],["mét","米",""],["góc phố","街角",""],["tàu thủy","轮船",""],["đăng kí","报名、登记",""],["tiết kiệm","节省、节约",""],["họng","喉咙",""],["bị đau","疼、痛",""],["đau vai","肩膀疼",""],["đau tai","耳疼",""],["đau tay","手疼",""],["đau mắt","眼疼",""],["bị ho","咳嗽",""],["cặp nhiệt độ","量体温",""],["sâu răng","蛀牙",""],["gãy chân","断腿/腿骨折",""],["mất ngủ","失眠",""],["căng thẳng","紧张、压力",""],["kiêng","忌口、戒",""],["ăn kiêng","节食",""],["kéo dài","持续",""],["nghỉ trưa","午休",""],["bữa tiệc","聚会、派对",""],["say","醉",""],["làm biếng","偷懒",""],["để quên","忘带、遗落",""],["mặc áo mưa","穿雨衣",""],["rẽ nhầm","拐错弯",""],["thịt nướng","烤肉",""]];              // [越南语, 中文意思, 汉字(可空)]
+const VZ_HZ={}; VZ_DICT.forEach(e=>{ if(e[2]) VZ_HZ[norm(e[0])]=e[2]; });
+function vzNormVi(s){ return norm(s).replace(/\s+/g,' ').trim(); }
+function vzNoTone(s){ return norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/\s+/g,'').normalize('NFC'); }
+const VZ_INDEX=(()=>{
+  const byVi={}, byNoTone={};
+  VZ_DICT.forEach((e,i)=>{
+    const v=vzNormVi(e[0]); if(!byVi[v]) byVi[v]=[]; byVi[v].push(i);
+    const nt=vzNoTone(e[0]); if(!byNoTone[nt]) byNoTone[nt]=[]; byNoTone[nt].push(i);
+  });
+  return {byVi,byNoTone};
+})();
+function vzSearch(q){
+  q=vzNormVi(q); if(!q) return [];
+  const out=[], seen=new Set();
+  const add=(i,rank)=>{ if(!seen.has(i)){ seen.add(i); out.push([rank,i]); } };
+  const qn=vzNoTone(q), qnt=stripDiacritics(q);
+  (VZ_INDEX.byVi[q]||[]).forEach(i=>add(i,0));
+  (VZ_INDEX.byNoTone[qn]||[]).forEach(i=>add(i,1));
+  VZ_DICT.forEach((e,i)=>{
+    if(seen.has(i)) return;
+    const v=vzNormVi(e[0]);
+    if(v.startsWith(q)||vzNoTone(v).startsWith(qn)) return add(i,2);
+    const z=norm(e[1]);
+    if(z===q) return add(i,3);
+    if(norm(e[2]||'')===q) return add(i,3);
+    if(v.includes(q)||vzNoTone(v).includes(qn)||v.split(' ').some(w=>vzNoTone(w).startsWith(qn)&&qn.length>=3)) return add(i,4);
+    if(z.includes(q)||norm(e[2]||'').includes(q)) return add(i,5);
+  });
+  out.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  return out;
+}
+function vzItemHtml(i,withBtn){
+  const e=VZ_DICT[i];
+  return `<div class="dict-item" data-di="${i}">
+      <b>${renderWordTap(e[0])}</b>
+      <span class="zh">${esc(e[1])}</span>
+      ${e[2]?`<span class="hz">${esc(e[2])}</span>`:''}
+      ${withBtn!==false?spkBtn(e[0]):''}
+    </div>`;
+}
+const DICT_HOT=['cảm ơn','đại học','an toàn','gọi điện','thuê nhà','mưa','ăn','học sinh','thời gian','thuốc','mua','đường'];
+function renderDictView(){
+  $('mainbtn').style.display='none';
+  $('pbar').style.width='0%';
+  $('lessonName').textContent='查字典';
+  $('kicker').textContent='中越词典 · '+VZ_DICT.length+' 个常用词条';
+  $('prompt').textContent='输入中文或越南语';
+  $('promptSpk').innerHTML='';
+  $('sub').textContent='越南语可以不带声调；点越南语单词或 🔊 朗读';
+  $('stage').innerHTML=`<div class="dict-bar" style="margin-top:4px"><span class="di">🔍</span>
+      <input id="dictQ" placeholder="查字典：如 谢谢 / cam on / cảm ơn" value="${esc(dictQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" class="spk" id="dictClear">清空</button></div>
+    <div id="dictResults"></div>
+    <p class="hnote">共 ${VZ_DICT.length} 个词条，其中 ${Object.keys(VZ_HZ).length} 个带汉越汉字。点蓝色越南语单词可逐词点读。</p>`;
+  const inp=$('dictQ');
+  const draw=()=>drawDictResults(inp.value);
+  inp.addEventListener('input',draw);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); dictQuery=inp.value; draw(); } });
+  $('dictClear').onclick=()=>{ dictQuery=''; inp.value=''; draw(); inp.focus(); };
+  draw();
+}
+function drawDictResults(q){
+  const box=$('dictResults'); if(!box) return;
+  dictQuery=q||'';
+  const res=vzSearch(q);
+  if(!q.trim()){
+    box.innerHTML=`<div class="panel" style="margin-top:12px"><p class="lb">大家常查</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">${DICT_HOT.map(w=>`<button type="button" class="chip" data-hot="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
+    box.querySelectorAll('[data-hot]').forEach(b=>b.onclick=()=>{ const i=$('dictQ'); i.value=b.dataset.hot; drawDictResults(b.dataset.hot); });
+    return;
+  }
+  if(!res.length){
+    box.innerHTML=`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">没找到「${esc(q.trim())}」。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--ink3);line-height:1.6">提示：越南语可以不带声调再试一次，比如查 <b>cam on</b> 能找到 <b>cảm ơn</b>；也可以只输入一个汉字，比如查 <b>学</b>。</p></div>`;
+    return;
+  }
+  const shown=res.slice(0,80);
+  box.innerHTML=`<p class="hnote" style="margin:12px 2px 0">找到 ${res.length} 条${res.length>shown.length?'，先显示前 '+shown.length+' 条，可以多输入几个字缩小范围':''}</p>
+    <div class="dict-drop" style="position:static;max-height:none;box-shadow:none;margin-top:6px;border-radius:14px">${shown.map(r=>vzItemHtml(r[1])).join('')}</div>`;
+}
+
+/* ---------- 四选一（汉越词练习、AI 课小测共用）：题型 hv_vi / hv_zh / lesson_vi / lesson_zh ---------- */
+const isPickQ=q=>!!q && /^(hv|lesson)_(vi|zh)$/.test(q.t);
+function pickChooseVi(q){ return q.t.slice(-2)==='vi'; }
+function makePickOptions(item,pool,field){
+  const seen=new Set([item[field]]), picked=[];
+  shuffle(pool).forEach(x=>{
+    if(picked.length<3 && x[field] && !seen.has(x[field])){ seen.add(x[field]); picked.push(x[field]); }
+  });
+  if(picked.length<3){
+    shuffle(VZ_DICT).forEach(e=>{
+      const v=field==='vi'?e[0]:e[1];
+      if(picked.length<3 && v && v.length<=8 && !seen.has(v)){ seen.add(v); picked.push(v); }
+    });
+  }
+  return shuffle([item[field],...picked]);
+}
+function hvPickPool(g){ return hvGroupWords(g).map(w=>({vi:w[2],zh:w[3]})); }
+function lessonPickPool(lid){
+  const l=AI_LESSONS.find(x=>x[0]===lid)||AI_LESSONS[0];
+  return l[3].map(x=>({vi:x[1],zh:x[2]})).concat(l[4].map(x=>({vi:x[0],zh:x[1]})));
+}
+function buildHvQuestions(g){
+  const words=hvGroupWords(g), half=Math.min(10,words.length), picked=shuffle(words), qs=[];
+  picked.slice(0,half).forEach(w=>qs.push({t:'hv_vi',vi:w[2],std:w[2],zh:w[1],py:w[4],hz:w[1],note:'中文意思：'+w[3],th:g,l:0}));
+  picked.slice(half,half*2).forEach(w=>qs.push({t:'hv_zh',vi:w[2],std:w[3],zh:w[3],py:w[4],hz:w[1],note:'汉字：'+w[1],th:g,l:0}));
+  return shuffle(qs);
+}
+function buildLessonQuestions(lid){
+  const l=AI_LESSONS.find(x=>x[0]===lid)||AI_LESSONS[0];
+  const lines=shuffle(l[3]).slice(0,4), vocab=shuffle(l[4]).slice(0,4), qs=[];
+  lines.forEach(x=>qs.push({t:'lesson_vi',vi:x[1],std:x[2],zh:x[2],note:'对话句：'+x[0],l:lid}));
+  vocab.forEach(x=>qs.push({t:'lesson_zh',vi:x[0],std:x[0],zh:x[1],hz:VZ_HZ[norm(x[0])]||'',note:'生词',l:lid}));
+  return shuffle(qs);
+}
+function pickPoolOf(q){
+  return q.t.indexOf('hv')===0 ? hvPickPool(q.th) : lessonPickPool(q.l);
+}
+function renderPickQ(q){
+  const chooseVi=pickChooseVi(q), lesson=q.t.indexOf('lesson')===0;
+  const kind=chooseVi?(lesson?'看中文选越南语':'看汉字选越南语'):(lesson?'看越南语选中文':'看越南语选意思');
+  $('kicker').textContent=(lesson?('AI 课 · '+AI_LESSON_TITLE[q.l]+' · 小测'):('汉越词专项 · '+q.th))+' · '+kind;
+  $('promptSpk').innerHTML=chooseVi?'':spkBtn(q.vi,'朗读');
+  if(chooseVi){
+    $('prompt').innerHTML=`<span class="hz-big">${esc(q.zh)}</span>`+(q.hz&&lesson?`<span class="hz-sub">汉字：${esc(q.hz)}</span>`:'');
+    $('sub').textContent=lesson?'根据中文意思，选出对应的越南语（可按 1-4 选择）':'根据汉字，选出对应的越南语（可按 1-4 选择）';
+  }else{
+    $('prompt').innerHTML=renderWordTap(q.vi);
+    $('sub').textContent=lesson?'看越南语，选出它的中文意思（可点词点读，可按 1-4 选择）':'看越南语，选出它的中文意思（可点词点读，可按 1-4 选择）';
+  }
+  currentOpts=makePickOptions(q,pickPoolOf(q),chooseVi?'vi':'zh');
+  $('stage').innerHTML=`<div class="opts">${currentOpts.map((o,i)=>
+    `<button type="button" class="opt" data-i="${i}"><span class="in"><span class="kk">${'ABCD'[i]}</span><span class="tt" lang="vi">${esc(o)}</span><span class="mk"></span></span></button>`).join('')}</div>`;
+  $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOption(+b.dataset.i,currentOpts));
+}
+function pickFeedbackBody(q){
+  const lesson=q.t.indexOf('lesson')===0;
+  const py=(q.py&&q.py!=='—')?`<p style="margin:6px 0 0;font-size:13.5px;color:var(--accent);font-weight:600">河内近似音：${esc(q.py)}</p>`:'';
+  const hz=(!lesson&&q.hz)?`<p style="margin:6px 0 0;font-size:15px;font-weight:700">${esc(q.hz)}</p>`:(lesson&&q.hz?`<p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">汉字：${esc(q.hz)}</p>`:'');
+  return `<div class="panel"><p class="lb"><span>越南语</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${renderWordTap(q.vi)}</p>${hz}
+      <p style="margin:6px 0 0;font-size:14.5px;color:var(--ink2)">中文意思：${esc(q.t.indexOf('_zh')>0?q.std:pickMeaningOf(q))}</p>${py}</div>
+    ${q.note?`<div class="note"><b>说明　</b>${esc(q.note)}</div>`:''}`;
+}
+function pickMeaningOf(q){
+  const w=HV_WORDS.find(x=>norm(x[2])===norm(q.vi)&&x[1]===q.hz);
+  if(w) return w[3];
+  const hit=vzSearch(q.vi).find(r=>norm(VZ_DICT[r[1]][0])===norm(q.vi));
+  return hit?VZ_DICT[hit[1]][1]:'';
+}
+
+/* ---------- 汉越词专项：分组学习 / 练习 ---------- */
+let hvGrp=null, hvPracticeGrp=HV_GROUPS[0], hvQuery='', hvTab='learn';
+function renderHvView(){
+  $('mainbtn').style.display='none';
+  $('pbar').style.width='0%';
+  $('promptSpk').innerHTML='';
+  if(!hvGrp){ renderHvHome(); return; }
+  const g=hvGrp, words=hvGroupWords(g), learned=hvLearnedCount(g), sc=hvScore(g);
+  $('lessonName').textContent='汉越词专项 · '+g;
+  $('kicker').textContent=`${g} · ${words.length} 词 · 已学 ${learned}/${words.length}`+(sc?` · 上次练习 ${sc.r}/${sc.t}`:'');
+  $('prompt').textContent=hvTab==='learn'?'先学一遍，再练一遍':'点词听发音，记汉字和意思';
+  $('sub').textContent='汉字 → 越南语是汉越词的捷径；点蓝色越南语单词可逐词点读';
+  const seg=`<div class="seg"><button type="button" data-ht="learn" class="${hvTab==='learn'?'on':''}">📘 学习</button><button type="button" data-ht="practice" class="${hvTab==='practice'?'on':''}">✍️ 练习</button></div>`;
+  let body='';
+  if(hvTab==='learn'){
+    const qn=norm(hvQuery), qnt=stripDiacritics(qn);
+    let arr=words.filter(w=>!qn||norm(w[1]).includes(qn)||norm(w[2]).includes(qn)||vzNoTone(w[2]).includes(qn.replace(/\s+/g,''))||norm(w[3]).includes(qn));
+    body=`<div class="dict-bar"><span class="di">🔍</span><input id="hvQ" placeholder="搜汉字或越南语，如 学 / hoc" value="${esc(hvQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div id="hvList">${arr.length?arr.map(hvRowHtml).join(''):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`}</div>
+      <div class="rowbtns">
+        <button type="button" id="hvAllBtn" class="btn-soft">✓ 全部标为已学</button>
+        <button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">✍️ 练习本组（${Math.min(20,words.length*2)} 题）</button>
+        <button type="button" id="hvSpeakAll" class="btn-soft">🔊 连读本组</button>
+      </div>
+      <p class="hnote">点左边圆圈标记已学。每组学完点「练习本组」，答错的词会自动进错题本和 1/3/7 天复习。</p>`;
+  }else{
+    body=`<div class="panel" style="margin-top:12px"><p class="lb">本组练习</p>
+        <p style="margin:0;font-size:14px;color:var(--ink2);line-height:1.65">随机 ${Math.min(20,words.length*2)} 题四选一：一半看汉字选越南语，一半看越南语选意思。${sc?`上次 <b>${sc.r}/${sc.t}</b>。`:''}答错进错题本和 SRS。</p></div>
+      <div class="rowbtns"><button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">✍️ 开始练习</button></div>
+      <p class="hnote">已学 ${learned}/${words.length} 词。想巩固已学单词，直接再练一遍本组即可。</p>`;
+  }
+  $('stage').innerHTML=seg+body;
+  $('stage').querySelectorAll('[data-ht]').forEach(b=>b.onclick=()=>{ hvTab=b.dataset.ht; renderHvView(); });
+  const pb=$('hvPracticeBtn'); if(pb) pb.onclick=()=>nav('drill',{mode:'hv',grp:g});
+  const qi=$('hvQ');
+  if(qi) qi.addEventListener('input',()=>{ hvQuery=qi.value; const arr=hvGroupWords(g); const qn=norm(hvQuery), qnt=stripDiacritics(qn);
+    const list=arr.filter(w=>!qn||norm(w[1]).includes(qn)||norm(w[2]).includes(qn)||vzNoTone(w[2]).includes(qn.replace(/\s+/g,''))||norm(w[3]).includes(qn));
+    $('hvList').innerHTML=list.length?list.map(hvRowHtml).join(''):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`;
+    wireHvRows(); });
+  const ab=$('hvAllBtn'); if(ab) ab.onclick=()=>{ hvGroupWords(g).forEach(w=>{ hvProgress.learned[norm(w[2])]=Date.now(); }); saveHvProgress(); showToast('已把「'+g+'」全部标为已学'); renderHvView(); };
+  const sa=$('hvSpeakAll'); if(sa) sa.onclick=()=>{ const list=hvGroupWords(g).slice(0,12); list.forEach((w,i)=>setTimeout(()=>speakVi(w[2]),i*900)); showToast('连读前 12 个词'); };
+  wireHvRows();
+}
+function hvRowHtml(w){
+  const learned=isHvLearned(w[2]);
+  return `<div class="hv-row ${learned?'learned':''}" data-vi="${esc(w[2])}">
+    <button type="button" class="hv-chk" title="标记已学">✓</button>
+    <span class="hz2">${esc(w[1])}</span>
+    <span class="mid"><span class="vi" lang="vi">${renderWordTap(w[2])}</span><span class="mn">${esc(w[3])}</span><span class="py">河内近似音：${esc(w[4])}</span></span>
+    ${spkBtn(w[2])}
+  </div>`;
+}
+function wireHvRows(){
+  $('stage').querySelectorAll('.hv-row').forEach(row=>{
+    row.querySelector('.hv-chk').onclick=()=>{ toggleHvLearned(row.dataset.vi); renderHvView(); };
+  });
+}
+function renderHvHome(){
+  $('lessonName').textContent='汉越词专项';
+  $('kicker').textContent=`${HV_GROUPS.length} 组 · ${HV_WORDS.length} 个常用汉越词`;
+  $('prompt').textContent='汉越词：汉字 → 越南语';
+  $('sub').textContent='越南语里三成多的词来自汉语，记汉字就能猜读音。已学 '+hvTotalLearned()+' 词';
+  $('stage').innerHTML=`<div class="big2">
+      <button type="button" class="bigbtn" id="hvLearnNext" style="background:linear-gradient(135deg,#BE3B2B,#E0674F)"><div class="bi">📘</div><div class="bt">学新单词</div><div class="bd">从「${esc(hvNewGroup())}」继续 · 已学 ${hvTotalLearned()}/${HV_WORDS.length}</div></button>
+      <button type="button" class="bigbtn" id="hvReviewBtn" style="background:linear-gradient(135deg,#2C6650,#3F8A6E)"><div class="bi">🔁</div><div class="bt">复习已学</div><div class="bd">到期错题 ${getSrsStats().due.length} 题 · 点进回看选组重练</div></button>
+    </div>
+    <div class="sect-h"><span>词书 · 按组闯关</span><i></i></div>
+    <div class="gscroll">${HV_GROUPS.map((g,i)=>{ const c=hvLearnedCount(g), n=hvGroupWords(g).length, s=hvScore(g);
+      return `<div class="gcard" data-g="${i}"><b>${esc(g)}</b><span class="gs">${n} 词 · 已学 ${c}/${n}${s?`<br>练习 ${s.r}/${s.t}`:'<br>还没练习'}</span><span class="gbar"><i style="width:${Math.round(c/n*100)}%"></i></span></div>`; }).join('')}</div>
+    <p class="hnote">每组 30 词左右：学习页可以搜汉字或越南语、逐词点读；练习页四选一，答错的词进错题本，按 1/3/7 天复习。</p>`;
+  $('hvLearnNext').onclick=()=>{ hvGrp=hvNewGroup(); hvTab='learn'; renderHvView(); };
+  $('hvReviewBtn').onclick=()=>{ const due=getSrsStats().due.length; if(due){ startWrongDrill(false); } else { showToast('现在没有到期错题，点一个词书再练一遍也算复习'); } };
+  $('stage').querySelectorAll('.gcard').forEach(c=>c.onclick=()=>{ hvGrp=HV_GROUPS[+c.dataset.g]; hvQuery=''; hvTab='learn'; renderHvView(); });
+}
+
+/* ---------- AI 课：12 节 A1 场景对话 ---------- */
+let aiLessonViewId=0, lessonDrillId=1, aiShowZh=true;
+function lessonScore(lid){ const s=aiCourseProgress.quiz[lid]; return (s&&typeof s.r==='number'&&typeof s.t==='number')?s:null; }
+function saveLessonScore(lid,r,t){
+  const old=lessonScore(lid);
+  if(!old || r/t>old.r/old.t || (r/t===old.r/old.t && t>old.t)){ aiCourseProgress.quiz[lid]={r,t,ts:Date.now()}; saveAiCourseProgress(); }
+}
+function renderAiCourseView(){
+  $('mainbtn').style.display='none';
+  $('pbar').style.width='0%';
+  $('promptSpk').innerHTML='';
+  if(!aiLessonViewId){ renderAiCourseHome(); return; }
+  const l=AI_LESSONS.find(x=>x[0]===aiLessonViewId)||AI_LESSONS[0], sc=lessonScore(l[0]);
+  $('lessonName').textContent='AI 课 · '+l[1];
+  $('kicker').textContent=`第 ${l[0]} 课 · ${l[2]} · ${l[3].length} 句对话 · ${l[4].length} 个生词`;
+  $('prompt').textContent=l[1]+' · '+l[2];
+  $('sub').textContent='逐句点读：点句子里的词读单词，点 🔊 读整句，🐢 慢速';
+  $('stage').innerHTML=`<div class="seg"><button type="button" id="lsToggleZh" class="${aiShowZh?'on':''}">${aiShowZh?'🙈 收起中文':'👁 显示中文'}</button><button type="button" id="lsSpeakAll" class="">🔊 朗读全篇</button></div>
+    <div class="dlg">${l[3].map((x,i)=>`<div class="dlg-line"><span class="who">${esc(x[0])}</span><span class="vi" lang="vi">${renderWordTap(x[1])}</span>
+        ${aiShowZh?`<div class="zh">${esc(x[2])}</div>`:''}
+        <div class="ops">${spkBtn(x[1],'读整句')}<button type="button" class="spk2" data-slow="${esc(x[1])}">🐢 慢读</button></div></div>`).join('')}</div>
+    <div class="sect-h"><span>生词表 · ${l[4].length}</span><i></i></div>
+    <div>${l[4].map(v=>`<div class="hv-row"><span class="hz2" style="font-size:12px;font-weight:600;color:var(--ink3)">${esc(VZ_HZ[norm(v[0])]||'·')}</span><span class="mid"><span class="vi" lang="vi">${renderWordTap(v[0])}</span><span class="mn">${esc(v[1])}</span></span>${spkBtn(v[0])}</div>`).join('')}</div>
+    <div class="rowbtns"><button type="button" id="lsQuizBtn" class="btn-soft btn-ok">📝 课后小测（${buildLessonQuestions(l[0]).length} 题）</button>${sc?`<span style="align-self:center;font-size:13px;color:var(--ok);font-weight:700">上次 ${sc.r}/${sc.t}</span>`:''}</div>
+    <p class="hnote">小测四选一：对话句看越南语选中文，生词看中文选越南语。答错的进错题本和 1/3/7 天复习。</p>`;
+  $('lsToggleZh').onclick=()=>{ aiShowZh=!aiShowZh; renderAiCourseView(); };
+  $('lsSpeakAll').onclick=()=>{ l[3].forEach((x,i)=>setTimeout(()=>speakVi(x[1]),i*2600)); showToast('按顺序朗读全篇'); };
+  $('lsQuizBtn').onclick=()=>nav('drill',{mode:'lesson',lid:l[0]});
+  $('stage').querySelectorAll('.spk2[data-slow]').forEach(b=>b.onclick=()=>speakVi(b.dataset.slow,b,ttsSlowRate));
+}
+function renderAiCourseHome(){
+  const done=AI_LESSONS.filter(l=>lessonScore(l[0])).length;
+  $('lessonName').textContent='AI 课 · 场景对话';
+  $('kicker').textContent=`${AI_LESSONS.length} 节 A1 场景课 · 已测 ${done}/${AI_LESSONS.length}`;
+  $('prompt').textContent='每节课：对话 → 生词 → 小测';
+  $('sub').textContent='中越对照，逐句逐词点读。原创作内容，A1 难度';
+  $('stage').innerHTML=AI_LESSONS.map(l=>{ const sc=lessonScore(l[0]);
+    return `<div class="lesson-card" data-l="${l[0]}"><div class="lt"><span class="num">${l[0]}</span><b>${esc(l[1])}</b><span class="lvi" lang="vi">${esc(l[2])}</span></div>
+      <div class="ls">${l[3].length} 句对话 · ${l[4].length} 个生词 · 小测 ${buildLessonQuestions(l[0]).length} 题${sc?` · <em>已测 ${sc.r}/${sc.t}</em>`:''}</div></div>`; }).join('')
+    +`<p class="hnote">建议顺序：先看一遍中文对白，再收起中文只看越南语，逐句点读跟读，最后做小测。</p>`;
+  $('stage').querySelectorAll('.lesson-card').forEach(c=>c.onclick=()=>{ aiLessonViewId=+c.dataset.l; renderAiCourseView(); });
+}
+
+/* ---------- 口语 · 逐词跟读 ---------- */
+let shadowSrc='lesson', shadowHvGrp=HV_GROUPS[0];
+function renderShadowView(){
+  $('mainbtn').style.display='none';
+  $('pbar').style.width='0%';
+  $('promptSpk').innerHTML='';
+  const lessonWords=VOCAB.filter(v=>v.th==='core' && CORE_VOCAB_LESSON[v.vi]===lesson).slice(0,40);
+  const hvWords=hvGroupWords(shadowHvGrp);
+  const useLesson=shadowSrc==='lesson';
+  const list=useLesson?lessonWords.map(v=>({vi:v.vi,zh:v.zh,py:v.py})):(shadowSrc==='hv'?hvWords.map(w=>({vi:w[2],zh:w[1]+' · '+w[3],py:w[4]})):[]);
+  $('lessonName').textContent='口语 · 逐词跟读';
+  $('kicker').textContent=useLesson?`Bài ${lesson} 生词 · ${list.length} 词`:`汉越词 · ${shadowHvGrp} · ${list.length} 词`;
+  $('prompt').textContent='先听，再跟着读';
+  $('sub').textContent='点蓝色单词读单词，🔊 正常速，🐢 慢速。读的时候注意声调';
+  $('stage').innerHTML=`<div class="seg">
+      <button type="button" data-ss="lesson" class="${useLesson?'on':''}">📖 Bài ${lesson} 生词</button>
+      <button type="button" data-ss="hv" class="${useLesson?'':'on'}">汉字词 · ${esc(shadowHvGrp)}</button>
+      <button type="button" id="ssPrev">‹</button><button type="button" id="ssNext">›</button></div>
+    ${list.length?list.map(x=>`<div class="shadow-row"><span class="vi" lang="vi">${renderWordTap(x.vi)}</span>
+        <span style="flex:none;text-align:right;max-width:42%"><span class="zh" style="display:block">${esc(x.zh||'')}</span>${x.py&&x.py!=='—'?`<span class="zh" style="color:var(--ink3)">${esc(x.py)}</span>`:''}</span>
+        <button type="button" class="spk2" data-n="${esc(x.vi)}">🔊</button><button type="button" class="spk2" data-s="${esc(x.vi)}">🐢</button></div>`).join('')
+      :`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">Bài ${lesson} 暂无核心生词，换个分组试试。</p></div>`}`;
+  $('stage').querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>{ shadowSrc=b.dataset.ss; renderShadowView(); });
+  const pv=$('ssPrev'), nx=$('ssNext');
+  const move=d=>{ const i=HV_GROUPS.indexOf(shadowHvGrp); shadowHvGrp=HV_GROUPS[(i+d+HV_GROUPS.length)%HV_GROUPS.length]; shadowSrc='hv'; renderShadowView(); };
+  if(pv) pv.onclick=()=>move(-1); if(nx) nx.onclick=()=>move(1);
+  $('stage').querySelectorAll('.spk2[data-n]').forEach(b=>b.onclick=()=>speakVi(b.dataset.n,b));
+  $('stage').querySelectorAll('.spk2[data-s]').forEach(b=>b.onclick=()=>speakVi(b.dataset.s,b,ttsSlowRate));
+}
+function backFromAux(){
+  if(view==='hv' && hvGrp){ hvGrp=null; renderHvView(); return; }
+  if(view==='aicourse' && aiLessonViewId){ aiLessonViewId=0; renderAiCourseView(); return; }
+  nav('home');
+}
+function wireHomeDict(){
+  const inp=$('homeDictQ'), drop=$('homeDictDrop');
+  if(!inp||!drop) return;
+  let timer=null;
+  const show=()=>{
+    const q=inp.value;
+    if(!q.trim()){ drop.hidden=true; drop.innerHTML=''; return; }
+    const res=vzSearch(q);
+    drop.innerHTML=res.length
+      ? res.slice(0,5).map(r=>vzItemHtml(r[1],false)).join('')+`<button type="button" class="dict-more" id="homeDictMore">查看全部 ${res.length} 条结果 ›</button>`
+      : `<div class="dict-item" style="cursor:default"><span class="zh">没找到「${esc(q.trim())}」，换个写法试试</span></div>`;
+    drop.hidden=false;
+    drop.querySelectorAll('.dict-item[data-di]').forEach(el=>el.onclick=()=>{ const e=VZ_DICT[+el.dataset.di]; dictQuery=e[0]; nav('dict',{q:e[0]}); });
+    const more=$('homeDictMore'); if(more) more.onclick=()=>nav('dict',{q:inp.value});
+  };
+  inp.addEventListener('input',()=>{ clearTimeout(timer); timer=setTimeout(show,120); });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); nav('dict',{q:inp.value}); } });
+  $('homeDictGo').onclick=()=>nav('dict',{q:inp.value});
+  document.addEventListener('click',e=>{ if(!e.target.closest('#homeDictWrap')) drop.hidden=true; });
+}
+
 document.addEventListener('keydown',e=>{
   if(!isQuizActive() || $('modalBg').classList.contains('on')) return;
   const q=order[idx]; if(!q) return;
@@ -4323,7 +4794,7 @@ document.addEventListener('keydown',e=>{
     }
     return;
   }
-  if((q.t==='vi2zh'||q.t==='reading'||isListenQ(q)) && currentOpts.length){
+  if((q.t==='vi2zh'||q.t==='reading'||isListenQ(q)||isPickQ(q)) && currentOpts.length){
     const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3,'A':0,'B':1,'C':2,'D':3};
     if(e.key in map && map[e.key]<currentOpts.length){
       e.preventDefault();
@@ -4356,6 +4827,9 @@ function rowTime(ts){
 }
 
 function histDetail(h){
+  if(isPickQ(h)){
+    return `<div style="padding-top:10px">`+pickFeedbackBody(h)+`</div>`;
+  }
   if(h.t==='listen'||h.t==='num_listen'||h.t==='num_type'){
     const isType=h.t==='num_type';
     return `<div style="padding-top:10px">
@@ -4550,8 +5024,8 @@ function renderHistory(){
     return;
   }
   $('stage').innerHTML=histView.map((h,i)=>{
-    const tag=h.t==='dict_cloze'?'[填空] ':h.t==='dict_full'?'[默写] ':h.t==='listen'?'[听力] ':h.t==='num_listen'?'[数字·听] ':h.t==='num_type'?'[数字·写] ':'';
-    const title=(h.t==='vi2zh'||h.t==='reading'||isListenQ(h))?h.vi:(tag+(h.em?h.em+' '+h.zh:h.zh));
+    const tag=h.t==='dict_cloze'?'[填空] ':h.t==='dict_full'?'[默写] ':h.t==='listen'?'[听力] ':h.t==='num_listen'?'[数字·听] ':h.t==='num_type'?'[数字·写] ':isPickQ(h)?(h.t.indexOf('hv')===0?'[汉越词] ':'[AI 课] '):'';
+    const title=(h.t==='vi2zh'||h.t==='reading'||isListenQ(h)||isPickQ(h))?h.vi:(tag+(h.em?h.em+' '+h.zh:h.zh));
     return `<div class="hitem" data-i="${i}" style="border:1px solid var(--line-soft);background:var(--card);border-radius:16px;padding:13px 15px;margin-top:10px;box-shadow:var(--sh-sm)">
       <div class="hhead" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
         <span style="font-size:14px;font-weight:800;color:${h.ok?'var(--ok)':'var(--accent)'}">${h.ok?'✓':'✕'}</span>
@@ -4602,7 +5076,9 @@ function feedback(ok,q,val,toneWarn,blankResults){
   const yourAns=((!ok || toneWarn) && val!==undefined && q.t!=='dict_cloze')?renderDiffPanel(val,q):'';
   const wordsPanel=words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:'';
   let body='';
-  if(isListenQ(q)){
+  if(isPickQ(q)){
+    body=pickFeedbackBody(q);
+  }else if(isListenQ(q)){
     const num=q.t==='num_listen';
     body=`<div class="panel"><p class="lb"><span>${num?'听到的内容':'原句'}</span>${spkBtn(q.vi,'再听')}</p><p class="sent">${renderWordTap(q.vi)}</p>
         <p style="margin:6px 0 0;font-size:14px;color:var(--ink2)">${num?'对应':'中文意思'}：${esc(q.zh)}</p></div>
@@ -4662,6 +5138,7 @@ function next(){
 }
 function finish(){
   finished=true;
+  recordSessionScore();
   saveProgress(true);
   $('pbar').style.width='100%';
   $('pbarWrap').style.display='none';
