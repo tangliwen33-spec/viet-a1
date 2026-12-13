@@ -363,7 +363,7 @@
     border:1px solid rgba(255,255,255,.86);
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
     box-shadow:inset 0 2px 1px rgba(255,255,255,.96),inset 0 -1.5px 2px rgba(15,23,42,.08),var(--lg-sh)}
-  .tab-slider{position:absolute;top:6px;left:0;height:calc(100% - 12px);border-radius:999px;pointer-events:none;z-index:1;
+  .tab-slider{position:absolute;top:-9px;left:0;height:calc(100% + 18px);border-radius:999px;pointer-events:none;z-index:1;
     background:linear-gradient(155deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.34) 48%,rgba(255,255,255,.66) 100%);
     border:1px solid rgba(255,255,255,.96);
     -webkit-backdrop-filter:saturate(240%) blur(14px) brightness(1.09);
@@ -393,15 +393,15 @@
       0 10px 26px -4px rgba(15,23,42,.24),
       0 0 0 1px rgba(255,255,255,.88)}
   .tab{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:2px;height:54px;background:none;border:0;border-radius:999px;
+    gap:2px;height:58px;background:none;border:0;border-radius:999px;
     font:inherit;font-size:11.5px;font-weight:650;color:var(--ink2);cursor:pointer;padding:0;
     transition:color .22s ease,transform .28s cubic-bezier(.22,1.35,.36,1)}
   .tab .tibg{width:28px;height:24px;display:grid;place-items:center;background:transparent !important;
     transition:transform .32s cubic-bezier(.22,1.4,.36,1),filter .24s ease}
-  .tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+  .tab svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
   /* 选中项被气泡包住时的通透微放大 */
-  .tab.on{color:var(--accent);font-weight:800}
-  .tab.on .tibg{transform:scale(1.10) translateY(-1px);filter:drop-shadow(0 2px 6px rgba(13,110,85,.22))}
+  .tab.on{color:#111;font-weight:800}
+  .tab.on .tibg{transform:scale(1.22) translateY(-1px);filter:drop-shadow(0 2px 6px rgba(13,110,85,.22))}
   /* 气泡滑过图标时的放大弹性变形与高光折射 */
   .tab.passing{color:var(--ink);transform:scale(1.06)}
   .tab.passing .tibg{transform:scale(1.26,1.16) translateY(-2px);filter:drop-shadow(0 4px 10px rgba(13,110,85,.28))}
