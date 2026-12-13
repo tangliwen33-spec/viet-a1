@@ -4683,10 +4683,9 @@ function renderPickQ(q){
 }
 function pickFeedbackBody(q){
   const lesson=q.t.indexOf('lesson')===0;
-  const py=(q.py&&q.py!=='—')?`<p style="margin:6px 0 0;font-size:13.5px;color:var(--accent);font-weight:600">河内近似音：${esc(q.py)}</p>`:'';
   const hz=(!lesson&&q.hz)?`<p style="margin:6px 0 0;font-size:15px;font-weight:700">${esc(q.hz)}</p>`:(lesson&&q.hz?`<p style="margin:6px 0 0;font-size:13px;color:var(--ink2)">汉字：${esc(q.hz)}</p>`:'');
   return `<div class="panel"><p class="lb"><span>越南语</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${renderWordTap(q.vi)}</p>${hz}
-      <p style="margin:6px 0 0;font-size:14.5px;color:var(--ink2)">中文意思：${esc(q.t.indexOf('_zh')>0?q.std:pickMeaningOf(q))}</p>${py}</div>
+      <p style="margin:6px 0 0;font-size:14.5px;color:var(--ink2)">中文意思：${esc(q.t.indexOf('_zh')>0?q.std:pickMeaningOf(q))}</p></div>
     ${q.note?`<div class="note"><b>说明　</b>${esc(q.note)}</div>`:''}`;
 }
 function pickMeaningOf(q){
@@ -4745,10 +4744,10 @@ function renderHvView(){
 }
 function hvRowHtml(w){
   const learned=isHvLearned(w[2]);
-  return `<div class="hv-row ${learned?'learned':''}" data-vi="${esc(w[2])}" data-hz="${esc(w[1])}" data-zh="${esc(w[3])}" data-py="${esc(w[4])}" style="cursor:pointer">
+  return `<div class="hv-row ${learned?'learned':''}" data-vi="${esc(w[2])}" data-hz="${esc(w[1])}" data-zh="${esc(w[3])}" style="cursor:pointer">
     <button type="button" class="hv-chk" title="标记已学">✓</button>
     <span class="hz2">${esc(w[1])}</span>
-    <span class="mid"><span class="vi" lang="vi">${renderWordTap(w[2])}${lessonBadgeHtml(w[2])}</span><span class="mn">${esc(w[3])}</span><span class="py">河内近似音：${esc(w[4])}</span></span>
+    <span class="mid"><span class="vi" lang="vi">${renderWordTap(w[2])}${lessonBadgeHtml(w[2])}</span><span class="mn">${esc(w[3])}</span></span>
     ${spkBtn(w[2])}
   </div>`;
 }
@@ -4757,7 +4756,7 @@ function wireHvRows(){
     row.querySelector('.hv-chk').onclick=ev=>{ ev.stopPropagation(); toggleHvLearned(row.dataset.vi); renderHvView(); };
     row.onclick=ev=>{
       if(ev.target.closest('.hv-chk,.spk,.wt')) return;
-      openWordDetail(row.dataset.vi, {hz:row.dataset.hz||'', zh:row.dataset.zh||'', py:row.dataset.py||''});
+      openWordDetail(row.dataset.vi, {hz:row.dataset.hz||'', zh:row.dataset.zh||''});
     };
   });
 }
@@ -4871,7 +4870,7 @@ function renderShadowView(){
       <button type="button" data-ss="hv" class="${useLesson?'':'on'}">汉字词 · ${esc(shadowHvGrp)}</button>
       <button type="button" id="ssPrev">‹</button><button type="button" id="ssNext">›</button></div>
     ${list.length?groupItemsByLesson(list, x=>x.vi).map(g=>`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`+g.items.map(x=>`<div class="shadow-row"><span class="vi" lang="vi">${renderWordTap(x.vi)}${lessonBadgeHtml(x.vi)}</span>
-        <span style="flex:none;text-align:right;max-width:42%"><span class="zh" style="display:block">${esc(x.zh||'')}</span>${x.py&&x.py!=='—'?`<span class="zh" style="color:var(--ink3)">${esc(x.py)}</span>`:''}</span>
+        <span style="flex:none;text-align:right;max-width:42%"><span class="zh" style="display:block">${esc(x.zh||'')}</span></span>
         <button type="button" class="spk2" data-n="${esc(x.vi)}">🔊</button><button type="button" class="spk2" data-s="${esc(x.vi)}">🐢</button></div>`).join('')).join('')
       :`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">Bài ${lesson} 暂无核心生词，换个分组试试。</p></div>`}`;
   $('stage').querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>{ shadowSrc=b.dataset.ss; renderShadowView(); });
@@ -5203,7 +5202,6 @@ function renderWordDetailView(){
       ${lessonBadgeHtml(d.vi)}
       ${d.pos?`<span class="wd-pos">${esc(d.pos)}</span>`:''}
     </div>
-    ${d.py?`<div class="wd-py">河内北部近似音：${esc(d.py)}</div>`:''}
     <div class="wd-acts">
       ${spkBtn(d.vi,'正常朗读')}
       <button type="button" class="spk2" id="wdSlowBtn">🐢 慢读 ${ttsSlowRate}x</button>
@@ -5340,9 +5338,9 @@ function histDetail(h){
     </div>`;
   }
   const vi=h.t==='vi2zh'?h.vi:h.std;
-  const words=(h.t==='vocab'&&h.py&&h.py!=='—')
-    ? `<li><span class="wrd wt" data-w="${esc(h.std)}">${esc(h.std)}</span><span class="py2">${esc(h.py)}</span><span class="mean">${esc(h.zh||'')}</span></li>`
-    : explain(vi).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd wt" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+  const words=(h.t==='vocab')
+    ? (h.zh?`<li><span class="wrd wt" data-w="${esc(h.std)}">${esc(h.std)}</span><span class="mean">${esc(h.zh)}</span></li>`:'')
+    : explain(vi).filter(w=>w.z).map(w=>`<li><span class="wrd wt" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
   const lab=h.t==='vi2zh'?'中文意思':(h.t==='dict_cloze'||h.t==='dict_full')?'完整原句':'标准答案';
   return `<div style="padding-top:10px">
     <p style="margin:0;font-size:13px;color:var(--ink2)">你的作答：
@@ -5351,7 +5349,7 @@ function histDetail(h){
       <p class="lb"><span>${lab}</span>${spkBtn(vi,'朗读')}</p>
       <p class="sent">${h.t==='vocab'?(h.em||'')+' ':''}${renderWordTap(h.std)}</p>
     </div>
-    ${words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:''}
+    ${words?`<div class="panel"><p class="lb">逐词释义</p><ul class="words">${words}</ul></div>`:''}
     ${h.note?`<div class="note"><b>${h.t==='vocab'?'提示':'语法点'}　</b>${esc(h.note)}</div>`:''}
   </div>`;
 }
@@ -5476,7 +5474,7 @@ function drawVList(){
               ${lessonBadgeHtml(v.vi)}
               <span style="font-size:13.5px;color:var(--ink2)">${esc(v.zh)}</span>
             </div>
-            <div style="font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.4">${esc(v.py||'')}${v.note?'　·　'+esc(v.note):''}</div>
+            ${v.note?`<div style="font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.4">${esc(v.note)}</div>`:''}
           </div>
           ${spkBtn(v.vi)}
         </div>`;
@@ -5554,9 +5552,9 @@ function feedback(ok,q,val,toneWarn,blankResults){
   const kbBtn=document.getElementById('kbtoggle'); if(kbBtn) kbBtn.style.display='none';
 
   const std=q.t==='vi2zh'?q.vi:q.std;
-  const words=explain(std).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd wt" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+  const words=explain(std).filter(w=>w.z).map(w=>`<li><span class="wrd wt" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
   const yourAns=((!ok || toneWarn) && val!==undefined && q.t!=='dict_cloze')?renderDiffPanel(val,q):'';
-  const wordsPanel=words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:'';
+  const wordsPanel=words?`<div class="panel"><p class="lb">逐词释义</p><ul class="words">${words}</ul></div>`:'';
   let body='';
   if(isPickQ(q)){
     body=pickFeedbackBody(q);
@@ -5586,9 +5584,8 @@ function feedback(ok,q,val,toneWarn,blankResults){
       ${wordsPanel}
       ${q.note?`<div class="note"><b>语法点　</b>${esc(q.note)}</div>`:''}`;
   }else if(q.t==='vocab'){
-    const pyHtml=(q.py && q.py!=='—')?`<p style="margin:6px 0 0;color:var(--accent);font-weight:600">${esc(q.py)}</p>`:'';
     body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p>
-        <p class="sent">${esc(q.em)} ${renderWordTap(q.std)}</p>${pyHtml}</div>
+        <p class="sent">${esc(q.em)} ${renderWordTap(q.std)}</p></div>
       <div class="note"><b>提示　</b>${esc(q.note)}</div>`;
   }else if(q.t==='zh2vi'){
     body=`${yourAns}<div class="panel"><p class="lb"><span>标准答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${renderWordTap(q.std)}</p></div>
