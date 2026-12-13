@@ -958,6 +958,10 @@
 /* 性能优化：卡片不用毛玻璃，只保留导航/搜索/弹窗 */
 .card,.qcard,.word-card,.dict-item,.hv-item,.lesson-card,.entry-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.88)!important}
 #tabbar{backdrop-filter:blur(16px) saturate(180%)!important;-webkit-backdrop-filter:blur(16px) saturate(180%)!important}
+
+/* 极致性能：除底部导航外全关毛玻璃 */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#tabbar{backdrop-filter:blur(14px) saturate(170%)!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important}
 </style>
 </head>
 <body>
