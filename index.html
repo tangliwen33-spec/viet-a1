@@ -359,25 +359,24 @@
   #tabbar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;
     max-width:420px;margin:0 auto;padding:6px;border-radius:999px;
     display:flex;align-items:center;justify-content:space-between;touch-action:none;user-select:none;-webkit-user-select:none;
-    background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.40) 100%);
+    background:linear-gradient(45deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 25%,rgba(255,255,255,.18) 75%,rgba(255,255,255,.55) 100%);
     border:1px solid rgba(255,255,255,.86);
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
     box-shadow:inset 0 2px 1px rgba(255,255,255,.96),inset 0 -1.5px 2px rgba(15,23,42,.08),var(--lg-sh)}
   .tab-slider{position:absolute;top:-9px;left:0;height:calc(100% + 18px);border-radius:999px;pointer-events:none;z-index:1;
-    background:linear-gradient(155deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.34) 48%,rgba(255,255,255,.66) 100%);
-    border:1px solid rgba(255,255,255,.96);
-    -webkit-backdrop-filter:saturate(240%) blur(14px) brightness(1.09);
-    backdrop-filter:saturate(240%) blur(14px) brightness(1.09);
+    background:linear-gradient(45deg,rgba(255,255,255,.8) 0%,transparent 25%,transparent 75%,rgba(255,255,255,.8) 100%);
+    border:4px double rgba(51,51,51,.08);
+    -webkit-backdrop-filter:blur(2px) brightness(1.05);backdrop-filter:blur(2px) brightness(1.05);
     box-shadow:
-      inset 0 2.5px 4px rgba(255,255,255,.98),
-      inset 0 -2px 5px rgba(13,110,85,.14),
-      inset 2px 0 4px rgba(125,211,252,.24),
-      inset -2px 0 4px rgba(216,180,254,.24),
-      0 6px 18px -4px rgba(15,23,42,.18),
-      0 0 0 .5px rgba(255,255,255,.72);
-    transition:transform .44s cubic-bezier(.22,1.18,.36,1),width .44s cubic-bezier(.22,1.18,.36,1),box-shadow .24s ease;
-    will-change:transform,width;overflow:hidden}
-  /* 气泡顶部弧面镜面高光 */
+      inset 2px -2px 1px -1px rgba(255,255,255,.9),
+      inset -2px 2px 1px -1px rgba(255,255,255,.9),
+      inset 6px -6px 1px -6px rgba(255,255,255,.55),
+      inset -6px 6px 1px -6px rgba(255,255,255,.55),
+      inset 0 0 2px rgba(0,0,0,.8),
+      0 4px 8px rgba(0,0,0,.2);
+    transition:transform .44s cubic-bezier(.22,1.18,.36,1),width .44s cubic-bezier(.22,1.18,.36,1);
+    will-change:transform,width}
+/* 气泡顶部弧面镜面高光 */
   .tab-slider::before{content:"";position:absolute;left:10%;right:10%;top:2px;height:44%;border-radius:999px;
     background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
   /* 气泡底部折射微光边缘 */
