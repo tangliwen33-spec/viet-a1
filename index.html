@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Tiếng Việt A1 · 随练</title>
+<meta name="description" content="越南语 A1 离线随练：句子翻译、生词默写、单词默写、短文阅读、听力盲听选意思、数字专项（数字/日期/时间/钱/电话）、AI 出题与 1/3/7 天错题复习，支持逐词点读、河内音朗读与 0.6/0.75 慢速。">
 <style>
   :root{
     --bg:#F6F2EC; --card:#FFFDFA; --ink:#17130F; --ink2:#6B665F; --ink3:#A79F96;
@@ -284,6 +285,18 @@
   .cloze-in.bad{border-bottom-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
   .cloze-ans{background:rgba(44,102,80,.14);color:var(--ok);padding:1px 6px;border-radius:7px;font-weight:800}
   .cloze-res{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  /* 逐词点读：可点的词与播放高亮 */
+  .wt{border-radius:6px;padding:0 1px;margin:0 -1px;cursor:pointer;transition:background .15s,color .15s}
+  .wt.playing{background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  /* 听力盲听 / 数字专项 */
+  .listen-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+  .listen-play{display:inline-flex;align-items:center;gap:8px;height:54px;padding:0 26px;border-radius:18px;border:0;
+    background:var(--ink);color:#FFFDFA;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+  .listen-play:active{transform:scale(.97)}
+  .listen-play.playing{background:var(--accent)}
+  .listen-veil{font-size:14px;color:var(--ink2);padding:20px 16px;text-align:center;border:1px dashed var(--line);
+    border-radius:18px;margin:0 0 4px;background:rgba(255,255,255,.4);line-height:1.9}
+  .listen-veil[data-on="1"]{color:var(--ink);font-size:17px;font-weight:700;border-style:solid}
 </style>
 </head>
 <body>
@@ -1663,6 +1676,8 @@ function loadProgress(){
   }catch(e){}
 }
 function getSessionLabel(m){
+  if(m==='listen') return '听力 · 盲听选意思';
+  if(m==='number') return '数字专项';
   if(m==='sentence') return lesson===0?'全部混合':('Bài '+lesson+' · 句子');
   if(m==='vocab') return '生词默写 · '+(THEMES[theme]||theme);
   if(m==='dictation') return '单词默写 · '+(dictMode==='cloze'?'挖空填空':'整句默写');
@@ -1769,7 +1784,9 @@ $('modalOk').onclick=()=>{ const fn=modalAction; closeModal(); if(fn) fn(); };
 const TTS_RATE_KEY='vn_a1_tts_rate_v2';
 const TTS_VOICE_KEY='vn_a1_tts_voice';
 const TTS_SLOW_KEY='vn_a1_tts_slow';
-let ttsRate=0.88, ttsVoiceName='', ttsSlow=false;
+const TTS_SLOW_RATE_KEY='vn_a1_tts_slow_rate';
+let ttsRate=0.88, ttsVoiceName='', ttsSlow=false, ttsSlowRate=0.75;
+try{const sr=parseFloat(localStorage.getItem(TTS_SLOW_RATE_KEY)); if(sr===0.6||sr===0.75) ttsSlowRate=sr;}catch(e){}
 try{const r=parseFloat(localStorage.getItem(TTS_RATE_KEY)); if(r>=0.65&&r<=1.4) ttsRate=r;}catch(e){}
 try{ttsVoiceName=localStorage.getItem(TTS_VOICE_KEY)||'';}catch(e){}
 try{ttsSlow=localStorage.getItem(TTS_SLOW_KEY)==='1';}catch(e){}
@@ -1825,7 +1842,7 @@ function pickViVoice(){
   return viList.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 function getEffectiveRate(){
-  return ttsSlow ? 0.75 : ttsRate;
+  return ttsSlow ? ttsSlowRate : ttsRate;
 }
 function setTtsRate(r){
   ttsRate=r;
@@ -1842,7 +1859,14 @@ function toggleTtsSlow(){
   try{localStorage.setItem(TTS_SLOW_KEY,ttsSlow?'1':'0')}catch(e){}
   updateTopPills();
   if(view==='mine') renderMine();
-  showToast(ttsSlow?'已开启慢速跟读（0.75x）':'已关闭慢速跟读（恢复 '+ttsRate+'x）');
+  showToast(ttsSlow?('已开启慢速跟读（'+ttsSlowRate+'x）'):'已关闭慢速跟读（恢复 '+ttsRate+'x）');
+}
+function setTtsSlowRate(r){
+  ttsSlowRate=(r===0.6)?0.6:0.75;
+  ttsSlow=true;
+  try{localStorage.setItem(TTS_SLOW_RATE_KEY,String(ttsSlowRate)); localStorage.setItem(TTS_SLOW_KEY,'1');}catch(e){}
+  updateTopPills();
+  showToast('慢速跟读：'+ttsSlowRate+'x（已记住）');
 }
 function cleanViForSpeech(text){
   let s=String(text||'').normalize('NFC');
@@ -1857,7 +1881,7 @@ function cleanViForSpeech(text){
   return s;
 }
 let ttsTimer=null;
-function speakVi(text, btn){
+function speakVi(text, btn, rate){
   if(!text) return;
   if(!('speechSynthesis' in window)){ showToast('当前浏览器不支持语音朗读'); return; }
   clearTimeout(ttsTimer);
@@ -1875,7 +1899,7 @@ function speakVi(text, btn){
       }else{
         u.lang='vi-VN';
       }
-      u.rate=getEffectiveRate();
+      u.rate=rate||getEffectiveRate();
       u.pitch=1.0;
       if(btn){
         document.querySelectorAll('.spk.playing').forEach(b=>b.classList.remove('playing'));
@@ -1925,6 +1949,227 @@ document.addEventListener('click',e=>{
   }
 });
 
+/* ---------- 逐词点读：把越南语句子包成可点的词，点一下读一个词并高亮 ---------- */
+function renderWordTap(text){
+  return String(text||'').split(/(\s+)/).map(tok=>{
+    if(!tok || !tok.trim()) return tok;
+    return /[A-Za-zÀ-ỹĐđ0-9]/.test(tok) ? `<span class="wt" data-w="${esc(tok)}">${esc(tok)}</span>` : esc(tok);
+  }).join('');
+}
+let wordHlTimer=null;
+document.addEventListener('click',e=>{
+  if(e.target.closest('.spk')) return;
+  const w=e.target.closest('.wt');
+  if(!w || w.dataset.w===undefined) return;
+  document.querySelectorAll('.wt.playing').forEach(x=>x.classList.remove('playing'));
+  w.classList.add('playing');
+  speakVi(w.dataset.w, w);
+  clearTimeout(wordHlTimer);
+  wordHlTimer=setTimeout(()=>w.classList.remove('playing'), 3000);
+});
+
+/* ---------- 听力 · 盲听选意思（复用句库，随机 10 句，4 个中文选项；答错进错题本） ---------- */
+const LISTEN_POOL=(()=>{
+  const seen=new Set(), out=[];
+  QS.forEach(q=>{
+    if(q.t!=='zh2vi' && q.t!=='vi2zh') return;
+    const vi=q.t==='zh2vi'?q.std:q.vi, zh=q.t==='zh2vi'?q.zh:q.std;
+    if(!vi||!zh) return;
+    const k=norm(vi)+'|'+norm(zh);
+    if(seen.has(k)) return;
+    seen.add(k);
+    out.push({t:'listen', l:q.l, vi, zh, std:zh, note:q.note||''});
+  });
+  return out;
+})();
+const isListenQ=q=>!!q && (q.t==='listen'||q.t==='num_listen');
+function makeListenOptions(item){
+  const others=LISTEN_POOL.filter(x=>x.std!==item.std);
+  const near=shuffle(others.filter(x=>x.l===item.l))
+    .concat(shuffle(others.filter(x=>x.l!==item.l)).sort((a,b)=>Math.abs(a.std.length-item.std.length)-Math.abs(b.std.length-item.std.length)));
+  const picked=[];
+  near.forEach(x=>{ if(picked.length<3) picked.push(x.std); });
+  return shuffle([item.std,...picked]);
+}
+function buildListenQuestions(){
+  return shuffle(LISTEN_POOL).slice(0,10).map(item=>Object.assign({},item,{opts:makeListenOptions(item)}));
+}
+const LISTEN_VEIL_TEXT='🎧 只用耳朵听。听不清可以重播或慢播。';
+function renderListenBar(blind){
+  return `<div class="listen-bar">
+      <button type="button" class="listen-play" id="lsPlay">▶ 播放</button>
+      <button type="button" class="spk" id="lsReplay">🔁 重播</button>
+      <button type="button" class="spk" id="lsSlow">🐢 慢播 ${ttsSlowRate}x</button>
+      <button type="button" class="spk" id="lsSlowSw" title="切换慢速档位（会记住）">⇄ ${ttsSlowRate===0.6?'0.75':'0.6'}x</button>
+      ${blind?'<button type="button" class="spk" id="lsReveal">👁 显示原文</button>':''}
+    </div>
+    ${blind?'<div class="listen-veil" id="lsVeil">'+LISTEN_VEIL_TEXT+'</div>':''}`;
+}
+function wireListenBar(q){
+  const p=$('lsPlay'), r=$('lsReplay'), sl=$('lsSlow'), sw=$('lsSlowSw'), rv=$('lsReveal'), veil=$('lsVeil');
+  if(p) p.onclick=()=>speakVi(q.vi,p);
+  if(r) r.onclick=()=>speakVi(q.vi,r);
+  if(sl) sl.onclick=()=>speakVi(q.vi,sl,ttsSlowRate);
+  if(sw) sw.onclick=()=>{
+    setTtsSlowRate(ttsSlowRate===0.6?0.75:0.6);
+    if(sl) sl.textContent='🐢 慢播 '+ttsSlowRate+'x';
+    sw.textContent='⇄ '+(ttsSlowRate===0.6?'0.75':'0.6')+'x';
+  };
+  if(rv && veil) rv.onclick=()=>{
+    if(veil.dataset.on){
+      veil.dataset.on=''; veil.textContent=LISTEN_VEIL_TEXT; rv.textContent='👁 显示原文';
+    }else{
+      veil.dataset.on='1'; veil.innerHTML=renderWordTap(q.vi); rv.textContent='🙈 收起原文';
+    }
+  };
+}
+
+/* ---------- 数字专项：数字 / 钱 / 时间 / 日期 / 电话 自动出题（每类 2 题：听音选 + 看中文写越语） ---------- */
+const NUM_DIGIT=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+const NUM_CAT_ZH={number:'数字',money:'价钱',time:'时间',date:'日期',phone:'电话'};
+const NUM_CAT_LESSON={number:2,money:10,time:13,date:13,phone:2};
+const NUM_MONEY_LIST=[5000,10000,15000,20000,25000,30000,50000,65000,80000,100000,120000,150000,200000,350000,500000,1000000,1500000,2000000];
+const numRnd=a=>a[Math.floor(Math.random()*a.length)];
+function viUnder100(n){
+  if(n<10) return NUM_DIGIT[n];
+  const t=Math.floor(n/10), u=n%10;
+  if(t===1) return u===0?'mười':(u===5?'mười lăm':'mười '+NUM_DIGIT[u]);
+  let s=NUM_DIGIT[t]+' mươi';
+  if(u===0) return s;
+  if(u===1) return s+' mốt';
+  if(u===5) return s+' lăm';
+  return s+' '+NUM_DIGIT[u];
+}
+function viThree(n){
+  const h=Math.floor(n/100), r=n%100;
+  if(!h) return viUnder100(r);
+  let s=NUM_DIGIT[h]+' trăm';
+  if(!r) return s;
+  return s+(r<10?' lẻ '+NUM_DIGIT[r]:' '+viUnder100(r));
+}
+function viNumberWords(n){
+  n=Math.floor(Math.abs(n));
+  if(n===0) return 'không';
+  if(n>=1000000){
+    const m=Math.floor(n/1000000), rest=n%1000000;
+    return viThree(m)+' triệu'+(rest?' '+viNumberWords(rest):'');
+  }
+  const th=Math.floor(n/1000), r=n%1000;
+  if(!th) return viThree(n);
+  let s=viThree(th)+' nghìn';
+  if(!r) return s;
+  if(r<100) return s+' không trăm'+(r<10?' lẻ '+NUM_DIGIT[r]:' '+viUnder100(r));
+  return s+' '+viThree(r);
+}
+function viMoneyFormat(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+}
+/* 用户输入里的阿拉伯数字（含 15.000 / 15,000 这类千位写法）先转成越南语读法，再和答案比对 */
+function viDigitsToWords(s){
+  return String(s||'').replace(/(\d)[.,](?=\d{3}\b)/g,'$1').replace(/\d+/g,m=>viNumberWords(+m));
+}
+function numPick(cands, correct, n){
+  const out=[];
+  shuffle(cands).forEach(c=>{ if(c!==correct && !out.includes(c) && out.length<n) out.push(c); });
+  return out;
+}
+function numListenItem(cat, vi, zh, opts, note){
+  return {t:'num_listen', th:cat, l:NUM_CAT_LESSON[cat], vi, zh, std:zh, opts:shuffle([zh,...opts]), note};
+}
+function numTypeItem(cat, zh, vi, acc, note){
+  return {t:'num_type', th:cat, l:NUM_CAT_LESSON[cat], vi, zh, std:vi, acc:[...new Set(acc.filter(Boolean))], note};
+}
+function numItem(cat, dir){
+  if(cat==='number'){
+    const r=Math.random();
+    const n=r<0.4?1+Math.floor(Math.random()*15):(r<0.8?16+Math.floor(Math.random()*84):101+Math.floor(Math.random()*899));
+    const words=viNumberWords(n);
+    const alts=[];
+    if(n>=25&&n%10===5) alts.push(NUM_DIGIT[Math.floor(n/10)]+' lăm');
+    if(n>=21&&n%10===1) alts.push(NUM_DIGIT[Math.floor(n/10)]+' mươi một');
+    const note=alts.length?('口语里也可说：'+alts.join(' / ')):'';
+    if(dir==='type') return numTypeItem('number','写出数字：'+n,words,alts,note);
+    const cands=[n+1,n-1,n+10,n-10,n+100,n-100].filter(x=>x>0);
+    if(n>=10&&n<100&&n%10!==Math.floor(n/10)) cands.push((n%10)*10+Math.floor(n/10));
+    return numListenItem('number',words,String(n),numPick(cands.map(String),String(n),3),note);
+  }
+  if(cat==='money'){
+    const n=numRnd(NUM_MONEY_LIST);
+    const words=viNumberWords(n)+' đồng';
+    const zh=n.toLocaleString('en-US')+' 盾';
+    const note='书面写作：'+viMoneyFormat(n)+' đồng（点号分隔千位）；nghìn = 千，triệu = 百万';
+    const alts=words.includes('nghìn')?[words.replace('nghìn','ngàn')]:[];
+    if(dir==='type') return numTypeItem('money','写出价钱：'+zh,words,alts,note);
+    const cands=NUM_MONEY_LIST.filter(a=>a!==n).sort((a,b)=>Math.abs(a-n)-Math.abs(b-n)).slice(0,5)
+      .map(a=>a.toLocaleString('en-US')+' 盾');
+    return numListenItem('money',words,zh,numPick(cands,zh,3),note);
+  }
+  if(cat==='time'){
+    const h=1+Math.floor(Math.random()*12);
+    const style=numRnd(['hour','min','min','half','kem15','kem5']);
+    const hn=viUnder100(h), hNext=viUnder100((h%12)+1);
+    let mm, words, written;
+    if(style==='hour'){ mm=0; words=hn+' giờ'; written=h+' giờ'; }
+    else if(style==='min'){ mm=numRnd([5,10,15,20,25,40,50]); words=hn+' giờ '+viUnder100(mm)+' phút'; written=h+' giờ '+mm; }
+    else if(style==='half'){ mm=30; words=hn+' giờ rưỡi'; written=h+' giờ 30'; }
+    else if(style==='kem15'){ mm=45; words=hNext+' giờ kém mười lăm'; written=h+' giờ 45'; }
+    else{ mm=55; words=hNext+' giờ kém năm'; written=h+' giờ 55'; }
+    let period='', periodZh='';
+    if(Math.random()<0.5){
+      const ps=h<=5?['chiều','下午']:(h<=10?numRnd([['sáng','早上'],['tối','晚上']]):['trưa','中午']);
+      period=' '+ps[0]; periodZh=ps[1];
+    }
+    const vi=words+period;
+    const zh=periodZh+h+':'+String(mm).padStart(2,'0');
+    const note='书面写作：'+written+period+'；rưỡi = 半点，kém = 差几分到几点';
+    if(dir==='type'){
+      const alts=[written+period];
+      if(mm&&style!=='half') alts.push(h+' giờ '+mm+' phút'+period);
+      if(style==='half') alts.push(h+' giờ 30 phút'+period);
+      return numTypeItem('time','写出时间：'+zh,vi,alts,note);
+    }
+    const variants=[[h,mm+15],[h,mm-15],[h,mm+30],[(h%12)+1,mm],[h,mm===0?30:0]];
+    const cands=variants.map(v=>periodZh+v[0]+':'+String(((v[1]%60)+60)%60).padStart(2,'0'));
+    return numListenItem('time',vi,zh,numPick(cands,zh,3),note);
+  }
+  if(cat==='date'){
+    let m=1+Math.floor(Math.random()*12), d=1+Math.floor(Math.random()*31);
+    if(d>28) m=numRnd([1,3,5,7,8,10,12]);
+    const vi='ngày '+(d<10?'mùng '+NUM_DIGIT[d]:viUnder100(d))+' tháng '+viUnder100(m);
+    const zh=m+'月'+d+'日';
+    const note='书面写作：ngày '+d+' tháng '+m+'（1-9 日口语常说 mùng / mồng）';
+    if(dir==='type') return numTypeItem('date','写出日期：'+zh,vi,['ngày '+d+' tháng '+m,'ngày '+(d<10?'mồng ':'')+d+' tháng '+m],note);
+    const cands=[];
+    const addC=(mm,dd)=>{ if(mm>=1&&mm<=12&&dd>=1&&dd<=31) cands.push(mm+'月'+dd+'日'); };
+    addC(d,m); // 日月对调是最像的干扰项
+    [d+1,d-1,d+2,d-2,d+7,d+10,d-10].forEach(dd=>addC(m,dd));
+    [m+1,m-1,m+2,m-2].forEach(mm=>addC(mm,d));
+    return numListenItem('date',vi,zh,numPick(cands,zh,3),note);
+  }
+  const len=numRnd([9,10]);
+  let digits='0'+numRnd(['3','7','8','9']);
+  while(digits.length<len) digits+=Math.floor(Math.random()*10);
+  const vi=digits.split('').map(c=>NUM_DIGIT[+c]).join(', ');
+  const zh=digits;
+  const cands=[];
+  for(let i=0;i<60&&cands.length<8;i++){
+    const arr=digits.split(''), p=1+Math.floor(Math.random()*(arr.length-1));
+    if(i%2 && p+1<arr.length && arr[p]!==arr[p+1]){ const t=arr[p]; arr[p]=arr[p+1]; arr[p+1]=t; } // 相邻两位对调
+    else{ let x=Math.floor(Math.random()*10); if(x===+arr[p]) x=(x+1)%10; arr[p]=String(x); } // 改一位
+    const c=arr.join('');
+    if(c!==digits && !cands.includes(c)) cands.push(c);
+  }
+  return numListenItem('phone',vi,zh,numPick(cands,zh,3),'电话号码逐位读：0 读 không，号码中间的 0 也常读 lẻ');
+}
+function buildNumberQuestions(){
+  const out=[];
+  ['number','money','time','date','phone'].forEach(cat=>{
+    out.push(numItem(cat,'listen'));
+    out.push(numItem(cat,cat==='phone'?'listen':'type'));
+  });
+  return shuffle(out);
+}
+
 /* ---------- 历史与错题（1/3/7 天间隔复习 SRS） ---------- */
 function qKey(q){
   return (q.t||'')+'|'+(q.vi||q.zh||'')+'|'+(q.std||'');
@@ -1971,6 +2216,7 @@ function updateSrs(q, ok){
     safeSetItem(SRS_KEY, JSON.stringify(srsMap));
   }else if(srsMap[k]){
     const cur=srsMap[k];
+    if((cur.nextDue||0)>now) return; // 未到期：平时刷题提前答对不推进 stage，到期复习答对才算
     const nextStage=(cur.stage||0)+1;
     if(nextStage>SRS_DAYS.length){
       delete srsMap[k]; // 通过 1/3/7 天全部复习，正式出库
@@ -2471,7 +2717,7 @@ function renderClozeSentenceHtml(q, revealMode){
       return `${esc(t.lead)}<mark class="cloze-ans">${esc(t.core)}</mark>${esc(t.trail)}`;
     }
     const w=Math.max(68, Math.min(180, t.core.length*14+28));
-    return `${esc(t.lead)}<input type="text" class="cloze-in" data-bi="${t.blankPos}" style="width:${w}px" placeholder="空${t.blankPos+1}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${esc(t.trail)}`;
+    return `${esc(t.lead)}<input type="text" class="cloze-in" data-bi="${t.blankPos}" style="width:${w}px" placeholder="空${t.blankPos+1}" lang="vi" autocapitalize="off" autocorrect="on">${esc(t.trail)}`;
   }).join(' ');
 }
 
@@ -2525,7 +2771,7 @@ function submitDictCloze(q){
   if(ok){right++;streak++;}else{streak=0;}
   const valJoined=vals.join(' / ');
   feedback(ok, q, valJoined, ok && anyToneWarn, blankResults);
-  pushHist(q, ok, valJoined);
+  pushHist(q, ok && !anyToneWarn, valJoined); // 有空只错声调：记录与 SRS 按错入账，进错题本
 }
 
 function buildOrder(){
@@ -2550,6 +2796,10 @@ function buildOrder(){
     order=buildDictationOrder();
   }else if(mode==='reading'){
     order=readingPool();
+  }else if(mode==='listen'){
+    order=buildListenQuestions();
+  }else if(mode==='number'){
+    order=buildNumberQuestions();
   }else{
     const pool = mode==='sentence'
       ? (lesson===0?QS:QS.filter(q=>q.l===lesson))
@@ -3129,15 +3379,16 @@ function chrome(){
 function updateTopPills(){
   const curRate=getEffectiveRate();
   const rateBtn=`<button type="button" class="pill" id="ratePill" style="cursor:pointer;${ttsSlow?'opacity:.55':''}" title="点击切换常规语速">🔊 ${curRate}x</button>`;
-  const slowBtn=`<button type="button" class="pill" id="slowPill" style="cursor:pointer;${ttsSlow?'background:var(--accent-soft);color:var(--accent);border-color:rgba(190,59,43,.35)':''}" title="慢速跟读开关（固定 0.75x）">🐢 慢速跟读${ttsSlow?'·开':''}</button>`;
+  const slowBtn=`<button type="button" class="pill" id="slowPill" style="cursor:pointer;${ttsSlow?'background:var(--accent-soft);color:var(--accent);border-color:rgba(190,59,43,.35)':''}" title="慢速跟读开关（点按开/关）">🐢 ${ttsSlow?('慢速 '+ttsSlowRate+'x'):'慢速'}</button>`;
+  const slowRateBtn=ttsSlow?`<button type="button" class="pill" id="slowRatePill" style="cursor:pointer" title="切换慢速档位（0.6x / 0.75x，会记住）">⇄ ${ttsSlowRate===0.6?'0.75':'0.6'}x</button>`:'';
   if(isQuizActive()){
-    $('topPills').innerHTML=rateBtn+slowBtn;
+    $('topPills').innerHTML=rateBtn+slowBtn+slowRateBtn;
   }else{
     const wrongCnt=getSrsStats().due.length;
     const statPills=hist.length
       ? `<span class="pill">✓ ${Math.round(hist.filter(h=>h.ok).length/hist.length*100)}%</span>`+(wrongCnt?`<span class="pill" style="color:var(--accent)">错 ${wrongCnt}</span>`:'')
       : '';
-    $('topPills').innerHTML=rateBtn+slowBtn+statPills;
+    $('topPills').innerHTML=rateBtn+slowBtn+slowRateBtn+statPills;
   }
   const rp=$('ratePill');
   if(rp) rp.onclick=()=>{
@@ -3146,13 +3397,15 @@ function updateTopPills(){
   };
   const sp=$('slowPill');
   if(sp) sp.onclick=toggleTtsSlow;
+  const srp=$('slowRatePill');
+  if(srp) srp.onclick=()=>setTtsSlowRate(ttsSlowRate===0.6?0.75:0.6);
 }
 function setTab(v){
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
 }
 function exportBackup(){
   try{
-    const payload={app:'vietnamese-a1-drill',version:2,exportedAt:new Date().toISOString(),hist,srsMap,ttsRate,ttsVoiceName};
+    const payload={app:'vietnamese-a1-drill',version:2,exportedAt:new Date().toISOString(),hist,srsMap,ttsRate,ttsVoiceName,ttsSlowRate};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
@@ -3222,6 +3475,8 @@ function renderHome(){
   const sentDone=hist.filter(h=>h.t==='zh2vi'||h.t==='vi2zh').length;
   const vocDone=hist.filter(h=>h.t==='vocab').length;
   const dictDone=hist.filter(h=>h.t==='dict_cloze'||h.t==='dict_full').length;
+  const listenDone=hist.filter(h=>h.t==='listen').length;
+  const numDone=hist.filter(h=>h.t==='num_listen'||h.t==='num_type').length;
   const today=getTodayStats();
   const curLessonPool=lesson===0?QS:QS.filter(q=>q.l===lesson);
   const doneKeys=new Set(hist.filter(h=>h.ok).map(h=>qKey(h)));
@@ -3258,6 +3513,8 @@ function renderHome(){
     {v:'drill',m:'vocab',ic:'🖼️',bg:'rgba(52,199,123,.16)',go:'#2FBF74',t:'生词默写',d:`看图写词 · ${themeCnt} 个主题`+(vocDone?` · 已练 ${vocDone} 次`:'')},
     {v:'drill',m:'dictation',ic:'🔤',bg:'rgba(44,102,80,.15)',go:'#2C6650',t:'单词默写',d:`随机抽句（${buildDictationPool(0).length} 句）· 挖空填空 / 整句默写`+(dictDone?` · 已练 ${dictDone} 次`:'')},
     {v:'drill',m:'reading',ic:'🎧',bg:'rgba(232,126,53,.16)',go:'#E87E35',t:'短文阅读',d:'第 1-9 课情景对话与短文 · 全文朗读 + 理解题'},
+    {v:'drill',m:'listen',ic:'👂',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'听力盲听',d:`听句子选中文意思 · 句库随机 ${LISTEN_POOL.length} 句 · 可重播慢播`+(listenDone?` · 已练 ${listenDone} 次`:'')},
+    {v:'drill',m:'number',ic:'🔢',bg:'rgba(201,138,30,.16)',go:'#C98A1E',t:'数字专项',d:'数字 · 日期 · 时间 · 钱 · 电话 自动出题'+(numDone?` · 已练 ${numDone} 次`:'')},
     {v:'drill',m:'ai',ic:'⚡',bg:'rgba(91,141,239,.16)',go:'#5B8DEF',t:'AI 出题',d:'支持 Gemini / Groq / OpenRouter（防超纲）'},
     {v:'drill',m:'history',ic:'🕘',bg:'rgba(155,109,243,.16)',go:'#9B6DF3',t:'回看与错题',d:wrongAllCnt?`1/3/7天复习：到期 ${wrongDueCnt} 题 · 共 ${wrongAllCnt} 题`:'刷过的题与完整讲解'}
   ];
@@ -3337,7 +3594,8 @@ function renderMine(){
         <button type="button" class="chip ${!ttsSlow&&ttsRate<0.92?'on':''}" data-r="0.88">0.88x 跟读（默认）</button>
         <button type="button" class="chip ${!ttsSlow&&ttsRate>=0.92&&ttsRate<=1.05?'on':''}" data-r="1.0">1.0x 正常</button>
         <button type="button" class="chip ${!ttsSlow&&ttsRate>1.05?'on':''}" data-r="1.15">1.15x 流畅</button>
-        <button type="button" class="chip ${ttsSlow?'on':''}" id="mineSlowToggle">🐢 慢速跟读 0.75x</button>
+        <button type="button" class="chip ${ttsSlow&&ttsSlowRate===0.75?'on':''}" data-sr="0.75">🐢 慢速 0.75x</button>
+        <button type="button" class="chip ${ttsSlow&&ttsSlowRate===0.6?'on':''}" data-sr="0.6">🐢 慢速 0.6x</button>
       </div>
       <div style="margin:0;font-size:12.5px;color:var(--ink2);line-height:1.6" id="ttsVoiceInfo"></div>
     </div>
@@ -3383,8 +3641,7 @@ function renderMine(){
   }
   const mr=$('mineRates');
   if(mr) mr.querySelectorAll('.chip[data-r]').forEach(c=>c.onclick=()=>{ setTtsRate(+c.dataset.r); renderMine(); });
-  const mst=$('mineSlowToggle');
-  if(mst) mst.onclick=toggleTtsSlow;
+  if(mr) mr.querySelectorAll('.chip[data-sr]').forEach(c=>c.onclick=()=>{ setTtsSlowRate(+c.dataset.sr); renderMine(); });
   const rw=$('retryWrongMine');
   if(rw) rw.onclick=()=>startWrongDrill(false);
   const ck=$('clearKeyBtn');
@@ -3420,6 +3677,10 @@ function renderMine(){
           if(typeof d.ttsRate==='number'&&d.ttsRate>=0.7&&d.ttsRate<=1.4){
             ttsRate=d.ttsRate;
             try{localStorage.setItem(TTS_RATE_KEY,String(ttsRate))}catch(err){}
+          }
+          if(d.ttsSlowRate===0.6||d.ttsSlowRate===0.75){
+            ttsSlowRate=d.ttsSlowRate;
+            try{localStorage.setItem(TTS_SLOW_RATE_KEY,String(ttsSlowRate))}catch(err){}
           }
           if(typeof d.ttsVoiceName==='string'&&d.ttsVoiceName){
             ttsVoiceName=d.ttsVoiceName;
@@ -3509,7 +3770,7 @@ function renderPassageCard(q, showZh){
   const fullText=(q.passageLines||[]).map(ln=>(ln.sp?ln.sp+': ':'')+ln.vi).join(' ');
   const linesHtml = (q.passageLines || []).map(ln =>
     `<div class="passage-line" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
-      <span>${ln.sp ? `<b>${esc(ln.sp)}:</b>` : ''}${esc(ln.vi)}</span>
+      <span>${ln.sp ? `<b>${esc(ln.sp)}:</b>` : ''}${renderWordTap(ln.vi)}</span>
       ${spkBtn(ln.vi)}
     </div>`
   ).join('');
@@ -3535,6 +3796,8 @@ function render(){
     : mode==='course' ? formatCourseTitle()
     : mode==='daily5' ? '🌱 今天只练 5 句'
     : mode==='wrong' ? '错题间隔复习'
+    : mode==='listen' ? '听力 · 盲听选意思'
+    : mode==='number' ? '数字专项'
     : ('AI 出题 · '+NAMES[aiLesson]);
   $('pos').textContent=idx+1;$('tot').textContent=order.length;
   $('right').textContent=right;$('streak').textContent=streak;
@@ -3554,15 +3817,13 @@ function render(){
     const modeBar=mode==='dictation'?renderDictModeBar():'';
     const bodyHtml=isCloze
       ? `<div class="cloze-box" id="clozeBox">${renderClozeSentenceHtml(q,false)}</div>`
-      : `<div class="field"><textarea id="ta" placeholder="在这里默写整句越南语…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div>`;
+      : `<div class="field"><textarea id="ta" placeholder="在这里默写整句越南语…" lang="vi" autocapitalize="off" autocorrect="on"></textarea></div>`;
     $('stage').innerHTML=`${modeBar}${bodyHtml}
-      <button type="button" class="kbtoggle" id="kbtoggle">声调键盘（含 đ）</button>
-      <div class="kb" id="kb">
-        <div class="lbl">元音与特殊字母</div><div class="kbrow" id="vowels"></div>
+      <div class="kb on" id="kb">
+        <div class="lbl">元音与特殊字母（支持 Telex 自动转换）</div><div class="kbrow" id="vowels"></div>
         <div class="lbl">声调变体</div><div class="kbrow" id="tones"></div>
       </div>`;
     drawKB();
-    $('kbtoggle').onclick=()=>$('kb').classList.toggle('on');
     if(mode==='dictation'){
       $('stage').querySelectorAll('[data-dm]').forEach(btn=>btn.onclick=()=>{
         const nextMode=btn.dataset.dm;
@@ -3579,35 +3840,49 @@ function render(){
       if(ins.length) activeDictInput=ins[0];
       ins.forEach(inp=>{
         inp.addEventListener('focus',()=>{ activeDictInput=inp; });
-        inp.addEventListener('input',()=>{ syncBtn(); });
+        attachTelexInput(inp,()=>{ syncBtn(); });
       });
     }else{
-      $('ta').addEventListener('input',e=>{typing=e.target.value;syncBtn();});
+      attachTelexInput($('ta'),v=>{typing=v;syncBtn();});
     }
-  }else if(q.t==='zh2vi'||q.t==='vocab'){
+  }else if(q.t==='zh2vi'||q.t==='vocab'||q.t==='num_type'){
     $('promptSpk').innerHTML='';
     if(q.t==='vocab'){
       $('kicker').textContent='生词默写 · '+(THEMES[q.th]||'生词');
       $('prompt').innerHTML=`<span style="font-size:40px;vertical-align:-6px;margin-right:6px">${q.em}</span>${esc(q.zh)}`;
       $('sub').textContent='看中文写出越南语（量词可省略，Enter 提交）';
+    }else if(q.t==='num_type'){
+      $('kicker').textContent='数字专项 · '+NUM_CAT_ZH[q.th]+' · 看中文写越语';
+      $('prompt').innerHTML=esc(q.zh).replace(/：(.+)$/, '：<b>$1</b>');
+      $('sub').textContent=q.th==='number'?'用越南语单词写出这个数字（Enter 提交）':'用越南语写出来，数字可以写阿拉伯数字（Enter 提交）';
     }else{
       $('kicker').textContent='译成越南语';
       $('prompt').textContent=q.zh;
       $('sub').textContent='手打越南语，声调符号要打对（Enter 提交）';
     }
     $('stage').innerHTML=`
-      <div class="field"><textarea id="ta" placeholder="在这里输入越南语…" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div>
-      <button type="button" class="kbtoggle" id="kbtoggle">声调键盘（含 đ）</button>
-      <div class="kb" id="kb">
-        <div class="lbl">元音与特殊字母</div><div class="kbrow" id="vowels"></div>
+      <div class="field"><textarea id="ta" placeholder="在这里输入越南语…" lang="vi" autocapitalize="off" autocorrect="on"></textarea></div>
+      <div class="kb on" id="kb">
+        <div class="lbl">元音与特殊字母（支持 Telex 自动转换）</div><div class="kbrow" id="vowels"></div>
         <div class="lbl">声调变体</div><div class="kbrow" id="tones"></div>
       </div>`;
     drawKB();
-    $('kbtoggle').onclick=()=>$('kb').classList.toggle('on');
-    $('ta').addEventListener('input',e=>{typing=e.target.value;syncBtn();});
+    attachTelexInput($('ta'),v=>{typing=v;syncBtn();});
+  }else if(isListenQ(q)){
+    const num=q.t==='num_listen';
+    $('kicker').textContent=num?('数字专项 · '+NUM_CAT_ZH[q.th]+' · 听音选择'):'听力 · 盲听选意思';
+    $('prompt').innerHTML=num?('🔊 听一听：这是哪个'+NUM_CAT_ZH[q.th]+'？'):'🔊 听句子，选出它的中文意思';
+    $('promptSpk').innerHTML='';
+    $('sub').textContent=num?'点 ▶ 播放，听清后从 4 个选项里选（可重播、慢播；可按 1-4 选择）':'不看文字，先听再选（可重播、慢播；可按 1-4 选择）';
+    currentOpts=(Array.isArray(q.opts)&&q.opts.length===4)?q.opts.slice():(q.t==='listen'?makeListenOptions(q):[q.std]);
+    $('stage').innerHTML=renderListenBar(true)+`<div class="opts">${currentOpts.map((o,i)=>
+      `<button type="button" class="opt" data-i="${i}"><span class="in"><span class="kk">${'ABCD'[i]}</span><span class="tt">${esc(o)}</span><span class="mk"></span></span></button>`).join('')}</div>`;
+    $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOption(+b.dataset.i,currentOpts));
+    wireListenBar(q);
+    try{ speakVi(q.vi,$('lsPlay')); }catch(e){}
   }else if(q.t==='reading'){
     $('kicker').textContent='短文阅读 · Bài '+(q.l||'');
-    $('prompt').textContent=q.vi;
+    $('prompt').innerHTML=renderWordTap(q.vi);
     $('promptSpk').innerHTML=spkBtn(q.vi,'读题');
     $('sub').textContent='结合上方短文选出正确答案（可按 1-4 选择）';
     currentOpts=shuffle((q.opts||[]).slice());
@@ -3616,7 +3891,7 @@ function render(){
     $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickOption(+b.dataset.i,currentOpts));
   }else{
     $('kicker').textContent='译成中文';
-    $('prompt').textContent=q.vi;
+    $('prompt').innerHTML=renderWordTap(q.vi);
     $('promptSpk').innerHTML=spkBtn(q.vi,'朗读');
     $('sub').textContent='选出对应的中文意思（可按 1-4 选择）';
     currentOpts=makeOptions(q);
@@ -3653,6 +3928,230 @@ const VOWEL_FAMILIES={
 function vowelBaseLetter(ch){
   return String(ch||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 }
+/* ---------- 越南语 Telex 自动转换（兼容光标位置、删除、中文输入法与声调键盘） ---------- */
+const TELEX_META=(()=>{
+  const map={};
+  Object.keys(TONE).forEach(base=>{
+    TONE[base].forEach((ch,ti)=>{
+      map[ch]={base,tone:ti,upper:false};
+      map[ch.toUpperCase()]={base,tone:ti,upper:true};
+    });
+  });
+  return map;
+})();
+const TELEX_VOWEL_CHARS=Object.keys(TELEX_META).join('');
+const TELEX_SYL_RE=new RegExp('^(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdfghklmnpqrstvxzđ])?['+TELEX_VOWEL_CHARS+']+(?:ch|ng|nh|[cmnpt])?$','i');
+const TELEX_D_STEM_RE=new RegExp('^[dđ]['+TELEX_VOWEL_CHARS+']*(?:ch|ng|nh|[cmnpt])?$','i');
+const TELEX_TONE_KEYS={f:1,s:2,r:3,x:4,j:5,z:0};
+
+function telexMakeVowel(base, tone, upper){
+  const ch=(TONE[base]||TONE.a)[tone]||base;
+  return upper?ch.toUpperCase():ch;
+}
+function telexPickToneIndex(word){
+  const n=word.length;
+  let vowels=[];
+  for(let i=0;i<n;i++){ if(TELEX_META[word[i]]) vowels.push(i); }
+  if(!vowels.length) return -1;
+  const wl=word.toLowerCase();
+  if(vowels.length>=2){
+    const v0=vowels[0];
+    if(v0>=1 && wl[v0-1]==='q' && TELEX_META[word[v0]].base==='u') vowels=vowels.slice(1);
+    else if(v0>=1 && wl[v0-1]==='g' && TELEX_META[word[v0]].base==='i') vowels=vowels.slice(1);
+  }
+  if(vowels.length===1) return vowels[0];
+  for(let i=0;i<vowels.length;i++){
+    const b=TELEX_META[word[vowels[i]]].base;
+    if(b==='ê'||b==='ơ') return vowels[i];
+  }
+  for(let i=0;i<vowels.length;i++){
+    const b=TELEX_META[word[vowels[i]]].base;
+    if(b==='ô'||b==='â'||b==='ă') return vowels[i];
+  }
+  if(vowels.length>=3) return vowels[1];
+  const hasCoda=vowels[vowels.length-1]<n-1;
+  return hasCoda?vowels[1]:vowels[0];
+}
+function telexGetTone(word){
+  for(let i=0;i<word.length;i++){
+    const m=TELEX_META[word[i]];
+    if(m && m.tone>0) return {pos:i,tone:m.tone};
+  }
+  return {pos:-1,tone:0};
+}
+function telexSetTone(word, tone){
+  const chars=[...word];
+  for(let i=0;i<chars.length;i++){
+    const m=TELEX_META[chars[i]];
+    if(m && m.tone>0) chars[i]=telexMakeVowel(m.base,0,m.upper);
+  }
+  if(tone===0) return chars.join('');
+  const clean=chars.join('');
+  const target=telexPickToneIndex(clean);
+  if(target<0) return word;
+  const m=TELEX_META[chars[target]];
+  chars[target]=telexMakeVowel(m.base,tone,m.upper);
+  return chars.join('');
+}
+function telexReanchorTone(word){
+  if(!TELEX_SYL_RE.test(word)) return word;
+  const {pos,tone}=telexGetTone(word);
+  if(tone===0) return word;
+  const ideal=telexPickToneIndex(word);
+  return (ideal>=0 && ideal!==pos)?telexSetTone(word,tone):word;
+}
+/* 外来词白名单：taxi、bus 这类词里的 x / s / r 是字母不是声调键，按原样保留，不再被转成 tãi */
+const TELEX_KEEP_WORDS=['taxi','bus','mary','karaoke','sushi'];
+const TELEX_TONE_KEY_OF={1:'f',2:'s',3:'r',4:'x',5:'j'};
+function telexRawGuess(word){
+  // 把已经标上的声调还原成对应的 Telex 字母，得到用户实际敲出来的字母串
+  let out='';
+  for(const ch of word){
+    const m=TELEX_META[ch];
+    if(m&&m.tone>0){ const k=TELEX_TONE_KEY_OF[m.tone]; out+=m.base+(m.upper?k.toUpperCase():k); }else out+=ch;
+  }
+  return out;
+}
+function telexKeepRaw(prev,key){
+  if(!/^[a-zA-Z]$/.test(key)) return null;
+  const raw=telexRawGuess(prev)+key, low=raw.toLowerCase();
+  return TELEX_KEEP_WORDS.some(w=>w.startsWith(low))?raw:null;
+}
+function applyTelexSyllable(prev, key){
+  if(!prev) return null;
+  const kept=telexKeepRaw(prev,key);
+  if(kept!==null) return kept;
+  const k=key.toLowerCase();
+  if(k==='d' && TELEX_D_STEM_RE.test(prev)){
+    const c0=prev[0];
+    if(c0==='d') return 'đ'+prev.slice(1);
+    if(c0==='D') return 'Đ'+prev.slice(1);
+    if(c0==='đ') return 'd'+prev.slice(1)+key;
+    if(c0==='Đ') return 'D'+prev.slice(1)+key;
+    return null;
+  }
+  if(!TELEX_SYL_RE.test(prev)) return null;
+
+  if(k==='a'||k==='e'||k==='o'){
+    const circ=k==='a'?'â':k==='e'?'ê':'ô';
+    let targetIdx=-1;
+    for(let i=prev.length-1;i>=0;i--){
+      const m=TELEX_META[prev[i]];
+      if(m && (m.base===k||m.base===circ)){
+        if(k==='a'){
+          const between=prev.slice(i+1).toLowerCase();
+          if(between==='' || /^[yui]+$/.test(between)){ targetIdx=i; break; }
+        }else{
+          targetIdx=i; break;
+        }
+      }
+    }
+    if(targetIdx>=0){
+      const m=TELEX_META[prev[targetIdx]];
+      if(m.base===k){
+        const out=prev.slice(0,targetIdx)+telexMakeVowel(circ,m.tone,m.upper)+prev.slice(targetIdx+1);
+        return telexReanchorTone(out);
+      }
+      if(m.base===circ){
+        return prev.slice(0,targetIdx)+telexMakeVowel(k,m.tone,m.upper)+prev.slice(targetIdx+1)+key;
+      }
+    }
+    return null;
+  }
+
+  if(k==='w'){
+    const chars=[...prev];
+    const wl=prev.toLowerCase();
+    for(let i=0;i<chars.length-1;i++){
+      const m1=TELEX_META[chars[i]], m2=TELEX_META[chars[i+1]];
+      if(m1 && m2){
+        if((m1.base==='u'||m1.base==='ư') && (m2.base==='o'||m2.base==='ơ')){
+          if(m1.base==='ư' && m2.base==='ơ'){
+            chars[i]=telexMakeVowel('u',m1.tone,m1.upper);
+            chars[i+1]=telexMakeVowel('o',m2.tone,m2.upper);
+            return chars.join('')+key;
+          }
+          chars[i]=telexMakeVowel('ư',m1.tone,m1.upper);
+          chars[i+1]=telexMakeVowel('ơ',m2.tone,m2.upper);
+          return telexReanchorTone(chars.join(''));
+        }
+        if((m1.base==='u'||m1.base==='ư') && m2.base==='a' && !(i>=1 && wl[i-1]==='q')){
+          if(m1.base==='u'){
+            chars[i]=telexMakeVowel('ư',m1.tone,m1.upper);
+            return telexReanchorTone(chars.join(''));
+          }
+          chars[i]=telexMakeVowel('u',m1.tone,m1.upper);
+          return chars.join('')+key;
+        }
+      }
+    }
+    const wmap={a:'ă',o:'ơ',u:'ư'}, wundo={'ă':'a','ơ':'o','ư':'u'};
+    for(let i=chars.length-1;i>=0;i--){
+      const m=TELEX_META[chars[i]];
+      if(!m) continue;
+      if(m.base==='u' && i>=1 && wl[i-1]==='q' && i+1<chars.length && TELEX_META[chars[i+1]]) continue;
+      if(wmap[m.base]){
+        chars[i]=telexMakeVowel(wmap[m.base],m.tone,m.upper);
+        return telexReanchorTone(chars.join(''));
+      }
+      if(wundo[m.base]){
+        chars[i]=telexMakeVowel(wundo[m.base],m.tone,m.upper);
+        return chars.join('')+key;
+      }
+    }
+    return null;
+  }
+
+  if(k in TELEX_TONE_KEYS){
+    const wantTone=TELEX_TONE_KEYS[k];
+    const {tone:curTone}=telexGetTone(prev);
+    if(wantTone===0) return curTone>0?telexSetTone(prev,0):null;
+    if(curTone===wantTone) return telexSetTone(prev,0)+key;
+    const nw=telexSetTone(prev,wantTone);
+    return nw!==prev?nw:null;
+  }
+
+  const combined=prev+key;
+  const reanchored=telexReanchorTone(combined);
+  return reanchored!==combined?reanchored:null;
+}
+function attachTelexInput(el, onUpdate){
+  if(!el) return;
+  let composing=false;
+  el.addEventListener('compositionstart',()=>{ composing=true; });
+  el.addEventListener('compositionend',()=>{
+    composing=false;
+    if(onUpdate) onUpdate(el.value);
+  });
+  el.addEventListener('input',e=>{
+    if(composing || e.isComposing){
+      if(onUpdate) onUpdate(el.value);
+      return;
+    }
+    const itype=e.inputType||'';
+    const data=typeof e.data==='string'?e.data:'';
+    if((!itype || itype==='insertText') && data.length===1 && /^[a-zA-Z]$/.test(data)){
+      const pos=el.selectionStart;
+      if(typeof pos==='number' && pos===el.selectionEnd && pos>0){
+        const val=el.value;
+        if(val[pos-1]===data){
+          let start=pos-1;
+          while(start>0 && /[a-zA-ZÀ-ỹĐđ]/.test(val[start-1])) start--;
+          const prev=val.slice(start,pos-1);
+          const replaced=applyTelexSyllable(prev,data);
+          if(replaced!==null && replaced!==prev+data){
+            const nextVal=val.slice(0,start)+replaced+val.slice(pos);
+            const nextPos=start+replaced.length;
+            el.value=nextVal;
+            try{ el.setSelectionRange(nextPos,nextPos); }catch(err){}
+          }
+        }
+      }
+    }
+    if(onUpdate) onUpdate(el.value);
+  });
+}
+
 function drawKB(){
   $('vowels').innerHTML=VOWELS.map(v=>`<button type="button" data-v="${v}" class="${v===sel?'sel':''}">${v}</button>`).join('')
     +`<button type="button" data-c="đ" class="spec">đ</button>`
@@ -3784,17 +4283,18 @@ function canonicalizeSynonyms(s){
 
 function submit(){
   if(answered)return;
-  const q=order[idx];if(q.t==='vi2zh'||q.t==='reading')return;
+  const q=order[idx];if(q.t==='vi2zh'||q.t==='reading'||isListenQ(q))return;
   if(q.t==='dict_cloze'){ submitDictCloze(q); return; }
   const ta=$('ta'); if(!ta) return;
   const val=ta.value;if(!val.trim())return;
+  const valCmp=(q.t==='num_type'&&q.th!=='number')?viDigitsToWords(val):val; // 时间/日期/价钱里写的阿拉伯数字先转成越语读法再比对
   answered=true;
   const stripClf=s=>s.replace(/^(quả|trái|cái|chiếc|con|quyển|cuốn|đôi|tờ|bức|tấm|hòn|ngôi|cây|củ)\s+/,'');
-  let target=norm(val).replace(/[–—~　]/g,' ').replace(/\s+/g,' ').trim();
+  let target=norm(valCmp).replace(/[–—~　]/g,' ').replace(/\s+/g,' ').trim();
   const targetSyn=canonicalizeSynonyms(target);
   const targetNoClf=q.t==='vocab'?stripClf(targetSyn):targetSyn;
   const targetNoTone=stripDiacritics(targetNoClf);
-  const cands=[q.std,...(q.acc||[])];
+  const cands=[q.std,...(q.acc||[])].map(c=>(q.t==='num_type'&&q.th!=='number')?viDigitsToWords(c):c); // 写题里带阿拉伯数字的备选答案同样先转成越语读法
 
   const exactOk=cands.some(c=>{
     const nc=canonicalizeSynonyms(norm(c));
@@ -3808,8 +4308,8 @@ function submit(){
   });
   const ok=exactOk || toneOnlyOk;
   if(ok){right++;streak++;}else{streak=0;}
-  feedback(ok,q,val,toneOnlyOk);
-  pushHist(q,ok,val);
+  feedback(ok,q,q.t==='num_type'?valCmp:val,toneOnlyOk);
+  pushHist(q,ok&&!toneOnlyOk,val); // 声调错：本次算对，但记录与 SRS 按错入账，进错题本
 }
 
 /* ---------- 键盘快捷键（桌面端刷题提速） ---------- */
@@ -3823,7 +4323,7 @@ document.addEventListener('keydown',e=>{
     }
     return;
   }
-  if((q.t==='vi2zh'||q.t==='reading') && currentOpts.length){
+  if((q.t==='vi2zh'||q.t==='reading'||isListenQ(q)) && currentOpts.length){
     const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3,'A':0,'B':1,'C':2,'D':3};
     if(e.key in map && map[e.key]<currentOpts.length){
       e.preventDefault();
@@ -3841,7 +4341,7 @@ document.addEventListener('keydown',e=>{
         submit();
       }
     }
-  }else if((q.t==='zh2vi'||q.t==='vocab'||q.t==='dict_full') && e.key==='Enter' && !e.shiftKey && !e.isComposing){
+  }else if((q.t==='zh2vi'||q.t==='vocab'||q.t==='dict_full'||q.t==='num_type') && e.key==='Enter' && !e.shiftKey && !e.isComposing){
     const ta=$('ta');
     if(ta && document.activeElement===ta && ta.value.trim()){
       e.preventDefault();
@@ -3856,13 +4356,28 @@ function rowTime(ts){
 }
 
 function histDetail(h){
+  if(h.t==='listen'||h.t==='num_listen'||h.t==='num_type'){
+    const isType=h.t==='num_type';
+    return `<div style="padding-top:10px">
+      ${isType?`<p style="margin:0;font-size:13px;color:var(--ink2)">题目：<b>${esc(h.zh)}</b></p>`:''}
+      <p style="margin:${isType?'6px':'0'} 0 0;font-size:13px;color:var(--ink2)">你的作答：
+        <b style="color:${h.ok?'var(--ok)':'var(--accent)'}">${esc(h.val)||'—'}</b></p>
+      <div class="panel" style="margin-top:10px">
+        <p class="lb"><span>${isType?'正确写法':'听到的越南语'}</span>${spkBtn(h.vi,'朗读')}</p>
+        <p class="sent">${renderWordTap(h.vi)}</p>
+        ${isType?'':`<p style="margin:6px 0 0;font-size:14px;color:var(--ink2)">对应：${esc(h.zh)}</p>`}
+      </div>
+      ${h.note?`<div class="note"><b>说明　</b>${esc(h.note)}</div>`:''}
+    </div>`;
+  }
   if(h.t==='reading'){
+
     return `<div style="padding-top:10px">
       <p style="margin:0;font-size:13px;color:var(--ink2)">你的选择：
         <b style="color:${h.ok?'var(--ok)':'var(--accent)'}">${esc(h.val)||'—'}</b></p>
       <div class="panel" style="margin-top:10px">
         <p class="lb"><span>正确答案</span>${spkBtn(h.std,'朗读')}</p>
-        <p class="sent">${esc(h.std)}</p>
+        <p class="sent">${renderWordTap(h.std)}</p>
       </div>
       ${h.passageLines?renderPassageCard(h,true):''}
       ${h.note?`<div class="note"><b>解析　</b>${esc(h.note)}</div>`:''}
@@ -3870,15 +4385,15 @@ function histDetail(h){
   }
   const vi=h.t==='vi2zh'?h.vi:h.std;
   const words=(h.t==='vocab'&&h.py&&h.py!=='—')
-    ? `<li><span class="wrd">${esc(h.std)}</span><span class="py2">${esc(h.py)}</span><span class="mean">${esc(h.zh||'')}</span></li>`
-    : explain(vi).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+    ? `<li><span class="wrd wt" data-w="${esc(h.std)}">${esc(h.std)}</span><span class="py2">${esc(h.py)}</span><span class="mean">${esc(h.zh||'')}</span></li>`
+    : explain(vi).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd wt" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
   const lab=h.t==='vi2zh'?'中文意思':(h.t==='dict_cloze'||h.t==='dict_full')?'完整原句':'标准答案';
   return `<div style="padding-top:10px">
     <p style="margin:0;font-size:13px;color:var(--ink2)">你的作答：
       <b style="color:${h.ok?'var(--ok)':'var(--accent)'}">${esc(h.val)||'—'}</b></p>
     <div class="panel" style="margin-top:10px">
       <p class="lb"><span>${lab}</span>${spkBtn(vi,'朗读')}</p>
-      <p class="sent">${h.t==='vocab'?(h.em||'')+' ':''}${esc(h.std)}</p>
+      <p class="sent">${h.t==='vocab'?(h.em||'')+' ':''}${renderWordTap(h.std)}</p>
     </div>
     ${words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:''}
     ${h.note?`<div class="note"><b>${h.t==='vocab'?'提示':'语法点'}　</b>${esc(h.note)}</div>`:''}
@@ -4035,8 +4550,8 @@ function renderHistory(){
     return;
   }
   $('stage').innerHTML=histView.map((h,i)=>{
-    const tag=h.t==='dict_cloze'?'[填空] ':h.t==='dict_full'?'[默写] ':'';
-    const title=(h.t==='vi2zh'||h.t==='reading')?h.vi:(tag+(h.em?h.em+' '+h.zh:h.zh));
+    const tag=h.t==='dict_cloze'?'[填空] ':h.t==='dict_full'?'[默写] ':h.t==='listen'?'[听力] ':h.t==='num_listen'?'[数字·听] ':h.t==='num_type'?'[数字·写] ':'';
+    const title=(h.t==='vi2zh'||h.t==='reading'||isListenQ(h))?h.vi:(tag+(h.em?h.em+' '+h.zh:h.zh));
     return `<div class="hitem" data-i="${i}" style="border:1px solid var(--line-soft);background:var(--card);border-radius:16px;padding:13px 15px;margin-top:10px;box-shadow:var(--sh-sm)">
       <div class="hhead" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
         <span style="font-size:14px;font-weight:800;color:${h.ok?'var(--ok)':'var(--accent)'}">${h.ok?'✓':'✕'}</span>
@@ -4083,11 +4598,22 @@ function feedback(ok,q,val,toneWarn,blankResults){
   const kbBtn=document.getElementById('kbtoggle'); if(kbBtn) kbBtn.style.display='none';
 
   const std=q.t==='vi2zh'?q.vi:q.std;
-  const words=explain(std).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
+  const words=explain(std).filter(w=>w.p&&w.p!=='—').map(w=>`<li><span class="wrd wt" data-w="${esc(w.w)}">${esc(w.w)}</span><span class="py2">${esc(w.p)}</span><span class="mean">${esc(w.z)}</span></li>`).join('');
   const yourAns=((!ok || toneWarn) && val!==undefined && q.t!=='dict_cloze')?renderDiffPanel(val,q):'';
   const wordsPanel=words?`<div class="panel"><p class="lb">逐词 · 河内北部近似音</p><ul class="words">${words}</ul></div>`:'';
   let body='';
-  if(q.t==='dict_cloze'){
+  if(isListenQ(q)){
+    const num=q.t==='num_listen';
+    body=`<div class="panel"><p class="lb"><span>${num?'听到的内容':'原句'}</span>${spkBtn(q.vi,'再听')}</p><p class="sent">${renderWordTap(q.vi)}</p>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--ink2)">${num?'对应':'中文意思'}：${esc(q.zh)}</p></div>
+      ${q.note?`<div class="note"><b>说明　</b>${esc(q.note)}</div>`:''}`;
+  }else if(q.t==='num_type'){
+    const alts=(q.acc||[]).filter(a=>a!==q.std);
+    body=`${yourAns}<div class="panel"><p class="lb"><span>正确写法</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${renderWordTap(q.vi)}</p>
+        ${alts.length?`<p style="margin:8px 0 0;font-size:13px;color:var(--ink2)">也可以写成：${alts.map(esc).join(' / ')}</p>`:''}</div>
+      ${q.note?`<div class="note"><b>说明　</b>${esc(q.note)}</div>`:''}`;
+  }else if(q.t==='dict_cloze'){
+
     const blankPanel=(Array.isArray(blankResults) && blankResults.length)
       ? `<div class="panel"><p class="lb"><span>逐空核对</span></p><div class="cloze-res">${blankResults.map(r=>
           `<span class="dtok ${r.status}"><span>空${r.idx}：${esc(r.user)}</span><small>${r.status==='ok'?'✓ 正确':(r.status==='tone'?'声调→ '+esc(r.expected):'应为 '+esc(r.expected))}</small></span>`
@@ -4098,30 +4624,30 @@ function feedback(ok,q,val,toneWarn,blankResults){
       ${wordsPanel}
       ${q.note?`<div class="note"><b>语法点　</b>${esc(q.note)}</div>`:''}`;
   }else if(q.t==='dict_full'){
-    body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${esc(q.std)}</p></div>
+    body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${renderWordTap(q.std)}</p></div>
       ${wordsPanel}
       ${q.note?`<div class="note"><b>语法点　</b>${esc(q.note)}</div>`:''}`;
   }else if(q.t==='vocab'){
     const pyHtml=(q.py && q.py!=='—')?`<p style="margin:6px 0 0;color:var(--accent);font-weight:600">${esc(q.py)}</p>`:'';
     body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p>
-        <p class="sent">${esc(q.em)} ${esc(q.std)}</p>${pyHtml}</div>
+        <p class="sent">${esc(q.em)} ${renderWordTap(q.std)}</p>${pyHtml}</div>
       <div class="note"><b>提示　</b>${esc(q.note)}</div>`;
   }else if(q.t==='zh2vi'){
-    body=`${yourAns}<div class="panel"><p class="lb"><span>标准答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${esc(q.std)}</p></div>
+    body=`${yourAns}<div class="panel"><p class="lb"><span>标准答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${renderWordTap(q.std)}</p></div>
       ${wordsPanel}
       <div class="note"><b>语法点　</b>${esc(q.note)}</div>`;
   }else if(q.t==='reading'){
     const pBox=$('stage').querySelector('.passage-box');
     if(pBox) pBox.outerHTML=renderPassageCard(q,true);
-    body=`<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${esc(q.std)}</p></div>
+    body=`<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${renderWordTap(q.std)}</p></div>
       <div class="note"><b>阅读解析　</b>${esc(q.note)}</div>`;
   }else{
-    body=`<div class="panel"><p class="lb"><span>原句</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${esc(q.vi)}</p></div>
+    body=`<div class="panel"><p class="lb"><span>原句</span>${spkBtn(q.vi,'朗读')}</p><p class="sent">${renderWordTap(q.vi)}</p></div>
       ${wordsPanel}
       <div class="note"><b>说明　</b>${esc(q.note)}</div>`;
   }
   const vClass = ok ? (toneWarn ? 'warn' : 'good') : 'bad';
-  const vText = ok ? (toneWarn ? '✓ 算对（注意声调）' : '✓ 正确') : '✕ 不对';
+  const vText = ok ? (toneWarn ? '✓ 算对 · 声调有误，已记入错题本' : '✓ 正确') : '✕ 不对';
   const box=document.createElement('div');
   box.innerHTML=`<div class="verdict ${vClass}">${vText}<small>${(q.t==='zh2vi'||q.t==='dict_cloze'||q.t==='dict_full')?' · 正确答案见下':''}</small></div>${body}`;
   $('stage').appendChild(box);
