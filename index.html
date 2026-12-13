@@ -2020,6 +2020,23 @@ function speakVi(text, btn, rate){
       synth.speak(u);
     }catch(e){ showToast('暂时无法播放语音'); }
   };
+  // 在线河内读音优先，失败回退手机朗读
+  try{
+    let clean0=cleanViForSpeech(text);
+    if(clean0 && clean0.length<=180 && navigator.onLine){
+      if(window.__vzAudio){ try{window.__vzAudio.pause();}catch(e){} }
+      const au=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q='+encodeURIComponent(clean0));
+      window.__vzAudio=au;
+      au.playbackRate=Math.max(0.5,Math.min(1.2,rate||getEffectiveRate()||0.88));
+      let fell=false;
+      const fallback=()=>{ if(!fell){ fell=true; run(); } };
+      au.onerror=fallback;
+      const p=au.play();
+      if(p&&p.catch) p.catch(fallback);
+      if(btn){ document.querySelectorAll('.spk.playing').forEach(b=>b.classList.remove('playing')); btn.classList.add('playing'); au.onended=()=>btn.classList.remove('playing'); }
+      return;
+    }
+  }catch(e){}
   try{
     if(synth.speaking || synth.pending){
       synth.cancel();
