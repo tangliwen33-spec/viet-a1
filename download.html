@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>越南语 A1 · 随练 — 下载</title>
+<meta name="description" content="越南语 A1 随练：对着河内大学教材练。语法一问一答、单词默写、逐句点读、错题复习，安卓下载、苹果添加主屏幕、网页直接打开。">
+<meta name="theme-color" content="#F6F3EE">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#F6F3EE; --card:#FFFDFA; --ink:#17130F; --ink2:#6B665F; --ink3:#A79F96;
+    --accent:#BE3B2B; --accent-soft:#FAEDEA; --ok:#2C6650; --ok-soft:#EDF4EF;
+    --line:#E7E0D5; --line-soft:#F1EBE1;
+    --radius:18px; --shadow:0 6px 24px rgba(23,19,15,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.6; padding:0 20px calc(40px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  /* 顶部 */
+  header{
+    display:flex;align-items:center;gap:10px;
+    padding:18px 0 6px;font-weight:800;font-size:17px;letter-spacing:.01em;
+  }
+  header img{width:34px;height:34px;border-radius:9px}
+  header .vn{color:var(--accent)}
+  /* 主视觉 */
+  .hero{text-align:center;padding:38px 0 8px}
+  .hero img.appicon{
+    width:104px;height:104px;border-radius:26px;box-shadow:var(--shadow);
+  }
+  .hero h1{font-size:34px;line-height:1.25;margin:20px 0 6px;letter-spacing:-.01em}
+  .hero h1 .vn{color:var(--accent)}
+  .hero .tagline{font-size:17px;color:var(--ink2);max-width:520px;margin:0 auto}
+  .hero .tagline b{color:var(--ink)}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}
+  .badge{
+    font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-soft);
+    border-radius:999px;padding:4px 12px;
+  }
+  /* 下载按钮区 */
+  .cta{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:26px auto 0}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    text-decoration:none;border-radius:16px;padding:16px 20px;
+    font-size:17px;font-weight:800;transition:transform .08s ease,opacity .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:1px}
+  .btn .txt{text-align:left;line-height:1.3}
+  .btn-android{background:var(--accent);color:#fff;box-shadow:0 10px 26px rgba(190,59,43,.28)}
+  .btn-web{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+  .btn svg{flex:none}
+  .cta .note{font-size:12.5px;color:var(--ink3);text-align:center}
+  /* 功能卡片 */
+  section{margin-top:48px}
+  section h2{font-size:23px;text-align:center;margin-bottom:6px}
+  section .sub{text-align:center;color:var(--ink2);font-size:14.5px;margin-bottom:22px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:900px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .feat{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);
+  }
+  .feat .ico{
+    width:44px;height:44px;border-radius:13px;background:var(--accent-soft);
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;
+  }
+  .feat h3{font-size:16.5px;margin-bottom:5px}
+  .feat p{font-size:14px;color:var(--ink2)}
+  .feat .demo{
+    margin-top:12px;background:var(--bg);border-radius:12px;padding:11px 13px;
+    font-size:14px;line-height:1.55;
+  }
+  .feat .demo .q{color:var(--accent);font-weight:700}
+  .feat .demo .a{color:var(--ok);font-weight:700}
+  .feat .demo .zh{color:var(--ink3);font-size:12.5px}
+  /* 安装说明 */
+  .install{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.install{grid-template-columns:1fr 1fr 1fr}}
+  .step{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);
+  }
+  .step h3{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .step ol{padding-left:20px;font-size:14px;color:var(--ink2)}
+  .step ol li{margin:5px 0}
+  .step ol b{color:var(--ink)}
+  .step .go{
+    display:inline-block;margin-top:12px;font-size:14px;font-weight:800;
+    color:var(--accent);text-decoration:none;
+  }
+  footer{
+    margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    text-align:center;font-size:12.5px;color:var(--ink3);line-height:1.8;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="icon-512.png" alt="越南语 A1 随练图标">
+    <span>越南语 A1 <span class="vn">· 随练</span></span>
+  </header>
+
+  <div class="hero">
+    <img class="appicon" src="icon-512.png" alt="越南语 A1 随练">
+    <h1>越南语 A1 <span class="vn">随练</span></h1>
+    <p class="tagline">对着<b>河内大学教材</b>练越南语：语法上问下答、单词随机默写、逐句点读，<b>零基础</b>也能跟着课本一步步过。</p>
+    <div class="badges">
+      <span class="badge">1–18 课全覆盖</span>
+      <span class="badge">五百多句默写池</span>
+      <span class="badge">河内北部口音</span>
+      <span class="badge">离线可用</span>
+    </div>
+
+    <div class="cta">
+      <a class="btn btn-android" id="btnAndroid" href="https://github.com/tangliwen33-spec/viet-a1/releases/download/v2.0/viet-a1-android.apk" download>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v10.2m0 0 4-4m-4 4-4-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2.2A1.8 1.8 0 0 0 5.8 21h12.4A1.8 1.8 0 0 0 20 19.2V17" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="txt">安卓下载<small>APK 安装包 · 点了直接装</small></span>
+      </a>
+      <a class="btn btn-web" href="index.html">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#BE3B2B" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3Z" stroke="#BE3B2B" stroke-width="2"/></svg>
+        <span class="txt">网页版直接打开<small>不用装 · 苹果安卓都能用</small></span>
+      </a>
+      <p class="note" id="platformNote">苹果手机看下面三步，添加到主屏幕就像 App 一样。</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>为什么用随练</h2>
+    <p class="sub">不是泛泛学越南语，是对着你的课本和考试练</p>
+    <div class="grid">
+      <div class="feat">
+        <div class="ico">🇻🇳</div>
+        <h3>全局中越对照</h3>
+        <p>每句越南语都配中文意思和近似音，零基础也看得懂，不用猜。</p>
+        <div class="demo">Bạn tên là gì?<br><span class="zh">你叫什么名字？</span></div>
+      </div>
+      <div class="feat">
+        <div class="ico">💬</div>
+        <h3>语法一问一答</h3>
+        <p>跟课本一样排版：上面写这个语法怎么问，下面写怎么回答，一眼看懂。</p>
+        <div class="demo"><span class="q">问</span> Bạn tên là gì?<br><span class="a">答</span> Tôi tên là Nam.</div>
+      </div>
+      <div class="feat">
+        <div class="ico">✏️</div>
+        <h3>单词默写</h3>
+        <p>像百词斩那样随机出题：挖空一两个词填空，或者整句默写。五百多句池子，练多了也不重复。</p>
+      </div>
+      <div class="feat">
+        <div class="ico">🔊</div>
+        <h3>逐句点读 · 河内音</h3>
+        <p>问句答句、短文每行都能点读，按河内北部口音，可选声音、慢速跟读。</p>
+      </div>
+      <div class="feat">
+        <div class="ico">🔁</div>
+        <h3>错题复习</h3>
+        <p>错的题自动进错题本，按遗忘曲线推回来重练，记不住的反复见。</p>
+      </div>
+      <div class="feat">
+        <div class="ico">📚</div>
+        <h3>句子翻译 + 短文阅读</h3>
+        <p>1–18 课句子题、9 篇短文逐句朗读、生词表，还有 AI 出题陪你加练。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>怎么装</h2>
+    <p class="sub">三种方式，选顺手的</p>
+    <div class="install">
+      <div class="step">
+        <h3>🤖 安卓手机</h3>
+        <ol>
+          <li>点上面的<b>「安卓下载」</b></li>
+          <li>下载完点开安装包</li>
+          <li>提示未知来源时，点<b>允许安装</b></li>
+          <li>装好桌面就有图标，离线能练</li>
+        </ol>
+        <a class="go" href="https://github.com/tangliwen33-spec/viet-a1/releases/download/v2.0/viet-a1-android.apk" download>下载安卓版 →</a>
+      </div>
+      <div class="step">
+        <h3>🍎 苹果手机</h3>
+        <ol>
+          <li>用 <b>Safari</b> 打开网页版</li>
+          <li>点底部<b>分享按钮</b></li>
+          <li>选<b>「添加到主屏幕」</b></li>
+          <li>桌面图标点开，全屏像 App</li>
+        </ol>
+        <a class="go" href="index.html">打开网页版 →</a>
+      </div>
+      <div class="step">
+        <h3>🌐 直接用网页</h3>
+        <ol>
+          <li>点<b>「网页版直接打开」</b></li>
+          <li>不用注册、不用装</li>
+          <li>记录存在自己手机里</li>
+          <li>更新自动到，不用重装</li>
+        </ol>
+        <a class="go" href="index.html">现在开始练 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    越南语 A1 · 随练 — 对着河内大学教材练<br>
+    语法问答 · 单词默写 · 逐句点读 · 错题复习
+  </footer>
+
+</div>
+<script>
+  // 按设备给一句提示，安卓突出下载、苹果突出添加主屏幕
+  (function(){
+    var ua = navigator.userAgent || '';
+    var note = document.getElementById('platformNote');
+    if (/Android/i.test(ua)) {
+      note.textContent = '检测到安卓手机：点红色按钮下载安装，离线也能练。';
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      note.textContent = '检测到苹果手机：用 Safari 打开网页版，分享 → 添加到主屏幕。';
+    }
+  })();
+</script>
+</body>
+</html>
