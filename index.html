@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="越南语 A1">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#EDF2F7">
+<meta name="theme-color" content="#F2F2F7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -14,578 +14,946 @@
 <meta name="description" content="越南语 A1 离线随练：句子翻译、生词默写、单词默写、短文阅读、听力盲听选意思、数字专项（数字/日期/时间/钱/电话）、AI 出题与 1/3/7 天错题复习，支持逐词点读、河内音朗读与 0.6/0.75 慢速。、汉越词专项、中越词典、AI 课场景对话">
 <style>
   :root{
-    --bg:#EDF2F7; --card:rgba(255,255,255,.56); --ink:#101828; --ink2:#3D4A5C; --ink3:#728096;
-    --line:rgba(255,255,255,.78); --line-soft:rgba(15,23,42,.075);
-    --accent:#0D6E55; --accent-soft:rgba(13,110,85,.12);
-    --ok:#127A5B; --ok-soft:rgba(18,122,91,.13);
-    --bad:#C43E32; --bad-soft:rgba(196,62,50,.12);
-    --warn:#9A6700; --warn-soft:rgba(154,103,0,.13);
+    /* Apple iOS 26 System Palette & Liquid Glass Optical Tokens */
+    --bg:#F2F2F7;
+    --card:rgba(255,255,255,.72);
+    --ink:#1C1C1E;
+    --ink2:rgba(60,60,67,.74);
+    --ink3:rgba(60,60,67,.46);
+    --line:rgba(255,255,255,.86);
+    --line-soft:rgba(60,60,67,.09);
 
-    /* 全局液态玻璃核心 Token */
-    --lg-surface:rgba(255,255,255,.54);
-    --lg-surface-strong:rgba(255,255,255,.72);
-    --lg-surface-soft:rgba(255,255,255,.42);
-    --lg-dark:rgba(17,24,39,.76);
-    --lg-border:rgba(255,255,255,.82);
-    --lg-border-soft:rgba(255,255,255,.65);
-    --lg-rim:inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(15,23,42,.05),inset 1px 0 0 rgba(255,255,255,.52);
-    --lg-rim-dark:inset 0 1.5px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(0,0,0,.22);
-    --blur:saturate(190%) blur(22px);
-    --lg-blur:saturate(220%) blur(30px);
-    --sh-xs:0 2px 8px -3px rgba(15,23,42,.07);
-    --sh-sm:0 8px 24px -12px rgba(15,23,42,.13),0 2px 6px -1px rgba(15,23,42,.05);
-    --sh-md:0 16px 38px -16px rgba(15,23,42,.18),0 4px 12px -4px rgba(15,23,42,.06);
-    --lg-sh:0 20px 44px -14px rgba(15,23,42,.24),0 4px 14px -2px rgba(15,23,42,.08);
+    /* Apple HIG System Tints */
+    --accent:#007AFF;
+    --accent-soft:rgba(0,122,255,.11);
+    --ok:#248A3D;
+    --ok-soft:rgba(52,199,89,.14);
+    --bad:#D70015;
+    --bad-soft:rgba(255,59,48,.12);
+    --warn:#B25000;
+    --warn-soft:rgba(255,149,0,.14);
+
+    /* Dynamic ambient light shift (updated softly on scroll) */
+    --lg-light-x:50%;
+
+    /* GlassCard (hold): frosted crystal surface + hairline physical edge + specular rim */
+    --lg-surface:linear-gradient(180deg,rgba(255,255,255,.80) 0%,rgba(255,255,255,.62) 100%);
+    --lg-surface-strong:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.74) 100%);
+    --lg-surface-soft:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(255,255,255,.46) 100%);
+
+    /* GlassButton (press): clear crystal & Apple-tinted glass */
+    --lg-btn-bg:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.66) 100%);
+    --lg-btn-bg-active:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(246,246,250,.82) 100%);
+    --lg-tint-blue:linear-gradient(180deg,rgba(10,132,255,.90) 0%,rgba(0,113,227,.95) 100%);
+    --lg-dark:linear-gradient(180deg,rgba(36,36,40,.84) 0%,rgba(20,20,23,.90) 100%);
+    --lg-accent-glass:linear-gradient(180deg,rgba(0,122,255,.15) 0%,rgba(0,122,255,.09) 100%);
+    --lg-bad-glass:linear-gradient(180deg,rgba(255,59,48,.15) 0%,rgba(255,59,48,.09) 100%);
+    --lg-search-bg:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.64) 100%);
+
+    /* Physical glass edge & specular bevel (zero neon/rainbow tint) */
+    --lg-border:rgba(255,255,255,.86);
+    --lg-border-soft:rgba(60,60,67,.08);
+    --lg-hairline:0 0 0 0.5px rgba(0,0,0,.075);
+    --lg-rim:
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 0 0 0.5px rgba(255,255,255,.64),
+      inset 0 -1px 0 rgba(0,0,0,.045),
+      var(--lg-hairline);
+    --lg-btn-rim:
+      inset 0 1px 0 rgba(255,255,255,.99),
+      inset 0 0 0 0.5px rgba(255,255,255,.72),
+      inset 0 -1px 1px rgba(0,0,0,.06),
+      var(--lg-hairline);
+    --lg-rim-tint:
+      inset 0 1px 0 rgba(255,255,255,.46),
+      inset 0 0 0 0.5px rgba(255,255,255,.22),
+      inset 0 -1px 1px rgba(0,0,0,.18),
+      0 0 0 0.5px rgba(0,88,188,.22);
+    --lg-rim-dark:
+      inset 0 1px 0 rgba(255,255,255,.28),
+      inset 0 0 0 0.5px rgba(255,255,255,.12),
+      inset 0 -1px 1px rgba(0,0,0,.30),
+      0 0 0 0.5px rgba(0,0,0,.22);
+
+    /* Apple Spring Curves (ζ ≈ 0.42–0.56 feel) */
+    --lg-spring:cubic-bezier(.22,1.28,.36,1);
+    --lg-ease:cubic-bezier(.25,.1,.25,1);
+
+    /* Backdrop Material Blur */
+    --blur:saturate(180%) blur(24px);
+    --lg-blur:saturate(190%) blur(32px);
+
+    /* Restrained Apple Ambient Shadows */
+    --sh-xs:0 1px 3px rgba(0,0,0,.05),0 1px 1px rgba(0,0,0,.03);
+    --sh-sm:0 4px 18px -6px rgba(0,0,0,.08),0 1px 3px rgba(0,0,0,.04);
+    --sh-md:0 10px 28px -10px rgba(0,0,0,.11),0 2px 6px rgba(0,0,0,.04);
+    --lg-sh:0 14px 36px -10px rgba(0,0,0,.15),0 2px 8px rgba(0,0,0,.05);
   }
+
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   html{-webkit-text-size-adjust:100%}
-  body{color:var(--ink);background:var(--bg);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC",sans-serif;
-    font-size:16.5px;line-height:1.6;padding-bottom:calc(122px + env(safe-area-inset-bottom));
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{
+    color:var(--ink);
+    background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    padding-bottom:calc(120px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
 
-  /* 柔和色彩氛围背景：让全站液态玻璃自然透出细腻光感，不花哨 */
-  body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transform:translateZ(0);
+  /* 苹果式克制中性日光底景：无彩色 AI 霓虹渐变，仅保留细腻的明暗天光层次供液态玻璃折射 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;transform:translateZ(0);
     background:
-      radial-gradient(66% 48% at 8% 4%, rgba(126,204,178,.42), transparent 68%),
-      radial-gradient(62% 46% at 94% 10%, rgba(147,191,248,.42), transparent 68%),
-      radial-gradient(60% 48% at 84% 58%, rgba(226,196,244,.36), transparent 68%),
-      radial-gradient(68% 52% at 14% 78%, rgba(246,216,184,.38), transparent 70%),
-      radial-gradient(72% 50% at 52% 104%, rgba(152,212,196,.36), transparent 70%),
-      linear-gradient(165deg,#F2F6FA 0%,#EBF1F7 48%,#F0F3F9 100%)}
-  body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
-    background:radial-gradient(120% 70% at 50% -10%,rgba(255,255,255,.65) 0%,rgba(255,255,255,0) 60%)}
+      radial-gradient(90% 56% at var(--lg-light-x,50%) -8%,rgba(255,255,255,.94) 0%,rgba(255,255,255,0) 64%),
+      radial-gradient(64% 48% at 12% 24%,rgba(216,226,240,.46) 0%,transparent 70%),
+      radial-gradient(64% 48% at 88% 72%,rgba(210,220,234,.42) 0%,transparent 70%),
+      linear-gradient(180deg,#F5F5F7 0%,#EFEFF4 52%,#E9EBF0 100%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);
+    background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 32%);
+  }
 
-  /* 顶部吸顶毛玻璃栏 */
-  .top{position:sticky;top:0;z-index:26;max-width:580px;margin:0 auto;
-    padding:calc(12px + env(safe-area-inset-top)) 18px 11px;
-    background:rgba(244,248,252,.52);
+  /* 动态高光基础层：所有支持触控/指针追光的玻璃表面 */
+  .lg-spec-host{position:relative;overflow:hidden}
+  .lg-spec-host::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    background:radial-gradient(240px circle at var(--lg-mx,50%) var(--lg-my,0%),
+      rgba(255,255,255,.48) 0%,
+      rgba(255,255,255,.14) 36%,
+      rgba(255,255,255,0) 70%);
+    opacity:var(--lg-hot,0);
+    transition:opacity .28s var(--lg-ease);
+  }
+  .bigbtn.big-primary.lg-spec-host::after,
+  .action button.lg-spec-host::after,
+  .listen-play.lg-spec-host::after{
+    background:radial-gradient(220px circle at var(--lg-mx,50%) var(--lg-my,0%),
+      rgba(255,255,255,.32) 0%,
+      rgba(255,255,255,.08) 40%,
+      rgba(255,255,255,0) 70%);
+  }
+
+  /* 顶部 iOS 26 导航栏：高透毛玻璃 + 0.5px 系统分割线 */
+  .top{
+    position:sticky;top:0;z-index:26;max-width:580px;margin:0 auto;
+    padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+    background:rgba(242,242,247,.74);
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    border-bottom:1px solid rgba(255,255,255,.72);
-    box-shadow:inset 0 -1px 0 rgba(15,23,42,.04),0 8px 24px -18px rgba(15,23,42,.18)}
+    border-bottom:0.5px solid rgba(60,60,67,.12);
+    box-shadow:inset 0 0.5px 0 rgba(255,255,255,.85);
+  }
   .row1{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .eyebrow{font-size:14px;letter-spacing:.02em;color:var(--ink);font-weight:750;
+  .eyebrow{font-size:15px;letter-spacing:-.015em;color:var(--ink);font-weight:650;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stats{display:flex;gap:12px;font-size:12.5px;color:var(--ink2);
-    font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:2px}
-  .stats b{color:var(--ink);font-weight:750}
-  .bar{height:3.5px;background:rgba(15,23,42,.09);border-radius:99px;overflow:hidden;margin:10px 0 0}
-  .bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .35s cubic-bezier(.32,.72,0,1)}
-  .headrow{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
-  .avatar{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:16px;font-weight:800;flex:none;
-    color:#fff;background:var(--lg-dark);letter-spacing:.02em;border:1px solid rgba(255,255,255,.26);
+  .stats{display:flex;gap:12px;font-size:12px;color:var(--ink2);
+    font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:1px}
+  .stats b{color:var(--ink);font-weight:650}
+  .bar{height:3px;background:rgba(60,60,67,.10);border-radius:999px;overflow:hidden;margin:9px 0 0}
+  .bar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .36s cubic-bezier(.32,.72,0,1)}
+  .headrow{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .avatar{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:700;flex:none;
+    color:#fff;background:var(--lg-dark);letter-spacing:0;border:0;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim-dark),0 6px 16px -6px rgba(15,23,42,.38)}
+    box-shadow:var(--lg-rim-dark),0 4px 12px -4px rgba(0,0,0,.28);
+  }
   .pills{display:flex;gap:6px;flex:none;align-items:center}
-  .pill{display:inline-flex;align-items:center;gap:4px;height:33px;padding:0 12px;border-radius:999px;
-    background:var(--lg-surface);border:1px solid var(--lg-border);font:inherit;font-size:12.5px;font-weight:650;color:var(--ink);
+  .pill{
+    display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;
+    background:var(--lg-btn-bg);border:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-xs);
-    transition:transform .14s ease,background .18s ease,color .18s ease}
-  .pill:active{transform:scale(.95)}
+    box-shadow:var(--lg-btn-rim),var(--sh-xs);
+    transition:transform .22s var(--lg-spring),background .16s ease,box-shadow .16s ease,color .16s ease;
+  }
+  .pill:active{transform:scale(.94);background:var(--lg-btn-bg-active)}
+  #slowPill[style*="accent-soft"]{
+    background:var(--lg-accent-glass) !important;color:var(--accent) !important;
+    border-color:transparent !important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 0.5px rgba(0,122,255,.28),var(--sh-xs) !important;
+  }
 
-  #backbar{max-width:580px;margin:10px auto 0;padding:0 18px;display:flex;align-items:center;justify-content:space-between}
-  #backbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--lg-border);background:var(--lg-surface);
-    color:var(--ink);font:inherit;font-size:13.5px;font-weight:650;padding:7px 14px;border-radius:999px;cursor:pointer;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs);
-    transition:transform .12s ease}
-  #backbtn:active{transform:scale(.96)}
+  #backbar{max-width:580px;margin:10px auto 0;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
+  #backbtn{
+    display:inline-flex;align-items:center;gap:3px;border:0;background:var(--lg-btn-bg);
+    color:var(--accent);font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-btn-rim),var(--sh-xs);
+    transition:transform .22s var(--lg-spring),background .16s ease;
+  }
+  #backbtn:active{transform:scale(.95);background:var(--lg-btn-bg-active)}
 
-  /* 顶部标签：iOS 26 液态玻璃胶囊轨道 + 折射气泡滑块 */
-  .chips-wrap{position:relative;max-width:580px;margin:12px auto 0;padding:0 18px}
+  /* 顶部横向标签：Apple Liquid Glass Segmented Capsule */
+  .chips-wrap{position:relative;max-width:580px;margin:10px auto 0;padding:0 16px}
   .chips-wrap:has(.chips:empty){display:none;margin:0}
-  .chips{position:relative;display:flex;align-items:center;gap:4px;padding:5px 72px 5px 5px;
+  .chips{
+    position:relative;display:flex;align-items:center;gap:3px;padding:4px 68px 4px 4px;
     overflow-x:auto;scrollbar-width:none;border-radius:999px;
-    background:var(--lg-surface-soft);border:1px solid var(--lg-border);
+    background:rgba(255,255,255,.56);border:0;
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    box-shadow:var(--lg-rim),0 12px 30px -14px rgba(15,23,42,.18)}
+    box-shadow:var(--lg-rim),var(--sh-xs);
+  }
   .chips::-webkit-scrollbar{display:none}
-  .chips-wrap.open .chips{flex-wrap:wrap;overflow-x:visible;border-radius:22px;padding:8px;gap:6px}
-  .chip-slider{position:absolute;top:5px;left:0;height:calc(100% - 10px);border-radius:999px;pointer-events:none;z-index:0;
-    background:linear-gradient(165deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.46) 55%,rgba(255,255,255,.68) 100%);
-    border:1px solid rgba(255,255,255,.95);
-    -webkit-backdrop-filter:saturate(220%) blur(14px) brightness(1.06);
-    backdrop-filter:saturate(220%) blur(14px) brightness(1.06);
-    box-shadow:inset 0 2px 2px rgba(255,255,255,.98),inset 0 -1.5px 3px rgba(13,110,85,.10),0 4px 14px -4px rgba(15,23,42,.16);
-    transition:transform .42s cubic-bezier(.22,1.14,.36,1),width .42s cubic-bezier(.22,1.14,.36,1),opacity .18s ease;
-    opacity:0;will-change:transform,width}
-  .chip-slider.gliding{filter:brightness(1.06);box-shadow:inset 0 2px 3px #fff,inset 0 -2px 4px rgba(120,190,255,.22),0 6px 18px -4px rgba(15,23,42,.20)}
+  .chips-wrap.open .chips{flex-wrap:wrap;overflow-x:visible;border-radius:20px;padding:8px;gap:6px}
+  .chip-slider{
+    position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;pointer-events:none;z-index:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.82) 100%);
+    border:0;
+    -webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -0.5px 0 rgba(0,0,0,.05),
+      0 0 0 0.5px rgba(0,0,0,.05),
+      0 3px 10px -3px rgba(0,0,0,.12);
+    transition:transform .42s var(--lg-spring),width .42s var(--lg-spring),opacity .18s ease;
+    opacity:0;will-change:transform,width;
+  }
+  .chip-slider.gliding{
+    background:linear-gradient(180deg,rgba(255,255,255,.58) 0%,rgba(255,255,255,.32) 100%);
+    box-shadow:
+      inset 0 1.5px 1px #fff,
+      inset 0 -1px 2px rgba(0,0,0,.08),
+      0 0 0 0.5px rgba(255,255,255,.92),
+      0 6px 16px -4px rgba(0,0,0,.16);
+  }
   .chips-wrap.open .chip-slider{opacity:0 !important}
-  .chip{position:relative;z-index:1;flex:none;border:1px solid transparent;background:transparent;border-radius:999px;
-    padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink2);cursor:pointer;
-    transition:color .2s ease,transform .24s cubic-bezier(.22,1.2,.36,1),background .18s ease}
-  .chip.on{color:var(--ink);font-weight:750;transform:scale(1.03)}
-  .chips-wrap.open .chip{background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.78)}
-  .chips-wrap.open .chip.on{background:var(--lg-dark);color:#fff;border-color:rgba(255,255,255,.25);box-shadow:var(--lg-rim-dark),0 6px 14px -6px rgba(15,23,42,.35)}
-  .chips-more{position:absolute;right:24px;top:50%;transform:translateY(-50%);z-index:3;
-    border:1px solid var(--lg-border);background:var(--lg-surface-strong);border-radius:999px;
-    padding:6px 11px;font:inherit;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;
+  .chip{
+    position:relative;z-index:1;flex:none;border:0;background:transparent;border-radius:999px;
+    padding:7px 13px;font:inherit;font-size:13.5px;font-weight:550;color:var(--ink2);cursor:pointer;
+    transition:color .18s ease,transform .22s var(--lg-spring),background .16s ease;
+  }
+  .chip.on{color:var(--ink);font-weight:650}
+  .chips-wrap.open .chip{background:var(--lg-btn-bg);box-shadow:var(--lg-btn-rim),var(--sh-xs)}
+  .chips-wrap.open .chip.on{background:var(--lg-tint-blue);color:#fff;box-shadow:var(--lg-rim-tint),0 4px 12px -4px rgba(0,122,255,.38)}
+  .chips-more{
+    position:absolute;right:21px;top:50%;transform:translateY(-50%);z-index:3;
+    border:0;background:var(--lg-surface-strong);border-radius:999px;
+    padding:5px 11px;font:inherit;font-size:12px;font-weight:600;color:var(--accent);cursor:pointer;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),0 4px 12px -6px rgba(15,23,42,.22)}
+    box-shadow:var(--lg-btn-rim),var(--sh-xs);
+    transition:transform .2s var(--lg-spring);
+  }
+  .chips-more:active{transform:translateY(-50%) scale(.94)}
   .chips-wrap.open .chips-more{position:static;transform:none;display:inline-block;margin:8px 0 0 4px}
+  .chips-wrap.open .chips-more:active{transform:scale(.94)}
 
-  /* 面板内非顶栏的 .chip（出题器、设置、热门搜索）统一为液态玻璃芯片 */
-  main .chip{background:var(--lg-surface);border:1px solid var(--lg-border);color:var(--ink2);
-    padding:8px 14px;font-size:13.5px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-xs)}
-  main .chip.on{background:var(--lg-dark);color:#fff;border-color:rgba(255,255,255,.24);
-    box-shadow:var(--lg-rim-dark),0 6px 16px -6px rgba(15,23,42,.38)}
+  /* 面板内芯片统一为 GlassButton */
+  main .chip{
+    background:var(--lg-btn-bg);border:0;color:var(--ink);
+    padding:8px 14px;font-size:13.5px;font-weight:550;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-btn-rim),var(--sh-xs);
+    transition:transform .22s var(--lg-spring),background .16s ease,color .16s ease;
+  }
+  main .chip:active{transform:scale(.94)}
+  main .chip.on{
+    background:var(--lg-tint-blue);color:#fff;font-weight:650;
+    box-shadow:var(--lg-rim-tint),0 6px 16px -6px rgba(0,122,255,.42);
+  }
 
-  main{max-width:580px;margin:0 auto;padding:0 18px}
-  .kicker{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:12px;
-    font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  main{max-width:580px;margin:0 auto;padding:0 16px}
+  .kicker{
+    display:flex;align-items:center;gap:6px;margin:18px 0 4px;
+    font-size:12.5px;font-weight:600;letter-spacing:-.005em;color:var(--accent);
+  }
   .kicker .dot{width:6px;height:6px;border-radius:99px;background:var(--accent)}
   .prompt-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .prompt{font-size:28px;font-weight:750;line-height:1.38;letter-spacing:-.02em;margin:0;flex:1;color:var(--ink)}
-  .sub{font-size:14.5px;color:var(--ink2);margin:8px 0 0;line-height:1.55}
+  .prompt{font-size:28px;font-weight:700;line-height:1.28;letter-spacing:-.025em;margin:0;flex:1;color:var(--ink)}
+  .sub{font-size:14px;color:var(--ink2);margin:6px 0 0;line-height:1.5}
 
-  /* 液态玻璃搜索框（首页主搜索突出） */
-  .dict-bar{display:flex;align-items:center;gap:10px;margin:14px 0 6px;padding:10px 12px 10px 15px;
-    border:1px solid var(--lg-border);border-radius:20px;background:var(--lg-surface);
+  /* GlassSearch（find）：Apple iOS 26 液态玻璃胶囊搜索栏 + 弹性玻璃下拉层 */
+  @keyframes lgDropIn{from{opacity:0;transform:translateY(-8px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+  .dict-bar{
+    display:flex;align-items:center;gap:9px;margin:14px 0 6px;padding:8px 9px 8px 15px;
+    border:0;border-radius:999px;background:var(--lg-search-bg);
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
     box-shadow:var(--lg-rim),var(--sh-sm);position:relative;
-    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
-  .dict-bar:focus-within{background:var(--lg-surface-strong);border-color:rgba(13,110,85,.45);
-    box-shadow:0 0 0 4px rgba(13,110,85,.12),var(--lg-rim),var(--sh-md)}
-  .dict-bar.dict-hero{margin:18px 0 14px;padding:11px 11px 11px 16px;border-radius:22px;
-    background:rgba(255,255,255,.64);box-shadow:var(--lg-rim),var(--sh-md)}
-  .dict-bar input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16.5px;color:var(--ink)}
+    transition:box-shadow .22s ease,background .2s ease,transform .22s var(--lg-spring);
+  }
+  .dict-bar:focus-within{
+    background:var(--lg-surface-strong);
+    box-shadow:0 0 0 3.5px rgba(0,122,255,.16),var(--lg-rim),var(--sh-md);
+    transform:scale(1.006);
+  }
+  .dict-bar.dict-hero{
+    margin:16px 0 14px;padding:7px 7px 7px 16px;border-radius:999px;
+    background:var(--lg-search-bg);
+    box-shadow:var(--lg-rim),var(--sh-sm);
+  }
+  .dict-bar input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
   .dict-bar input::placeholder{color:var(--ink3)}
-  .dict-bar .di{display:grid;place-items:center;color:var(--ink2);flex:none}
-  .dict-bar .di svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .dict-bar.dict-hero .spk{height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:14px;
-    background:var(--lg-dark);color:#fff;font-size:14px;font-weight:700;
-    box-shadow:var(--lg-rim-dark),0 6px 16px -6px rgba(15,23,42,.42)}
-  .dict-drop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:35;
-    background:rgba(255,255,255,.82);border:1px solid var(--lg-border);border-radius:20px;
+  .dict-bar .di{display:grid;place-items:center;color:var(--ink3);flex:none}
+  .dict-bar .di svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+  .dict-bar.dict-hero .spk{
+    height:38px;padding:0 16px;border:0;border-radius:999px;
+    background:var(--lg-tint-blue);color:#fff;font-size:14px;font-weight:600;
+    box-shadow:var(--lg-rim-tint),0 6px 14px -5px rgba(0,122,255,.42);
+  }
+  .dict-drop{
+    position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:35;
+    background:rgba(255,255,255,.84);
+    border:0;border-radius:22px;
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    box-shadow:var(--lg-rim),var(--lg-sh);overflow:hidden;max-height:300px;overflow-y:auto}
+    box-shadow:var(--lg-rim),var(--lg-sh);overflow:hidden;max-height:300px;overflow-y:auto;
+    animation:lgDropIn .24s var(--lg-spring);
+  }
   .dict-drop[hidden]{display:none}
-  .dict-item{display:flex;align-items:baseline;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line-soft);cursor:pointer;
-    transition:background .12s ease}
+  .dict-item{
+    display:flex;align-items:baseline;gap:10px;padding:12px 15px;
+    border-bottom:0.5px solid var(--line-soft);cursor:pointer;
+    transition:background .12s ease;
+  }
   .dict-item:last-child{border-bottom:0}
-  .dict-item:active{background:rgba(13,110,85,.10)}
-  .dict-item b{font-size:17.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
-  .dict-item .zh{font-size:14.5px;color:var(--ink2);flex:1;min-width:0}
-  .dict-item .hz{font-size:12px;color:var(--ink2);background:rgba(255,255,255,.65);border:1px solid var(--lg-border);border-radius:7px;padding:1px 6px;white-space:nowrap}
-  .dict-more{display:block;width:100%;border:0;background:rgba(255,255,255,.45);font:inherit;font-size:14px;color:var(--accent);
-    padding:12px;cursor:pointer;font-weight:700;border-top:1px solid var(--line-soft)}
-  .hz{font-size:12px;color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid var(--lg-border);border-radius:7px;padding:1px 6px;white-space:nowrap;line-height:1.7}
+  .dict-item:active{background:rgba(0,122,255,.08)}
+  .dict-item b{font-size:16.5px;font-weight:650;letter-spacing:-.015em;color:var(--ink)}
+  .dict-item .zh{font-size:14px;color:var(--ink2);flex:1;min-width:0}
+  .dict-item .hz{font-size:12px;color:var(--ink2);background:rgba(120,120,128,.09);border:0;border-radius:6px;padding:1px 6px;white-space:nowrap}
+  .dict-more{
+    display:block;width:100%;border:0;background:rgba(255,255,255,.48);font:inherit;font-size:14px;color:var(--accent);
+    padding:12px;cursor:pointer;font-weight:600;border-top:0.5px solid var(--line-soft);
+  }
+  .hz{font-size:12px;color:var(--ink2);background:rgba(120,120,128,.09);border:0;border-radius:6px;padding:1px 6px;white-space:nowrap;line-height:1.7}
 
-  /* 今日进度液态玻璃卡 */
-  .today-card{margin-top:14px;padding:18px;border-radius:22px;background:var(--lg-surface);
-    border:1px solid var(--lg-border);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm)}
+  /* GlassCard（hold）：苹果磨砂玻璃卡 */
+  .today-card{
+    margin-top:14px;padding:16px 18px;border-radius:22px;background:var(--lg-surface);
+    border:0;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim),var(--sh-sm);
+  }
   .today-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .today-badge{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
-  .today-meta{font-size:14px;color:var(--ink2);line-height:1.65;margin-top:8px}
-  .today-meta b{color:var(--ink)}
-  .today-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .today-badge{font-size:12.5px;font-weight:650;letter-spacing:-.005em;color:var(--ink2)}
+  .today-meta{font-size:14px;color:var(--ink2);line-height:1.62;margin-top:8px}
+  .today-meta b{color:var(--ink);font-weight:650}
+  .today-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+  #homeResumeBtn.btn-soft{
+    background:var(--lg-tint-blue) !important;color:#fff !important;border:0 !important;
+    box-shadow:var(--lg-rim-tint),0 8px 18px -6px rgba(0,122,255,.40) !important;
+  }
 
-  /* 学习 / 复习大卡片：熏黑液态玻璃主卡 + 晶透毛玻璃次卡 */
-  .big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-  .bigbtn{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:136px;
-    border-radius:24px;padding:18px 16px 16px;text-align:left;font:inherit;cursor:pointer;overflow:hidden;
+  /* 学习 / 复习双大卡：Apple Blue Tinted GlassButton + Frosted Clear GlassCard */
+  .big2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .bigbtn{
+    position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:132px;
+    border-radius:24px;padding:16px 16px 15px;text-align:left;font:inherit;cursor:pointer;overflow:hidden;border:0;
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    transition:transform .16s cubic-bezier(.22,1.2,.36,1),box-shadow .18s ease}
-  .bigbtn:active{transform:scale(.975)}
-  .bigbtn.big-primary{border:1px solid rgba(255,255,255,.24);background:var(--lg-dark);color:#FFFFFF;
-    box-shadow:var(--lg-rim-dark),0 18px 36px -14px rgba(15,23,42,.44)}
-  .bigbtn.big-secondary{border:1px solid var(--lg-border);background:rgba(255,255,255,.64);color:var(--ink);
-    box-shadow:var(--lg-rim),var(--sh-md)}
-  .bigbtn .bi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
-  .bigbtn.big-primary .bi{background:rgba(255,255,255,.14);color:#FFFFFF;border:1px solid rgba(255,255,255,.18)}
-  .bigbtn.big-secondary .bi{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(13,110,85,.16)}
-  .bigbtn .bi svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .bigbtn .bt{font-size:20.5px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
-  .bigbtn .bd{font-size:12.5px;margin-top:6px;line-height:1.45}
-  .bigbtn.big-primary .bd{color:rgba(255,255,255,.76)}
+    transition:transform .24s var(--lg-spring),box-shadow .2s ease;
+  }
+  .bigbtn::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,0) 46%);
+  }
+  .bigbtn:active{transform:scale(.965)}
+  .bigbtn.big-primary{
+    background:var(--lg-tint-blue);color:#FFFFFF;
+    box-shadow:var(--lg-rim-tint),0 14px 28px -10px rgba(0,122,255,.45);
+  }
+  .bigbtn.big-secondary{
+    background:var(--lg-surface-strong);color:var(--ink);
+    box-shadow:var(--lg-rim),var(--sh-sm);
+  }
+  .bigbtn .bi{position:relative;z-index:1;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px}
+  .bigbtn.big-primary .bi{background:rgba(255,255,255,.22);color:#FFFFFF;box-shadow:inset 0 0.5px 0 rgba(255,255,255,.45)}
+  .bigbtn.big-secondary .bi{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.8)}
+  .bigbtn .bi svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bigbtn .bt{position:relative;z-index:1;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .bigbtn .bd{position:relative;z-index:1;font-size:12.5px;margin-top:5px;line-height:1.42}
+  .bigbtn.big-primary .bd{color:rgba(255,255,255,.84)}
   .bigbtn.big-secondary .bd{color:var(--ink2)}
 
-  /* 汉越词 & AI 课 清晰双入口玻璃卡 */
+  /* 汉越词 & AI 课 双入口 GlassCard */
   .feat2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .feat-card{display:flex;flex-direction:column;gap:8px;padding:15px 15px 14px;border-radius:20px;
-    background:var(--lg-surface);border:1px solid var(--lg-border);
+  .feat-card{
+    display:flex;flex-direction:column;gap:8px;padding:15px 15px 14px;border-radius:20px;
+    background:var(--lg-surface);border:0;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
     box-shadow:var(--lg-rim),var(--sh-sm);cursor:pointer;
-    transition:transform .14s ease,background .16s ease}
-  .feat-card:active{transform:scale(.98);background:var(--lg-surface-strong)}
+    transition:transform .22s var(--lg-spring),background .16s ease,box-shadow .16s ease;
+  }
+  .feat-card:active{transform:scale(.97);background:var(--lg-surface-strong)}
   .feat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .feat-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
-    background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.85);color:var(--ink);box-shadow:var(--sh-xs)}
-  .feat-ic.em{background:var(--accent-soft);border-color:rgba(13,110,85,.18);color:var(--accent)}
+  .feat-ic{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:rgba(120,120,128,.09);color:var(--ink);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.8);
+  }
+  .feat-ic.em{background:var(--accent-soft);color:var(--accent)}
   .feat-ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
-  .feat-arr{color:var(--ink3);font-size:18px;font-weight:600}
-  .feat-title{font-size:16px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
-  .feat-sub{font-size:12.5px;color:var(--ink2);line-height:1.45}
+  .feat-arr{color:var(--ink3);font-size:18px;font-weight:500}
+  .feat-title{font-size:15.5px;font-weight:650;color:var(--ink);letter-spacing:-.015em}
+  .feat-sub{font-size:12.5px;color:var(--ink2);line-height:1.42}
 
-  /* 分区标题 */
-  .sect-h{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--ink2);text-transform:uppercase}
-  .sect-h i{flex:1;height:1px;background:rgba(15,23,42,.09)}
-  .sect{display:flex;align-items:center;gap:10px;margin:24px 0 8px}
-  .sect>span{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--accent);white-space:nowrap}
-  .sect>i{flex:1;height:1px;background:rgba(15,23,42,.09)}
+  /* Apple HIG 分组标题（去除 AI 味的大写宽字距和装饰横线） */
+  .sect-h{
+    display:flex;align-items:center;gap:8px;margin:24px 0 8px 4px;
+    font-size:13px;font-weight:600;letter-spacing:-.005em;color:var(--ink2);
+  }
+  .sect-h i{display:none}
+  .sect{display:flex;align-items:center;gap:10px;margin:22px 0 8px 4px}
+  .sect>span{font-size:13px;font-weight:650;letter-spacing:-.005em;color:var(--ink2);white-space:nowrap}
+  .sect>i{flex:1;height:0.5px;background:rgba(60,60,67,.12)}
 
-  /* 词书横向玻璃卡片 */
-  .gscroll{display:flex;gap:10px;overflow-x:auto;margin-top:8px;padding:4px 2px 8px;scrollbar-width:none}
+  /* 词书横向 GlassCard */
+  .gscroll{display:flex;gap:10px;overflow-x:auto;margin-top:6px;padding:2px 2px 8px;scrollbar-width:none}
   .gscroll::-webkit-scrollbar{display:none}
-  .gcard{flex:0 0 146px;border:1px solid var(--lg-border);border-radius:18px;background:var(--lg-surface);
+  .gcard{
+    flex:0 0 144px;border:0;border-radius:18px;background:var(--lg-surface);
     padding:14px 13px 12px;cursor:pointer;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm);transition:transform .14s ease,background .15s ease}
-  .gcard:active{transform:scale(.97);background:var(--lg-surface-strong)}
-  .gcard b{display:block;font-size:15.5px;font-weight:750;color:var(--ink);letter-spacing:-.01em}
-  .gcard .gs{display:block;font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.5}
-  .gbar{height:4.5px;border-radius:99px;background:rgba(15,23,42,.08);margin-top:10px;overflow:hidden}
+    box-shadow:var(--lg-rim),var(--sh-sm);
+    transition:transform .22s var(--lg-spring),background .16s ease;
+  }
+  .gcard:active{transform:scale(.962);background:var(--lg-surface-strong)}
+  .gcard b{display:block;font-size:15px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+  .gcard .gs{display:block;font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.45}
+  .gbar{height:4px;border-radius:99px;background:rgba(60,60,67,.09);margin-top:10px;overflow:hidden}
   .gbar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
 
-  /* 首页列表液态玻璃卡 */
-  .hcard{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:20px;margin-top:10px;
-    background:var(--lg-surface);border:1px solid var(--lg-border);cursor:pointer;
+  /* 首页列表 GlassCard */
+  .hcard{
+    display:flex;align-items:center;gap:13px;padding:13px 15px;border-radius:20px;margin-top:9px;
+    background:var(--lg-surface);border:0;cursor:pointer;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
     box-shadow:var(--lg-rim),var(--sh-sm);
-    transition:transform .13s ease,background .15s ease}
-  .hcard:active{transform:scale(.986);background:var(--lg-surface-strong)}
-  .hicon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;
-    background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.88);color:var(--ink);box-shadow:var(--sh-xs)}
-  .hicon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    transition:transform .22s var(--lg-spring),background .16s ease;
+  }
+  .hcard:active{transform:scale(.98);background:var(--lg-surface-strong)}
+  .hicon{
+    width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+    background:rgba(120,120,128,.09);color:var(--ink);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.8);
+  }
+  .hicon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   .htxt{flex:1;min-width:0}
-  .htitle{font-size:16.5px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
-  .hdesc{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.45}
-  .harr{flex:none;color:var(--ink3);font-size:19px;font-weight:500;padding-left:4px}
+  .htitle{font-size:16px;font-weight:650;letter-spacing:-.015em;color:var(--ink)}
+  .hdesc{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.42}
+  .harr{flex:none;color:var(--ink3);font-size:19px;font-weight:400;padding-left:2px}
 
   .hgrid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-  .hmini{display:flex;align-items:center;gap:11px;padding:14px;border-radius:18px;
-    background:var(--lg-surface);border:1px solid var(--lg-border);cursor:pointer;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm);transition:transform .13s ease,background .15s ease}
-  .hmini:active{transform:scale(.98);background:var(--lg-surface-strong)}
-  .hmini .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
-    background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.88);color:var(--ink)}
-  .hmini .ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
-  .hmini b{display:block;font-size:15px;font-weight:750;line-height:1.25;color:var(--ink)}
-  .hmini span{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
-
-  /* 表单、选项与作答区（全部毛玻璃高光边缘） */
-  .field{margin-top:20px}
-  textarea{width:100%;min-height:106px;resize:none;border:1px solid var(--lg-border);border-radius:20px;
-    padding:16px 18px;font:inherit;font-size:18.5px;line-height:1.55;background:var(--lg-surface-strong);color:var(--ink);
-    outline:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm);transition:border-color .16s ease,box-shadow .16s ease}
-  textarea:focus{border-color:rgba(13,110,85,.45);box-shadow:0 0 0 4px rgba(13,110,85,.12),var(--lg-rim),var(--sh-md)}
-  .opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-  .opt{display:block;width:100%;text-align:left;background:var(--lg-surface);border:1px solid var(--lg-border);
-    border-radius:18px;padding:0;font:inherit;font-size:16.5px;color:var(--ink);cursor:pointer;
+  .hmini{
+    display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:18px;
+    background:var(--lg-surface);border:0;cursor:pointer;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
     box-shadow:var(--lg-rim),var(--sh-sm);
-    transition:transform .12s ease,border-color .16s ease,background .16s ease}
-  .opt>.in{display:flex;align-items:center;gap:14px;padding:15px 17px;min-height:54px}
-  .opt .kk{font-size:12px;font-weight:800;color:var(--ink3);min-width:18px;letter-spacing:.04em}
-  .opt .tt{flex:1;line-height:1.5}
+    transition:transform .22s var(--lg-spring),background .16s ease;
+  }
+  .hmini:active{transform:scale(.97);background:var(--lg-surface-strong)}
+  .hmini .ic{
+    width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+    background:rgba(120,120,128,.09);color:var(--ink);
+  }
+  .hmini .ic svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+  .hmini b{display:block;font-size:14.5px;font-weight:650;line-height:1.25;color:var(--ink)}
+  .hmini span{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+
+  /* 表单、选项与作答区（统一 Apple Glass 质感） */
+  .field{margin-top:18px}
+  textarea{
+    width:100%;min-height:106px;resize:none;border:0;border-radius:20px;
+    padding:15px 17px;font:inherit;font-size:18px;line-height:1.55;background:var(--lg-search-bg);color:var(--ink);
+    outline:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim),var(--sh-sm);transition:box-shadow .2s ease,background .18s ease;
+  }
+  textarea:focus{background:var(--lg-surface-strong);box-shadow:0 0 0 3.5px rgba(0,122,255,.16),var(--lg-rim),var(--sh-md)}
+  #voiceSelect, input[data-key-in]{
+    border:0 !important;border-radius:14px !important;background:var(--lg-search-bg) !important;color:var(--ink) !important;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim),var(--sh-xs) !important;outline:none;
+  }
+  button[data-key-save]{
+    border-radius:14px !important;background:var(--lg-tint-blue) !important;color:#fff !important;
+    box-shadow:var(--lg-rim-tint),0 6px 14px -5px rgba(0,122,255,.38) !important;
+  }
+
+  .opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .opt{
+    display:block;width:100%;text-align:left;background:var(--lg-btn-bg);border:0;
+    border-radius:18px;padding:0;font:inherit;font-size:16px;color:var(--ink);cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-btn-rim),var(--sh-sm);
+    transition:transform .22s var(--lg-spring),background .16s ease,box-shadow .16s ease;
+  }
+  .opt>.in{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:54px}
+  .opt .kk{font-size:12px;font-weight:700;color:var(--ink3);min-width:18px}
+  .opt .tt{flex:1;line-height:1.48}
   .opt .mk{font-size:17px;opacity:0}
-  .opt:active{transform:scale(.99);background:var(--lg-surface-strong)}
-  .opt.ok{border-color:rgba(18,122,91,.45);background:rgba(222,247,236,.74)} .opt.ok .mk{opacity:1;color:var(--ok)}
-  .opt.bad{border-color:rgba(196,62,50,.4);background:rgba(254,234,231,.76)} .opt.bad .mk{opacity:1;color:var(--bad)}
+  .opt:active{transform:scale(.98);background:var(--lg-btn-bg-active)}
+  .opt.ok{background:linear-gradient(180deg,rgba(227,249,233,.90) 0%,rgba(213,245,222,.78) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(52,199,89,.42),var(--sh-xs)}
+  .opt.ok .mk{opacity:1;color:var(--ok)}
+  .opt.bad{background:linear-gradient(180deg,rgba(255,235,233,.92) 0%,rgba(255,223,220,.80) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(255,59,48,.40),var(--sh-xs)}
+  .opt.bad .mk{opacity:1;color:var(--bad)}
   .opt.dim{opacity:.44}
 
   .kbtoggle{margin-top:14px;font-size:13.5px;color:var(--ink2);background:none;border:0;padding:0;
     cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  .kb{display:none;margin-top:14px;background:var(--lg-surface);border:1px solid var(--lg-border);
-    border-radius:22px;padding:13px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm)}
+  .kb{
+    display:none;margin-top:14px;background:var(--lg-surface);border:0;
+    border-radius:20px;padding:12px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim),var(--sh-sm);
+  }
   .kb.on{display:block}
-  .kbrow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+  .kbrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
   .kbrow:last-child{margin-bottom:0}
-  .kb .lbl{font-size:11.5px;color:var(--ink2);letter-spacing:.05em;margin:2px 0 7px;font-weight:650}
-  .kb button{border:1px solid var(--lg-border);background:rgba(255,255,255,.76);border-radius:12px;min-width:40px;height:42px;
+  .kb .lbl{font-size:11.5px;color:var(--ink2);margin:2px 0 6px;font-weight:600}
+  .kb button{
+    border:0;background:var(--lg-btn-bg);border-radius:11px;min-width:40px;height:42px;
     font:inherit;font-size:16.5px;font-weight:600;color:var(--ink);cursor:pointer;padding:0 10px;
-    box-shadow:var(--lg-rim),var(--sh-xs);transition:background .14s ease,color .14s ease,transform .1s ease}
-  .kb button:active{transform:scale(.94)}
-  .kb button.sel{background:var(--lg-dark);color:#fff;border-color:rgba(255,255,255,.25)}
-  .kb button.spec{background:var(--accent-soft);color:var(--accent);border-color:rgba(13,110,85,.28)}
+    box-shadow:var(--lg-btn-rim),var(--sh-xs);transition:background .14s ease,color .14s ease,transform .18s var(--lg-spring);
+  }
+  .kb button:active{transform:scale(.92);background:var(--lg-btn-bg-active)}
+  .kb button.sel{background:var(--lg-tint-blue);color:#fff;box-shadow:var(--lg-rim-tint),var(--sh-xs)}
+  .kb button.spec{background:var(--lg-accent-glass);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 0.5px rgba(0,122,255,.24)}
 
-  .verdict{display:flex;align-items:center;gap:9px;margin:22px 0 0;font-weight:800;font-size:16px}
+  .verdict{display:flex;align-items:center;gap:9px;margin:20px 0 0;font-weight:700;font-size:16px}
   .verdict.good{color:var(--ok)} .verdict.bad{color:var(--bad)} .verdict.warn{color:var(--warn)}
   .verdict small{font-weight:500;color:var(--ink2);font-size:13.5px}
-  .panel{background:var(--lg-surface);border:1px solid var(--lg-border);border-radius:22px;padding:18px;
+  .panel{
+    background:var(--lg-surface);border:0;border-radius:20px;padding:17px 18px;
     margin-top:12px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm)}
-  .panel .lb{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);
-    font-weight:800;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .sent{font-size:19.5px;font-weight:750;line-height:1.5;margin:0;letter-spacing:-.01em;color:var(--ink)}
+    box-shadow:var(--lg-rim),var(--sh-sm);
+  }
+  .panel .lb{
+    font-size:12px;letter-spacing:-.005em;color:var(--ink2);
+    font-weight:650;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .sent{font-size:19px;font-weight:700;line-height:1.48;margin:0;letter-spacing:-.015em;color:var(--ink)}
   .words{margin:0;padding:0;list-style:none}
-  .words li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:11px 0;border-top:1px solid var(--line-soft)}
+  .words li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:11px 0;border-top:0.5px solid var(--line-soft)}
   .words li:first-child{border-top:0;padding-top:0}
   .words .wrd{font-weight:650;font-size:16px}
-  .words .py2{color:var(--accent);font-weight:650;text-align:right;font-size:15px}
+  .words .py2{color:var(--accent);font-weight:600;text-align:right;font-size:14.5px}
   .words .mean{grid-column:1/-1;color:var(--ink2);font-size:14px;line-height:1.5}
-  .note{background:var(--lg-surface);border:1px solid var(--lg-border);border-left:3.5px solid var(--accent);border-radius:16px;
-    padding:14px 16px;margin-top:12px;font-size:14px;line-height:1.65;color:var(--ink2);
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs)}
+  .note{
+    background:var(--lg-surface);border:0;border-left:3px solid var(--accent);border-radius:16px;
+    padding:13px 15px;margin-top:12px;font-size:14px;line-height:1.62;color:var(--ink2);
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs);
+  }
+
+  /* 回看记录卡统一 Apple GlassCard */
+  .hitem{
+    background:var(--lg-surface) !important;border:0 !important;
+    border-radius:18px !important;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim),var(--sh-sm) !important;
+    transition:transform .2s var(--lg-spring),background .16s ease;
+  }
+  .hitem:active{transform:scale(.988);background:var(--lg-surface-strong) !important}
 
   .diff-tokens{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-  .dtok{display:inline-flex;flex-direction:column;padding:5px 10px;border-radius:10px;font-size:15.5px;font-weight:700;line-height:1.3}
+  .dtok{display:inline-flex;flex-direction:column;padding:5px 10px;border-radius:10px;font-size:15px;font-weight:650;line-height:1.3}
   .dtok small{font-size:11px;font-weight:600;opacity:.88;margin-top:2px}
-  .dtok.ok{background:var(--ok-soft);color:var(--ok);border:1px solid rgba(18,122,91,.28)}
-  .dtok.tone{background:var(--warn-soft);color:var(--warn);border:1px solid rgba(154,103,0,.30)}
-  .dtok.order{background:rgba(59,130,246,.12);color:#2753A8;border:1px solid rgba(39,83,168,.26)}
-  .dtok.bad{background:var(--bad-soft);color:var(--bad);border:1px solid rgba(196,62,50,.28)}
-  .dtok.miss{background:rgba(255,255,255,.55);color:var(--ink2);border:1px dashed rgba(15,23,42,.22)}
+  .dtok.ok{background:var(--ok-soft);color:var(--ok);border:0.5px solid rgba(52,199,89,.32)}
+  .dtok.tone{background:var(--warn-soft);color:var(--warn);border:0.5px solid rgba(255,149,0,.34)}
+  .dtok.order{background:var(--accent-soft);color:var(--accent);border:0.5px solid rgba(0,122,255,.28)}
+  .dtok.bad{background:var(--bad-soft);color:var(--bad);border:0.5px solid rgba(255,59,48,.30)}
+  .dtok.miss{background:rgba(120,120,128,.10);color:var(--ink2);border:1px dashed rgba(60,60,67,.22)}
 
-  .passage-box{background:var(--lg-surface);border:1px solid var(--lg-border);border-radius:22px;padding:18px;
+  .passage-box{
+    background:var(--lg-surface);border:0;border-radius:20px;padding:17px 18px;
     margin-top:14px;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm)}
+    box-shadow:var(--lg-rim),var(--sh-sm);
+  }
   .passage-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .passage-title{font-size:16px;font-weight:750;color:var(--ink)}
-  .passage-lines{display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.65;color:var(--ink)}
-  .passage-line{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.78)}
-  .passage-line b{color:var(--accent);font-weight:750;margin-right:4px}
-  .passage-zh{margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:14px;line-height:1.68;color:var(--ink2)}
+  .passage-title{font-size:15.5px;font-weight:650;color:var(--ink)}
+  .passage-lines{display:flex;flex-direction:column;gap:8px;font-size:16.5px;line-height:1.62;color:var(--ink)}
+  .passage-line{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.64);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.95),0 0 0 0.5px rgba(0,0,0,.04)}
+  .passage-line b{color:var(--accent);font-weight:650;margin-right:4px}
+  .passage-zh{margin-top:12px;padding-top:12px;border-top:0.5px solid var(--line-soft);font-size:14px;line-height:1.65;color:var(--ink2)}
 
-  /* 底部主操作栏（刷题页） */
-  .action{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));
-    background:rgba(240,245,250,.56);border-top:1px solid rgba(255,255,255,.78);z-index:20;
+  /* 底部主操作栏（刷题页 · Apple Tinted GlassButton） */
+  .action{
+    position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+    background:rgba(242,242,247,.72);border-top:0.5px solid rgba(60,60,67,.12);z-index:20;
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.92)}
-  .action button{display:block;width:100%;max-width:580px;margin:0 auto;height:54px;border:1px solid rgba(255,255,255,.22);border-radius:18px;
-    background:var(--lg-dark);color:#FFFFFF;font:inherit;font-size:17px;font-weight:700;cursor:pointer;letter-spacing:.01em;
+    box-shadow:inset 0 0.5px 0 rgba(255,255,255,.85);
+  }
+  .action button{
+    display:block;width:100%;max-width:580px;margin:0 auto;height:52px;border:0;border-radius:999px;
+    background:var(--lg-tint-blue);color:#FFFFFF;font:inherit;font-size:16.5px;font-weight:650;cursor:pointer;letter-spacing:-.01em;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim-dark),0 12px 26px -10px rgba(15,23,42,.45);
-    transition:transform .12s ease,opacity .16s ease}
-  .action button:active{transform:scale(.988)}
-  .action button:disabled{background:rgba(255,255,255,.45);color:#8D98A9;border-color:rgba(255,255,255,.65);box-shadow:var(--lg-rim)}
+    box-shadow:var(--lg-rim-tint),0 10px 24px -8px rgba(0,122,255,.45);
+    transition:transform .22s var(--lg-spring),opacity .16s ease,box-shadow .18s ease;
+  }
+  .action button:active{transform:scale(.972);box-shadow:var(--lg-rim-tint),0 4px 12px -4px rgba(0,122,255,.35)}
+  .action button:disabled{background:rgba(255,255,255,.60);color:var(--ink3);box-shadow:var(--lg-rim)}
 
-  /* 底部悬浮胶囊导航栏：iOS 26 液态玻璃 + 折射气泡滑块 + 滑过放大变形 */
-  #tabbar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;
-    max-width:420px;margin:0 auto;padding:6px;border-radius:999px;
-    display:flex;align-items:center;justify-content:space-between;touch-action:none;user-select:none;-webkit-user-select:none;
-    background:linear-gradient(45deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 25%,rgba(255,255,255,.18) 75%,rgba(255,255,255,.55) 100%);
-    border:1px solid rgba(255,255,255,.86);
+  /* =====================================================================
+     Apple iOS 26 Floating Liquid Glass Tab Bar (GlassTabs · travel)
+     纯物理光学玻璃，无霓虹色散：
+     z=1 #tabCaustic  静止承托乳白磨砂胶囊（拖动/滑行时淡出，透镜打开变晶透）
+     z=2 .tab         图标与文字（随透镜中心距离实时放大 + 边缘径向折射位移）
+     z=3 #tabSlider   凸面液态玻璃透镜（中心澄澈不糊字；::before 弯曲边缘折射环；
+                      ::after 动态顶部弧面高光 + 底部聚焦反光；
+                      Chromium 自动启用 .tab-lens-refract 真 SVG 位移折射滤镜）
+     ===================================================================== */
+  #tabbar{
+    position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;
+    max-width:396px;margin:0 auto;padding:4px;border-radius:999px;overflow:visible;
+    display:flex;align-items:center;justify-content:space-between;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.52) 100%);
+    border:0;
+    -webkit-backdrop-filter:saturate(190%) blur(32px);
+    backdrop-filter:saturate(190%) blur(32px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.98),
+      inset 0 0 0 0.5px rgba(255,255,255,.72),
+      inset 0 -1px 0 rgba(0,0,0,.05),
+      0 0 0 0.5px rgba(0,0,0,.075),
+      0 14px 36px -10px rgba(0,0,0,.16),
+      0 2px 8px rgba(0,0,0,.05);
+  }
+  .tab-caustic{
+    position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;pointer-events:none;z-index:1;
+    transform-origin:center center;will-change:transform,width,opacity;
+    background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(248,248,252,.82) 100%);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 0 0 0.5px rgba(0,0,0,.045),
+      0 3px 10px -3px rgba(0,0,0,.10);
+    opacity:calc(1 - var(--lg-swell, 0) * 0.94);
+  }
+  .tab-slider{
+    position:absolute;top:4px;left:0;height:calc(100% - 8px);border-radius:999px;pointer-events:none;z-index:3;
+    transform-origin:center center;will-change:transform,width;
+    background:radial-gradient(110% 82% at var(--lg-spec-x,50%) 8%,
+      rgba(255,255,255,.46) 0%,
+      rgba(255,255,255,.04) 44%,
+      rgba(255,255,255,.03) 76%,
+      rgba(255,255,255,.28) 100%);
+    border:0;
+    -webkit-backdrop-filter:saturate(175%) contrast(1.04) brightness(1.03);
+    backdrop-filter:saturate(175%) contrast(1.04) brightness(1.03);
+    box-shadow:
+      inset 0 1.5px 1px rgba(255,255,255,.98),
+      inset 0 -1.5px 2px rgba(0,0,0,.09),
+      inset 1.5px 0 2px rgba(255,255,255,.72),
+      inset -1.5px 0 2px rgba(255,255,255,.66),
+      0 0 0 0.5px rgba(0,0,0,.075),
+      0 4px 14px -4px rgba(0,0,0,.14);
+    transition:box-shadow .22s var(--lg-ease);
+  }
+  /* Chromium 真实光线折射位移层（SVG feDisplacementMap，仅在支持的引擎开启，Safari 零风险） */
+  .tab-lens-refract{
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    opacity:0;transition:opacity .18s ease;
+  }
+  html.lg-svg-refract .tab-slider.traveling .tab-lens-refract{
+    opacity:1;
+    backdrop-filter:url(#lg-lens-refract) saturate(185%) brightness(1.04);
+  }
+  /* 玻璃透镜弯曲倒角边缘折射环：仅在 3.8px 弯曲边缘产生折射增亮，中心绝对清澈 */
+  .tab-slider::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;padding:3.8px;pointer-events:none;
+    background:linear-gradient(180deg,
+      rgba(255,255,255,.98) 0%,
+      rgba(255,255,255,.32) 48%,
+      rgba(255,255,255,.88) 100%);
+    -webkit-backdrop-filter:blur(2.4px) saturate(210%) contrast(1.12) brightness(1.10);
+    backdrop-filter:blur(2.4px) saturate(210%) contrast(1.12) brightness(1.10);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+  }
+  /* 凸面透镜动态高光：随移动方向在顶部与底部弧面流动的纯白光学镜面反光 */
+  .tab-slider::after{
+    content:"";position:absolute;inset:1.5px 10% 1.5px 10%;border-radius:999px;pointer-events:none;
+    background:
+      radial-gradient(66% 42% at var(--lg-spec-x,50%) 0%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 100%),
+      radial-gradient(58% 30% at calc(100% - var(--lg-spec-x,50%)) 100%,rgba(255,255,255,.70) 0%,rgba(255,255,255,0) 100%);
+    opacity:.92;
+  }
+  /* 按住 / 拖动 / 滑行时：透镜膨胀成晶莹剔透的凸面水滴，高光锐化、阴影加深 */
+  .tab-slider.traveling{
+    -webkit-backdrop-filter:saturate(195%) contrast(1.07) brightness(1.05);
+    backdrop-filter:saturate(195%) contrast(1.07) brightness(1.05);
+    box-shadow:
+      inset 0 2px 1.5px rgba(255,255,255,1),
+      inset 0 -2px 3.5px rgba(0,0,0,.13),
+      inset 2.5px 0 4px rgba(255,255,255,.88),
+      inset -2.5px 0 4px rgba(255,255,255,.84),
+      0 0 0 0.5px rgba(255,255,255,.94),
+      0 0 0 1px rgba(0,0,0,.06),
+      0 14px 30px -6px rgba(0,0,0,.22),
+      0 3px 10px rgba(0,0,0,.08);
+  }
+  .tab{
+    position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;height:54px;background:none;border:0;border-radius:999px;
+    font:inherit;font-size:11px;font-weight:600;color:var(--ink2);cursor:pointer;padding:0;
+    --lens-prox:0;--lens-shift:0;
+    transform:translate3d(calc(var(--lens-shift) * 1.6px),0,0) scale(calc(1 + var(--lens-prox) * 0.065));
+    transition:color .16s ease;
+  }
+  .tab .tibg{
+    width:26px;height:24px;display:grid;place-items:center;background:transparent !important;
+    will-change:transform;
+    transform:translate3d(calc(var(--lens-shift) * 2.4px),calc(var(--lens-prox) * -2.2px),0) scale(calc(1 + var(--lens-prox) * 0.24));
+  }
+  .tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+  .tab.on{color:var(--accent);font-weight:700}
+  .tab.passing{color:var(--accent);font-weight:700}
+
+  .vsearch-bar{position:sticky;top:58px;z-index:15;padding:10px 0 8px;margin-top:4px;
+    background:linear-gradient(180deg,rgba(242,242,247,.90) 76%,rgba(242,242,247,0))}
+  /* 生词表搜索框统一为 Apple GlassSearch 胶囊 */
+  #vsearch{
+    border:0 !important;border-radius:999px !important;padding:10px 16px !important;
+    background:var(--lg-search-bg) !important;color:var(--ink) !important;
     -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    box-shadow:inset 0 2px 1px rgba(255,255,255,.96),inset 0 -1.5px 2px rgba(15,23,42,.08),var(--lg-sh)}
-  .tab-slider{position:absolute;top:-9px;left:0;height:calc(100% + 18px);border-radius:999px;pointer-events:none;z-index:1;
-    background:linear-gradient(45deg,rgba(255,255,255,.8) 0%,transparent 25%,transparent 75%,rgba(255,255,255,.8) 100%);
-    border:4px double rgba(51,51,51,.08);
-    -webkit-backdrop-filter:blur(2px) brightness(1.05);backdrop-filter:blur(2px) brightness(1.05);
-    box-shadow:
-      inset 2px -2px 1px -1px rgba(255,255,255,.9),
-      inset -2px 2px 1px -1px rgba(255,255,255,.9),
-      inset 6px -6px 1px -6px rgba(255,255,255,.55),
-      inset -6px 6px 1px -6px rgba(255,255,255,.55),
-      inset 0 0 2px rgba(0,0,0,.8),
-      0 4px 8px rgba(0,0,0,.2);
-    transition:transform .44s cubic-bezier(.22,1.18,.36,1),width .44s cubic-bezier(.22,1.18,.36,1);
-    will-change:transform,width}
-/* 气泡顶部弧面镜面高光 */
-  .tab-slider::before{content:"";position:absolute;left:10%;right:10%;top:2px;height:44%;border-radius:999px;
-    background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 100%);pointer-events:none}
-  /* 气泡底部折射微光边缘 */
-  .tab-slider::after{content:"";position:absolute;left:14%;right:14%;bottom:2px;height:28%;border-radius:999px;
-    background:linear-gradient(90deg,rgba(125,211,252,.35),rgba(255,255,255,.55),rgba(196,181,253,.35));
-    filter:blur(2px);opacity:.75;pointer-events:none}
-  .tab-slider.gliding{
-    box-shadow:
-      inset 0 3px 5px #fff,
-      inset 0 -2.5px 6px rgba(13,110,85,.20),
-      inset 3px 0 6px rgba(96,165,250,.38),
-      inset -3px 0 6px rgba(216,180,254,.38),
-      0 10px 26px -4px rgba(15,23,42,.24),
-      0 0 0 1px rgba(255,255,255,.88)}
-  .tab{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:2px;height:58px;background:none;border:0;border-radius:999px;
-    font:inherit;font-size:11.5px;font-weight:650;color:var(--ink2);cursor:pointer;padding:0;
-    transition:color .22s ease,transform .28s cubic-bezier(.22,1.35,.36,1)}
-  .tab .tibg{width:28px;height:24px;display:grid;place-items:center;background:transparent !important;
-    transition:transform .32s cubic-bezier(.22,1.4,.36,1),filter .24s ease}
-  .tab svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
-  /* 选中项被气泡包住时的通透微放大 */
-  .tab.on{color:#111;font-weight:800}
-  .tab.on .tibg{transform:scale(1.22) translateY(-1px);filter:drop-shadow(0 2px 6px rgba(13,110,85,.22))}
-  /* 气泡滑过图标时的放大弹性变形与高光折射 */
-  .tab.passing{color:var(--ink);transform:scale(1.06)}
-  .tab.passing .tibg{transform:scale(1.26,1.16) translateY(-2px);filter:drop-shadow(0 4px 10px rgba(13,110,85,.28))}
-
-  .vsearch-bar{position:sticky;top:62px;z-index:15;padding:10px 0 8px;margin-top:4px;
-    background:linear-gradient(180deg,rgba(237,242,247,.88) 76%,rgba(237,242,247,0))}
-  .to-top{position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:25;
-    height:40px;padding:0 14px;border:1px solid var(--lg-border);border-radius:999px;
-    background:var(--lg-surface-strong);color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+    box-shadow:var(--lg-rim),var(--sh-sm) !important;
+    transition:box-shadow .2s ease,background .18s ease;
+  }
+  #vsearch:focus{
+    background:var(--lg-surface-strong) !important;
+    box-shadow:0 0 0 3.5px rgba(0,122,255,.16),var(--lg-rim),var(--sh-md) !important;
+  }
+  .to-top{
+    position:fixed;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:25;
+    height:38px;padding:0 14px;border:0;border-radius:999px;
+    background:var(--lg-surface-strong);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-md);opacity:0;pointer-events:none;
-    transform:translateY(8px);transition:opacity .18s ease,transform .18s ease}
+    box-shadow:var(--lg-btn-rim),var(--sh-md);opacity:0;pointer-events:none;
+    transform:translateY(8px);transition:opacity .18s ease,transform .22s var(--lg-spring);
+  }
   .to-top.on{opacity:1;pointer-events:auto;transform:translateY(0)}
-  .vgroup-hd{display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0 0;padding:14px 16px;
-    border:1px solid var(--lg-border);border-radius:18px;background:var(--lg-surface);color:var(--ink);
-    font:inherit;font-size:15px;font-weight:750;cursor:pointer;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs)}
-  .vgroup-hd .cnt{font-size:12.5px;font-weight:600;color:var(--ink3);margin-left:8px}
+  .to-top:active{transform:scale(.94)}
+  .vgroup-hd{
+    display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0 0;padding:13px 16px;
+    border:0;border-radius:18px;background:var(--lg-surface);color:var(--ink);
+    font:inherit;font-size:15px;font-weight:650;cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs);
+    transition:transform .2s var(--lg-spring),background .16s ease;
+  }
+  .vgroup-hd:active{transform:scale(.984);background:var(--lg-surface-strong)}
+  .vgroup-hd .cnt{font-size:12.5px;font-weight:500;color:var(--ink3);margin-left:8px}
   .vgroup-hd .arr{font-size:12.5px;color:var(--ink2)}
 
   .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-  .statbox{border-radius:20px;padding:18px;background:var(--lg-surface);border:1px solid var(--lg-border);
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-sm)}
-  .statbox b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .statbox{
+    border-radius:20px;padding:17px 18px;background:var(--lg-surface);border:0;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-sm);
+  }
+  .statbox b{display:block;font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
   .statbox span{font-size:13px;color:var(--ink2)}
 
-  /* 液态玻璃按钮与朗读胶囊 */
-  .spk{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--lg-border);background:var(--lg-surface);
-    color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;
-    flex:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs);
-    transition:background .15s ease,color .15s ease,transform .12s ease}
-  .spk:active{transform:scale(.95)}
-  .spk.playing{background:var(--accent-soft);color:var(--accent);border-color:rgba(13,110,85,.35)}
-  .btn-soft{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 16px;
-    border:1px solid var(--lg-border);border-radius:15px;background:var(--lg-surface);color:var(--ink);
-    font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs);
-    transition:transform .12s ease,background .15s ease}
-  .btn-soft:active{transform:scale(.96);background:var(--lg-surface-strong)}
-  .btn-accent{background:var(--bad-soft);color:var(--bad);border-color:rgba(196,62,50,.28)}
-  .btn-ok{background:var(--accent-soft);color:var(--accent);border-color:rgba(13,110,85,.28)}
+  /* GlassButton（press）：清透玻璃胶囊与语义着色玻璃按钮 */
+  .spk{
+    display:inline-flex;align-items:center;gap:4px;border:0;background:var(--lg-btn-bg);
+    color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    flex:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-btn-rim),var(--sh-xs);
+    transition:background .16s ease,color .16s ease,transform .22s var(--lg-spring),box-shadow .16s ease;
+  }
+  .spk:active{transform:scale(.93);background:var(--lg-btn-bg-active)}
+  .spk.playing{background:var(--lg-accent-glass);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 1px rgba(0,122,255,.32)}
+  .btn-soft{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;
+    border:0;border-radius:999px;background:var(--lg-btn-bg);color:var(--ink);
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-btn-rim),var(--sh-xs);
+    transition:transform .22s var(--lg-spring),background .16s ease,box-shadow .16s ease;
+  }
+  .btn-soft:active{transform:scale(.95);background:var(--lg-btn-bg-active)}
+  .btn-accent{background:var(--lg-bad-glass);color:var(--bad);box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 0 0 0.5px rgba(255,59,48,.24),var(--sh-xs)}
+  .btn-ok{background:var(--lg-accent-glass);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 0.5px rgba(0,122,255,.24),var(--sh-xs)}
 
-  /* 液态玻璃弹窗 & Toast */
-  .modal-bg{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.26);display:none;place-items:center;padding:20px;
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  /* Apple iOS 26 弹窗 & 灵动提示胶囊 */
+  .modal-bg{
+    position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.24);display:none;place-items:center;padding:20px;
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
   .modal-bg.on{display:grid}
-  .modal-card{width:100%;max-width:360px;background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.92);border-radius:26px;
+  .modal-card{
+    width:100%;max-width:340px;background:rgba(255,255,255,.86);border:0;border-radius:28px;
     padding:22px;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);
-    box-shadow:var(--lg-rim),0 28px 56px -18px rgba(15,23,42,.32)}
-  .modal-title{font-size:18px;font-weight:800;margin:0 0 8px}
-  .modal-desc{font-size:14.5px;color:var(--ink2);margin:0 0 20px;line-height:1.6}
+    box-shadow:var(--lg-rim),0 24px 52px -16px rgba(0,0,0,.28);
+    animation:lgDropIn .24s var(--lg-spring);
+  }
+  .modal-title{font-size:17.5px;font-weight:700;margin:0 0 8px;letter-spacing:-.015em}
+  .modal-desc{font-size:14px;color:var(--ink2);margin:0 0 20px;line-height:1.58}
   .modal-acts{display:flex;gap:10px;justify-content:flex-end}
-  .toast{position:fixed;left:50%;bottom:calc(98px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
-    background:rgba(17,24,39,.82);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
-    border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim-dark),0 14px 30px -10px rgba(15,23,42,.42);
-    opacity:0;pointer-events:none;z-index:70;transition:opacity .2s ease,transform .2s ease;white-space:nowrap}
+  .toast{
+    position:fixed;left:50%;bottom:calc(94px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    background:rgba(28,28,30,.84);color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
+    border:0;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim-dark),0 14px 32px -10px rgba(0,0,0,.36);
+    opacity:0;pointer-events:none;z-index:70;transition:opacity .2s ease,transform .24s var(--lg-spring);white-space:nowrap;
+  }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
-  .gram-qa{margin-top:12px;border:1px solid var(--lg-border-soft);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.45)}
+  .gram-qa{margin-top:12px;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.52);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.9),0 0 0 0.5px rgba(60,60,67,.08)}
   .gram-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px}
-  .gram-row-q{background:rgba(255,255,255,.55)}
-  .gram-row-a{border-top:1px dashed rgba(15,23,42,.10);background:rgba(13,110,85,.065)}
+  .gram-row-q{background:rgba(255,255,255,.62)}
+  .gram-row-a{border-top:0.5px solid rgba(60,60,67,.10);background:rgba(0,122,255,.045)}
   .gram-main{flex:1;min-width:0}
-  .gram-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:99px;margin-bottom:4px}
-  .gram-badge-q{background:rgba(255,255,255,.78);color:var(--ink2)}
+  .gram-badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:4px}
+  .gram-badge-q{background:rgba(120,120,128,.12);color:var(--ink2)}
   .gram-badge-a{background:var(--accent-soft);color:var(--accent)}
-  .gram-vi{font-size:16px;font-weight:650;line-height:1.5;color:var(--ink)}
+  .gram-vi{font-size:16px;font-weight:650;line-height:1.48;color:var(--ink)}
   .gram-zh{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.45}
 
-  .dict-seg{display:inline-flex;gap:4px;background:var(--lg-surface-soft);border:1px solid var(--lg-border);border-radius:999px;padding:4px;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs)}
-  .dict-seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;transition:background .15s ease,color .15s ease}
-  .dict-seg button.on{background:var(--lg-dark);color:#fff;box-shadow:var(--lg-rim-dark)}
-  .cloze-box{margin-top:14px;padding:20px 18px;border-radius:22px;background:var(--lg-surface);border:1px solid var(--lg-border);
+  .dict-seg{
+    display:inline-flex;gap:3px;background:rgba(118,118,128,.12);border:0;border-radius:999px;padding:3px;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 0.5px 1px rgba(0,0,0,.06);
+  }
+  .dict-seg button{border:0;background:transparent;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:background .16s ease,color .16s ease,transform .2s var(--lg-spring)}
+  .dict-seg button:active{transform:scale(.95)}
+  .dict-seg button.on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 2px 6px rgba(0,0,0,.10),0 0 0 0.5px rgba(0,0,0,.04)}
+  .cloze-box{
+    margin-top:14px;padding:19px 18px;border-radius:20px;background:var(--lg-surface);border:0;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm);font-size:20px;font-weight:650;line-height:2.15;color:var(--ink);word-break:break-word}
-  .cloze-in{display:inline-block;vertical-align:baseline;min-width:68px;max-width:100%;height:36px;margin:0 3px;padding:0 10px;
-    border:0;border-bottom:2px solid rgba(17,24,39,.3);border-radius:10px 10px 4px 4px;background:rgba(255,255,255,.75);
-    font:inherit;font-size:18.5px;font-weight:700;color:var(--ink);text-align:center;outline:none;transition:border-color .15s ease,background .15s ease}
-  .cloze-in:focus{border-bottom-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(13,110,85,.12)}
+    box-shadow:var(--lg-rim),var(--sh-sm);font-size:19.5px;font-weight:600;line-height:2.12;color:var(--ink);word-break:break-word;
+  }
+  .cloze-in{
+    display:inline-block;vertical-align:baseline;min-width:68px;max-width:100%;height:36px;margin:0 3px;padding:0 10px;
+    border:0;border-bottom:2px solid rgba(60,60,67,.28);border-radius:10px 10px 4px 4px;background:rgba(255,255,255,.82);
+    font:inherit;font-size:18px;font-weight:650;color:var(--ink);text-align:center;outline:none;transition:border-color .15s ease,background .15s ease;
+  }
+  .cloze-in:focus{border-bottom-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(0,122,255,.14)}
   .cloze-in.ok{border-bottom-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
   .cloze-in.warn{border-bottom-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
   .cloze-in.bad{border-bottom-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
-  .cloze-ans{background:var(--ok-soft);color:var(--ok);padding:2px 7px;border-radius:8px;font-weight:800}
+  .cloze-ans{background:var(--ok-soft);color:var(--ok);padding:2px 7px;border-radius:8px;font-weight:700}
   .cloze-res{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 
   .wt{border-radius:6px;padding:0 2px;margin:0 -1px;cursor:pointer;transition:background .15s,color .15s}
   .wt.playing{background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
   .listen-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-  .listen-play{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 26px;border-radius:16px;
-    border:1px solid rgba(255,255,255,.22);background:var(--lg-dark);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim-dark),var(--sh-sm)}
-  .listen-play:active{transform:scale(.97)}
-  .listen-play.playing{background:var(--accent)}
-  .listen-veil{font-size:14.5px;color:var(--ink2);padding:22px 16px;text-align:center;border:1px dashed rgba(15,23,42,.18);
-    border-radius:20px;margin:0 0 6px;background:var(--lg-surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);line-height:1.9}
-  .listen-veil[data-on="1"]{color:var(--ink);font-size:18px;font-weight:700;border-style:solid;border-color:var(--lg-border)}
+  .listen-play{
+    display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:999px;
+    border:0;background:var(--lg-tint-blue);color:#fff;font:inherit;font-weight:650;font-size:16.5px;cursor:pointer;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim-tint),0 8px 20px -6px rgba(0,122,255,.42);
+    transition:transform .22s var(--lg-spring),background .18s ease;
+  }
+  .listen-play:active{transform:scale(.95)}
+  .listen-play.playing{background:linear-gradient(180deg,rgba(52,199,89,.92) 0%,rgba(36,138,61,.95) 100%)}
+  .listen-veil{
+    font-size:14.5px;color:var(--ink2);padding:22px 16px;text-align:center;border:1px dashed rgba(60,60,67,.18);
+    border-radius:20px;margin:0 0 6px;background:var(--lg-surface);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:var(--lg-rim),var(--sh-xs);line-height:1.9;
+  }
+  .listen-veil[data-on="1"]{color:var(--ink);font-size:18px;font-weight:650;border:0}
 
-  /* 分段切换：液态玻璃分段条 */
-  .seg{display:flex;gap:4px;margin:14px 0 6px;padding:4px;border-radius:18px;
-    background:var(--lg-surface-soft);border:1px solid var(--lg-border);
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-xs)}
-  .seg button{flex:1;border:0;background:transparent;border-radius:14px;padding:10px 8px;font:inherit;font-size:14px;
-    font-weight:700;color:var(--ink2);cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease}
-  .seg button.on{background:rgba(255,255,255,.86);color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 3px 10px -3px rgba(15,23,42,.15)}
+  /* Apple UISegmentedControl 液态玻璃分段条 */
+  .seg{
+    display:flex;gap:3px;margin:14px 0 6px;padding:3px;border-radius:999px;
+    background:rgba(118,118,128,.12);border:0;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:inset 0 0.5px 1px rgba(0,0,0,.06);
+  }
+  .seg button{
+    flex:1;border:0;background:transparent;border-radius:999px;padding:9px 8px;font:inherit;font-size:14px;
+    font-weight:600;color:var(--ink2);cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .2s var(--lg-spring);
+  }
+  .seg button:active{transform:scale(.96)}
+  .seg button.on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 2px 8px rgba(0,0,0,.10),0 0 0 0.5px rgba(0,0,0,.04)}
 
-  .hv-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line-soft)}
-  .hv-row .hz2{width:58px;flex:none;text-align:center;font-size:18px;font-weight:750;color:var(--ink)}
+  .hv-row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:0.5px solid var(--line-soft)}
+  .hv-row .hz2{width:58px;flex:none;text-align:center;font-size:18px;font-weight:700;color:var(--ink)}
   .hv-row .mid{flex:1;min-width:0}
-  .hv-row .vi{font-size:18px;font-weight:750;letter-spacing:-.01em;color:var(--ink)}
+  .hv-row .vi{font-size:17.5px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
   .hv-row .mn{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
   .hv-row .py{font-size:12.5px;color:var(--ink3);margin-top:1px}
   .hv-row.learned .vi{color:var(--ok)}
-  .hv-chk{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(15,23,42,.16);background:rgba(255,255,255,.72);display:grid;place-items:center;
-    font-size:14px;color:transparent;cursor:pointer;padding:0;transition:all .15s ease}
+  .hv-chk{
+    flex:none;width:27px;height:27px;border-radius:50%;border:1.5px solid rgba(60,60,67,.22);background:rgba(255,255,255,.86);display:grid;place-items:center;
+    font-size:13.5px;color:transparent;cursor:pointer;padding:0;box-shadow:var(--lg-btn-rim);transition:all .16s var(--lg-spring);
+  }
   .hv-row.learned .hv-chk{background:var(--ok);border-color:var(--ok);color:#fff}
 
-  .dlg{border:1px solid var(--lg-border);border-radius:22px;background:var(--lg-surface);padding:14px 16px;margin-top:12px;
-    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-sm)}
-  .dlg-line{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+  .dlg{
+    border:0;border-radius:20px;background:var(--lg-surface);padding:14px 16px;margin-top:12px;
+    -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--lg-rim),var(--sh-sm);
+  }
+  .dlg-line{padding:11px 0;border-bottom:0.5px solid var(--line-soft)}
   .dlg-line:last-child{border-bottom:0}
-  .dlg-line .who{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
-    font-size:11.5px;font-weight:800;margin-right:8px;vertical-align:-4px}
-  .dlg-line .vi{font-size:17.5px;font-weight:650;line-height:1.6}
-  .dlg-line .zh{font-size:14px;color:var(--ink2);margin-top:4px;padding-left:32px}
-  .dlg-line .ops{margin-left:32px;margin-top:6px;display:flex;gap:8px;align-items:center}
+  .dlg-line .who{
+    display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    font-size:11.5px;font-weight:700;margin-right:8px;vertical-align:-3px;
+  }
+  .dlg-line .vi{font-size:17px;font-weight:600;line-height:1.58}
+  .dlg-line .zh{font-size:14px;color:var(--ink2);margin-top:4px;padding-left:31px}
+  .dlg-line .ops{margin-left:31px;margin-top:6px;display:flex;gap:8px;align-items:center}
 
-  .lesson-card{border:1px solid var(--lg-border);border-radius:20px;background:var(--lg-surface);padding:16px;margin-top:10px;
+  .lesson-card{
+    border:0;border-radius:20px;background:var(--lg-surface);padding:15px 16px;margin-top:10px;
     -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-    box-shadow:var(--lg-rim),var(--sh-sm);cursor:pointer;transition:transform .13s ease,background .15s ease}
-  .lesson-card:active{transform:scale(.986);background:var(--lg-surface-strong)}
+    box-shadow:var(--lg-rim),var(--sh-sm);cursor:pointer;transition:transform .22s var(--lg-spring),background .16s ease;
+  }
+  .lesson-card:active{transform:scale(.98);background:var(--lg-surface-strong)}
   .lesson-card .lt{display:flex;align-items:baseline;gap:9px}
-  .lesson-card .num{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:2px 8px}
-  .lesson-card b{font-size:17px;color:var(--ink)}
+  .lesson-card .num{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:2px 8px}
+  .lesson-card b{font-size:16.5px;color:var(--ink);font-weight:650}
   .lesson-card .lvi{font-size:13.5px;color:var(--ink2)}
   .lesson-card .ls{font-size:13px;color:var(--ink3);margin-top:6px}
-  .lesson-card .ls em{font-style:normal;color:var(--ok);font-weight:700}
+  .lesson-card .ls em{font-style:normal;color:var(--ok);font-weight:650}
 
-  .hz-big{font-size:32px;font-weight:800;letter-spacing:.06em;line-height:1.35}
+  .hz-big{font-size:32px;font-weight:750;letter-spacing:.04em;line-height:1.35}
   .hz-sub{display:block;font-size:14px;font-weight:400;color:var(--ink2);letter-spacing:0;margin-top:4px}
   .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .rowbtns .btn-soft{height:44px;padding:0 16px;border-radius:15px;font-size:14px}
-  .shadow-row{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line-soft)}
-  .shadow-row .vi{flex:1;min-width:0;font-size:18px;font-weight:650}
+  .rowbtns .btn-soft{height:42px;padding:0 16px;border-radius:999px;font-size:14px}
+  .shadow-row{display:flex;align-items:center;gap:10px;padding:12px 4px;border-bottom:0.5px solid var(--line-soft)}
+  .shadow-row .vi{flex:1;min-width:0;font-size:17.5px;font-weight:650}
   .shadow-row .zh{font-size:13.5px;color:var(--ink2);margin-top:2px}
-  .spk2{flex:none;border:1px solid rgba(13,110,85,.24);background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:7px 11px;
-    font:inherit;font-size:13px;font-weight:700;cursor:pointer;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+  .spk2{
+    flex:none;border:0;background:var(--lg-accent-glass);color:var(--accent);border-radius:999px;padding:7px 12px;
+    font:inherit;font-size:13px;font-weight:650;cursor:pointer;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 0 0.5px rgba(0,122,255,.24),var(--sh-xs);
+    transition:transform .2s var(--lg-spring),background .16s ease;
+  }
+  .spk2:active{transform:scale(.93)}
   .spk2.playing{background:var(--accent);color:#fff}
-  .hnote{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.65}
+  .hnote{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.62}
 
   /* 课次小标签 & 查词详情页 */
-  .ltag{display:inline-block;font-size:11px;font-weight:750;padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6;vertical-align:1px}
-  .ltag.b{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(13,110,85,.20)}
-  .ltag.c{background:rgba(255,255,255,.58);color:var(--ink2);border:1px solid rgba(255,255,255,.82)}
+  .ltag{display:inline-block;font-size:11px;font-weight:650;padding:1px 7px;border-radius:6px;white-space:nowrap;line-height:1.6;vertical-align:1px}
+  .ltag.b{background:var(--accent-soft);color:var(--accent)}
+  .ltag.c{background:rgba(120,120,128,.10);color:var(--ink2)}
   .dict-item .ltag{flex:none}
   .hv-row .ltag{margin-left:7px}
-  .wd-hero{background:var(--lg-surface);border:1px solid var(--lg-border);border-radius:24px;padding:20px;margin-top:14px;
-    -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),var(--sh-sm)}
+  .wd-hero{
+    background:var(--lg-surface);border:0;border-radius:24px;padding:20px;margin-top:14px;
+    -webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur);box-shadow:var(--lg-rim),var(--sh-sm);
+  }
   .wd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .wd-word{font-size:32px;font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:0;color:var(--ink)}
+  .wd-word{font-size:32px;font-weight:750;line-height:1.22;letter-spacing:-.025em;margin:0;color:var(--ink)}
   .wd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
-  .wd-pos{display:inline-block;font-size:11.5px;font-weight:750;padding:2px 8px;border-radius:7px;
-    background:var(--warn-soft);color:var(--warn);border:1px solid rgba(154,103,0,.22);line-height:1.55}
-  .wd-py{margin-top:10px;font-size:14px;color:var(--accent);font-weight:650}
+  .wd-pos{display:inline-block;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:7px;background:var(--warn-soft);color:var(--warn);line-height:1.55}
+  .wd-py{margin-top:10px;font-size:14px;color:var(--accent);font-weight:600}
   .wd-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
   .wd-hzbox{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .wd-hzchar{font-size:30px;font-weight:800;letter-spacing:.08em;color:var(--ink)}
-  .wd-hzread{font-size:15.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:10px}
-  .wd-mean{font-size:17.5px;font-weight:650;line-height:1.65;color:var(--ink);margin:0}
+  .wd-hzchar{font-size:30px;font-weight:750;letter-spacing:.06em;color:var(--ink)}
+  .wd-hzread{font-size:15px;font-weight:650;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:10px}
+  .wd-mean{font-size:17px;font-weight:600;line-height:1.62;color:var(--ink);margin:0}
   .wd-split{display:flex;flex-direction:column;gap:8px;margin-top:4px}
-  .wd-split-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;
-    background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.82)}
+  .wd-split-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;
+    background:rgba(255,255,255,.64);box-shadow:inset 0 0.5px 0 rgba(255,255,255,.95),0 0 0 0.5px rgba(0,0,0,.04);
+  }
   .wd-split-l{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
-  .wd-split-vi{font-size:16px;font-weight:750;color:var(--ink)}
-  .wd-split-hz{font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:6px}
+  .wd-split-vi{font-size:16px;font-weight:650;color:var(--ink)}
+  .wd-split-hz{font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:1px 7px;border-radius:6px}
   .wd-split-zh{font-size:13.5px;color:var(--ink2)}
-  .wd-ex{padding:12px 0;border-top:1px solid var(--line-soft)}
+  .wd-ex{padding:12px 0;border-top:0.5px solid var(--line-soft)}
   .wd-ex:first-child{border-top:0;padding-top:2px}
   .wd-ex-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-  .wd-ex-vi{font-size:16px;font-weight:650;line-height:1.58;color:var(--ink);flex:1;min-width:0}
+  .wd-ex-vi{font-size:16px;font-weight:600;line-height:1.58;color:var(--ink);flex:1;min-width:0}
   .wd-ex-zh{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.55}
   .wd-ex-ops{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
   .wd-ex-src{font-size:11.5px;color:var(--ink3);margin-left:auto}
+
+  /* 桌面指针设备的 Apple 细腻微膨反馈（对齐 liquidglass.onemorethink.dev hover spring） */
+  @media (hover:hover){
+    .pill:hover,.spk:hover,.btn-soft:hover,#backbtn:hover,.chips-more:hover{
+      transform:scale(1.028);
+      box-shadow:var(--lg-btn-rim),var(--sh-sm);
+    }
+    .bigbtn:hover,.feat-card:hover,.hcard:hover,.hmini:hover,.gcard:hover,.lesson-card:hover{
+      transform:translateY(-1px) scale(1.008);
+    }
+    .bigbtn:active,.feat-card:active,.hcard:active,.hmini:active,.gcard:active,.lesson-card:active{
+      transform:scale(.972);
+    }
+  }
 </style>
 </head>
 <body>
@@ -623,12 +991,21 @@
 <div class="action"><button id="mainbtn" type="button" disabled>先作答</button></div>
 
 <nav id="tabbar">
-  <i class="tab-slider" id="tabSlider" aria-hidden="true"></i>
+  <i class="tab-caustic" id="tabCaustic" aria-hidden="true"></i>
+  <i class="tab-slider" id="tabSlider" aria-hidden="true"><span class="tab-lens-refract" aria-hidden="true"></span></i>
   <button class="tab on" data-v="home"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M3.5 10.8 12 4l8.5 6.8"/><path d="M6 9.8V19a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V9.8"/></svg></span>首页</button>
   <button class="tab" data-v="book"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M4 7h7v13H4z"/><path d="M13 7h7v13h-7z"/><path d="M7.5 4h9"/></svg></span>词书</button>
   <button class="tab" data-v="gram"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>语法</button>
   <button class="tab" data-v="mine"><span class="tibg"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4S18 16.4 19.2 20"/></svg></span>我的</button>
 </nav>
+<svg id="lgSvgFilters" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none" aria-hidden="true">
+  <defs>
+    <filter id="lg-lens-refract" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feImage id="lgLensMap" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
 
 <div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
   <div class="modal-card">
@@ -3716,58 +4093,292 @@ function updateTopPills(){
   const srp=$('slowRatePill');
   if(srp) srp.onclick=()=>setTtsSlowRate(ttsSlowRate===0.6?0.75:0.6);
 }
-let _tabPrevIdx=0, _tabGlideTimers=[], _chipGlideTimer=null;
+let _tabPrevIdx=0, _chipGlideTimer=null;
+/* Apple iOS 26 Liquid Glass · GlassTabs（travel）光学透镜与弹簧物理引擎
+ * 参考 liquidglass.onemorethink.dev（hover spring ζ≈0.42–0.56、真光线折射位移图、动态高光、连续放大）
+ */
+const LG_TAB_CFG={
+  posStiffness:380, posDamping:25,
+  widthStiffness:340, widthDamping:26,
+  swellStiffness:320, swellDamping:18,
+  swellScaleX:0.09, swellScaleY:0.22,
+  velStretchX:0.00024, velSquashY:0.00011, maxStretch:0.20,
+  edgeRubber:0.22, holdDelay:90
+};
+const lgTab={
+  x:0, vx:0, tx:0,
+  w:0, vw:0, tw:0,
+  swell:0, vSwell:0, tSwell:0,
+  specX:50,
+  dragging:false, moved:false, held:false,
+  pointerId:null, captured:false,
+  startX:0, startY:0, lastX:0, lastTime:0, dragVx:0,
+  holdTimer:null, hoverTab:null,
+  rafId:0, lastFrame:0, inited:false, wasHidden:true
+};
 function clearTabPassing(){
-  _tabGlideTimers.forEach(t=>clearTimeout(t));
-  _tabGlideTimers=[];
   document.querySelectorAll('#tabbar .tab.passing').forEach(t=>t.classList.remove('passing'));
+}
+function lgClamp(v, lo, hi){ return v<lo?lo:(v>hi?hi:v); }
+function lgRubberBand(v, lo, hi){
+  if(v<lo) return lo-(lo-v)*LG_TAB_CFG.edgeRubber;
+  if(v>hi) return hi+(v-hi)*LG_TAB_CFG.edgeRubber;
+  return v;
+}
+/* 生成真实凸面胶囊折射法线位移贴图（Snell 折射近似），写入 SVG feImage 供 Chromium 实时弯折背景像素 */
+function initAppleLensRefraction(){
+  try{
+    const ua=navigator.userAgent||'';
+    const isIOS=/iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+    const isBlink=!!window.chrome && !isIOS && typeof CSS!=='undefined' && CSS.supports('backdrop-filter','blur(1px)');
+    if(!isBlink) return;
+    const mapEl=$('lgLensMap');
+    if(!mapEl) return;
+    const W=192, H=96;
+    const cv=document.createElement('canvas');
+    cv.width=W; cv.height=H;
+    const ctx=cv.getContext('2d');
+    if(!ctx) return;
+    const img=ctx.createImageData(W,H);
+    const d=img.data;
+    const halfH=H*0.5, halfW=W*0.5;
+    const r=halfH;
+    const seg=Math.max(1, halfW - r);
+    const bevel=r*0.42;
+    for(let y=0;y<H;y++){
+      const py=y+0.5-halfH;
+      for(let x=0;x<W;x++){
+        const px=x+0.5-halfW;
+        const qx=Math.max(0, Math.abs(px)-seg);
+        const distC=Math.hypot(qx, py);
+        const sdf=distC - r; // <0 内部，0 边缘
+        let dx=0, dy=0;
+        if(sdf<0){
+          const edgeDist=-sdf;
+          if(edgeDist<bevel){
+            // 边缘弯曲倒角强折射（Snell 法线指向外部）
+            const t=1 - edgeDist/bevel;
+            const curve=Math.sin(t*Math.PI*0.5)*t;
+            const inv=distC>1e-4 ? 1/distC : 0;
+            const nx=(px>=0?1:-1)*qx*inv;
+            const ny=py*inv;
+            dx=nx*curve*0.92;
+            dy=ny*curve*0.92;
+          }else{
+            // 透镜中心柔和凸面放大折射
+            dx=(px/halfW)*0.16;
+            dy=(py/halfH)*0.16;
+          }
+        }
+        const idx=(y*W+x)*4;
+        d[idx]=Math.round(lgClamp(128 + dx*127, 0, 255));
+        d[idx+1]=Math.round(lgClamp(128 + dy*127, 0, 255));
+        d[idx+2]=128;
+        d[idx+3]=255;
+      }
+    }
+    ctx.putImageData(img,0,0);
+    const url=cv.toDataURL('image/png');
+    mapEl.setAttribute('href', url);
+    mapEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', url);
+    document.documentElement.classList.add('lg-svg-refract');
+  }catch(e){}
+}
+/* 全局苹果液态玻璃动态高光：指针/触控追光 + 滚动环境光角度呼吸（事件委托，零业务侵入） */
+function wireAppleGlassSpecular(){
+  if(document.documentElement.dataset.lgSpecWired) return;
+  document.documentElement.dataset.lgSpecWired='1';
+  const SEL='.bigbtn,.feat-card,.hcard,.hmini,.gcard,.today-card,.panel,.dict-bar,.btn-soft,.opt,.lesson-card,.spk,.pill,.action button,#backbtn,.vgroup-hd,.hitem';
+  let activeEl=null;
+  const setGlow=(el, cx, cy, hot)=>{
+    if(!el) return;
+    if(!el.classList.contains('lg-spec-host')) el.classList.add('lg-spec-host');
+    const r=el.getBoundingClientRect();
+    if(r.width>0 && r.height>0){
+      el.style.setProperty('--lg-mx', lgClamp(((cx-r.left)/r.width)*100, 0, 100).toFixed(1)+'%');
+      el.style.setProperty('--lg-my', lgClamp(((cy-r.top)/r.height)*100, 0, 100).toFixed(1)+'%');
+    }
+    el.style.setProperty('--lg-hot', hot ? '1' : '0');
+  };
+  const clearGlow=()=>{
+    if(activeEl){
+      activeEl.style.setProperty('--lg-hot','0');
+      activeEl=null;
+    }
+  };
+  document.addEventListener('pointerdown',e=>{
+    const host=e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if(!host) return;
+    if(activeEl && activeEl!==host) activeEl.style.setProperty('--lg-hot','0');
+    activeEl=host;
+    setGlow(host, e.clientX, e.clientY, true);
+  },{passive:true});
+  document.addEventListener('pointermove',e=>{
+    const host=e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if(host!==activeEl){
+      if(activeEl) activeEl.style.setProperty('--lg-hot','0');
+      activeEl=host;
+    }
+    if(host) setGlow(host, e.clientX, e.clientY, true);
+  },{passive:true});
+  document.addEventListener('pointerup', clearGlow, {passive:true});
+  document.addEventListener('pointercancel', clearGlow, {passive:true});
+  window.addEventListener('blur', clearGlow, {passive:true});
+  // 页面滚动时微调顶光入射角，让玻璃高光具备柔和空间呼吸感
+  let scrollRaf=0;
+  window.addEventListener('scroll',()=>{
+    if(scrollRaf) return;
+    scrollRaf=requestAnimationFrame(()=>{
+      scrollRaf=0;
+      const shift=50 + Math.sin(window.scrollY*0.004)*14;
+      document.documentElement.style.setProperty('--lg-light-x', shift.toFixed(1)+'%');
+    });
+  },{passive:true});
+}
+function applyTabLensOptics(){
+  const bar=$('tabbar'), sl=$('tabSlider'), cau=$('tabCaustic');
+  if(!bar || !sl || bar.style.display==='none') return;
+  const tabs=[...bar.querySelectorAll('.tab')];
+  if(!tabs.length || lgTab.w<=0) return;
+
+  const speed=Math.abs(lgTab.dragging ? lgTab.dragVx : lgTab.vx);
+  const stretch=Math.min(LG_TAB_CFG.maxStretch, speed * LG_TAB_CFG.velStretchX);
+  const squash=Math.min(0.09, speed * LG_TAB_CFG.velSquashY);
+  const sw=lgClamp(lgTab.swell, 0, 1.35);
+  const sx=(1 + sw*LG_TAB_CFG.swellScaleX + stretch).toFixed(4);
+  const sy=(1 + sw*LG_TAB_CFG.swellScaleY - squash).toFixed(4);
+  const ty=(-sw * 1.2).toFixed(2);
+  const tf=`translate3d(${lgTab.x.toFixed(2)}px,${ty}px,0) scale(${sx},${sy})`;
+
+  sl.style.width=lgTab.w.toFixed(2)+'px';
+  sl.style.transform=tf;
+  sl.style.setProperty('--lg-spec-x', lgTab.specX.toFixed(1)+'%');
+  const isTravel = lgTab.dragging || sw>0.05 || speed>40;
+  sl.classList.toggle('traveling', isTravel);
+
+  if(cau){
+    cau.style.width=lgTab.w.toFixed(2)+'px';
+    cau.style.transform=tf;
+    cau.style.setProperty('--lg-swell', lgClamp(sw,0,1).toFixed(3));
+  }
+
+  // 根据玻璃透镜中心到每个图标的距离，实时计算凸面放大倍数与边缘径向折射位移
+  const cx=lgTab.x + lgTab.w*0.5;
+  const rad=Math.max(44, lgTab.w*0.92);
+  const restGain=0.45 + 0.55*lgClamp(sw, 0, 1);
+  tabs.forEach(t=>{
+    const tcx=t.offsetLeft + t.offsetWidth*0.5;
+    const dist=tcx - cx;
+    const normD=Math.min(1, Math.abs(dist)/rad);
+    const proxRaw=Math.pow(Math.max(0, 1 - normD*normD), 1.45);
+    const prox=proxRaw * restGain;
+    const edgeArc=Math.sin(normD * Math.PI);
+    const shift=edgeArc * (dist>=0?1:-1) * (0.24 + 0.76*lgClamp(sw, 0, 1));
+    t.style.setProperty('--lens-prox', prox.toFixed(3));
+    t.style.setProperty('--lens-shift', shift.toFixed(3));
+  });
+}
+function stopTabLensLoop(){
+  if(lgTab.rafId){ cancelAnimationFrame(lgTab.rafId); lgTab.rafId=0; }
+}
+function stepTabLens(now){
+  const bar=$('tabbar');
+  if(!bar || bar.style.display==='none'){
+    lgTab.wasHidden=true;
+    lgTab.rafId=0;
+    return;
+  }
+  const dt=lgTab.lastFrame ? lgClamp((now - lgTab.lastFrame)/1000, 0.004, 0.032) : 0.016;
+  lgTab.lastFrame=now;
+
+  // 宽度阻尼弹簧
+  const aw=(lgTab.tw - lgTab.w)*LG_TAB_CFG.widthStiffness - lgTab.vw*LG_TAB_CFG.widthDamping;
+  lgTab.vw += aw*dt;
+  lgTab.w += lgTab.vw*dt;
+
+  // 透镜膨胀阻尼弹簧（ζ≈0.50：按下/滑行瞬间打开成清透凸镜，落位后柔弹包住选中项）
+  const asw=(lgTab.tSwell - lgTab.swell)*LG_TAB_CFG.swellStiffness - lgTab.vSwell*LG_TAB_CFG.swellDamping;
+  lgTab.vSwell += asw*dt;
+  lgTab.swell += lgTab.vSwell*dt;
+
+  if(!lgTab.dragging){
+    const ax=(lgTab.tx - lgTab.x)*LG_TAB_CFG.posStiffness - lgTab.vx*LG_TAB_CFG.posDamping;
+    lgTab.vx += ax*dt;
+    lgTab.x += lgTab.vx*dt;
+
+    const distLeft=Math.abs(lgTab.tx - lgTab.x);
+    if(lgTab.tSwell>0 && distLeft < Math.max(18, lgTab.w*0.24)){
+      lgTab.tSwell=0;
+    }
+    const targetSpec=lgClamp(50 + lgTab.vx*0.038, 16, 84);
+    lgTab.specX += (targetSpec - lgTab.specX)*Math.min(1, dt*15);
+  }else{
+    const targetSpec=lgClamp(50 + lgTab.dragVx*0.038, 14, 86);
+    lgTab.specX += (targetSpec - lgTab.specX)*Math.min(1, dt*20);
+  }
+
+  applyTabLensOptics();
+
+  const settled=!lgTab.dragging
+    && Math.abs(lgTab.tx - lgTab.x)<0.22 && Math.abs(lgTab.vx)<1.2
+    && Math.abs(lgTab.tw - lgTab.w)<0.22 && Math.abs(lgTab.vw)<1.2
+    && Math.abs(lgTab.tSwell - lgTab.swell)<0.008 && Math.abs(lgTab.vSwell)<0.04
+    && Math.abs(lgTab.specX - 50)<0.35;
+
+  if(settled){
+    lgTab.x=lgTab.tx; lgTab.vx=0;
+    lgTab.w=lgTab.tw; lgTab.vw=0;
+    lgTab.swell=0; lgTab.vSwell=0; lgTab.tSwell=0;
+    lgTab.specX=50;
+    applyTabLensOptics();
+    lgTab.rafId=0;
+    return;
+  }
+  lgTab.rafId=requestAnimationFrame(stepTabLens);
+}
+function ensureTabLensLoop(){
+  if(!lgTab.rafId){
+    lgTab.lastFrame=performance.now();
+    lgTab.rafId=requestAnimationFrame(stepTabLens);
+  }
 }
 function syncTabSlider(noAnim){
   const bar=$('tabbar'), sl=$('tabSlider');
-  if(!bar || !sl || bar.style.display==='none') return;
+  if(!bar || !sl || bar.style.display==='none'){
+    lgTab.wasHidden=true;
+    return;
+  }
   const tabs=[...bar.querySelectorAll('.tab')];
   const activeIdx=tabs.findIndex(t=>t.classList.contains('on'));
   if(activeIdx<0) return;
   const active=tabs[activeIdx];
+  if(!active.offsetWidth) return;
+
   const prevIdx=_tabPrevIdx;
   _tabPrevIdx=activeIdx;
-  if(noAnim){
+  const snapNow = noAnim || !lgTab.inited || lgTab.wasHidden || lgTab.w<=0;
+  lgTab.wasHidden=false;
+  lgTab.tx=active.offsetLeft;
+  lgTab.tw=active.offsetWidth;
+
+  if(snapNow){
+    stopTabLensLoop();
     clearTabPassing();
-    sl.classList.remove('gliding');
-    sl.style.transition='none';
-    sl.style.width=active.offsetWidth+'px';
-    sl.style.transform='translate3d('+active.offsetLeft+'px,0,0)';
-    sl.offsetWidth;
-    sl.style.transition='';
+    lgTab.inited=true;
+    lgTab.x=lgTab.tx; lgTab.vx=0;
+    lgTab.w=lgTab.tw; lgTab.vw=0;
+    lgTab.swell=0; lgTab.vSwell=0; lgTab.tSwell=0;
+    lgTab.specX=50;
+    applyTabLensOptics();
     return;
   }
+
   const dist=Math.abs(activeIdx-prevIdx);
-  if(dist>0){
-    clearTabPassing();
-    sl.classList.add('gliding');
-    const sx=dist>1?1.16:1.10, sy=dist>1?0.90:0.94;
-    sl.style.width=active.offsetWidth+'px';
-    sl.style.transform='translate3d('+active.offsetLeft+'px,0,0) scale('+sx+','+sy+')';
-    // 气泡滑过中间图标时，依次触发放大弹性变形
-    const step=activeIdx>prevIdx?1:-1;
-    for(let k=1;k<dist;k++){
-      const midTab=tabs[prevIdx+step*k];
-      if(midTab){
-        const delay=Math.round((k/dist)*140);
-        _tabGlideTimers.push(setTimeout(()=>midTab.classList.add('passing'), delay));
-        _tabGlideTimers.push(setTimeout(()=>midTab.classList.remove('passing'), delay+170));
-      }
-    }
-    _tabGlideTimers.push(setTimeout(()=>{
-      sl.style.transform='translate3d('+active.offsetLeft+'px,0,0) scale(1,1)';
-    }, 150));
-    _tabGlideTimers.push(setTimeout(()=>{
-      sl.classList.remove('gliding');
-    }, 420));
-  }else{
-    sl.style.width=active.offsetWidth+'px';
-    sl.style.transform='translate3d('+active.offsetLeft+'px,0,0) scale(1,1)';
+  if(dist>0 && !lgTab.dragging){
+    lgTab.tSwell = dist>1 ? 1.0 : 0.88;
+    lgTab.vSwell = Math.max(lgTab.vSwell, dist>1 ? 4.8 : 3.4);
   }
+  ensureTabLensLoop();
 }
 function syncChipSlider(noAnim){
   const bar=$('chips'), wrap=$('chipsWrap');
@@ -3796,12 +4407,12 @@ function syncChipSlider(noAnim){
     clearTimeout(_chipGlideTimer);
     sl.classList.add('gliding');
     sl.style.width=active.offsetWidth+'px';
-    sl.style.transform='translate3d('+active.offsetLeft+'px,0,0) scale(1.06,0.95)';
+    sl.style.transform='translate3d('+active.offsetLeft+'px,0,0) scale(1.06,1.08)';
     sl.style.opacity='1';
     _chipGlideTimer=setTimeout(()=>{
       sl.style.transform='translate3d('+active.offsetLeft+'px,0,0) scale(1,1)';
       sl.classList.remove('gliding');
-    }, 160);
+    }, 170);
   }
   try{
     const left=active.offsetLeft - Math.max(0,(bar.clientWidth - active.offsetWidth)/2);
@@ -3812,71 +4423,134 @@ function setTab(v){
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
   requestAnimationFrame(()=>syncTabSlider(false));
 }
-/* 底部液态玻璃胶囊：支持手指按住滑动气泡，滑过图标实时放大变形、松手弹性包裹选中项 */
+/* 底部苹果液态玻璃透镜手势：按住即膨胀成透明透镜、拖动实时跟随并放大折射经过图标、松手惯性弹簧吸附包住选中项 */
 function wireLiquidTabbar(){
+  initAppleLensRefraction();
+  wireAppleGlassSpecular();
   const bar=$('tabbar'), sl=$('tabSlider');
   if(!bar || !sl || bar.dataset.lgWired) return;
   bar.dataset.lgWired='1';
-  let dragging=false, moved=false, startX=0, lastX=0, hoverTab=null;
   const getTabs=()=>[...bar.querySelectorAll('.tab')];
-  const resetHover=()=>{ getTabs().forEach(t=>t.classList.remove('passing')); hoverTab=null; };
-  bar.addEventListener('pointerdown',e=>{ e.preventDefault();
-    if(e.button && e.button!==0) return;
-    dragging=true; moved=false; startX=e.clientX; lastX=e.clientX;
-    try{ bar.setPointerCapture(e.pointerId); }catch(err){}
-  });
-  bar.addEventListener('pointermove',e=>{
-    if(!dragging) return;
-    const dx=e.clientX-startX;
-    if(!moved && Math.abs(dx)<2) return;
-    if(!moved){
-      moved=true;
-      clearTabPassing();
-      sl.classList.add('gliding');
-      sl.style.transition='none';
-    }
-    const rect=bar.getBoundingClientRect();
-    const tabs=getTabs();
-    if(!tabs.length) return;
-    const w=tabs[0].offsetWidth;
-    const minL=6, maxL=Math.max(minL, bar.clientWidth - w - 6);
-    const curL=Math.max(minL, Math.min(maxL, e.clientX - rect.left - w/2));
-    const vx=Math.min(18, Math.abs(e.clientX - lastX));
-    lastX=e.clientX;
-    const sx=(1.08 + vx*0.009).toFixed(3);
-    const sy=(0.94 - vx*0.004).toFixed(3);
-    sl.style.width=w+'px';
-    sl.style.transform=`translate3d(${curL}px,0,0) scale(${sx},${sy})`;
-    const centerX=curL + w/2;
+  const resetHover=()=>{ clearTabPassing(); lgTab.hoverTab=null; };
+
+  const nearestTabByCenter=(tabs, centerX)=>{
     let nearest=tabs[0], best=1e9;
     tabs.forEach(t=>{
-      const d=Math.abs((t.offsetLeft + t.offsetWidth/2) - centerX);
+      const d=Math.abs((t.offsetLeft + t.offsetWidth*0.5) - centerX);
       if(d<best){ best=d; nearest=t; }
     });
-    if(nearest!==hoverTab){
-      resetHover();
-      hoverTab=nearest;
-      if(hoverTab) hoverTab.classList.add('passing');
-    }
+    return nearest;
+  };
+
+  bar.addEventListener('pointerdown',e=>{
+    if(e.button && e.button!==0) return;
+    const tabs=getTabs();
+    if(!tabs.length) return;
+    if(!lgTab.inited || lgTab.w<=0) syncTabSlider(true);
+    lgTab.dragging=true;
+    lgTab.moved=false;
+    lgTab.held=false;
+    lgTab.captured=false;
+    lgTab.pointerId=e.pointerId;
+    lgTab.startX=e.clientX;
+    lgTab.startY=e.clientY;
+    lgTab.lastX=e.clientX;
+    lgTab.lastTime=performance.now();
+    lgTab.dragVx=0;
+    clearTimeout(lgTab.holdTimer);
+    lgTab.holdTimer=setTimeout(()=>{
+      if(!lgTab.dragging) return;
+      lgTab.held=true;
+      lgTab.tSwell=0.96;
+      lgTab.vSwell=Math.max(lgTab.vSwell, 3.2);
+      ensureTabLensLoop();
+    }, LG_TAB_CFG.holdDelay);
   });
+
+  bar.addEventListener('pointermove',e=>{
+    if(!lgTab.dragging || e.pointerId!==lgTab.pointerId) return;
+    const dx=e.clientX - lgTab.startX;
+    const thresh=lgTab.held ? 2 : 4;
+    if(!lgTab.moved && Math.abs(dx)<thresh) return;
+    if(!lgTab.moved){
+      lgTab.moved=true;
+      clearTimeout(lgTab.holdTimer);
+      lgTab.tSwell=1.0;
+      lgTab.vSwell=Math.max(lgTab.vSwell, 4.0);
+      if(!lgTab.captured){
+        try{ bar.setPointerCapture(e.pointerId); lgTab.captured=true; }catch(err){}
+      }
+    }
+    const tabs=getTabs();
+    if(!tabs.length) return;
+    const rect=bar.getBoundingClientRect();
+    const first=tabs[0], last=tabs[tabs.length-1];
+    const w=lgTab.tw || first.offsetWidth;
+    const minL=first.offsetLeft;
+    const maxL=last.offsetLeft;
+    const rawL=e.clientX - rect.left - w*0.5;
+    const nextL=lgRubberBand(rawL, minL, maxL);
+
+    const now=performance.now();
+    const dt=Math.max(0.004, (now - lgTab.lastTime)/1000);
+    const instVx=(e.clientX - lgTab.lastX)/dt;
+    lgTab.dragVx = lgTab.dragVx*0.42 + instVx*0.58;
+    lgTab.lastX=e.clientX;
+    lgTab.lastTime=now;
+
+    lgTab.x=nextL;
+    lgTab.vx=0;
+
+    const nearest=nearestTabByCenter(tabs, nextL + w*0.5);
+    if(nearest){
+      lgTab.tw=nearest.offsetWidth;
+      if(nearest!==lgTab.hoverTab){
+        resetHover();
+        lgTab.hoverTab=nearest;
+        nearest.classList.add('passing');
+      }
+    }
+    ensureTabLensLoop();
+  });
+
   const finishDrag=e=>{
-    if(!dragging) return;
-    dragging=false;
-    try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
-    if(moved){
-      const target=hoverTab;
+    if(!lgTab.dragging || (lgTab.pointerId!==null && e.pointerId!==lgTab.pointerId)) return;
+    clearTimeout(lgTab.holdTimer);
+    const wasMoved=lgTab.moved;
+    const releaseVx=lgTab.dragVx;
+    lgTab.dragging=false;
+    lgTab.held=false;
+    if(lgTab.captured){
+      try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
+      lgTab.captured=false;
+    }
+    lgTab.pointerId=null;
+
+    if(wasMoved){
+      const tabs=getTabs();
+      const w=lgTab.w || (tabs[0]?tabs[0].offsetWidth:90);
+      const flickOffset=Math.abs(releaseVx)>400 ? lgClamp(releaseVx*0.065, -w*0.48, w*0.48) : 0;
+      const target=nearestTabByCenter(tabs, lgTab.x + w*0.5 + flickOffset) || lgTab.hoverTab;
       resetHover();
-      sl.style.transition='';
-      sl.classList.remove('gliding');
+      lgTab.vx=lgClamp(releaseVx, -1600, 1600);
+      lgTab.tSwell=0;
+      bar.dataset.lgSuppress=String(Date.now());
       if(target && target.dataset.v){
-        nav(target.dataset.v);
+        if(target.dataset.v!==view){
+          nav(target.dataset.v);
+        }else{
+          lgTab.tx=target.offsetLeft;
+          lgTab.tw=target.offsetWidth;
+          ensureTabLensLoop();
+        }
       }else{
         syncTabSlider(false);
       }
-      // 防止松手后紧跟着触发底层 click
-      bar.dataset.lgSuppress=String(Date.now());
+    }else{
+      lgTab.tSwell=0;
+      ensureTabLensLoop();
     }
-    moved=false;
+    lgTab.moved=false;
   };
   bar.addEventListener('pointerup', finishDrag);
   bar.addEventListener('pointercancel', finishDrag);
