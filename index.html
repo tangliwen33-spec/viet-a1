@@ -4829,6 +4829,7 @@ function getTodayStats(){
 
 function nav(v,opt){
   opt=opt||{};
+  var prevView=view;
   aiReqId++;
   // 离开刷题页前先持久化当前轮次进度，绝不悄悄清空当前题序
   if(view==='drill' && !finished && mode!=='history' && order.length && idx<order.length){
@@ -4879,6 +4880,20 @@ function nav(v,opt){
   }
   setTab(view==='drill'?'home':view);
   chrome();
+  /* 翻页动效：按 tab 顺序方向滑入 + 淡入，transform/opacity 走合成层不卡 */
+  if(prevView!==view && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var order={home:0,book:1,gram:2,mine:3};
+    var dir=(order[view]!==undefined&&order[prevView]!==undefined)?Math.sign(order[view]-order[prevView]):1;
+    if(dir===0)dir=1;
+    [document.querySelector('main'),document.getElementById('chipsWrap')].forEach(function(el){
+      if(!el||!el.animate)return;
+      el.getAnimations().forEach(function(an){an.cancel();});
+      el.animate([
+        {opacity:0,transform:'translate3d('+(dir*30)+'px,6px,0) scale(.988)'},
+        {opacity:1,transform:'translate3d(0,0,0) scale(1)'}
+      ],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+  }
 }
 
 function renderHome(){
