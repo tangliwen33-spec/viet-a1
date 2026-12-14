@@ -7055,25 +7055,31 @@ var FS=[
 'if(d>1.5){gl_FragColor=vec4(0.);return;}',
 'float e=1.5;',
 'vec2 g=normalize(vec2(sd(bp+vec2(e,0.))-sd(bp-vec2(e,0.)),sd(bp+vec2(0.,e))-sd(bp-vec2(0.,e)))+1e-5);',
-'float bevel=uHalf.y;',
-'float h=pow(clamp(-d/bevel,0.,1.),1./1.4);',
-'float edge=1.-smoothstep(0.,bevel*.85,-d);',
+'float bevel=15.+uPress*3.;',
+'float interior=max(-d,0.);',
+'float t=clamp(interior/bevel,0.,1.);',
+'float h=t*t*t*(t*(t*6.-15.)+10.);',
+'float dh=(30.*t*t*(t-1.)*(t-1.))/bevel;',
+'vec3 n=normalize(vec3(-g*dh*(22.+uPress*6.),1.));',
 'vec2 c=vec2(uLensX,uBar.y*.5);',
 'vec2 local=bp-c;',
-'vec2 magnified=local/((.48+uPress*.10)*h+1.);',
-'vec2 bend=-g*(17.+uPress*5.)*pow(edge,1.6);',
-'vec2 sp=c+magnified+bend;',
+'vec3 incident=vec3(0.,0.,-1.);',
+'vec3 inside=refract(incident,n,1./1.46);',
+'float thick=(10.+14.*h);',
+'vec2 exitP=bp+inside.xy/max(-inside.z,.025)*thick;',
+'vec3 outRay=refract(inside,vec3(0.,0.,1.),1.46);',
+'vec2 sp=exitP+outRay.xy/max(-outRay.z,.025)*6.;',
+'float face=smoothstep(bevel*.55,bevel*1.15,interior);',
+'sp=mix(sp,c+local*.94,face*.82);',
 'vec4 tex=texture2D(uTex,vec2(sp.x/uBar.x,sp.y/uBar.y));',
-'vec3 glass=mix(vec3(1.),vec3(.93,.95,.97),clamp((bp.y-c.y)/uHalf.y*.5+.5,0.,1.));',
-'vec3 col=mix(glass,tex.rgb,tex.a);',
-'float rim=smoothstep(-4.,-0.5,d);',
-'float band=smoothstep(bevel*-0.19,bevel*-0.024,d)*(1.-rim);',
-'col=mix(col,vec3(1.),band*.22);',
-'float spec=rim*(.55+.45*max(dot(g,normalize(vec2(-.4,-1.))),0.));',
-'col=mix(col,vec3(1.),spec*.75);',
-'float inner=smoothstep(-14.,-2.,d)*max(dot(g,normalize(vec2(.3,1.))),0.);',
-'col=mix(col,vec3(1.),inner*.28);',
-'float a=(1.-smoothstep(-1.,1.5,d))*.94;',
+'vec3 col=mix(vec3(.985,.99,1.),tex.rgb,tex.a);',
+'float fres=pow(1.-n.z,3.);',
+'float rim=smoothstep(-3.5,-0.5,d);',
+'float spec=rim*(.35+.65*max(dot(g,normalize(vec2(-.4,-1.))),0.));',
+'col=mix(col,vec3(1.),clamp(fres*.55+spec*.55,0.,.85));',
+'float inner=smoothstep(-12.,-2.,d)*max(dot(g,normalize(vec2(.3,1.))),0.);',
+'col=mix(col,vec3(1.),inner*.18);',
+'float a=(1.-smoothstep(-1.,1.5,d))*(.62+.34*(1.-face));',
 'gl_FragColor=vec4(col,a);}'
 ].join('\n');
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
@@ -7116,7 +7122,7 @@ function buildTex(){
 var cur=0,tgt=0,vx=0,press=0,tpress=0,drag=false,raf=null;
 function activeCenter(){var t=bar.querySelector('.tab.on')||bar.querySelector('.tab');return t.offsetLeft+t.offsetWidth/2;}
 function measure(){
- barW=bar.clientWidth;barH=bar.clientHeight;slot=barW/4;lensW=slot*1.78;
+ barW=bar.clientWidth;barH=bar.clientHeight;slot=barW/4;lensW=slot*1.28;
  var dpr=Math.min(window.devicePixelRatio||1,2.5);
  canvas.width=barW*dpr;canvas.height=(barH+40)*dpr;
  gl.viewport(0,0,canvas.width,canvas.height);
@@ -7130,7 +7136,7 @@ function draw(){
  var dpr=canvas.width/barW;
  gl.uniform2f(U.uBar,barW*dpr,barH*dpr);
  gl.uniform1f(U.uLensX,cur*dpr);
- gl.uniform2f(U.uHalf,lensW/2*dpr,(44+press*3)*dpr);
+ gl.uniform2f(U.uHalf,lensW/2*dpr,(36+press*3)*dpr);
  gl.uniform1f(U.uPress,press);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(U.uTex,0);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
