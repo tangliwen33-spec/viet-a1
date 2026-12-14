@@ -955,97 +955,160 @@
     }
   }
 
-/* 性能优化：卡片不用毛玻璃，只保留导航/搜索/弹窗 */
-.card,.qcard,.word-card,.dict-item,.hv-item,.lesson-card,.entry-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,.88)!important}
-#tabbar{backdrop-filter:blur(16px) saturate(180%)!important;-webkit-backdrop-filter:blur(16px) saturate(180%)!important}
-
-/* 极致性能：除底部导航外全关毛玻璃 */
-*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#tabbar{backdrop-filter:blur(14px) saturate(170%)!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important}
+/* 毛玻璃性能策略见下方 lggc-liquid-glass 样式（精准关闭滚动区实时模糊） */
 </style>
 <style id="lggc-liquid-glass">
 /* ============================================================
-   LGGC Liquid Glass — https://github.com/u7663394/LGGC-liquid-glass
-   Copyright (c) 2026 Guochen Wang · MIT License
-   Adapted for 越词斩: original neutral background kept,
-   no colorful ambient light added.
-   Usage: <div class="lggc">…</div>
-   Tune with --lggc-radius / --lggc-padding / --lggc-bg /
-   --lggc-border / --lggc-blur / --lggc-highlight.
+   LGGC Liquid Glass · iOS Performance & Optical Tuned
+   (Gemini optimization, applied 2026-12-14)
+   - Zero filter:blur() offscreen passes
+   - Neutral light-gray canvas kept, no colorful ambient glow
+   - Specular bevel + inner caustic depth simulated via gradients & shadows
    ============================================================ */
 :root{
   --lggc-radius:9999px;
   --lggc-padding:1rem 1.25rem;
-  --lggc-bg:rgba(255,255,255,.42);
-  --lggc-border:rgba(51,51,51,.08);
-  --lggc-blur:4px;
-  --lggc-highlight:rgba(255,255,255,.85);
+  --lggc-bg:linear-gradient(180deg,rgba(255,255,255,.84) 0%,rgba(255,255,255,.64) 52%,rgba(255,255,255,.74) 100%);
+  --lggc-bg-soft:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.70) 56%,rgba(255,255,255,.78) 100%);
+  --lggc-border:rgba(255,255,255,.78);
+  --lggc-hairline:rgba(15,23,42,.065);
+  --lggc-rim-card:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 1px -1px 0 rgba(255,255,255,.58),
+    inset 0 -2px 5px -2px rgba(15,23,42,.075),
+    0 0 0 0.5px var(--lggc-hairline),
+    0 6px 18px -8px rgba(15,23,42,.09),
+    0 1px 3px rgba(15,23,42,.035);
+  --lggc-rim-ctrl:
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1.5px 3px -1px rgba(15,23,42,.065),
+    0 0 0 0.5px rgba(15,23,42,.07),
+    0 2px 6px -2px rgba(15,23,42,.06);
+  --lggc-rim-float:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px -1px 0 rgba(255,255,255,.65),
+    inset 0 -2px 6px -2px rgba(15,23,42,.10),
+    0 0 0 0.5px rgba(15,23,42,.08),
+    0 14px 32px -10px rgba(15,23,42,.16),
+    0 2px 8px rgba(15,23,42,.05);
 }
+
+/* 1) 止住滚动时 JS 更新 --lg-light-x 触发的全屏重绘，保留原中性浅灰底景 */
+body::before{
+  background:
+    radial-gradient(90% 52% at 50% -8%,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#F5F5F7 0%,#F0F0F5 54%,#EBECEF 100%) !important;
+}
+body::after{display:none !important}
+
+/* 2) 基础 .lggc 玻璃容器（去除了昂贵的 ::before filter:blur） */
 .lggc{
   position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
   min-width:3.5rem;min-height:3rem;padding:var(--lggc-padding);
-  border:1px double var(--lggc-border);border-radius:var(--lggc-radius);
+  border:0.5px solid var(--lggc-border);border-radius:var(--lggc-radius);
   background:var(--lggc-bg);color:rgba(17,24,39,.92);text-decoration:none;
-  vertical-align:middle;box-sizing:border-box;overflow:hidden;isolation:isolate;
-  -webkit-backdrop-filter:blur(calc(var(--lggc-blur)*.35)) saturate(160%);
-  backdrop-filter:blur(calc(var(--lggc-blur)*.35)) saturate(160%);
-  box-shadow:
-    inset 1.5px -1.5px 1px -1px rgba(255,255,255,.92),
-    inset -1.5px 1.5px 1px -1px rgba(255,255,255,.90),
-    inset 0 0 3px rgba(15,23,42,.22),
-    0 12px 28px rgba(15,23,42,.08);
+  vertical-align:middle;box-sizing:border-box;overflow:hidden;
+  box-shadow:var(--lggc-rim-float);
 }
-.lggc::before,.lggc::after{
-  content:"";position:absolute;pointer-events:none;border-radius:inherit;
-}
-.lggc::before{
-  inset:6px;border:1px double rgba(0,0,0,.40);
-  filter:blur(var(--lggc-blur));z-index:-1;
-}
-.lggc::after{inset:0;z-index:-1}
+.lggc::before,.lggc::after{display:none;content:none}
 
-/* Apply the same LGGC edge/highlight treatment to the app's
-   existing glass surfaces (incl. JS-rendered ones), preserving
-   each component's own layout, colours and state styles. */
-.panel,.opt,.chip,.pill,.btn-soft,.feat-card,.gcard,.hcard,.hmini,
-.lesson-card,.statbox,.dict-bar,#backbtn,.chips-more,.spk{
-  position:relative;isolation:isolate;
-  border:1px double var(--lggc-border);
-  box-shadow:
-    inset 1.5px -1.5px 1px -1px rgba(255,255,255,.92),
-    inset -1.5px 1.5px 1px -1px rgba(255,255,255,.90),
-    inset 0 0 3px rgba(15,23,42,.14),
-    0 2px 8px rgba(15,23,42,.05);
+/* 3) 内容区玻璃卡片：用三段透光渐变 + 精细内高光模拟折射，不触发离屏模糊 */
+.panel,.opt,.feat-card,.gcard,.hcard,.hmini,.lesson-card,.statbox,.dict-bar,.today-card,.wd-hero,.passage-box,.dlg,.cloze-box,.kb{
+  position:relative;
+  border:0.5px solid var(--lggc-border);
+  background:var(--lggc-bg-soft);
+  box-shadow:var(--lggc-rim-card);
 }
-.panel::before,.opt::before{
-  content:"";position:absolute;inset:6px;border-radius:inherit;pointer-events:none;
-  border:1px double rgba(0,0,0,.34);filter:blur(var(--lggc-blur));z-index:-1;
+.panel,.today-card,.wd-hero,.feat-card,.hcard,.lesson-card{
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.68) 48%,rgba(255,255,255,.76) 100%);
 }
-/* Selected / correct / wrong states keep their own colours. */
-.chip.on::before,.opt.ok::before,.opt.bad::before{border-color:rgba(0,0,0,.16)}
 
-/* Static elements carrying class="lggc": keep their own geometry. */
+/* 4) 高频小控件：轻量化单层高光边框，无 isolation:isolate，列表滚动零负担 */
+.chip,.pill,.btn-soft,#backbtn,.chips-more,.spk{
+  border:0.5px solid rgba(255,255,255,.84);
+  box-shadow:var(--lggc-rim-ctrl);
+}
+.chip.on,.opt.ok,.opt.bad{
+  border-color:rgba(255,255,255,.45);
+}
+
+/* 5) 底部悬浮导航栏：唯一常驻实时毛玻璃 */
 #tabbar.lggc{
   display:flex;min-width:0;min-height:0;padding:4px;overflow:visible;
+  background:linear-gradient(180deg,rgba(255,255,255,.76) 0%,rgba(255,255,255,.56) 100%);
+  border:0.5px solid rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(16px) saturate(175%) !important;
+  backdrop-filter:blur(16px) saturate(175%) !important;
+  box-shadow:var(--lggc-rim-float);
 }
-#tabbar.lggc::before{inset:5px;border-color:rgba(0,0,0,.28)}
+.tab-slider::before{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.82) 100%);
+}
+
+/* 6) 刷题主按钮 / 弹窗 / 下拉搜索 / 返回顶部 */
 .action button.lggc{
   display:block;min-width:0;min-height:52px;padding:0;color:#fff;
+  border:0.5px solid rgba(255,255,255,.38);
+  background:var(--lg-tint-blue);
+  box-shadow:var(--lg-rim-tint),0 10px 24px -8px rgba(0,122,255,.42);
 }
-.action button.lggc::before{inset:5px;border-color:rgba(0,0,0,.18)}
-.action button.lggc:disabled{color:var(--ink3)}
-.modal-card.lggc{display:block;min-width:0;min-height:0;padding:22px;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
+.action button.lggc:disabled{
+  color:var(--ink3);
+  background:var(--lggc-bg-soft);
+  border-color:var(--lggc-border);
+  box-shadow:var(--lggc-rim-ctrl);
+}
+.modal-card.lggc{
+  display:block;min-width:0;min-height:0;padding:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.78) 100%);
+  -webkit-backdrop-filter:blur(20px) saturate(170%) !important;
+  backdrop-filter:blur(20px) saturate(170%) !important;
+  box-shadow:var(--lggc-rim-float),0 24px 48px -16px rgba(15,23,42,.24);
+}
+.dict-drop{
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.84) 100%);
+  border:0.5px solid rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(16px) saturate(165%) !important;
+  backdrop-filter:blur(16px) saturate(165%) !important;
+  box-shadow:var(--lggc-rim-float);
+}
 .to-top.lggc{
   display:inline-flex;min-width:0;min-height:0;height:38px;padding:0 14px;
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  background:var(--lggc-bg-soft);
+  box-shadow:var(--lggc-rim-ctrl),0 8px 20px -8px rgba(15,23,42,.16);
+  visibility:hidden;
 }
-.to-top.lggc::before{inset:4px;border-color:rgba(0,0,0,.26)}
+.to-top.lggc.on{visibility:visible}
 
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
-  .lggc{--lggc-bg:rgba(255,255,255,.88)}
+/* 7) 按压时不对 box-shadow 做逐帧动画 */
+.pill,.btn-soft,.opt,.feat-card,.hcard,.hmini,.gcard,.lesson-card,.spk,.action button{
+  transition:transform .2s var(--lg-spring),background .15s ease,color .15s ease,opacity .15s ease;
 }
+
+/* 8) 精准关闭滚动区实时模糊（替代原 * 通配符补丁）；
+      仅保留 .top/.action/#tabbar/.modal-card/.dict-drop 悬浮层 */
+.panel,.opt,.chip,.pill,.btn-soft,.feat-card,.gcard,.hcard,.hmini,.lesson-card,
+.statbox,.dict-bar,#backbtn,.chips-more,.spk,.today-card,.wd-hero,.passage-box,
+.dlg,.cloze-box,.kb,.vgroup-hd,.hitem,.seg,.dict-seg,.listen-veil,.note,textarea,
+#vsearch,.bigbtn,.listen-play,.action button,.chips,.toast,.to-top,.card,.qcard,
+.word-card,.dict-item,.hv-item,.entry-card{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+/* 顶栏/底栏模糊 32px -> 16px，肉眼无差、采样面积小 4 倍 */
+.top,.action{
+  -webkit-backdrop-filter:saturate(170%) blur(16px);
+  backdrop-filter:saturate(170%) blur(16px);
+}
+
 @media (prefers-reduced-transparency:reduce){
-  .lggc::before,.panel::before,.opt::before{display:none}
+  .lggc,#tabbar.lggc,.modal-card.lggc,.dict-drop{
+    background:rgba(255,255,255,.94) !important;
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
 }
 </style>
 
