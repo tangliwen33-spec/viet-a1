@@ -7071,9 +7071,9 @@ function initLiquidTabBar(barEl, onSelectView) {
         ior: 1.46,            // 折射率
         // 弹簧参数（头尾双弹簧：头部领跑、尾部黏连，单次柔和回弹不来回晃）
         stiffnessDrag: 0.30,  // 拖动时头部跟随刚度
-        stiffnessSnap: 0.22,  // 点击/松手时头部刚度（克制劲头）
-        dampingRatio: 0.82,   // 物理阻尼比（0.82 = 仅一次轻微果冻回弹即稳住）
-        tailLagFactor: 0.78   // 尾部相对头部的滞后系数（产生黏连拉伸）
+        stiffnessSnap: 0.30,  // 点击/松手时头部刚度（克制劲头）
+        dampingRatio: 0.88,   // 物理阻尼比（0.82 = 仅一次轻微果冻回弹即稳住）
+        tailLagFactor: 0.85   // 尾部相对头部的滞后系数（产生黏连拉伸）
       };
 
       const tabs = Array.from(barEl.querySelectorAll('button.tab'));
@@ -7549,7 +7549,7 @@ function initLiquidTabBar(barEl, onSelectView) {
           state.targetClear = 0;
         }
 
-        const mixSpeed = state.targetClear > state.clearMix ? 0.34 : 0.27;
+        const mixSpeed = state.targetClear > state.clearMix ? 0.40 : 0.38;
         state.clearMix += (state.targetClear - state.clearMix) * mixSpeed;
 
         renderClearLens();
@@ -7558,8 +7558,8 @@ function initLiquidTabBar(barEl, onSelectView) {
         if (
           !state.isDragging &&
           state.targetClear === 0 &&
-          headDist < 0.08 &&
-          tailDist < 0.08 &&
+          headDist < 0.35 &&
+          tailDist < 0.35 &&
           Math.abs(state.headV) < 0.06 &&
           Math.abs(state.tailV) < 0.06 &&
           Math.abs(state.squash) < 0.005 &&
