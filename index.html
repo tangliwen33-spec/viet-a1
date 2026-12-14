@@ -7063,7 +7063,7 @@ function initLiquidTabBar(barEl, onSelectView) {
         mine: ['M4.8 20c1.2-3.6 4-5.4 7.2-5.4S18 16.4 19.2 20']
       };
 
-      let dpr = Math.min(window.devicePixelRatio || 1, 3);
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let barW = 0, barH = 58, restH = 50, avgSlotW = 90;
       let canvasW = 0, canvasH = 0;
       let restW = 86, clearW = 114;
@@ -7095,7 +7095,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       /* ---------- 1. WebGL 着色器（含中心体积鼓起 u_bulge + 通透双材质） ---------- */
       const gl = glCanvas.getContext('webgl', {
         alpha: true,
-        antialias: true,
+        antialias: false,
         premultipliedAlpha: true,
         powerPreference: 'high-performance'
       });
@@ -7327,7 +7327,7 @@ function initLiquidTabBar(barEl, onSelectView) {
 
       function rebuildMaskTexture(barRect) {
         if (!hasWebGL) return;
-        const texScale = Math.min(dpr * 1.5, 4);
+        const texScale = Math.min(dpr * 1.25, 2.5);
         const texCanvas = document.createElement('canvas');
         texCanvas.width = Math.round(canvasW * texScale);
         texCanvas.height = Math.round(canvasH * texScale);
@@ -7410,7 +7410,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       }
 
       function measure() {
-        dpr = Math.min(window.devicePixelRatio || 1, 3);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
         const barRect = barEl.getBoundingClientRect();
         if (barRect.width < 10 || barRect.height < 10) return;
         barW = barRect.width;
