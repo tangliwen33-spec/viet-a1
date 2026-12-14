@@ -4837,6 +4837,37 @@ function getTodayStats(){
   return {total:todayList.length, ok:todayOk};
 }
 
+
+/* 4个一级Tab DOM缓存池: 切回零重建, 保留事件绑定 */
+var _tabCache={}, _CACHEABLE={home:1,book:1,gram:1,mine:1};
+window.__hasTabCache=function(v){return !!_tabCache[v];};
+function _saveTab(v){
+  if(!_CACHEABLE[v])return;
+  var stage=$('stage'),chips=$('chips'); if(!stage)return;
+  var sf=document.createDocumentFragment(); while(stage.firstChild)sf.appendChild(stage.firstChild);
+  var cf=document.createDocumentFragment(); if(chips)while(chips.firstChild)cf.appendChild(chips.firstChild);
+  _tabCache[v]={sf:sf,cf:cf,mode:mode,
+    kicker:$('kicker')?$('kicker').textContent:'',lessonName:$('lessonName')?$('lessonName').textContent:'',
+    prompt:$('prompt')?$('prompt').textContent:'',promptSpk:$('promptSpk')?$('promptSpk').innerHTML:'',
+    sub:$('sub')?$('sub').textContent:'',pbar:$('pbar')?$('pbar').style.width:'',
+    chipsDisplay:$('chipsWrap')?$('chipsWrap').style.display:''};
+}
+function _restoreTab(v){
+  var c=_tabCache[v]; if(!c)return false;
+  delete _tabCache[v];
+  var stage=$('stage'),chips=$('chips');
+  stage.innerHTML=''; stage.appendChild(c.sf);
+  if(chips){chips.innerHTML='';chips.appendChild(c.cf);}
+  mode=c.mode;
+  if($('kicker'))$('kicker').textContent=c.kicker;
+  if($('lessonName'))$('lessonName').textContent=c.lessonName;
+  if($('prompt'))$('prompt').textContent=c.prompt;
+  if($('promptSpk'))$('promptSpk').innerHTML=c.promptSpk;
+  if($('sub'))$('sub').textContent=c.sub;
+  if($('pbar'))$('pbar').style.width=c.pbar;
+  if($('chipsWrap'))$('chipsWrap').style.display=c.chipsDisplay;
+  return true;
+}
 function nav(v,opt){
   opt=opt||{};
   var prevView=view;
@@ -4845,8 +4876,19 @@ function nav(v,opt){
   if(view==='drill' && !finished && mode!=='history' && order.length && idx<order.length){
     saveProgress(false);
   }
+  if(_CACHEABLE[view] && view!==v) _saveTab(view);
+  if(!_CACHEABLE[v]) _tabCache={};
   view=v;
   window.scrollTo(0,0);
+  if(_CACHEABLE[v] && _tabCache[v] && _restoreTab(v)){
+    setTab(v); chrome();
+    var _st=$('stage');
+    if(_st&&_st.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      _st.getAnimations().forEach(function(an){an.cancel();});
+      _st.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});
+    }
+    return;
+  }
   if($('toTop')) $('toTop').classList.remove('on');
   if($('chipsMore')) $('chipsMore').style.display='none';
   if($('chipsWrap')) $('chipsWrap').classList.remove('open');
@@ -7709,7 +7751,7 @@ function initLiquidTabBar(barEl, onSelectView) {
     clearTimeout(lgNavTimer);
     lgNavTimer=setTimeout(function(){
       requestAnimationFrame(function(){ nav(view); });
-    },110);
+    },(window.__hasTabCache&&window.__hasTabCache(view))?32:175);
   });
   new MutationObserver(function(){
     var on=bar.querySelector('.tab.on');
