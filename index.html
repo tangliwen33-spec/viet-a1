@@ -1140,14 +1140,6 @@ body::after{display:none !important}
 }
 
 
-/* 10) GooseHyperGlass WebGL 底部导航（试用版，CDN 加载失败自动回退原导航） */
-#gooseTabbar{
-  position:fixed;left:12px;right:12px;bottom:calc(2px + env(safe-area-inset-bottom));z-index:31;
-  max-width:404px;height:104px;margin:0 auto;display:none;
-}
-body.goose-on #gooseTabbar{display:block}
-body.goose-on #tabbar{display:none !important}
-body.goose-on #gooseTabbar.goose-hidden{display:none}
 
 @media (prefers-reduced-transparency:reduce){
   .lggc,#tabbar.lggc,.modal-card.lggc,.dict-drop{
@@ -1201,7 +1193,6 @@ body.goose-on #gooseTabbar.goose-hidden{display:none}
   <button class="tab" data-v="gram"><span class="tibg"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></span>语法</button>
   <button class="tab" data-v="mine"><span class="tibg"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c1.2-3.6 4-5.4 7.2-5.4S18 16.4 19.2 20"/></svg></span>我的</button>
 </nav>
-<liquid-glass id="gooseTabbar" mode="bottom-tabs-2" aria-label="底部导航"></liquid-glass>
 <svg id="lgSvgFilters" width="0" height="0" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none" aria-hidden="true">
   <defs>
     <filter id="lg-lens-refract" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
@@ -4626,7 +4617,6 @@ function syncChipSlider(noAnim){
 function setTab(v){
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
   requestAnimationFrame(()=>syncTabSlider(false));
-  if(window.__gooseSync) window.__gooseSync(v);
 }
 /* 底部苹果液态玻璃透镜手势：按住即膨胀成透明透镜、拖动实时跟随并放大折射经过图标、松手惯性弹簧吸附包住选中项 */
 function wireLiquidTabbar(){
@@ -6990,51 +6980,6 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   });
 }
-</script>
-<script src="https://glass.goose.cc.cd/liquid-glass.js" defer></script>
-<script>
-/* GooseHyperGlass 底部导航试用：加载成功才替换原导航，失败/离线自动回退 */
-(function(){
-  var views=['home','book','gram','mine'];
-  var row=[
-    {icon:'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z',label:'首页',viewport:24},
-    {icon:'M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12z',label:'词书',viewport:24},
-    {icon:'M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z',label:'语法',viewport:24},
-    {icon:'M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z',label:'我的',viewport:24}
-  ];
-  var el=document.getElementById('gooseTabbar');
-  var bar=document.getElementById('tabbar');
-  if(!el||!bar) return;
-  var lastIdx=0, tries=0;
-  window.__gooseSync=function(v){
-    var i=views.indexOf(v);
-    if(i<0||i===lastIdx) return;
-    lastIdx=i;
-    try{ if(el.setState) el.setState({selectedTab2:i}); }catch(e){}
-  };
-  function syncVisibility(){
-    el.classList.toggle('goose-hidden', bar.style.display==='none');
-  }
-  function init(){
-    if(!el.setTabs) return false;
-    requestAnimationFrame(function(){
-      try{ el.setTabs([row,row]); }catch(e){ return; }
-      document.body.classList.add('goose-on');
-      syncVisibility();
-      new MutationObserver(syncVisibility).observe(bar,{attributes:true,attributeFilter:['style']});
-      document.addEventListener('lg-statechange',function(e){
-        var i=e.detail&&e.detail.selectedTab2;
-        if(typeof i!=='number'||i===lastIdx) return;
-        lastIdx=i;
-        if(views[i]) nav(views[i]);
-      });
-    });
-    return true;
-  }
-  var timer=setInterval(function(){
-    if(init()||++tries>50) clearInterval(timer);
-  },150);
-})();
 </script>
 </body>
 </html>
