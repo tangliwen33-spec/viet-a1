@@ -978,7 +978,7 @@
   --lggc-padding:1rem 1.25rem;
   --lggc-bg:rgba(255,255,255,.42);
   --lggc-border:rgba(51,51,51,.08);
-  --lggc-blur:8px;
+  --lggc-blur:4px;
   --lggc-highlight:rgba(255,255,255,.85);
 }
 .lggc{
@@ -1014,19 +1014,12 @@
   box-shadow:
     inset 1.5px -1.5px 1px -1px rgba(255,255,255,.92),
     inset -1.5px 1.5px 1px -1px rgba(255,255,255,.90),
-    inset 0 0 3px rgba(15,23,42,.16),
-    0 10px 24px rgba(15,23,42,.07);
+    inset 0 0 3px rgba(15,23,42,.14),
+    0 2px 8px rgba(15,23,42,.05);
 }
-.panel::before,.opt::before,.chip::before,.pill::before,.btn-soft::before,
-.feat-card::before,.gcard::before,.hcard::before,.hmini::before,
-.lesson-card::before,.statbox::before,.dict-bar::before,#backbtn::before,
-.chips-more::before,.spk::before{
-  content:"";position:absolute;inset:5px;border-radius:inherit;pointer-events:none;
-  border:1px double rgba(0,0,0,.30);filter:blur(var(--lggc-blur));z-index:-1;
-}
-/* Larger cards get a slightly stronger refraction edge. */
-.panel::before,.feat-card::before,.statbox::before,.lesson-card::before{
-  inset:7px;border-color:rgba(0,0,0,.38);
+.panel::before,.opt::before{
+  content:"";position:absolute;inset:6px;border-radius:inherit;pointer-events:none;
+  border:1px double rgba(0,0,0,.34);filter:blur(var(--lggc-blur));z-index:-1;
 }
 /* Selected / correct / wrong states keep their own colours. */
 .chip.on::before,.opt.ok::before,.opt.bad::before{border-color:rgba(0,0,0,.16)}
@@ -1041,9 +1034,10 @@
 }
 .action button.lggc::before{inset:5px;border-color:rgba(0,0,0,.18)}
 .action button.lggc:disabled{color:var(--ink3)}
-.modal-card.lggc{display:block;min-width:0;min-height:0;padding:22px}
+.modal-card.lggc{display:block;min-width:0;min-height:0;padding:22px;-webkit-backdrop-filter:var(--lg-blur);backdrop-filter:var(--lg-blur)}
 .to-top.lggc{
   display:inline-flex;min-width:0;min-height:0;height:38px;padding:0 14px;
+  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
 }
 .to-top.lggc::before{inset:4px;border-color:rgba(0,0,0,.26)}
 
@@ -1051,8 +1045,7 @@
   .lggc{--lggc-bg:rgba(255,255,255,.88)}
 }
 @media (prefers-reduced-transparency:reduce){
-  .lggc::before,.panel::before,.opt::before,.chip::before,.pill::before,
-  .btn-soft::before,.feat-card::before,.gcard::before,.statbox::before{display:none}
+  .lggc::before,.panel::before,.opt::before{display:none}
 }
 </style>
 
