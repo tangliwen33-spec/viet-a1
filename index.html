@@ -1108,7 +1108,7 @@ body::after{display:none !important}
       图标随透镜中心放大并在边缘弯折位移；复用原弹簧物理，仅一个元素实时模糊 */
 .tab-caustic{display:none}
 .tab-slider{
-  top:50%;height:86px;margin-top:-43px;border-radius:50%;
+  top:50%;height:70px;margin-top:-35px;border-radius:50%;
   background:radial-gradient(120% 90% at var(--lg-spec-x,50%) 0%,rgba(255,255,255,.52) 0%,rgba(255,255,255,.10) 52%,rgba(255,255,255,.30) 100%);
   -webkit-backdrop-filter:blur(2.5px) saturate(182%) contrast(1.06) brightness(1.04);
   backdrop-filter:blur(2.5px) saturate(182%) contrast(1.06) brightness(1.04);
@@ -1118,7 +1118,7 @@ body::after{display:none !important}
     inset 2px 0 3px rgba(255,255,255,.72),
     inset -2px 0 3px rgba(255,255,255,.72),
     0 0 0 0.5px rgba(15,23,42,.08),
-    0 14px 30px -8px rgba(15,23,42,.20),
+    0 10px 22px -8px rgba(15,23,42,.16),
     0 2px 8px rgba(15,23,42,.06);
 }
 .tab-slider::before{
@@ -1133,10 +1133,10 @@ body::after{display:none !important}
   backdrop-filter:blur(2px) saturate(192%) contrast(1.08) brightness(1.05);
 }
 .tab{
-  transform:translate3d(calc(var(--lens-shift) * 2.2px),0,0) scale(calc(1 + var(--lens-prox) * 0.10));
+  transform:translate3d(calc(var(--lens-shift) * 2.2px),0,0) scale(calc(1 + var(--lens-prox) * 0.06));
 }
 .tab .tibg{
-  transform:translate3d(calc(var(--lens-shift) * 3.4px),calc(var(--lens-prox) * -3px),0) scale(calc(1 + var(--lens-prox) * 0.42));
+  transform:translate3d(calc(var(--lens-shift) * 3.4px),calc(var(--lens-prox) * -3px),0) scale(calc(1 + var(--lens-prox) * 0.28));
 }
 
 @media (prefers-reduced-transparency:reduce){
@@ -4551,7 +4551,7 @@ function syncTabSlider(noAnim){
   _tabPrevIdx=activeIdx;
   const snapNow = noAnim || !lgTab.inited || lgTab.wasHidden || lgTab.w<=0;
   lgTab.wasHidden=false;
-  lgTab.tw=active.offsetWidth*1.34;
+  lgTab.tw=active.offsetWidth*1.16;
   lgTab.tx=active.offsetLeft-(lgTab.tw-active.offsetWidth)/2;
 
   if(snapNow){
@@ -4696,7 +4696,7 @@ function wireLiquidTabbar(){
 
     const nearest=nearestTabByCenter(tabs, nextL + w*0.5);
     if(nearest){
-      lgTab.tw=nearest.offsetWidth*1.34;
+      lgTab.tw=nearest.offsetWidth*1.16;
       if(nearest!==lgTab.hoverTab){
         resetHover();
         lgTab.hoverTab=nearest;
@@ -4732,7 +4732,7 @@ function wireLiquidTabbar(){
         if(target.dataset.v!==view){
           nav(target.dataset.v);
         }else{
-          lgTab.tw=target.offsetWidth*1.34;
+          lgTab.tw=target.offsetWidth*1.16;
           lgTab.tx=target.offsetLeft-(lgTab.tw-target.offsetWidth)/2;
           ensureTabLensLoop();
         }
