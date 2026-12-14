@@ -1141,6 +1141,52 @@ body::after{display:none !important}
 
 
 
+
+/* 11) Gemini 液态玻璃版（2026-12-14 新对话方案，适配现有类名，保留蓝色主按钮/选中态） */
+.panel,.feat-card,.gcard,.hcard,.hmini,.lesson-card,.statbox,.today-card,.wd-hero,.passage-box,.dlg,.cloze-box,.kb{
+  background:linear-gradient(180deg,rgba(255,255,255,.93) 0%,rgba(251,251,253,.82) 100%);
+  border:0.5px solid rgba(255,255,255,.82);
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.058),inset 0 1px 0.5px rgba(255,255,255,.98),inset 0 -1px 0 rgba(0,0,0,.024),0 2px 6px rgba(0,0,0,.028),0 10px 26px -6px rgba(0,0,0,.052);
+}
+.opt{
+  background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(247,247,250,.78) 100%);
+  border:0.5px solid rgba(255,255,255,.88);
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.058),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(0,0,0,.02),0 2px 6px rgba(0,0,0,.028);
+}
+.action button.lggc{
+  box-shadow:0 0 0 0.5px rgba(0,60,140,.24),inset 0 1px 0.5px rgba(255,255,255,.42),inset 0 -1px 0.5px rgba(255,255,255,.10),0 8px 20px -4px rgba(0,122,255,.34),0 2px 5px rgba(0,122,255,.16);
+}
+.modal-card.lggc{
+  -webkit-backdrop-filter:blur(24px) saturate(130%) !important;
+  backdrop-filter:blur(24px) saturate(130%) !important;
+}
+#tabbar.lggc{
+  padding:2px;
+  background:linear-gradient(180deg,rgba(255,255,255,.66) 0%,rgba(242,242,247,.56) 100%);
+  -webkit-backdrop-filter:blur(20px) saturate(130%) !important;
+  backdrop-filter:blur(20px) saturate(130%) !important;
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.065),inset 0 1px 1px rgba(255,255,255,.98),inset 0 -1px 0.5px rgba(0,0,0,.03),0 10px 30px -6px rgba(0,0,0,.11),0 2px 8px rgba(0,0,0,.04);
+}
+.tab-slider{
+  height:66px;margin-top:-33px;border-radius:999px;
+  background:radial-gradient(115% 90% at 50% 18%,rgba(255,255,255,.78) 0%,rgba(255,255,255,.42) 56%,rgba(255,255,255,.62) 100%);
+  -webkit-backdrop-filter:blur(10px) brightness(1.04) contrast(1.03);
+  backdrop-filter:blur(10px) brightness(1.04) contrast(1.03);
+  border:0.5px solid rgba(255,255,255,.98);
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.06),inset 0 1.5px 1px rgba(255,255,255,.98),inset 0 -1.5px 1.5px rgba(255,255,255,.72),inset 0 0 0 1.5px rgba(255,255,255,.28),inset 0 3px 6px rgba(0,0,0,.035),0 6px 18px -4px rgba(0,0,0,.12),0 1px 3px rgba(0,0,0,.05);
+}
+.tab-slider::before{
+  inset:1px 6px auto 6px;height:44%;padding:0;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 100%);
+  -webkit-mask:none;mask:none;filter:none;
+}
+.tab-slider.traveling{
+  -webkit-backdrop-filter:blur(10px) brightness(1.05) contrast(1.04);
+  backdrop-filter:blur(10px) brightness(1.05) contrast(1.04);
+}
+.tab{transform:translate3d(calc(var(--lens-shift) * 1.2px),0,0) scale(calc(1 + var(--lens-prox) * 0.04))}
+.tab .tibg{transform:translate3d(calc(var(--lens-shift) * 1.8px),calc(var(--lens-prox) * -2px),0) scale(calc(1 + var(--lens-prox) * 0.20))}
+
 @media (prefers-reduced-transparency:reduce){
   .lggc,#tabbar.lggc,.modal-card.lggc,.dict-drop{
     background:rgba(255,255,255,.94) !important;
@@ -4553,7 +4599,7 @@ function syncTabSlider(noAnim){
   _tabPrevIdx=activeIdx;
   const snapNow = noAnim || !lgTab.inited || lgTab.wasHidden || lgTab.w<=0;
   lgTab.wasHidden=false;
-  lgTab.tw=active.offsetWidth*1.16;
+  lgTab.tw=active.offsetWidth*1.04;
   lgTab.tx=active.offsetLeft-(lgTab.tw-active.offsetWidth)/2;
 
   if(snapNow){
@@ -4698,7 +4744,7 @@ function wireLiquidTabbar(){
 
     const nearest=nearestTabByCenter(tabs, nextL + w*0.5);
     if(nearest){
-      lgTab.tw=nearest.offsetWidth*1.16;
+      lgTab.tw=nearest.offsetWidth*1.04;
       if(nearest!==lgTab.hoverTab){
         resetHover();
         lgTab.hoverTab=nearest;
@@ -4734,7 +4780,7 @@ function wireLiquidTabbar(){
         if(target.dataset.v!==view){
           nav(target.dataset.v);
         }else{
-          lgTab.tw=target.offsetWidth*1.16;
+          lgTab.tw=target.offsetWidth*1.04;
           lgTab.tx=target.offsetLeft-(lgTab.tw-target.offsetWidth)/2;
           ensureTabLensLoop();
         }
