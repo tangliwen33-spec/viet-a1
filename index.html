@@ -7666,7 +7666,14 @@ function initLiquidTabBar(barEl, onSelectView) {
   var bar=document.getElementById('tabbar');
   if(!bar) return;
   document.body.classList.add('lg-dual-on');
-  var liquidTab=initLiquidTabBar(bar,function(view){ nav(view); });
+  var lgNavTimer=0;
+  var liquidTab=initLiquidTabBar(bar,function(view){
+    /* 透镜先动、切页分帧：避免切页渲染堵住透镜动画主线程 */
+    clearTimeout(lgNavTimer);
+    lgNavTimer=setTimeout(function(){
+      requestAnimationFrame(function(){ nav(view); });
+    },110);
+  });
   new MutationObserver(function(){
     var on=bar.querySelector('.tab.on');
     if(on) liquidTab.syncView(on.dataset.v);
