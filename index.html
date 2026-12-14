@@ -1194,7 +1194,13 @@ body.lg-dual-on .tab,body.lg-dual-on .tab .tibg{transform:none !important;transi
 #tabbar.is-clear .tab,#tabbar.is-clear .tab.on{color:transparent !important}
 #lg-regular-pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.045);pointer-events:none;z-index:1;will-change:transform,width}
 #tabbar.is-clear #lg-regular-pill{opacity:0}
-#lg-canvas{position:absolute;top:-24px;left:-24px;pointer-events:none;z-index:5;display:block}
+#lg-canvas{position:absolute;top:-24px;left:-24px;pointer-events:none;z-index:5;display:block;transform:translateZ(0)}
+/* 14) 性能：导航栏去实时毛玻璃（透镜动画时不再每帧重算模糊），半透明白底模拟磨砂 */
+body.lg-dual-on #tabbar.lggc{
+  background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(246,246,250,.84) 100%);
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+}
+.top,.action{-webkit-backdrop-filter:saturate(160%) blur(8px);backdrop-filter:saturate(160%) blur(8px)}
 </style>
 
 </head>
