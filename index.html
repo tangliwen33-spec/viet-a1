@@ -1200,7 +1200,11 @@ body.lg-dual-on #tabbar.lggc{
   background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(246,246,250,.84) 100%);
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
 }
-.top,.action{-webkit-backdrop-filter:saturate(160%) blur(8px);backdrop-filter:saturate(160%) blur(8px)}
+/* 15) Gemini 性能诊断：顶/底悬浮层去实时模糊，渐变替代；卡片屏外跳过渲染 */
+.top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.top{background:linear-gradient(to bottom,rgba(242,242,247,.94) 0%,rgba(242,242,247,.82) 82%,rgba(242,242,247,0) 100%)}
+.action{background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
+.word-card,.dict-item,.hv-item,.entry-card,.lesson-card,.hitem{content-visibility:auto;contain-intrinsic-size:auto 84px}
 </style>
 
 </head>
@@ -4889,9 +4893,9 @@ function nav(v,opt){
       if(!el||!el.animate)return;
       el.getAnimations().forEach(function(an){an.cancel();});
       el.animate([
-        {opacity:0,transform:'translate3d('+(dir*30)+'px,6px,0) scale(.988)'},
+        {opacity:0,transform:'translate3d('+(dir*14)+'px,4px,0)'},
         {opacity:1,transform:'translate3d(0,0,0) scale(1)'}
-      ],{duration:340,easing:'cubic-bezier(.22,1,.36,1)'});
+      ],{duration:200,easing:'cubic-bezier(.22,1,.36,1)'});
     });
   }
 }
