@@ -1103,6 +1103,42 @@ body::after{display:none !important}
   backdrop-filter:saturate(170%) blur(16px);
 }
 
+
+/* 9) 浅色液态玻璃透镜导航：透镜高出栏身、银白高光边缘（无彩虹色）、
+      图标随透镜中心放大并在边缘弯折位移；复用原弹簧物理，仅一个元素实时模糊 */
+.tab-caustic{display:none}
+.tab-slider{
+  top:50%;height:86px;margin-top:-43px;border-radius:50%;
+  background:radial-gradient(120% 90% at var(--lg-spec-x,50%) 0%,rgba(255,255,255,.52) 0%,rgba(255,255,255,.10) 52%,rgba(255,255,255,.30) 100%);
+  -webkit-backdrop-filter:blur(2.5px) saturate(182%) contrast(1.06) brightness(1.04);
+  backdrop-filter:blur(2.5px) saturate(182%) contrast(1.06) brightness(1.04);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.98),
+    inset 0 -2px 3px rgba(15,23,42,.10),
+    inset 2px 0 3px rgba(255,255,255,.72),
+    inset -2px 0 3px rgba(255,255,255,.72),
+    0 0 0 0.5px rgba(15,23,42,.08),
+    0 14px 30px -8px rgba(15,23,42,.20),
+    0 2px 8px rgba(15,23,42,.06);
+}
+.tab-slider::before{
+  padding:3px;
+  background:conic-gradient(from 210deg,rgba(255,255,255,0),rgba(255,255,255,.96) 10%,rgba(208,214,224,.78) 22%,rgba(255,255,255,.16) 38%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.38) 72%,rgba(232,237,244,.92) 86%,rgba(255,255,255,0));
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  filter:blur(.6px);
+}
+.tab-slider.traveling{
+  -webkit-backdrop-filter:blur(2px) saturate(192%) contrast(1.08) brightness(1.05);
+  backdrop-filter:blur(2px) saturate(192%) contrast(1.08) brightness(1.05);
+}
+.tab{
+  transform:translate3d(calc(var(--lens-shift) * 2.2px),0,0) scale(calc(1 + var(--lens-prox) * 0.10));
+}
+.tab .tibg{
+  transform:translate3d(calc(var(--lens-shift) * 3.4px),calc(var(--lens-prox) * -3px),0) scale(calc(1 + var(--lens-prox) * 0.42));
+}
+
 @media (prefers-reduced-transparency:reduce){
   .lggc,#tabbar.lggc,.modal-card.lggc,.dict-drop{
     background:rgba(255,255,255,.94) !important;
@@ -4258,7 +4294,7 @@ const LG_TAB_CFG={
   posStiffness:380, posDamping:25,
   widthStiffness:340, widthDamping:26,
   swellStiffness:320, swellDamping:18,
-  swellScaleX:0.09, swellScaleY:0.22,
+  swellScaleX:0.07, swellScaleY:0.13,
   velStretchX:0.00024, velSquashY:0.00011, maxStretch:0.20,
   edgeRubber:0.22, holdDelay:90
 };
@@ -4515,8 +4551,8 @@ function syncTabSlider(noAnim){
   _tabPrevIdx=activeIdx;
   const snapNow = noAnim || !lgTab.inited || lgTab.wasHidden || lgTab.w<=0;
   lgTab.wasHidden=false;
-  lgTab.tx=active.offsetLeft;
-  lgTab.tw=active.offsetWidth;
+  lgTab.tw=active.offsetWidth*1.34;
+  lgTab.tx=active.offsetLeft-(lgTab.tw-active.offsetWidth)/2;
 
   if(snapNow){
     stopTabLensLoop();
@@ -4643,8 +4679,8 @@ function wireLiquidTabbar(){
     const rect=bar.getBoundingClientRect();
     const first=tabs[0], last=tabs[tabs.length-1];
     const w=lgTab.tw || first.offsetWidth;
-    const minL=first.offsetLeft;
-    const maxL=last.offsetLeft;
+    const minL=first.offsetLeft-(w-first.offsetWidth)/2;
+    const maxL=last.offsetLeft-(w-last.offsetWidth)/2;
     const rawL=e.clientX - rect.left - w*0.5;
     const nextL=lgRubberBand(rawL, minL, maxL);
 
@@ -4660,7 +4696,7 @@ function wireLiquidTabbar(){
 
     const nearest=nearestTabByCenter(tabs, nextL + w*0.5);
     if(nearest){
-      lgTab.tw=nearest.offsetWidth;
+      lgTab.tw=nearest.offsetWidth*1.34;
       if(nearest!==lgTab.hoverTab){
         resetHover();
         lgTab.hoverTab=nearest;
@@ -4696,8 +4732,8 @@ function wireLiquidTabbar(){
         if(target.dataset.v!==view){
           nav(target.dataset.v);
         }else{
-          lgTab.tx=target.offsetLeft;
-          lgTab.tw=target.offsetWidth;
+          lgTab.tw=target.offsetWidth*1.34;
+          lgTab.tx=target.offsetLeft-(lgTab.tw-target.offsetWidth)/2;
           ensureTabLensLoop();
         }
       }else{
