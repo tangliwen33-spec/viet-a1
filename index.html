@@ -1191,10 +1191,10 @@ body::after{display:none !important}
 /* 13) Gemini 双材质液态玻璃导航（Regular 磨砂静止药丸 / Clear 透明透镜按住拖动张开） */
 body.lg-dual-on .tab-slider,body.lg-dual-on .tab-caustic{display:none !important}
 body.lg-dual-on .tab,body.lg-dual-on .tab .tibg{transform:none !important;transition:none}
-body.lg-dual-on.is-clear-tab .tab.on{color:var(--ink2)}
-#lg-regular-pill{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.045);pointer-events:none;z-index:1;will-change:transform,width}
+#tabbar.is-clear .tab,#tabbar.is-clear .tab.on{color:transparent !important}
+#lg-regular-pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.045);pointer-events:none;z-index:1;will-change:transform,width}
 #tabbar.is-clear #lg-regular-pill{opacity:0}
-#lg-canvas{position:absolute;top:-22px;left:-22px;pointer-events:none;z-index:5;display:block}
+#lg-canvas{position:absolute;top:-24px;left:-24px;pointer-events:none;z-index:5;display:block}
 </style>
 
 </head>
@@ -7032,18 +7032,16 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-/* Gemini 双材质液态玻璃导航：Regular 磨砂静止药丸 / Clear 透明透镜（按住拖动张开，落定收回） */
+/* Gemini 双材质液态玻璃导航真机修复版：透明纹理蒙版、Clear 中心低 alpha、DOM 隐藏防重影 */
 (function(){
 function initLiquidTabBar(barEl, onSelectView) {
       const CONFIG = {
-        pad: 22,              // 画布外扩留白 (CSS px)
-        barH: 58,             // 导航栏高 (CSS px)，measure 时按实测更新
-        restH: 48,            // 静止 Regular 药丸高
+        pad: 24,              // 画布外扩留白 (CSS px)
         clearSlotRatio: 1.30, // Clear 透镜宽 = 1.30 格
-        clearH: 70,           // Clear 透镜高 = 70px（上下各凸出 6px）
-        clearZoom: 1.24,      // Clear 透镜中心清晰放大倍率
-        bevelWidth: 11.5,     // 倒角折射带宽度（平坦中心包住文字图标，零重影）
-        refractionPx: 10.5,   // 像素级折射位移强度（Clear 材质核心参数）
+        clearH: 70,           // Clear 透镜高 = 70px（相对 58px 栏上下各凸出 6px）
+        clearZoom: 1.22,      // Clear 透镜中心清晰放大倍率
+        bevelWidth: 11.5,     // 倒角折射带宽度（平坦中心包住图标文字，无拉伸重影）
+        refractionPx: 10.5,   // 像素级折射位移强度
         airGap: 6.0,          // 光学间隙
         ior: 1.46,            // 折射率
         stiffnessDrag: 0.34,  // 拖动跟随刚度
@@ -7056,6 +7054,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       const glCanvas = barEl.querySelector('#lg-canvas');
       const count = tabs.length;
 
+      // 图标矢量路径（与 DOM span.tibg > svg 一致）
       const ICONS = {
         home: ['M3.5 10.8 12 4l8.5 6.8', 'M6 9.8V19a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V9.8'],
         book: ['M4 7h7v13H4z', 'M13 7h7v13h-7z', 'M7.5 4h9'],
@@ -7064,9 +7063,11 @@ function initLiquidTabBar(barEl, onSelectView) {
       };
 
       let dpr = Math.min(window.devicePixelRatio || 1, 3);
-      let barW = 0, canvasW = 0, canvasH = 0;
+      let barW = 0, barH = 58, restH = 50;
+      let canvasW = 0, canvasH = 0;
       let restW = 86, clearW = 114;
       let tabCenters = [];
+      let visualCenterY = 29; // 实测图标+文字组合的精确垂直中心
       let minCenterX = 0, maxCenterX = 0;
 
       const state = {
@@ -7074,7 +7075,7 @@ function initLiquidTabBar(barEl, onSelectView) {
         curX: 0,
         targetX: 0,
         vx: 0,
-        clearMix: 0,        // 0 = Regular 磨砂药丸，1 = Clear 透明折射透镜
+        clearMix: 0,
         targetClear: 0,
         isDragging: false,
         hasMoved: false,
@@ -7084,7 +7085,7 @@ function initLiquidTabBar(barEl, onSelectView) {
         rafId: null
       };
 
-      /* ---------- 1. WebGL 着色器（Regular 磨砂 <-> Clear 透明折射材质过渡） ---------- */
+      /* ---------- 1. WebGL 着色器（透明单通道蒙版 + 真通透 Clear 玻璃） ---------- */
       const gl = glCanvas.getContext('webgl', {
         alpha: true,
         antialias: true,
@@ -7109,14 +7110,14 @@ function initLiquidTabBar(barEl, onSelectView) {
         precision highp float;
         varying vec2 v_uv;
 
-        uniform sampler2D u_tex;
+        uniform sampler2D u_tex;     // 透明底单色图标/文字蒙版纹理（仅 alpha 通道有效）
         uniform vec2 u_canvasSize;
         uniform vec2 u_lensCenter;
         uniform vec2 u_lensSize;
         uniform float u_clear;       // 0.0 = Regular 磨砂药丸，1.0 = Clear 透明透镜
-        uniform float u_zoom;        // 1.0 -> 1.24
-        uniform float u_bevel;       // 倒角带宽度 (px)
-        uniform float u_refract;     // 像素级折射厚度 (px)
+        uniform float u_zoom;
+        uniform float u_bevel;
+        uniform float u_refract;
         uniform float u_airGap;
         uniform float u_ior;
         uniform float u_vel;
@@ -7145,17 +7146,22 @@ function initLiquidTabBar(barEl, onSelectView) {
 
           float d = sdRoundedBox(p, halfSize, radius);
 
-          // 玻璃外部：Regular 态极轻投影，Clear 态抬升柔和投影
+          // 透镜外层（1:1 灰色未选中图标/文字 + 柔和悬浮投影）
+          float grayMask = texture2D(u_tex, v_uv).a;
+          float sd = sdRoundedBox(p - vec2(0.0, 2.0 + 2.5 * u_clear), halfSize - vec2(1.5), radius - 1.5);
+          float shadowA = exp(-max(sd, 0.0) * 0.16) * mix(0.05, 0.14, u_clear);
+          vec3 grayCol = vec3(0.388, 0.388, 0.400); // #636366
+          vec3 outRgb = grayCol * grayMask;
+          float outA = grayMask + shadowA * (1.0 - grayMask);
+
           if (d > 0.75) {
-            float sd = sdRoundedBox(p - vec2(0.0, 2.0 + 2.5 * u_clear), halfSize - vec2(1.5), radius - 1.5);
-            float shadow = exp(-max(sd, 0.0) * 0.16) * mix(0.05, 0.14, u_clear);
-            gl_FragColor = vec4(0.0, 0.0, 0.0, shadow);
+            gl_FragColor = vec4(outRgb, outA);
             return;
           }
 
-          float alpha = 1.0 - smoothstep(-0.75, 0.75, d);
+          float lensMask = 1.0 - smoothstep(-0.75, 0.75, d);
 
-          // 1) 高度场梯度法线（Regular 态平坦无折射；Clear 态仅在边缘倒角带弯曲）
+          // 1) 高度场梯度法线
           float eps = 0.5;
           float hC = heightField(p, halfSize, radius);
           float hX = heightField(p + vec2(eps, 0.0), halfSize, radius);
@@ -7180,25 +7186,33 @@ function initLiquidTabBar(barEl, onSelectView) {
           float maxOff = u_bevel * 0.85;
           if (offLen > maxOff) refractOffset *= (maxOff / offLen);
 
-          // 3) Step 1：采样清晰超采样纹理（中心平坦无畸变，边缘被像素级弯折）
+          // 3) 采样折射放大后的图标/文字蒙版（围绕实测视觉中心缩放，零上下错位）
           vec2 basePos = u_lensCenter + p / u_zoom;
           vec2 samplePos = basePos + refractOffset;
           vec2 sampleUV = clamp(samplePos / u_canvasSize, vec2(0.001), vec2(0.999));
-          vec3 col = texture2D(u_tex, sampleUV).rgb;
+          float blueMask = texture2D(u_tex, sampleUV).a;
 
-          // 4) Step 2：材质区分
-          //    Regular (u_clear=0)：柔和霜面白底
-          //    Clear   (u_clear=1)：高度通透 + 边缘微暗玻璃厚度对比
+          // 4) 关键修复：通透玻璃材质合成（Premultiplied Alpha）
+          //    Regular (u_clear=0)：柔和磨砂白底 (alpha 0.80)
+          //    Clear   (u_clear=1)：中心极低 alpha (0.06)，直接透出下方真实导航栏和页面
+          float baseA = mix(0.80, 0.06, u_clear);
+          vec3 gRgb = vec3(1.0) * baseA;
+          float gA = baseA;
+
+          // 边缘倒角玻璃厚度暗影（Clear 态在边缘建立立体轮廓）
           float rimMask = 1.0 - clamp(-d / u_bevel, 0.0, 1.0);
           float outerEdge = smoothstep(0.55, 1.0, rimMask);
-          float bottomShade = smoothstep(-0.15, 1.0, p.y / max(1.0, halfSize.y)) * rimMask * 0.13 * u_clear;
-          float rimShadow = outerEdge * 0.09 * u_clear;
-          col *= (1.0 - bottomShade - rimShadow);
+          float bottomShade = smoothstep(-0.15, 1.0, p.y / max(1.0, halfSize.y)) * rimMask * 0.14 * u_clear;
+          float rimDarkA = (bottomShade + outerEdge * 0.10 * u_clear);
+          gRgb = gRgb * (1.0 - rimDarkA);
+          gA = rimDarkA + gA * (1.0 - rimDarkA);
 
-          // Regular 态轻微霜面提亮；Clear 态几乎零白膜（0.015），保持通透
-          col = mix(col, vec3(0.995), (1.0 - u_clear) * 0.12 + u_clear * 0.015);
+          // 叠加清晰选中蓝色 (#007AFF) 图标与文字
+          vec3 blueCol = vec3(0.0, 0.478, 1.0);
+          gRgb = blueCol * blueMask + gRgb * (1.0 - blueMask);
+          gA = blueMask + gA * (1.0 - blueMask);
 
-          // 5) Step 3：Clear 态流动银白镜面高光（顶边最亮、底边微弱反光、无彩虹）
+          // 顶层流动银白镜面高光（顶边最亮、底边微弱反光、无彩虹）
           float flowShift = clamp(u_vel * 0.018, -0.45, 0.45);
           vec3 Ltop = normalize(vec3(-0.22 + flowShift, -0.82, 0.52));
           vec3 Lbot = normalize(vec3(0.18 - flowShift * 0.6, 0.85, 0.45));
@@ -7207,18 +7221,22 @@ function initLiquidTabBar(barEl, onSelectView) {
           vec3 Htop = normalize(Ltop + V);
           vec3 Hbot = normalize(Lbot + V);
 
-          float specTop = pow(max(dot(N, Htop), 0.0), 48.0) * 0.94;
-          float specBot = pow(max(dot(N, Hbot), 0.0), 36.0) * 0.30;
-          float fresnel = pow(1.0 - max(N.z, 0.0), 3.2);
+          float specTop = pow(max(dot(N, Htop), 0.0), 48.0) * 0.92;
+          float specBot = pow(max(dot(N, Hbot), 0.0), 36.0) * 0.28;
+          float fresnel = pow(1.0 - max(N.z, 0.0), 3.0) * 0.24;
 
           float crispRim = smoothstep(-1.8, -0.35, d) * (1.0 - smoothstep(-0.35, 0.6, d));
           float topBias = smoothstep(0.35, -0.85, p.y / max(1.0, halfSize.y));
-          float rimGlow = crispRim * (0.42 + 0.58 * topBias);
+          float rimGlow = crispRim * (0.45 + 0.55 * topBias) * 0.85;
 
-          float totalSpec = clamp((specTop + specBot + fresnel * 0.22 + rimGlow * 0.80) * u_clear, 0.0, 1.0);
-          col = mix(col, vec3(1.0), totalSpec);
+          float specA = clamp((specTop + specBot + fresnel + rimGlow) * u_clear, 0.0, 0.96);
+          gRgb = vec3(1.0) * specA + gRgb * (1.0 - specA);
+          gA = specA + gA * (1.0 - specA);
 
-          gl_FragColor = vec4(col * alpha, alpha);
+          // 边界抗锯齿平滑混合
+          vec3 finalRgb = mix(outRgb, gRgb, lensMask);
+          float finalA = mix(outA, gA, lensMask);
+          gl_FragColor = vec4(finalRgb, finalA);
         }
       `;
 
@@ -7288,8 +7306,19 @@ function initLiquidTabBar(barEl, onSelectView) {
 
       const hasWebGL = setupWebGL();
 
-      /* ---------- 2. 实测 DOM 坐标绘制超采样离屏纹理（保证放大后文字锐利不糊） ---------- */
-      function rebuildTexture(barRect) {
+      /* ---------- 2. 实测 button.tab 内的 span.tibg>svg 与裸文本节点 ---------- */
+      function measureTextNode(btn) {
+        for (const node of btn.childNodes) {
+          if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            return { text: node.textContent.trim(), rect: range.getBoundingClientRect() };
+          }
+        }
+        return null;
+      }
+
+      function rebuildMaskTexture(barRect) {
         if (!hasWebGL) return;
         const texScale = Math.min(dpr * 1.5, 4);
         const texCanvas = document.createElement('canvas');
@@ -7298,77 +7327,62 @@ function initLiquidTabBar(barEl, onSelectView) {
         const ctx = texCanvas.getContext('2d');
         ctx.setTransform(texScale, 0, 0, texScale, 0, 0);
 
-        const pad = CONFIG.pad;
-
-        // 导航栏外：浅灰背景 #F2F2F7
-        ctx.fillStyle = '#F2F2F7';
-        ctx.fillRect(0, 0, canvasW, canvasH);
-
-        // 导航栏本体：Regular 磨砂浅灰白底 + 细边界线（Clear 透镜滑过时弯折此边界线）
-        const r = CONFIG.barH / 2;
-        ctx.beginPath();
-        ctx.moveTo(pad + r, pad);
-        ctx.lineTo(pad + barW - r, pad);
-        ctx.arcTo(pad + barW, pad, pad + barW, pad + r, r);
-        ctx.arcTo(pad + barW, pad + CONFIG.barH, pad + barW - r, pad + CONFIG.barH, r);
-        ctx.lineTo(pad + r, pad + CONFIG.barH);
-        ctx.arcTo(pad, pad + CONFIG.barH, pad, pad + r, r);
-        ctx.arcTo(pad, pad, pad + r, pad, r);
-        ctx.closePath();
-
-        const barGrad = ctx.createLinearGradient(0, pad, 0, pad + CONFIG.barH);
-        barGrad.addColorStop(0, '#FAFAFC');
-        barGrad.addColorStop(1, '#F1F1F5');
-        ctx.fillStyle = barGrad;
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(0, 0, 0, 0.08)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        // 实测绘制清晰选中蓝色 (#007AFF) 图标与文字
-        ctx.strokeStyle = '#007AFF';
-        ctx.fillStyle = '#007AFF';
+        // 保持纯透明底！只绘制白色单通道蒙版（着色器按内外分别染灰/染蓝）
+        ctx.clearRect(0, 0, canvasW, canvasH);
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.fillStyle = '#FFFFFF';
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
+        const pad = CONFIG.pad;
+        let minTop = Infinity, maxBottom = -Infinity;
+
         tabs.forEach((btn) => {
           const view = btn.dataset.v;
-          const svgEl = btn.querySelector('svg');
-          
+          const svgEl = btn.querySelector('.tibg svg') || btn.querySelector('svg');
+          const textInfo = measureTextNode(btn);
+
           if (svgEl) {
             const sr = svgEl.getBoundingClientRect();
+            const topInBar = sr.top - barRect.top;
+            const botInBar = sr.bottom - barRect.top;
+            if (topInBar < minTop) minTop = topInBar;
+            if (botInBar > maxBottom) maxBottom = botInBar;
+
             const ix = (sr.left - barRect.left) + pad;
-            const iy = (sr.top - barRect.top) + pad;
+            const iy = topInBar + pad;
             const paths = ICONS[view] || [];
             ctx.save();
             ctx.translate(ix, iy);
             ctx.scale(sr.width / 24, sr.height / 24);
-            ctx.lineWidth = 1.95; if(view==='mine'){ctx.beginPath();ctx.arc(12,8.5,3.6,0,Math.PI*2);ctx.stroke();}
-            paths.forEach(d => ctx.stroke(new Path2D(d)));
+            ctx.lineWidth = 1.95;
+            paths.forEach(d => ctx.stroke(new Path2D(d))); if(view==='mine'){ctx.beginPath();ctx.arc(12,8.5,3.6,0,Math.PI*2);ctx.stroke();}
             ctx.restore();
           }
 
-          {
+          if (textInfo && textInfo.rect.width > 0) {
+            const tr = textInfo.rect;
+            const topInBar = tr.top - barRect.top;
+            const botInBar = tr.bottom - barRect.top;
+            if (topInBar < minTop) minTop = topInBar;
+            if (botInBar > maxBottom) maxBottom = botInBar;
+
             const cs = window.getComputedStyle(btn);
             ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-            let tx = 0, ty = 0;
-            const textNode = Array.from(btn.childNodes).find(n => n.nodeType === 3 && n.textContent.trim());
-            if (textNode) {
-              const range = document.createRange();
-              range.selectNodeContents(textNode);
-              const tr = range.getBoundingClientRect();
-              tx = (tr.left - barRect.left) + tr.width / 2 + pad;
-              ty = (tr.top - barRect.top) + tr.height / 2 + pad;
-            } else {
-              const br = btn.getBoundingClientRect();
-              tx = (br.left - barRect.left) + br.width / 2 + pad;
-              ty = pad + CONFIG.barH - 10;
-            }
-            ctx.fillText(btn.textContent.trim(), tx, ty);
+            const tx = (tr.left - barRect.left) + tr.width / 2 + pad;
+            const ty = topInBar + tr.height / 2 + pad;
+            ctx.fillText(textInfo.text, tx, ty);
           }
         });
+
+        // 记录图标+文字组合的真实垂直中心，作为放大原点
+        if (isFinite(minTop) && isFinite(maxBottom)) {
+          visualCenterY = (minTop + maxBottom) / 2;
+        } else {
+          visualCenterY = barH / 2;
+        }
 
         gl.bindTexture(gl.TEXTURE_2D, tex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, texCanvas);
@@ -7400,10 +7414,12 @@ function initLiquidTabBar(barEl, onSelectView) {
         if (barRect.width < 10 || barRect.height < 10) return;
         barW = barRect.width;
         CONFIG.barH = Math.round(barRect.height);
-        CONFIG.restH = CONFIG.barH - 10;
-        CONFIG.clearH = CONFIG.barH + 12;
+        CONFIG.restingH = CONFIG.barH - 8;
+        CONFIG.lensH = CONFIG.barH + 12;
+        barH = barRect.height;
+        restH = barH - 8;
         canvasW = barW + CONFIG.pad * 2;
-        canvasH = CONFIG.barH + CONFIG.pad * 2;
+        canvasH = barH + CONFIG.pad * 2;
 
         tabCenters = tabs.map(btn => {
           const r = btn.getBoundingClientRect();
@@ -7425,7 +7441,7 @@ function initLiquidTabBar(barEl, onSelectView) {
           glCanvas.height = Math.round(canvasH * dpr);
           gl.viewport(0, 0, glCanvas.width, glCanvas.height);
           gl.uniform2f(locs.u_canvasSize, canvasW, canvasH);
-          rebuildTexture(barRect);
+          rebuildMaskTexture(barRect);
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT);
         }
@@ -7443,10 +7459,11 @@ function initLiquidTabBar(barEl, onSelectView) {
         const squashY = Math.min(0.05, speed * 0.0035) * c;
 
         const curW = (restW + (clearW - restW) * c) * (1 + stretchX);
-        const curH = (CONFIG.restH + (CONFIG.clearH - CONFIG.restH) * c) * (1 - squashY);
+        const curH = (restH + (CONFIG.clearH - restH) * c) * (1 - squashY);
         const curZoom = 1.0 + (CONFIG.clearZoom - 1.0) * c;
 
-        gl.uniform2f(locs.u_lensCenter, state.curX + CONFIG.pad, CONFIG.barH / 2 + CONFIG.pad);
+        // 垂直中心锁定在 visualCenterY，放大绝不上下偏移
+        gl.uniform2f(locs.u_lensCenter, state.curX + CONFIG.pad, visualCenterY + CONFIG.pad);
         gl.uniform2f(locs.u_lensSize, curW, curH);
         gl.uniform1f(locs.u_clear, c);
         gl.uniform1f(locs.u_zoom, curZoom);
@@ -7465,7 +7482,7 @@ function initLiquidTabBar(barEl, onSelectView) {
 
         const dist = Math.abs(state.targetX - state.curX);
         if (!state.isDragging && dist < 8 && Math.abs(state.vx) < 1.5) {
-          state.targetClear = 0; // 接近落点，切回 Regular 磨砂药丸
+          state.targetClear = 0;
         }
 
         const mixSpeed = state.targetClear > state.clearMix ? 0.28 : 0.18;
@@ -7525,7 +7542,7 @@ function initLiquidTabBar(barEl, onSelectView) {
         state.hasMoved = false;
         state.pointerId = e.pointerId;
         state.startClientX = e.clientX;
-        state.targetClear = 1; // 切入 Clear 透明透镜
+        state.targetClear = 1;
 
         const onActive = Math.abs(localX - state.curX) <= clearW * 0.52;
         state.dragOffsetX = onActive ? (state.curX - localX) : 0;
@@ -7593,7 +7610,6 @@ function initLiquidTabBar(barEl, onSelectView) {
   document.body.classList.add('lg-dual-on');
   var liquidTab=initLiquidTabBar(bar,function(view){ nav(view); });
   new MutationObserver(function(){
-    document.body.classList.toggle('is-clear-tab',bar.classList.contains('is-clear'));
     var on=bar.querySelector('.tab.on');
     if(on) liquidTab.syncView(on.dataset.v);
   }).observe(bar,{attributes:true,attributeFilter:['class'],subtree:true});
