@@ -119,7 +119,7 @@
   }
 
   /* 动态高光基础层：所有支持触控/指针追光的玻璃表面 */
-  .lg-spec-host{position:relative;overflow:hidden}
+  .lg-spec-host{position:relative}
   .lg-spec-host::after{
     content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
     background:radial-gradient(240px circle at var(--lg-mx,50%) var(--lg-my,0%),
@@ -1205,6 +1205,12 @@ body.lg-dual-on #tabbar.lggc{
 .top{background:linear-gradient(to bottom,rgba(242,242,247,.94) 0%,rgba(242,242,247,.82) 82%,rgba(242,242,247,0) 100%)}
 .action{background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
 /* content-visibility removed: caused layout shift on card tap */
+
+/* 16) Gemini诊断: 去全屏合成层+卡片位移修复 */
+body{background:radial-gradient(90% 52% at 50% -8%,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#F5F5F7 0%,#F0F0F5 54%,#EBECEF 100%);background-color:#F2F2F7}
+body::before,body::after{display:none !important;content:none !important}
+#homeVoiceRow:empty{display:none !important;margin:0 !important}
+.hcard,.feat-card,.gcard,.hmini,.lesson-card,.opt{transition:transform .14s cubic-bezier(.2,0,0,1),background .14s ease !important}
 </style>
 
 </head>
@@ -6828,7 +6834,8 @@ function drawVList(){
     }else{
       html+=`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`;
     }
-    if(isOpen){
+    if(collapsible) html+=`<div class="vgroup-bd" data-vgb="${g.l}" style="display:${isOpen?'block':'none'}">`;
+    if(true){
       g.items.forEach(v=>{
         html+=`<div style="display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line-soft)">
           <div style="font-size:22px;width:28px;text-align:center;line-height:1.25">${v.em||'·'}</div>
@@ -6844,13 +6851,17 @@ function drawVList(){
         </div>`;
       });
     }
+    if(collapsible) html+='</div>';
   });
   box.innerHTML=html;
   box.querySelectorAll('.vgroup-hd').forEach(b=>b.onclick=()=>{
     const l=+b.dataset.vg;
-    if(openVocabLessons.has(l)) openVocabLessons.delete(l);
-    else openVocabLessons.add(l);
-    drawVList();
+    const bd=box.querySelector(`[data-vgb="${l}"]`);
+    const nowOpen=openVocabLessons.has(l);
+    if(nowOpen) openVocabLessons.delete(l); else openVocabLessons.add(l);
+    if(bd) bd.style.display=nowOpen?'none':'block';
+    const arr=b.querySelector('.arr'); if(arr) arr.textContent=nowOpen?'展开 ▾':'收起 ▴';
+    const ta=$('vToggleAll'); if(ta) ta.textContent=openVocabLessons.size>=groups.length?'全部收起':'全部展开';
   });
 }
 
@@ -6970,7 +6981,7 @@ function feedback(ok,q,val,toneWarn,blankResults){
   const box=document.createElement('div');
   box.innerHTML=`<div class="verdict ${vClass}">${vText}<small>${(q.t==='zh2vi'||q.t==='dict_cloze'||q.t==='dict_full')?' · 正确答案见下':''}</small></div>${body}`;
   $('stage').appendChild(box);
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const _br=box.getBoundingClientRect(); if(_br.bottom > window.innerHeight - 86) box.scrollIntoView({behavior:'smooth',block:'nearest'});
   const b=$('mainbtn');
   b.disabled=false;b.textContent=idx===order.length-1?'看结果':'下一题';b.onclick=next;
 }
@@ -7061,9 +7072,9 @@ if ('serviceWorker' in navigator) {
 (function(){
 function initLiquidTabBar(barEl, onSelectView) {
       const CONFIG = {
-        pad: 26,              // 画布外扩留白 (CSS px)
-        clearSlotRatio: 1.30, // Clear 静止参考宽 = 1.30 格
-        clearH: 70,           // Clear 参考高 = 70px
+        pad: 24,              // 画布外扩留白 (CSS px)
+        clearSlotRatio: 1.22, // Clear 静止参考宽 = 1.30 格
+        clearH: 66,           // Clear 参考高 = 70px
         clearZoom: 1.24,      // Clear 中心放大倍率
         bevelWidth: 11.5,     // 倒角折射带宽度
         refractionPx: 10.5,   // 像素级折射厚度
@@ -7139,7 +7150,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       `;
 
       const FS_SRC = `
-        precision highp float;
+        precision mediump float;
         varying vec2 v_uv;
 
         uniform sampler2D u_tex;
@@ -7352,7 +7363,7 @@ function initLiquidTabBar(barEl, onSelectView) {
 
       function rebuildMaskTexture(barRect) {
         if (!hasWebGL) return;
-        const texScale = Math.min(dpr * 1.25, 2.5);
+        const texScale = Math.min(dpr, 2);
         const texCanvas = document.createElement('canvas');
         texCanvas.width = Math.round(canvasW * texScale);
         texCanvas.height = Math.round(canvasH * texScale);
@@ -7478,12 +7489,13 @@ function initLiquidTabBar(barEl, onSelectView) {
       }
 
       /* ---------- 4. 头尾双弹簧 + 果冻拉伸/挤压物理循环（静止停 rAF） ---------- */
-      function stepSpring(pos, vel, target, k, zeta) {
-        // 标准二阶阻尼弹簧：c = 2 * zeta * sqrt(k)，zeta ≈ 0.82 时仅柔和回弹一次
+      function stepSpring(pos, vel, target, k, zeta, dt) {
+        // 秒级 dt 子步积分: 掉帧不变慢动作, 60/120Hz 一致
         const c = 2 * zeta * Math.sqrt(k);
-        const acc = (target - pos) * k - vel * c;
-        const nextV = vel + acc;
-        return { pos: pos + nextV, vel: nextV, acc };
+        const steps = Math.max(1, Math.min(12, Math.ceil(dt / (1/240))));
+        const h = dt / steps;
+        for (let i=0;i<steps;i++){ const acc=(target-pos)*k-vel*c; vel+=acc*h; pos+=vel*h; }
+        return { pos, vel };
       }
 
       function renderClearLens() {
@@ -7497,7 +7509,7 @@ function initLiquidTabBar(barEl, onSelectView) {
 
         // 点击切换时宽度可临时拉伸到约 1.6~1.9 格，拖动时适度拉伸
         const maxExtraW = state.isDragging ? avgSlotW * 0.24 : avgSlotW * 0.62;
-        const stretchPx = Math.min(maxExtraW, (lagSpan * 0.92 + speed * 1.15) * c);
+        const stretchPx = Math.min(maxExtraW, (lagSpan * 0.92 + speed * 0.019) * c);
         const bulge = Math.min(1.0, stretchPx / Math.max(1, avgSlotW * 0.55));
 
         // 体积守恒：横向拉长时高度略微压扁；落定挤压 (squash) 时轻微横向微收、纵向微弹
@@ -7521,36 +7533,41 @@ function initLiquidTabBar(barEl, onSelectView) {
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
-      function tick() {
-        const kHead = state.isDragging ? CONFIG.stiffnessDrag : CONFIG.stiffnessSnap;
-        const kTail = kHead * CONFIG.tailLagFactor;
+      function tick(now) {
+        const dt = state.lastT ? Math.min(0.05, Math.max(0.001,(now-state.lastT)/1000)) : 1/60;
+        state.lastT = now;
+        const kHead = state.isDragging ? 620 : 420;
+        const kTail = state.isDragging ? 340 : 230;
+        const zHead = state.isDragging ? 0.88 : 0.72;
+        const zTail = state.isDragging ? 0.90 : 0.88;
 
         // 1) 头部领跑弹簧 + 尾部黏连弹簧（均采用高阻尼比 0.82，绝不来回晃）
-        const h = stepSpring(state.headX, state.headV, state.targetX, kHead, CONFIG.dampingRatio);
+        const h = stepSpring(state.headX, state.headV, state.targetX, kHead, zHead, dt);
         state.headX = h.pos;
         state.headV = h.vel;
 
-        const t = stepSpring(state.tailX, state.tailV, state.targetX, kTail, CONFIG.dampingRatio + 0.04);
+        const t = stepSpring(state.tailX, state.tailV, state.targetX, kTail, zTail, dt);
         state.tailX = t.pos;
         state.tailV = t.vel;
 
         // 2) 落定挤压弹簧：当头部接近目标且急减速时注入轻微挤压脉冲，落定自然回弹
         const headDist = Math.abs(state.targetX - state.headX);
         const tailDist = Math.abs(state.targetX - state.tailX);
-        if (!state.isDragging && headDist < 10 && Math.abs(state.headV) > 1.2) {
-          state.squashV += Math.min(0.08, Math.abs(state.headV) * 0.008);
+        if (!state.isDragging && headDist < 10 && Math.abs(state.headV) > 72 && !state.squashHit) {
+          state.squashHit = true;
+          state.squashV += Math.min(3.2, Math.abs(state.headV) * 0.006);
         }
-        const sq = stepSpring(state.squash, state.squashV, 0, 0.22, 0.78);
+        const sq = stepSpring(state.squash, state.squashV, 0, 360, 0.72, dt);
         state.squash = sq.pos;
         state.squashV = sq.vel;
 
         // 3) 尾部收拢接近目标格时，收回 Regular 磨砂药丸
-        if (!state.isDragging && headDist < 4 && tailDist < 8 && Math.abs(state.tailV) < 1.2) {
+        if (!state.isDragging && headDist < 14 && tailDist < 24) {
           state.targetClear = 0;
         }
 
-        const mixSpeed = state.targetClear > state.clearMix ? 0.34 : 0.27;
-        state.clearMix += (state.targetClear - state.clearMix) * mixSpeed;
+        const tau = state.targetClear > state.clearMix ? 0.036 : 0.052;
+        state.clearMix += (state.targetClear - state.clearMix) * (1 - Math.exp(-dt/tau));
 
         renderClearLens();
 
@@ -7560,10 +7577,10 @@ function initLiquidTabBar(barEl, onSelectView) {
           state.targetClear === 0 &&
           headDist < 0.08 &&
           tailDist < 0.08 &&
-          Math.abs(state.headV) < 0.06 &&
-          Math.abs(state.tailV) < 0.06 &&
+          Math.abs(state.headV) < 4 &&
+          Math.abs(state.tailV) < 4 &&
           Math.abs(state.squash) < 0.005 &&
-          state.clearMix < 0.008
+          state.clearMix < 0.02
         ) {
           state.headX = state.tailX = state.targetX;
           state.headV = state.tailV = 0;
@@ -7585,6 +7602,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       function wakeClear() {
         if (hasWebGL) barEl.classList.add('is-clear');
         if (state.rafId === null) {
+          state.lastT = 0; state.squashHit = false;
           state.rafId = requestAnimationFrame(tick);
         }
       }
