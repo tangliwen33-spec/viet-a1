@@ -1187,63 +1187,134 @@ body::after{display:none !important}
 .tab .tibg{transform:translate3d(calc(var(--lens-shift) * 1.8px),calc(var(--lens-prox) * -2px),0) scale(calc(1 + var(--lens-prox) * 0.20))}
 
 
-/* 13) Gemini 双材质液态玻璃导航（Regular 磨砂静止药丸 / Clear 透明透镜按住拖动张开） */
-body.lg-dual-on .tab-slider,body.lg-dual-on .tab-caustic{display:none !important}
-body.lg-dual-on .tab,body.lg-dual-on .tab .tibg{transform:none !important;transition:none}
-#tabbar.is-clear .tab,#tabbar.is-clear .tab.on{color:transparent !important}
-#lg-regular-pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 2px rgba(0,0,0,.045);pointer-events:none;z-index:1;will-change:transform,width}
-#tabbar.is-clear #lg-regular-pill{opacity:0}
-#lg-canvas{position:absolute;top:-24px;left:-24px;pointer-events:none;z-index:5;display:block;transform:translateZ(0)}
-/* 14) 性能：导航栏去实时毛玻璃（透镜动画时不再每帧重算模糊），半透明白底模拟磨砂 */
-body.lg-dual-on #tabbar.lggc{
-  background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(246,246,250,.84) 100%);
-  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
-}
-/* 15) Gemini 性能诊断：顶/底悬浮层去实时模糊，渐变替代；卡片屏外跳过渲染 */
-.top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-.top{background:linear-gradient(to bottom,rgba(242,242,247,.94) 0%,rgba(242,242,247,.82) 82%,rgba(242,242,247,0) 100%)}
-.action{background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
-/* content-visibility removed: caused layout shift on card tap */
+/* 13) 纯 CSS 120Hz 双材质液态果冻导航（零 WebGL / 零 rAF / 零 backdrop-filter / 零重绘） */
+body.lg-dual-on .tab-caustic,
+body.lg-dual-on #lg-canvas{display:none !important}
 
-/* 16) Gemini诊断: 去全屏合成层+卡片位移修复 */
-body{background:radial-gradient(90% 52% at 50% -8%,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 62%),linear-gradient(180deg,#F5F5F7 0%,#F0F0F5 54%,#EBECEF 100%);background-color:#F2F2F7}
-body::before,body::after{display:none !important;content:none !important}
-#homeVoiceRow:empty{display:none !important;margin:0 !important}
-.hcard,.feat-card,.gcard,.hmini,.lesson-card,.opt{transition:transform .14s cubic-bezier(.2,0,0,1),background .14s ease !important}
-/* 13) 双材质微型 WebGL 液态玻璃导航（不隐藏 DOM .tab，零 is-clear 重绘） */
-body.lg-dual-on .tab-slider,body.lg-dual-on .tab-caustic{display:none !important}
-body.lg-dual-on .tab,body.lg-dual-on .tab .tibg{transform:none !important;transition:none !important;will-change:auto !important}
+/* 底栏主体：浅白磨砂质感（纯渐变模拟，零实时模糊） */
+body.lg-dual-on #tabbar.lggc{
+  padding:4px;
+  background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(246,246,250,.86) 100%) !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.96),0 8px 22px -6px rgba(0,0,0,.11) !important;
+}
+
+/* 图标与文字：常驻 Retina 清晰显示，仅经过/选中时做极轻 GPU 微膨 */
+body.lg-dual-on .tab{
+  transform:none !important;
+  transition:color .16s ease !important;
+  will-change:auto !important;
+}
+body.lg-dual-on .tab .tibg{
+  transform:scale(1) translate3d(0,0,0) !important;
+  transition:transform .22s cubic-bezier(.22,1.25,.36,1) !important;
+  will-change:transform !important;
+}
+body.lg-dual-on #tabbar.is-clear .tab.lens-hit .tibg{
+  transform:scale(1.16) translate3d(0,-1.5px,0) !important;
+}
+
+/* z=1 静止承托磨砂白药丸（Regular 态） */
 #lg-regular-pill{
-  position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;
-  background:rgba(255,255,255,.86);
-  box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.96),inset 0 -1px 2px rgba(0,0,0,.04);
+  position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(247,247,251,.88) 100%);
+  box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 #fff,inset 0 -1px 1.5px rgba(0,0,0,.04);
   pointer-events:none;z-index:1;
   will-change:transform,opacity;
-  transition:opacity .12s ease;
+  transition:transform .36s cubic-bezier(.22,1.14,.36,1),opacity .14s ease;
 }
 #tabbar.is-clear #lg-regular-pill{opacity:0 !important}
-#lg-canvas{
-  position:absolute;top:-22px;left:0;pointer-events:none;z-index:5;display:block;
-  opacity:0;visibility:hidden;
-  will-change:transform,opacity;
-}
 
-/* 14-15) 悬浮栏纯渐变磨砂模拟（彻底零实时 backdrop-filter） */
-body.lg-dual-on #tabbar.lggc{
-  background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(246,246,250,.86) 100%);
+/* z=3 透明果冻透镜外框：仅负责水平位移，与内层膨胀完全分离 */
+body.lg-dual-on #tabSlider{
+  display:block !important;
+  position:absolute !important;
+  top:4px !important;left:0 !important;margin:0 !important;
+  height:calc(100% - 8px) !important;
+  background:none !important;border:0 !important;box-shadow:none !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
-  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px -6px rgba(0,0,0,.11) !important;
+  pointer-events:none !important;z-index:3 !important;
+  will-change:transform !important;
+  transition:transform .38s cubic-bezier(.22,1.16,.36,1);
 }
+@supports (transition-timing-function: linear(0,1)){
+  body.lg-dual-on #tabSlider{
+    /* 单次轻回弹物理曲线（ζ≈0.74，380ms 落定，120Hz 合成线程原生执行） */
+    transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1);
+  }
+}
+body.lg-dual-on #tabSlider::before,
+body.lg-dual-on #tabSlider::after{display:none !important;content:none !important}
+body.lg-dual-on #tabSlider.no-tr,
+#lg-regular-pill.no-tr{transition:none !important}
+
+/* 透明液态玻璃水滴本体（Clear 态）：中心澄澈不糊字 + 银白折角高光环 + 底部聚光反光 */
+body.lg-dual-on #tabSlider .tab-lens-refract{
+  display:block !important;
+  position:absolute;inset:0;border-radius:999px;pointer-events:none;
+  opacity:0;
+  transform:scale(1,1) translateZ(0);
+  will-change:transform,opacity;
+  background:
+    radial-gradient(120% 78% at 50% 6%,
+      rgba(255,255,255,.52) 0%,
+      rgba(255,255,255,.06) 44%,
+      rgba(255,255,255,.03) 74%,
+      rgba(255,255,255,.26) 100%);
+  border:0.5px solid rgba(255,255,255,.94);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.98),
+    inset 0 -1.5px 2px rgba(0,0,0,.09),
+    inset 1.5px 0 2px rgba(255,255,255,.72),
+    inset -1.5px 0 2px rgba(255,255,255,.68),
+    0 0 0 0.5px rgba(0,0,0,.065),
+    0 10px 22px -6px rgba(0,0,0,.16);
+  transition:transform .22s cubic-bezier(.22,1.22,.36,1),opacity .16s ease;
+}
+body.lg-dual-on #tabSlider .tab-lens-refract::before{
+  content:"";position:absolute;inset:1.5px 12% auto 12%;height:42%;border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,0) 100%);
+}
+/* 按住/拖动张开态：高出栏身变成晶莹果冻水滴 */
+body.lg-dual-on #tabbar.is-clear #tabSlider .tab-lens-refract{
+  opacity:1;
+  transform:scale(1.13,1.24) translateZ(0);
+}
+/* 拖动时按速度弹性拉伸 */
+body.lg-dual-on #tabbar.is-dragging #tabSlider .tab-lens-refract{
+  transition:opacity .12s ease,transform .08s linear;
+}
+/* 点击切页时的纯合成器果冻膨胀-收拢关键帧（A/B 交替免强排重播） */
+@keyframes lgLensFlyA{
+  0%{opacity:.55;transform:scale(1.02,1.04) translateZ(0)}
+  28%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
+  74%{opacity:.92;transform:scale(1.06,1.10) translateZ(0)}
+  100%{opacity:0;transform:scale(1,1) translateZ(0)}
+}
+@keyframes lgLensFlyB{
+  0%{opacity:.55;transform:scale(1.02,1.04) translateZ(0)}
+  28%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
+  74%{opacity:.92;transform:scale(1.06,1.10) translateZ(0)}
+  100%{opacity:0;transform:scale(1,1) translateZ(0)}
+}
+@keyframes lgPillHideA{0%{opacity:.15}65%{opacity:0}100%{opacity:1}}
+@keyframes lgPillHideB{0%{opacity:.15}65%{opacity:0}100%{opacity:1}}
+
+body.lg-dual-on #tabSlider.fly-a .tab-lens-refract{animation:lgLensFlyA .38s ease-out both}
+body.lg-dual-on #tabSlider.fly-b .tab-lens-refract{animation:lgLensFlyB .38s ease-out both}
+#lg-regular-pill.fly-a{animation:lgPillHideA .38s ease-out both}
+#lg-regular-pill.fly-b{animation:lgPillHideB .38s ease-out both}
+
+/* 14-15) 顶/底悬浮栏纯渐变磨砂模拟 */
 .top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .top{background:linear-gradient(to bottom,rgba(242,242,247,.95) 0%,rgba(242,242,247,.84) 82%,rgba(242,242,247,0) 100%)}
 .action{background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
 
-/* 16-17) 纯浅灰底 + 封堵全部残留模糊 + 回归纯净 display:none 常驻池（避免 Safari content-visibility 唤醒掉帧） */
+/* 16-17) 浅灰纯底 + 清零残留模糊 + 常驻池 */
 body{background:#F2F2F7 !important}
 body::before,body::after{display:none !important;content:none !important}
 #homeVoiceRow:empty{display:none !important;margin:0 !important}
 .hcard,.feat-card,.gcard,.hmini,.lesson-card,.opt{transition:transform .14s cubic-bezier(.2,0,0,1),background .14s ease !important}
-
 .avatar,.chip-slider,#voiceSelect,input[data-key-in],.spk2,main .chip{
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
 }
@@ -1253,7 +1324,7 @@ body::before,body::after{display:none !important;content:none !important}
 .tab-pane{position:relative}
 .tab-pane.pane-hidden{display:none !important}
 
-/* 卡片 2 层精致高光与柔和阴影 */
+/* 卡片 2 层液态高光与柔和阴影 */
 .panel,.feat-card,.gcard,.hcard,.hmini,.lesson-card,.statbox,.today-card,.wd-hero,.passage-box,.dlg,.cloze-box,.kb,.vgroup-hd{
   background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(252,252,254,.86) 100%) !important;
   border:0.5px solid rgba(0,0,0,.065) !important;
@@ -1265,12 +1336,12 @@ body::before,body::after{display:none !important;content:none !important}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 6px rgba(0,0,0,.035) !important;
 }
 
-/* 18) 一级 Tab 零并发动画，仅二级页返回栏轻提示 */
+/* 18) 仅二级页返回栏轻提示 */
 @keyframes pgHlA{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @keyframes pgHlB{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 #backbar.pg-hla{animation:pgHlA .15s cubic-bezier(.22,1,.36,1)}
 #backbar.pg-hlb{animation:pgHlB .15s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){#backbar{animation:none !important}}
+@media (prefers-reduced-motion:reduce){#backbar,#tabSlider,.tab-lens-refract,#lg-regular-pill{animation:none !important;transition:none !important}}
 </style>
 
 </head>
@@ -7343,13 +7414,14 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script id="lg-dual-nav-v2">
+<script id="lg-dual-nav-css">
 (function(){
   'use strict';
   const bar = document.getElementById('tabbar');
   const pill = document.getElementById('lg-regular-pill');
-  const canvas = document.getElementById('lg-canvas');
-  if(!bar || !pill || !canvas) return;
+  const slider = document.getElementById('tabSlider');
+  const lens = slider ? slider.querySelector('.tab-lens-refract') : null;
+  if(!bar || !pill || !slider || !lens) return;
 
   const tabs = [...bar.querySelectorAll('.tab')];
   if(!tabs.length) return;
@@ -7357,506 +7429,65 @@ if ('serviceWorker' in navigator) {
 
   document.body.classList.add('lg-dual-on');
 
-  /* ---------- 配置参数（iOS Safari 锁定 60/120fps） ---------- */
-  const PAD_Y = 22;                                       // 上下溢出余量（给高出底栏的果冻透镜与阴影）
-  const GL_DPR = Math.min(window.devicePixelRatio || 1, 1.75); // WebGL 透镜分辨率上限（砍掉 3x 像素爆炸）
-  const TEX_DPR = Math.min(window.devicePixelRatio || 1, 2);   // 预烘焙图标纹理保持 2x 锐利
-  const ACCENT = '#007AFF';
-  const INK2   = 'rgba(60,60,67,0.74)';
-
-  /* ---------- 布局缓存（仅初始化和 resize 时测量，飞行期零读 DOM） ---------- */
-  let barW = 0, barH = 0, texH = 0, cw = 184, ch = 102;
-  let slots = []; // [{cx, w, x, svgRect, paths, circles, label, labelY}]
+  let slots = [];
   let activeIdx = Math.max(0, tabs.findIndex(t => t.classList.contains('on')));
-  let visualIdx = activeIdx;
+  let hoverIdx = -1;
   let internalNav = false;
+  let flySlot = 'a', flyTimer = 0;
 
-  /* ---------- WebGL 状态 ---------- */
-  let gl = null, prog = null, vbo = null;
-  let uLoc = {};
-  let textures = [];
-  let texReady = false;
+  let dragging = false, moved = false, held = false, pid = null;
+  let startX = 0, lastX = 0, lastT = 0, dragVx = 0, curX = 0, pressIdx = -1, holdTimer = 0;
 
-  /* ---------- 双轴果冻物理状态（360-420ms 单次柔和回弹） ---------- */
-  const st = {
-    x: 0, vx: 0, tx: 0,
-    open: 0, vOpen: 0, tOpen: 0,
-    sx: 1, vSx: 0,
-    sy: 1, vSy: 0,
-    tilt: 0,
-    dragging: false, moved: false, held: false,
-    pid: null, startX: 0, lastX: 0, lastMoveT: 0, dragVx: 0,
-    pressTabIdx: -1,
-    holdTimer: 0,
-    raf: 0, lastT: 0,
-    visible: false,
-    pendingFlight: false
-  };
-
-  /* ---------- 1) 几何测量 + 图标路径提取 ---------- */
   function measure(){
     if(bar.style.display === 'none') return false;
     const br = bar.getBoundingClientRect();
-    if(br.width < 40 || br.height < 20) return false;
-    barW = Math.round(br.width);
-    barH = Math.round(br.height);
-    texH = barH + PAD_Y * 2;
-
-    const slotW = barW / tabs.length;
-    cw = Math.min(barW + 24, Math.ceil(slotW * 1.56 + 38));
-    ch = texH;
-
-    canvas.style.width  = cw + 'px';
-    canvas.style.height = ch + 'px';
-    canvas.style.top    = (-PAD_Y) + 'px';
-    const bw = Math.round(cw * GL_DPR);
-    const bh = Math.round(ch * GL_DPR);
-    if(canvas.width !== bw || canvas.height !== bh){
-      canvas.width = bw;
-      canvas.height = bh;
-    }
-
+    if(br.width < 40) return false;
     slots = tabs.map(btn => {
       const r = btn.getBoundingClientRect();
-      const tibg = btn.querySelector('.tibg');
-      const svg = btn.querySelector('svg');
-      const sr = svg ? svg.getBoundingClientRect() : (tibg ? tibg.getBoundingClientRect() : r);
-      const paths = svg ? [...svg.querySelectorAll('path')].map(p => p.getAttribute('d') || '') : [];
-      const circles = svg ? [...svg.querySelectorAll('circle')].map(c => ({
-        cx: +c.getAttribute('cx'), cy: +c.getAttribute('cy'), r: +c.getAttribute('r')
-      })) : [];
-      const label = (btn.textContent || '').trim();
-      return {
-        x: r.left - br.left,
-        w: r.width,
-        cx: (r.left - br.left) + r.width * 0.5,
-        svgX: sr.left - br.left,
-        svgY: (sr.top - br.top) + PAD_Y,
-        svgW: sr.width || 23,
-        svgH: sr.height || 23,
-        paths, circles, label,
-        labelY: (sr.bottom - br.top) + PAD_Y + 8.5
-      };
+      const left = r.left - br.left;
+      return { left, w: r.width, cx: left + r.width * 0.5 };
     });
-
-    const cur = slots[activeIdx] || slots[0];
-    if(!st.raf && !st.dragging){
-      st.x = st.tx = cur.cx;
-      positionRegularPill(cur);
-    }
+    if(!dragging) snapTo(activeIdx);
     return true;
   }
 
-  function positionRegularPill(slot){
-    if(!slot) return;
-    const pw = Math.max(64, slot.w - 4);
-    const px = slot.cx - pw * 0.5;
-    pill.style.width = pw.toFixed(1) + 'px';
-    pill.style.transform = `translate3d(${px.toFixed(1)}px,0,0)`;
+  function setSliderX(cx, w){
+    const x = cx - w * 0.5;
+    slider.style.width = w.toFixed(1) + 'px';
+    slider.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
   }
 
-  /* ---------- 2) WebGL 初始化（无 MSAA / 解析法线 / 单次采样） ---------- */
-  const VS_SRC = `
-    attribute vec2 aPos;
-    void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }
-  `;
-
-  const FS_SRC = `
-    precision highp float;
-    uniform sampler2D uTex;
-    uniform vec2  uCanvasSize;   // 微画布 CSS 尺寸 (cw, ch)
-    uniform vec2  uTexSize;      // 预烘焙条纹理 CSS 尺寸 (barW, texH)
-    uniform vec2  uBarSize;      // #tabbar 实际 CSS 尺寸 (barW, barH)
-    uniform float uCanvasLeft;   // 微画布相对 #tabbar 左偏移 (整数 CSS px)
-    uniform float uGlDpr;        // 微画布物理 DPR
-    uniform float uLensCx;       // 透镜中心在 #tabbar 内的 X (CSS px)
-    uniform vec2  uLensHalf;     // 透镜半宽、半高 (CSS px)
-    uniform float uOpen;         // 张开度 0..1
-    uniform float uTilt;         // 速度耦合高光偏移 -1..1
-
-    float sdCapsule(vec2 p, vec2 b, float r){
-      vec2 q = abs(p) - max(b, 0.0);
-      return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
-    }
-
-    void main(){
-      // 当前片元在微画布内的 top-down CSS 坐标
-      vec2 fc = vec2(gl_FragCoord.x / uGlDpr, uCanvasSize.y - gl_FragCoord.y / uGlDpr);
-      vec2 lensCenter = vec2(uLensCx - uCanvasLeft, uCanvasSize.y * 0.5);
-      vec2 p = fc - lensCenter;
-
-      float r = uLensHalf.y;
-      vec2 b = max(uLensHalf - vec2(r), 0.0);
-      vec2 q = abs(p) - b;
-      vec2 qPos = max(q, 0.0);
-      float lenPos = length(qPos);
-      float sdf = lenPos + min(max(q.x, q.y), 0.0) - r;
-
-      // 外阴影（柔和中性灰，无彩色）
-      vec2 sp = p - vec2(0.0, 3.2);
-      float shSdf = sdCapsule(sp, b, r);
-      float shadowA = exp(-max(shSdf, 0.0) * 0.21) * 0.145 * uOpen * smoothstep(20.0, 0.0, shSdf);
-
-      if(sdf > 1.2){
-        vec3 shCol = vec3(0.06, 0.08, 0.12);
-        gl_FragColor = vec4(shCol * shadowA, shadowA);
-        return;
-      }
-
-      // 精确解析法线（零额外 SDF 采样）
-      vec2 grad = vec2(0.0);
-      if(lenPos > 0.0005){
-        grad = sign(p) * (qPos / lenPos);
-      }
-
-      // 凸面液态倒角高度曲线（中心澄澈放大，边缘强折射弯曲）
-      float dIn = max(-sdf, 0.0);
-      float bevel = r * 0.58;
-      float t = clamp(dIn / bevel, 0.0, 1.0);
-      float edge = 1.0 - t;
-      float curve = edge * edge * (3.0 - 2.0 * edge); // 五次近似平滑斜率
-
-      // 折射偏移：边缘 Snell 弯折 + 中心轻微凸面放大
-      vec2 refractPx = -grad * (curve * 11.5 * uOpen) - p * (0.085 * uOpen * (1.0 - curve * 0.45));
-
-      vec2 barPos = vec2(uCanvasLeft + fc.x, fc.y);
-      vec2 uv = clamp((barPos + refractPx) / uTexSize, vec2(0.002), vec2(0.998));
-
-      // 单次纹理采样（极速核心）
-      vec3 col = texture2D(uTex, uv).rgb;
-
-      // 光学清透提亮 + 极轻微对比度增强
-      col = clamp((col - 0.5) * (1.0 + 0.05 * uOpen) + 0.5 + 0.018 * uOpen, 0.0, 1.0);
-
-      // 银白镜面边缘折射环 + 流动顶/底弧面高光（零彩虹色散）
-      float rim = pow(edge, 2.8);
-      float topArc = smoothstep(0.35, -1.0, p.y / max(r, 1.0));
-      float botArc = smoothstep(-0.2, 1.0, p.y / max(r, 1.0));
-      float specX = exp(-pow((p.x / max(uLensHalf.x, 1.0)) - uTilt * 0.45, 2.0) * 2.6);
-
-      float topSpec = rim * topArc * (0.48 + 0.34 * specX);
-      float botSpec = rim * botArc * 0.28;
-      float sideBevel = rim * 0.20;
-      float domeSheen = topArc * (1.0 - rim) * 0.075 * specX;
-
-      col = mix(col, vec3(1.0), clamp((topSpec + botSpec + sideBevel + domeSheen) * uOpen, 0.0, 0.88));
-
-      // 边缘极细物理暗线（在浅灰 #F2F2F7 上界定玻璃外缘）
-      float outerLine = smoothstep(1.6, 0.2, dIn) * 0.075 * uOpen;
-      col *= (1.0 - outerLine);
-
-      // 判断片元是否在 #tabbar 内部：内部不透明完美遮盖原 DOM 图标，上下突出边缘微透
-      float barR = uBarSize.y * 0.5;
-      float barSdf = sdCapsule(barPos - uTexSize * 0.5, max(uBarSize * 0.5 - vec2(barR), 0.0), barR);
-      float inBar = smoothstep(1.2, -1.2, barSdf);
-
-      float lensCov = smoothstep(1.0, -0.75, sdf);
-      float baseA = mix(0.84, 1.0, inBar);
-      float lensA = lensCov * baseA * smoothstep(0.0, 0.14, uOpen);
-
-      // 预乘 Alpha 合成（透镜盖在阴影上，零黑边）
-      vec3 shCol = vec3(0.06, 0.08, 0.12);
-      vec3 outRgb = col * lensA + shCol * shadowA * (1.0 - lensA);
-      float outA = lensA + shadowA * (1.0 - lensA);
-      gl_FragColor = vec4(outRgb, outA);
-    }
-  `;
-
-  function initWebGL(){
-    try{
-      gl = canvas.getContext('webgl', {
-        alpha: true,
-        antialias: false,
-        depth: false,
-        stencil: false,
-        premultipliedAlpha: true,
-        preserveDrawingBuffer: false,
-        powerPreference: 'high-performance'
-      });
-      if(!gl) return false;
-
-      const compile = (type, src) => {
-        const s = gl.createShader(type);
-        gl.shaderSource(s, src);
-        gl.compileShader(s);
-        if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-        return s;
-      };
-      const vs = compile(gl.VERTEX_SHADER, VS_SRC);
-      const fs = compile(gl.FRAGMENT_SHADER, FS_SRC);
-      if(!vs || !fs) return false;
-
-      prog = gl.createProgram();
-      gl.attachShader(prog, vs);
-      gl.attachShader(prog, fs);
-      gl.linkProgram(prog);
-      if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
-
-      vbo = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-
-      gl.useProgram(prog);
-      const aPos = gl.getAttribLocation(prog, 'aPos');
-      gl.enableVertexAttribArray(aPos);
-      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-      ['uTex','uCanvasSize','uTexSize','uBarSize','uCanvasLeft','uGlDpr','uLensCx','uLensHalf','uOpen','uTilt']
-        .forEach(k => { uLoc[k] = gl.getUniformLocation(prog, k); });
-
-      gl.clearColor(0, 0, 0, 0);
-      gl.disable(gl.DEPTH_TEST);
-      gl.disable(gl.BLEND);
-      return true;
-    }catch(e){
-      gl = null;
-      return false;
-    }
+  function setPillSlot(i){
+    const s = slots[i];
+    if(!s) return;
+    const w = Math.max(60, s.w - 4);
+    const x = s.cx - w * 0.5;
+    pill.style.width = w.toFixed(1) + 'px';
+    pill.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
   }
 
-  /* ---------- 3) 4 态离屏纹理预烘焙（零运行期上传） ---------- */
-  function drawCapsulePath(ctx, x, y, w, h, r){
-    r = Math.min(r, h * 0.5, w * 0.5);
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.arc(x + w - r, y + r, r, -Math.PI * 0.5, Math.PI * 0.5);
-    ctx.lineTo(x + r, y + h);
-    ctx.arc(x + r, y + r, r, Math.PI * 0.5, Math.PI * 1.5);
-    ctx.closePath();
+  function snapTo(i){
+    const s = slots[i];
+    if(!s) return;
+    slider.classList.add('no-tr');
+    pill.classList.add('no-tr');
+    setSliderX(s.cx, s.w);
+    setPillSlot(i);
+    curX = s.cx;
+    requestAnimationFrame(()=>{
+      slider.classList.remove('no-tr');
+      pill.classList.remove('no-tr');
+    });
   }
 
-  function bakeTextures(){
-    if(!gl || !barW || !slots.length) return;
-    textures.forEach(t => { try{ gl.deleteTexture(t); }catch(e){} });
-    textures = [];
-
-    const off = document.createElement('canvas');
-    off.width  = Math.round(barW * TEX_DPR);
-    off.height = Math.round(texH * TEX_DPR);
-    const ctx = off.getContext('2d');
-    if(!ctx) return;
-
-    const fontFamily = '-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif';
-
-    for(let ai = 0; ai < tabs.length; ai++){
-      ctx.setTransform(TEX_DPR, 0, 0, TEX_DPR, 0, 0);
-      ctx.clearRect(0, 0, barW, texH);
-
-      // 外围浅灰页面底色（供透镜上下溢出边缘自然折射）
-      ctx.fillStyle = '#F2F2F7';
-      ctx.fillRect(0, 0, barW, texH);
-
-      // 绘制 #tabbar 本身圆润浅白磨砂底座
-      drawCapsulePath(ctx, 0.5, PAD_Y + 0.5, barW - 1, barH - 1, barH * 0.5);
-      const bgGrad = ctx.createLinearGradient(0, PAD_Y, 0, PAD_Y + barH);
-      bgGrad.addColorStop(0, 'rgba(255,255,255,0.95)');
-      bgGrad.addColorStop(1, 'rgba(246,246,250,0.90)');
-      ctx.fillStyle = bgGrad;
-      ctx.fill();
-      ctx.lineWidth = 0.75;
-      ctx.strokeStyle = 'rgba(0,0,0,0.07)';
-      ctx.stroke();
-
-      // 绘制 4 个图标与文字（仅当前 ai 态为 #007AFF 蓝）
-      for(let i = 0; i < slots.length; i++){
-        const s = slots[i];
-        const isOn = (i === ai);
-        const col = isOn ? ACCENT : INK2;
-
-        ctx.save();
-        ctx.translate(s.svgX, s.svgY);
-        const sc = s.svgW / 24;
-        ctx.scale(sc, sc);
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 1.95;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        for(let p = 0; p < s.paths.length; p++){
-          try{ ctx.stroke(new Path2D(s.paths[p])); }catch(e){}
-        }
-        for(let c = 0; c < s.circles.length; c++){
-          const ci = s.circles[c];
-          ctx.beginPath();
-          ctx.arc(ci.cx, ci.cy, ci.r, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.restore();
-
-        ctx.fillStyle = col;
-        ctx.font = `${isOn ? 700 : 600} 11px ${fontFamily}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(s.label, s.cx, s.labelY);
-      }
-
-      const tex = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
-      textures.push(tex);
-    }
-    texReady = textures.length === tabs.length;
+  function setHover(i){
+    if(hoverIdx === i) return;
+    if(hoverIdx >= 0 && tabs[hoverIdx]) tabs[hoverIdx].classList.remove('lens-hit', 'passing');
+    hoverIdx = i;
+    if(hoverIdx >= 0 && tabs[hoverIdx]) tabs[hoverIdx].classList.add('lens-hit', 'passing');
   }
 
-  function ensureReady(){
-    if(!barW || !slots.length) measure();
-    if(!gl) initWebGL();
-    if(gl && !texReady) bakeTextures();
-  }
-
-  /* ---------- 4) 微画布 + Scissor 单帧绘制 ---------- */
-  function showCanvas(on){
-    if(st.visible === on) return;
-    st.visible = on;
-    if(on){
-      bar.classList.add('is-clear');
-      canvas.style.visibility = 'visible';
-      canvas.style.opacity = '1';
-    }else{
-      bar.classList.remove('is-clear');
-      canvas.style.opacity = '0';
-      canvas.style.visibility = 'hidden';
-    }
-  }
-
-  function drawFrame(){
-    if(!gl || !texReady || !slots.length) return;
-    const slotW = barW / tabs.length;
-    const baseW = slotW * (1.02 + 0.24 * st.open);
-    const baseH = (barH - 6) + 18 * st.open;
-    const halfW = Math.min(cw * 0.5 - 12, baseW * 0.5 * st.sx);
-    const halfH = Math.min(ch * 0.5 - 10, baseH * 0.5 * st.sy);
-
-    // 微画布取整数 CSS 像素定位，防止 Safari 亚像素糊边
-    const canvasLeft = Math.round(st.x - cw * 0.5);
-    canvas.style.transform = `translate3d(${canvasLeft}px,0,0)`;
-
-    gl.viewport(0, 0, canvas.width, canvas.height);
-    gl.disable(gl.SCISSOR_TEST);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-
-    // 严格裁剪到当前透镜 + 阴影边界框（像素着色面积再省 40%）
-    const pad = 16;
-    const localCx = st.x - canvasLeft;
-    const localCy = ch * 0.5;
-    const scX = Math.max(0, Math.floor((localCx - halfW - pad) * GL_DPR));
-    const scY = Math.max(0, Math.floor((localCy - halfH - pad) * GL_DPR));
-    const scW = Math.min(canvas.width - scX, Math.ceil((halfW * 2 + pad * 2) * GL_DPR));
-    const scH = Math.min(canvas.height - scY, Math.ceil((halfH * 2 + pad * 2) * GL_DPR));
-    if(scW <= 0 || scH <= 0) return;
-
-    gl.enable(gl.SCISSOR_TEST);
-    gl.scissor(scX, scY, scW, scH);
-
-    gl.useProgram(prog);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, textures[visualIdx] || textures[0]);
-    gl.uniform1i(uLoc.uTex, 0);
-    gl.uniform2f(uLoc.uCanvasSize, cw, ch);
-    gl.uniform2f(uLoc.uTexSize, barW, texH);
-    gl.uniform2f(uLoc.uBarSize, barW, barH);
-    gl.uniform1f(uLoc.uCanvasLeft, canvasLeft);
-    gl.uniform1f(uLoc.uGlDpr, GL_DPR);
-    gl.uniform1f(uLoc.uLensCx, st.x);
-    gl.uniform2f(uLoc.uLensHalf, halfW, halfH);
-    gl.uniform1f(uLoc.uOpen, Math.max(0, Math.min(1, st.open)));
-    gl.uniform1f(uLoc.uTilt, st.tilt);
-
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
-
-  /* ---------- 5) 双轴弹簧主循环（空闲 0% CPU/GPU） ---------- */
-  function step(now){
-    if(bar.style.display === 'none'){
-      st.raf = 0;
-      showCanvas(false);
-      return;
-    }
-    const rawDt = st.lastT ? (now - st.lastT) / 1000 : 0.016;
-    st.lastT = now;
-    const dtTotal = Math.max(0.004, Math.min(0.032, rawDt));
-
-    // 子步长积分：60Hz 与 120Hz ProMotion 弹性完全一致
-    let rem = dtTotal;
-    while(rem > 0.0001){
-      const dt = Math.min(0.008, rem);
-      rem -= dt;
-
-      if(!st.dragging){
-        // 位置弹簧（单次轻回弹，总落定 ~380ms）
-        const ax = (st.tx - st.x) * 290 - st.vx * 24.5;
-        st.vx += ax * dt;
-        st.x  += st.vx * dt;
-
-        // 接近终点时平滑收回成磨砂药丸
-        if(st.tOpen > 0 && Math.abs(st.tx - st.x) < 16 && Math.abs(st.vx) < 220){
-          st.tOpen = 0;
-        }
-      }
-
-      // 非对称张开/收回弹簧
-      const kOpen = st.tOpen > st.open ? 420 : 230;
-      const dOpen = st.tOpen > st.open ? 28  : 26;
-      const aO = (st.tOpen - st.open) * kOpen - st.vOpen * dOpen;
-      st.vOpen += aO * dt;
-      st.open   = Math.max(0, Math.min(1.15, st.open + st.vOpen * dt));
-
-      // 果冻形变副弹簧（随水平速度拉伸，减速时轻压扁回弹）
-      const speed = Math.abs(st.dragging ? st.dragVx : st.vx);
-      const tSx = 1 + Math.min(0.18, speed * 0.00024);
-      const tSy = 1 - Math.min(0.09, speed * 0.00012);
-      st.vSx += ((tSx - st.sx) * 320 - st.vSx * 21) * dt;
-      st.sx  += st.vSx * dt;
-      st.vSy += ((tSy - st.sy) * 320 - st.vSy * 21) * dt;
-      st.sy  += st.vSy * dt;
-
-      const tTilt = Math.max(-1, Math.min(1, (st.dragging ? st.dragVx : st.vx) / 700));
-      st.tilt += (tTilt - st.tilt) * Math.min(1, dt * 16);
-    }
-
-    // 实时同步透镜内蓝色选中态
-    const near = nearestSlotIndex(st.x);
-    if(near >= 0) visualIdx = near;
-
-    showCanvas(true);
-    drawFrame();
-
-    const settled = !st.dragging
-      && st.tOpen === 0 && st.open < 0.015 && Math.abs(st.vOpen) < 0.08
-      && Math.abs(st.tx - st.x) < 0.35 && Math.abs(st.vx) < 3
-      && Math.abs(st.sx - 1) < 0.006 && Math.abs(st.sy - 1) < 0.006;
-
-    if(settled){
-      st.x = st.tx; st.vx = 0;
-      st.open = 0; st.vOpen = 0;
-      st.sx = 1; st.vSx = 0; st.sy = 1; st.vSy = 0; st.tilt = 0;
-      positionRegularPill(slots[activeIdx]);
-      showCanvas(false);
-      st.raf = 0;
-      return;
-    }
-    st.raf = requestAnimationFrame(step);
-  }
-
-  function startLoop(){
-    ensureReady();
-    if(!gl || !texReady){
-      // 极少数无 WebGL 降级：直接平滑移动药丸
-      positionRegularPill(slots[activeIdx]);
-      return;
-    }
-    if(!st.raf){
-      st.lastT = performance.now();
-      st.raf = requestAnimationFrame(step);
-    }
-  }
-
-  function nearestSlotIndex(x){
+  function nearestIdx(x){
     let best = 0, bestD = 1e9;
     for(let i = 0; i < slots.length; i++){
       const d = Math.abs(slots[i].cx - x);
@@ -7865,179 +7496,148 @@ if ('serviceWorker' in navigator) {
     return best;
   }
 
-  /* ---------- 6) 交互：按住/拖动/点击（Frame-0 瞬切 + Frame-1 透镜起飞零抢帧） ---------- */
-  function clientToBarX(clientX){
-    const r = bar.getBoundingClientRect();
-    return clientX - r.left;
-  }
-
-  function rubberClamp(x){
-    if(!slots.length) return x;
+  function rubber(x){
     const lo = slots[0].cx, hi = slots[slots.length - 1].cx;
     if(x < lo) return lo - (lo - x) * 0.22;
     if(x > hi) return hi + (x - hi) * 0.22;
     return x;
   }
 
-  bar.addEventListener('pointerdown', e => {
-    if(e.button && e.button !== 0) return;
-    ensureReady();
-    if(!slots.length) return;
+  function clearFly(){
+    slider.classList.remove('fly-a', 'fly-b');
+    pill.classList.remove('fly-a', 'fly-b');
+  }
 
-    st.dragging = true;
-    st.moved = false;
-    st.held = false;
-    st.pid = e.pointerId;
-    st.startX = e.clientX;
-    st.lastX = e.clientX;
-    st.lastMoveT = performance.now();
-    st.dragVx = 0;
-
-    const hitIdx = nearestSlotIndex(clientToBarX(e.clientX));
-    st.pressTabIdx = hitIdx;
-
-    clearTimeout(st.holdTimer);
-    st.holdTimer = setTimeout(() => {
-      if(!st.dragging) return;
-      st.held = true;
-      st.tOpen = 1;
-      st.vOpen = Math.max(st.vOpen, 4.5);
-      startLoop();
-    }, 95);
-  });
-
-  bar.addEventListener('pointermove', e => {
-    if(!st.dragging || e.pointerId !== st.pid) return;
-    const dx = e.clientX - st.startX;
-    if(!st.moved && Math.abs(dx) < (st.held ? 2 : 5)) return;
-
-    if(!st.moved){
-      st.moved = true;
-      clearTimeout(st.holdTimer);
-      st.tOpen = 1;
-      st.vOpen = Math.max(st.vOpen, 5.2);
-      try{ bar.setPointerCapture(e.pointerId); }catch(err){}
-    }
-
-    const now = performance.now();
-    const dt = Math.max(0.004, (now - st.lastMoveT) / 1000);
-    const instVx = (e.clientX - st.lastX) / dt;
-    st.dragVx = st.dragVx * 0.45 + instVx * 0.55;
-    st.lastX = e.clientX;
-    st.lastMoveT = now;
-
-    st.x = rubberClamp(clientToBarX(e.clientX));
-    st.vx = 0;
-    startLoop();
-  });
-
-  function commitNavAndFly(targetIdx, fromDrag, releaseVx){
-    const targetView = views[targetIdx];
+  function triggerSwitch(targetIdx, fromDrag){
     const changed = targetIdx !== activeIdx;
-    const fromX = fromDrag ? st.x : (slots[activeIdx] ? slots[activeIdx].cx : st.x);
+    const targetView = views[targetIdx];
+    const targetSlot = slots[targetIdx];
+    if(!targetSlot) return;
 
     activeIdx = targetIdx;
-    visualIdx = targetIdx;
-    positionRegularPill(slots[targetIdx]);
+    setHover(-1);
+    lens.style.transform = '';
+    bar.classList.remove('is-clear', 'is-dragging');
+    slider.classList.remove('no-tr');
+    pill.classList.remove('no-tr');
 
+    // 先切换业务页面（Frame 0 即时出内容），再在下一帧由 CoreAnimation 120Hz 独立滑行胶囊
     if(changed && targetView && typeof window.nav === 'function'){
-      // Frame 0：立即切换页面内容（零等待感）
       internalNav = true;
       window.nav(targetView);
       internalNav = false;
     }
 
-    // Frame 1：待浏览器提交新页面首帧后，再重置物理时钟起飞透镜，全程零同帧抢 GPU
-    st.x = fromX;
-    st.tx = slots[targetIdx].cx;
-    st.vx = fromDrag ? Math.max(-1100, Math.min(1100, releaseVx * 0.65)) : 0;
-    st.tOpen = changed ? 1 : 0;
-    if(changed && !fromDrag){
-      st.open = Math.max(st.open, 0.38);
-      st.vOpen = 6.0;
+    if(changed || fromDrag){
+      flySlot = (flySlot === 'a') ? 'b' : 'a';
+      const cls = 'fly-' + flySlot;
+      clearFly();
+      requestAnimationFrame(()=>{
+        setSliderX(targetSlot.cx, targetSlot.w);
+        setPillSlot(targetIdx);
+        slider.classList.add(cls);
+        pill.classList.add(cls);
+        curX = targetSlot.cx;
+      });
+      clearTimeout(flyTimer);
+      flyTimer = setTimeout(clearFly, 410);
+    }else{
+      setSliderX(targetSlot.cx, targetSlot.w);
+      setPillSlot(targetIdx);
+      curX = targetSlot.cx;
     }
-
-    if(st.raf){ cancelAnimationFrame(st.raf); st.raf = 0; }
-    requestAnimationFrame(() => {
-      st.lastT = performance.now();
-      startLoop();
-    });
   }
 
-  function finishPointer(e){
-    if(!st.dragging || (st.pid !== null && e.pointerId !== st.pid)) return;
-    clearTimeout(st.holdTimer);
-    const wasMoved = st.moved;
-    const releaseVx = st.dragVx;
-    st.dragging = false;
-    st.moved = false;
-    st.held = false;
-    try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
-    st.pid = null;
+  bar.addEventListener('pointerdown', e => {
+    if(e.button && e.button !== 0) return;
+    if(!slots.length && !measure()) return;
 
-    // 阻止原生 .tab.onclick 重复触发 nav()
+    const br = bar.getBoundingClientRect();
+    const lx = e.clientX - br.left;
+    dragging = true; moved = false; held = false;
+    pid = e.pointerId;
+    startX = e.clientX; lastX = e.clientX; lastT = performance.now(); dragVx = 0;
+    pressIdx = nearestIdx(lx);
+
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(()=>{
+      if(!dragging) return;
+      held = true;
+      clearFly();
+      bar.classList.add('is-clear');
+      setHover(pressIdx);
+    }, 90);
+  });
+
+  bar.addEventListener('pointermove', e => {
+    if(!dragging || e.pointerId !== pid) return;
+    const dx = e.clientX - startX;
+    if(!moved && Math.abs(dx) < (held ? 2 : 5)) return;
+
+    const br = bar.getBoundingClientRect();
+    if(!moved){
+      moved = true;
+      clearTimeout(holdTimer);
+      clearFly();
+      bar.classList.add('is-clear', 'is-dragging');
+      slider.classList.add('no-tr');
+      try{ bar.setPointerCapture(e.pointerId); }catch(err){}
+    }
+
+    const now = performance.now();
+    const dt = Math.max(0.004, (now - lastT) / 1000);
+    dragVx = dragVx * 0.45 + ((e.clientX - lastX) / dt) * 0.55;
+    lastX = e.clientX; lastT = now;
+
+    curX = rubber(e.clientX - br.left);
+    const hit = nearestIdx(curX);
+    setHover(hit);
+    setSliderX(curX, slots[hit].w);
+
+    // 拖动速度驱动果冻弹性拉伸（纯 GPU transform）
+    const sp = Math.abs(dragVx);
+    const sx = (1.13 + Math.min(0.14, sp * 0.00018)).toFixed(3);
+    const sy = (1.24 - Math.min(0.08, sp * 0.00010)).toFixed(3);
+    lens.style.transform = `scale(${sx},${sy}) translateZ(0)`;
+  });
+
+  function finish(e){
+    if(!dragging || (pid !== null && e.pointerId !== pid)) return;
+    clearTimeout(holdTimer);
+    const wasMoved = moved;
+    const vx = dragVx;
+    dragging = false; moved = false; held = false;
+    try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
+    pid = null;
     bar.dataset.lgSuppress = String(Date.now());
 
     if(!slots.length) return;
     if(wasMoved){
-      const flick = Math.abs(releaseVx) > 360 ? Math.max(-55, Math.min(55, releaseVx * 0.06)) : 0;
-      const targetIdx = nearestSlotIndex(st.x + flick);
-      commitNavAndFly(targetIdx, true, releaseVx);
+      const flick = Math.abs(vx) > 360 ? Math.max(-52, Math.min(52, vx * 0.055)) : 0;
+      triggerSwitch(nearestIdx(curX + flick), true);
     }else{
-      const targetIdx = st.pressTabIdx >= 0 ? st.pressTabIdx : activeIdx;
-      if(targetIdx === activeIdx){
-        // 点按当前页：轻轻收回
-        st.tOpen = 0;
-        if(st.open > 0.01) startLoop();
-      }else{
-        commitNavAndFly(targetIdx, false, 0);
-      }
+      const targetIdx = pressIdx >= 0 ? pressIdx : activeIdx;
+      triggerSwitch(targetIdx, false);
     }
   }
 
-  bar.addEventListener('pointerup', finishPointer);
-  bar.addEventListener('pointercancel', finishPointer);
+  bar.addEventListener('pointerup', finish);
+  bar.addEventListener('pointercancel', finish);
 
-  /* ---------- 7) 外部页面跳转同步（如首页点击「生词表/语法库」） ---------- */
   window.__lgTabSync = function(v){
     const i = views.indexOf(v);
-    if(i < 0) return;
-    if(internalNav) return;
+    if(i < 0 || internalNav) return;
     activeIdx = i;
-    visualIdx = i;
-    requestAnimationFrame(() => {
-      if(measure()){
-        st.x = st.tx = slots[i].cx;
-        positionRegularPill(slots[i]);
-        if(gl && !texReady) bakeTextures();
-      }
-    });
+    requestAnimationFrame(()=>{ if(measure()) snapTo(i); });
   };
 
-  /* ---------- 8) 尺寸变化 / WebGL 上下文恢复 ---------- */
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if(measure() && gl) bakeTextures();
-    }, 120);
+  let rzTimer = 0;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(measure, 120);
   }, {passive: true});
 
-  canvas.addEventListener('webglcontextlost', e => {
-    e.preventDefault();
-    texReady = false;
-    showCanvas(false);
-    if(st.raf){ cancelAnimationFrame(st.raf); st.raf = 0; }
-  });
-  canvas.addEventListener('webglcontextrestored', () => {
-    if(initWebGL() && measure()) bakeTextures();
-  });
-
-  /* ---------- 9) 启动：立即落位静止药丸，150ms 后空闲预烘焙 4 态纹理 ---------- */
   measure();
-  setTimeout(() => {
-    if(measure() && initWebGL()) bakeTextures();
-  }, 150);
 })();
 </script>
 </body>
