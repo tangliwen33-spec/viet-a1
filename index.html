@@ -1240,6 +1240,10 @@ body.lg-dual-on #tabbar.lggc{
 /* 17.5 4 个一级 Tab 常驻容器：不再拆装 DocumentFragment，切换零节点搬运 */
 .tab-pane{contain:layout style}
 .tab-pane.pane-hidden{display:none !important}
+
+@keyframes lgPageIn{from{opacity:0;transform:scale(.982) translateY(6px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.lg-page-in{animation:lgPageIn .26s cubic-bezier(.22,1,.36,1);transform-origin:50% 0}
+@media (prefers-reduced-motion:reduce){.lg-page-in{animation:none}}
 </style>
 
 </head>
@@ -4898,6 +4902,8 @@ function _restoreTab(v){
   if($('chipsWrap'))$('chipsWrap').style.display=c.chipsDisplay;
   return true;
 }
+
+function _pageIn(){var m=document.querySelector('main');if(!m)return;m.classList.remove('lg-page-in');void m.offsetWidth;m.classList.add('lg-page-in');}
 function nav(v,opt){
   opt=opt||{};
   var prevView=view;
@@ -4911,7 +4917,7 @@ function nav(v,opt){
   view=v;
   window.scrollTo(0,0);
   if(_CACHEABLE[v] && _tabCache[v] && _restoreTab(v)){
-    setTab(v); chrome();
+    setTab(v); chrome(); _pageIn();
     return;
   }
   if($('toTop')) $('toTop').classList.remove('on');
@@ -4956,7 +4962,7 @@ function nav(v,opt){
     view='home'; renderHome();
   }
   setTab(view==='drill'?'home':view);
-  chrome();
+  chrome(); _pageIn();
   /* 翻页动效：按 tab 顺序方向滑入 + 淡入，transform/opacity 走合成层不卡 */
 }
 
