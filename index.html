@@ -1187,17 +1187,22 @@ body::after{display:none !important}
 .tab .tibg{transform:translate3d(calc(var(--lens-shift) * 1.8px),calc(var(--lens-prox) * -2px),0) scale(calc(1 + var(--lens-prox) * 0.20))}
 
 
-/* 13) 纯 CSS 120Hz 双材质液态果冻导航（常驻实体白药丸 + 顶层果冻水滴罩，零重绘） */
+/* 13) 纯 CSS 120Hz 浅色液态果冻真透镜导航（常驻实体白药丸 + 常驻克隆裁剪放大层，零 opacity:0 / 零 rAF 切页） */
 body.lg-dual-on .tab-caustic,
 body.lg-dual-on #lg-canvas{display:none !important}
 
-/* 底栏主体：独立 GPU 合成层锚定，防止 iOS Safari 滚动/切页时固定定位图块闪烁 */
+/* 底栏主体：保持独立 GPU 合成层锚定，杜绝 iOS Safari 切页/滚动时固定底栏闪没 */
 body.lg-dual-on #tabbar.lggc{
   padding:4px !important;
-  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(244,245,250,.90) 100%) !important;
+  background:linear-gradient(180deg,rgba(248,249,253,.95) 0%,rgba(238,240,246,.93) 100%) !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
   border:0.5px solid rgba(255,255,255,.96) !important;
-  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.98),0 8px 22px -6px rgba(0,0,0,.11) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(15,23,42,.075),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(15,23,42,.035),
+    0 10px 26px -8px rgba(15,23,42,.13),
+    0 2px 6px rgba(15,23,42,.04) !important;
   transform:translate3d(0,0,0);
   -webkit-transform:translate3d(0,0,0);
   backface-visibility:hidden;
@@ -1206,59 +1211,59 @@ body.lg-dual-on #tabbar.lggc{
   contain:layout style;
 }
 
-/* 图标与文字：常驻 Retina 清晰，统一字重防 1px 抖动，经过/选中时做轻 GPU 微膨 */
+/* 底层真实按钮：统一字重 600 与 1x 尺寸，避免与透镜内克隆层交界处出现 1px 字宽跳动 */
 body.lg-dual-on .tab{
   transform:translateZ(0) !important;
   font-weight:600 !important;
+  color:rgba(60,60,67,.70);
   transition:color .16s ease !important;
   will-change:auto !important;
 }
 body.lg-dual-on .tab.on{
   color:var(--accent) !important;
-  font-weight:650 !important;
+  font-weight:600 !important;
 }
 body.lg-dual-on .tab .tibg{
   transform:scale(1) translate3d(0,0,0) !important;
-  transition:transform .24s cubic-bezier(.22,1.25,.36,1) !important;
-  will-change:transform !important;
-}
-body.lg-dual-on #tabbar.is-clear .tab.lens-hit .tibg,
-body.lg-dual-on .tab.on .tibg{
-  transform:scale(1.12) translate3d(0,-1px,0) !important;
+  transition:none !important;
+  will-change:auto !important;
 }
 
-/* z=1 实体磨砂白药丸：切页飞行全程保持可见并同频滑动，不再用 lgPillHide 把它藏没 */
+/* z=1 实体白药丸安全托底：全程 opacity:1，与透镜轨道同频平移，永不隐藏 */
 #lg-regular-pill{
   position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;
   background:linear-gradient(180deg,#FFFFFF 0%,#F5F6FB 100%);
   box-shadow:
-    0 0 0 0.5px rgba(0,0,0,.05),
+    0 0 0 0.5px rgba(15,23,42,.05),
     inset 0 1px 0 #FFFFFF,
-    inset 0 -1px 1.5px rgba(0,122,255,.06),
-    0 3px 10px -2px rgba(0,0,0,.09);
+    0 3px 10px -2px rgba(15,23,42,.08);
   pointer-events:none;z-index:1;
-  opacity:1;
+  opacity:1 !important;
   will-change:transform;
-  transition:transform .38s cubic-bezier(.22,1.16,.36,1),opacity .14s ease;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transition:transform .38s cubic-bezier(.22,1.16,.36,1);
 }
 @supports (transition-timing-function: linear(0,1)){
   #lg-regular-pill{
-    transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1),opacity .14s ease;
+    transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1);
   }
 }
-/* 仅当手指真实按住拖动（is-dragging）时，底层白药丸让位给高透水滴，避免双层重影 */
-#tabbar.is-dragging #lg-regular-pill{opacity:0 !important}
 
-/* z=3 透明果冻透镜外框：与 #lg-regular-pill 完全同步的水平位移轨道 */
+/* z=3 透镜外框轨道：全程 opacity:1，仅负责水平位移 +x(t) */
 body.lg-dual-on #tabSlider{
   display:block !important;
   position:absolute !important;
   top:4px !important;left:0 !important;margin:0 !important;
   height:calc(100% - 8px) !important;
+  border-radius:999px !important;
   background:none !important;border:0 !important;box-shadow:none !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
   pointer-events:none !important;z-index:3 !important;
+  opacity:1 !important;
   will-change:transform !important;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
   transition:transform .38s cubic-bezier(.22,1.16,.36,1);
 }
 @supports (transition-timing-function: linear(0,1)){
@@ -1268,65 +1273,173 @@ body.lg-dual-on #tabSlider{
 }
 body.lg-dual-on #tabSlider::before,
 body.lg-dual-on #tabSlider::after{display:none !important;content:none !important}
-body.lg-dual-on #tabSlider.no-tr,
-#lg-regular-pill.no-tr{transition:none !important}
 
-/* 透明液态玻璃水滴本体：叠加在白药丸上方制造凸起高光与果冻拉伸感 */
+/* 果冻缩放壳：全程 opacity:1，负责果冻拉伸/凸起/落定回弹与外投影 */
 body.lg-dual-on #tabSlider .tab-lens-refract{
   display:block !important;
   position:absolute;inset:0;border-radius:999px;pointer-events:none;
-  opacity:0;
+  opacity:1 !important;
+  transform-origin:50% 50%;
   transform:scale(1,1) translateZ(0);
-  will-change:transform,opacity;
-  background:
-    radial-gradient(120% 78% at 50% 6%,
-      rgba(255,255,255,.72) 0%,
-      rgba(244,249,255,.22) 48%,
-      rgba(235,244,255,.16) 76%,
-      rgba(255,255,255,.48) 100%);
-  border:0.5px solid rgba(255,255,255,.96);
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:transparent;
+  border:0;
   box-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,1),
-    inset 0 -1.5px 2px rgba(0,122,255,.10),
-    inset 1.5px 0 2px rgba(255,255,255,.82),
-    inset -1.5px 0 2px rgba(255,255,255,.78),
-    0 0 0 0.5px rgba(0,122,255,.10),
-    0 10px 22px -6px rgba(0,0,0,.15);
-  transition:transform .22s cubic-bezier(.22,1.22,.36,1),opacity .16s ease;
+    0 0 0 0.5px rgba(15,23,42,.06),
+    0 3px 10px -2px rgba(15,23,42,.10),
+    0 1px 2px rgba(0,122,255,.06);
+  transition:transform .26s cubic-bezier(.22,1.18,.36,1),box-shadow .20s ease;
 }
-body.lg-dual-on #tabSlider .tab-lens-refract::before{
-  content:"";position:absolute;inset:1.5px 12% auto 12%;height:42%;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 100%);
-}
-/* 按住/拖动张开态：提高基底不透明度，在浅灰底栏上清晰凸起 */
+body.lg-dual-on #tabSlider .tab-lens-refract::before{display:none !important;content:none !important}
+
+/* 透镜活跃态（按住/拖动/飞行）：加深凸起悬浮投影，但不改变 opacity */
 body.lg-dual-on #tabbar.is-clear #tabSlider .tab-lens-refract{
-  opacity:1;
-  transform:scale(1.13,1.24) translateZ(0);
-}
-body.lg-dual-on #tabbar.is-dragging #tabSlider .tab-lens-refract{
-  background:
-    radial-gradient(120% 82% at 50% 8%,
-      rgba(255,255,255,.96) 0%,
-      rgba(248,251,255,.84) 55%,
-      rgba(238,245,255,.90) 100%);
-  transition:opacity .10s ease,transform .08s linear;
+  box-shadow:
+    0 0 0 0.5px rgba(0,122,255,.14),
+    0 12px 26px -6px rgba(15,23,42,.18),
+    0 3px 8px rgba(0,122,255,.10);
 }
 
-/* 点击切页时的果冻弹性形变关键帧（仅负责果冻膨胀-收拢，底层白药丸同步实体跟随） */
+/* 静态圆角裁剪窗 + 浅色晶透亮白底衬（高亮度遮蔽底层 1x 防双影，浅灰底上干净不发脏） */
+body.lg-dual-on .lg-lens-clip{
+  position:absolute;inset:0;border-radius:999px;overflow:hidden;
+  pointer-events:none;z-index:1;
+  -webkit-clip-path:inset(0 round 999px);
+  clip-path:inset(0 round 999px);
+  background:radial-gradient(128% 96% at 50% 8%,
+    rgba(255,255,255,.995) 0%,
+    rgba(249,251,255,.98) 64%,
+    rgba(235,244,255,.985) 100%);
+}
+
+/* 抗畸变放大层：与果冻壳共用 50% 50% 原点，执行 scale(M/sx, M/sy) 保持图标等比放大 */
+body.lg-dual-on .lg-lens-counter{
+  position:absolute;inset:0;pointer-events:none;
+  transform-origin:50% 50%;
+  transform:scale(1,1) translateZ(0);
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transition:transform .26s cubic-bezier(.22,1.18,.36,1);
+}
+
+/* 克隆全宽图标轨：与 #tabSlider 共用同一物理曲线，执行反向平移 translate3d(-x, 0, 0) */
+body.lg-dual-on .lg-lens-track{
+  position:absolute;left:0;top:0;
+  display:flex;align-items:center;justify-content:space-between;
+  box-sizing:border-box;pointer-events:none;
+  transform-origin:0 0;
+  will-change:transform;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  transition:transform .38s cubic-bezier(.22,1.16,.36,1);
+}
+@supports (transition-timing-function: linear(0,1)){
+  body.lg-dual-on .lg-lens-track{
+    transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1);
+  }
+}
+
+/* 克隆槽位：与真实 .tab 像素级 1:1 几何对齐，默认全蓝色呈现“光学着色透镜”效果 */
+body.lg-dual-on .lg-clone-tab{
+  flex:1;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:0;margin:0;border:0;background:none;
+  font-family:inherit;font-size:11px;font-weight:600;line-height:1.55;
+  color:var(--accent);
+  position:relative;
+}
+body.lg-dual-on .lg-clone-tab .tibg{
+  width:26px;height:24px;display:grid;place-items:center;background:transparent !important;
+}
+body.lg-dual-on .lg-clone-tab svg{
+  width:23px;height:23px;stroke:currentColor;fill:none;
+  stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;
+}
+/* 若脚本关闭 tintAllInLens，仅焦点项蓝色、经过项深灰 */
+body.lg-dual-on #tabbar.lg-lens-selective .lg-clone-tab{color:#1C1C1E}
+body.lg-dual-on #tabbar.lg-lens-selective .lg-clone-tab.is-focus{color:var(--accent)}
+
+/* 顶部弧面镜面高光：裁剪在胶囊内，拖动时随速度微移 */
+body.lg-dual-on .lg-lens-spec{
+  position:absolute;left:-14%;right:-14%;top:1px;height:46%;
+  border-radius:999px;pointer-events:none;z-index:2;
+  background:radial-gradient(56% 88% at 50% 0%,
+    rgba(255,255,255,.96) 0%,
+    rgba(255,255,255,.32) 52%,
+    rgba(255,255,255,0) 100%);
+  transform:translate3d(0,0,0);
+  will-change:transform;
+  transition:transform .20s ease-out;
+}
+
+/* 玻璃倒角外圈：盖在克隆图标上方，强化“图标被压在凸面玻璃下方”的立体纵深感 */
+body.lg-dual-on .lg-lens-rim{
+  position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:3;
+  border:0.5px solid rgba(255,255,255,.98);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,1),
+    inset 0 -1.5px 2.5px rgba(0,122,255,.11),
+    inset 1.5px 0 2px rgba(255,255,255,.86),
+    inset -1.5px 0 2px rgba(255,255,255,.84);
+}
+
+/* 同步关掉 transition（仅初始化、resize、二级页返回与拖动期间使用） */
+body.lg-dual-on #tabSlider.no-tr,
+body.lg-dual-on #tabSlider.no-tr .lg-lens-track,
+#lg-regular-pill.no-tr{transition:none !important}
+
+/* 手指长按张开态：透镜凸起 1.14×1.22，内部图标无畸变放大至 1.28x (1.14*1.1228 = 1.22*1.0492 = 1.28) */
+body.lg-dual-on #tabbar.is-hold #tabSlider .tab-lens-refract{
+  transform:scale(1.14,1.22) translateZ(0);
+}
+body.lg-dual-on #tabbar.is-hold #tabSlider .lg-lens-counter{
+  transform:scale(1.1228,1.0492) translateZ(0);
+}
+
+/* 拖动实时响应：缩短形变过渡延迟，跟手不发飘 */
+body.lg-dual-on #tabbar.is-dragging #tabSlider .tab-lens-refract,
+body.lg-dual-on #tabbar.is-dragging #tabSlider .lg-lens-counter,
+body.lg-dual-on #tabbar.is-dragging #tabSlider .lg-lens-spec{
+  transition:transform .06s linear;
+}
+
+/* 点击切页纯合成器关键帧（A/B 交替免强排重播；全程 opacity:1；每帧严格满足 sx*cx = sy*cy = M） */
 @keyframes lgLensFlyA{
-  0%{opacity:.65;transform:scale(1.02,1.04) translateZ(0)}
-  30%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
-  74%{opacity:.90;transform:scale(1.05,1.09) translateZ(0)}
-  100%{opacity:0;transform:scale(1,1) translateZ(0)}
+  0%{transform:scale(1.02,1.03) translateZ(0)}
+  28%{transform:scale(1.18,1.24) translateZ(0)}
+  62%{transform:scale(1.07,1.11) translateZ(0)}
+  82%{transform:scale(.985,.99) translateZ(0)}
+  100%{transform:scale(1,1) translateZ(0)}
 }
 @keyframes lgLensFlyB{
-  0%{opacity:.65;transform:scale(1.02,1.04) translateZ(0)}
-  30%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
-  74%{opacity:.90;transform:scale(1.05,1.09) translateZ(0)}
-  100%{opacity:0;transform:scale(1,1) translateZ(0)}
+  0%{transform:scale(1.02,1.03) translateZ(0)}
+  28%{transform:scale(1.18,1.24) translateZ(0)}
+  62%{transform:scale(1.07,1.11) translateZ(0)}
+  82%{transform:scale(.985,.99) translateZ(0)}
+  100%{transform:scale(1,1) translateZ(0)}
 }
-body.lg-dual-on #tabSlider.fly-a .tab-lens-refract{animation:lgLensFlyA .38s ease-out forwards}
-body.lg-dual-on #tabSlider.fly-b .tab-lens-refract{animation:lgLensFlyB .38s ease-out forwards}
+/* 与上方完全配对的抗畸变透镜放大关键帧：M = 1.06 -> 1.28 -> 1.14 -> 1.00 -> 1.00 */
+@keyframes lgCounterFlyA{
+  0%{transform:scale(1.0392,1.0291) translateZ(0)}
+  28%{transform:scale(1.0847,1.0323) translateZ(0)}
+  62%{transform:scale(1.0654,1.0270) translateZ(0)}
+  82%{transform:scale(1.0152,1.0101) translateZ(0)}
+  100%{transform:scale(1,1) translateZ(0)}
+}
+@keyframes lgCounterFlyB{
+  0%{transform:scale(1.0392,1.0291) translateZ(0)}
+  28%{transform:scale(1.0847,1.0323) translateZ(0)}
+  62%{transform:scale(1.0654,1.0270) translateZ(0)}
+  82%{transform:scale(1.0152,1.0101) translateZ(0)}
+  100%{transform:scale(1,1) translateZ(0)}
+}
+body.lg-dual-on #tabSlider.fly-a .tab-lens-refract{animation:lgLensFlyA .38s ease-out both}
+body.lg-dual-on #tabSlider.fly-b .tab-lens-refract{animation:lgLensFlyB .38s ease-out both}
+body.lg-dual-on #tabSlider.fly-a .lg-lens-counter{animation:lgCounterFlyA .38s ease-out both}
+body.lg-dual-on #tabSlider.fly-b .lg-lens-counter{animation:lgCounterFlyB .38s ease-out both}
 
 /* 14-15) 顶/底悬浮栏纯渐变磨砂模拟 */
 .top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
@@ -7450,23 +7563,126 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
+/* =====================================================================
+   越词斩 · 纯 CSS 120Hz 果冻 + 常驻克隆裁剪真透镜底栏
+   - 全程 opacity:1，零 rAF 切页，零业务侵入，保留所有现有锚点与语义
+   - 锚点：#tabbar, #lg-regular-pill, #tabSlider, .tab-lens-refract,
+           window.__lgTabSync, bar.dataset.lgSuppress, .is-clear
+   ===================================================================== */
 (function initDualJellyTabbar(){
   const bar = document.getElementById('tabbar');
   const pill = document.getElementById('lg-regular-pill');
   const slider = document.getElementById('tabSlider');
   if(!bar || !pill || !slider) return;
 
+  const refract = slider.querySelector('.tab-lens-refract');
+  if(!refract) return;
+
   document.body.classList.add('lg-dual-on');
+
+  /* -------------------- 可调参数区 -------------------- */
+  const CFG = {
+    holdDelay: 115,        // 长按触发透镜张开的延迟（ms），避开轻点误触
+    dragThreshold: 5,      // 水平拖动触发阈值（px）
+    dragMagnify: 1.28,     // 拖动/长按时透镜内图标光学放大倍率（建议 1.20~1.34）
+    dragBaseSX: 1.14,      // 拖动基础横向膨胀
+    dragBaseSY: 1.22,      // 拖动基础纵向凸起
+    velStretchGain: 0.00018, // 拖动速度 -> 果冻拉伸系数
+    maxStretch: 0.20,      // 最大横向额外拉伸增量
+    squashRatio: 0.32,     // 横向拉长时纵向体积收缩比
+    edgeRubber: 0.25,      // 左右边界橡皮筋阻尼
+    flickFactor: 0.06,     // 快速甩手惯性预测系数
+    tintAllInLens: true    // true: 落入透镜的图标统一变蓝；false: 仅当前焦点项变蓝
+  };
+
+  bar.classList.toggle('lg-lens-selective', !CFG.tintAllInLens);
 
   const reducedMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   const isReduced = () => !!(reducedMQ && reducedMQ.matches);
-
   const getTabs = () => Array.prototype.slice.call(bar.querySelectorAll('.tab'));
 
+  /* -------------------- 1. 初始化一次性构建常驻克隆层 -------------------- */
+  let clipEl = refract.querySelector('.lg-lens-clip');
+  let counterEl = refract.querySelector('.lg-lens-counter');
+  let trackEl = refract.querySelector('.lg-lens-track');
+  let specEl = refract.querySelector('.lg-lens-spec');
+  let rimEl = refract.querySelector('.lg-lens-rim');
+
+  if(!clipEl){
+    clipEl = document.createElement('span');
+    clipEl.className = 'lg-lens-clip';
+    clipEl.setAttribute('aria-hidden', 'true');
+
+    counterEl = document.createElement('span');
+    counterEl.className = 'lg-lens-counter';
+    counterEl.setAttribute('aria-hidden', 'true');
+
+    trackEl = document.createElement('span');
+    trackEl.className = 'lg-lens-track';
+    trackEl.setAttribute('aria-hidden', 'true');
+
+    specEl = document.createElement('span');
+    specEl.className = 'lg-lens-spec';
+    specEl.setAttribute('aria-hidden', 'true');
+
+    rimEl = document.createElement('span');
+    rimEl.className = 'lg-lens-rim';
+    rimEl.setAttribute('aria-hidden', 'true');
+
+    counterEl.appendChild(trackEl);
+    clipEl.appendChild(counterEl);
+    clipEl.appendChild(specEl);
+    refract.appendChild(clipEl);
+    refract.appendChild(rimEl);
+  }
+
+  let cloneNodes = [];
+  function buildClonesOnce(){
+    const tabs = getTabs();
+    trackEl.textContent = '';
+    cloneNodes = tabs.map(tab => {
+      const c = document.createElement('span');
+      c.className = 'lg-clone-tab';
+      c.dataset.v = tab.dataset.v || '';
+      c.setAttribute('aria-hidden', 'true');
+      Array.prototype.forEach.call(tab.childNodes, node => {
+        c.appendChild(node.cloneNode(true));
+      });
+      trackEl.appendChild(c);
+      return c;
+    });
+  }
+
+  function syncFocusAndBadges(focusView){
+    const tabs = getTabs();
+    if(cloneNodes.length !== tabs.length) buildClonesOnce();
+    for(let i = 0; i < tabs.length; i++){
+      const src = tabs[i], dst = cloneNodes[i];
+      if(!dst) continue;
+      const isFocus = focusView ? (src.dataset.v === focusView) : src.classList.contains('on');
+      dst.classList.toggle('is-focus', isFocus);
+
+      const sb = src.querySelector('.tab-badge');
+      let db = dst.querySelector('.tab-badge');
+      if(sb){
+        if(!db){ db = document.createElement('span'); db.className = 'tab-badge'; dst.appendChild(db); }
+        if(db.textContent !== sb.textContent) db.textContent = sb.textContent;
+      }else if(db){
+        db.remove();
+      }
+    }
+  }
+  window.__lgSyncTabBadges = () => syncFocusAndBadges('');
+  buildClonesOnce();
+
+  /* -------------------- 2. 几何测量（缓存，切页不逐帧读布局） -------------------- */
   let flySlot = 'a';
-  let clearTimer = 0;
+  let flyGen = 0;
+  let clearGuardTimer = 0;
+  let holdTimer = 0;
   let activeView = 'home';
-  let curX = 0, curW = 0, inited = false;
+  let curX = 0, curW = 0, curBarW = 0, inited = false;
+  let fromDragRelease = false;
 
   // 手势状态
   let pointerId = null;
@@ -7477,16 +7693,16 @@ if ('serviceWorker' in navigator) {
   let lastT = 0;
   let dragVx = 0;
   let barLeft = 0;
+  let minX = 4, maxX = 4;
   let hitTab = null;
 
-  function clearLensHit(){
-    if(hitTab){ hitTab.classList.remove('lens-hit'); hitTab = null; }
-  }
-
-  function resetGestureClasses(){
-    clearTimeout(clearTimer);
-    bar.classList.remove('is-clear', 'is-dragging');
-    clearLensHit();
+  function applyTrackGeo(barW, baseH, padL, padR){
+    if(barW === curBarW && trackEl.style.height) return;
+    curBarW = barW;
+    trackEl.style.width = barW.toFixed(2) + 'px';
+    trackEl.style.height = baseH.toFixed(2) + 'px';
+    trackEl.style.paddingLeft = padL + 'px';
+    trackEl.style.paddingRight = padR + 'px';
   }
 
   function measureTarget(v){
@@ -7495,41 +7711,94 @@ if ('serviceWorker' in navigator) {
     if(!tabs.length) return null;
     const target = tabs.find(t => t.dataset.v === v) || tabs.find(t => t.classList.contains('on')) || tabs[0];
     const w = target.offsetWidth;
+    const h = target.offsetHeight || 54;
     const x = target.offsetLeft;
-    if(!w) return null;
+    const barW = bar.clientWidth;
+    if(!w || !barW) return null;
+    const cs = getComputedStyle(bar);
+    const padL = parseFloat(cs.paddingLeft) || 4;
+    const padR = parseFloat(cs.paddingRight) || 4;
+    applyTrackGeo(barW, h, padL, padR);
+    minX = tabs[0].offsetLeft;
+    maxX = tabs[tabs.length - 1].offsetLeft;
     return { target, x, w, tabs };
+  }
+
+  function setPositionTransforms(x, w){
+    const wStr = w.toFixed(2) + 'px';
+    if(pill.style.width !== wStr){
+      pill.style.width = wStr;
+      slider.style.width = wStr;
+    }
+    const posTf = `translate3d(${x.toFixed(2)}px,0,0)`;
+    const negTf = `translate3d(${(-x).toFixed(2)}px,0,0)`;
+    pill.style.transform = posTf;
+    slider.style.transform = posTf;
+    trackEl.style.transform = negTf;
+    curX = x;
+    curW = w;
+  }
+
+  function clearInlineLensDeform(){
+    refract.style.transform = '';
+    counterEl.style.transform = '';
+    specEl.style.transform = '';
   }
 
   function placeImmediate(x, w){
     pill.classList.add('no-tr');
     slider.classList.add('no-tr');
-    pill.style.width = w.toFixed(2) + 'px';
-    slider.style.width = w.toFixed(2) + 'px';
-    const tf = `translate3d(${x.toFixed(2)}px,0,0)`;
-    pill.style.transform = tf;
-    slider.style.transform = tf;
-    // 强制读取一次 layout 确保 no-tr 生效后再恢复 transition，防止从 left:0 飞入
+    slider.classList.remove('fly-a', 'fly-b');
+    clearInlineLensDeform();
+    setPositionTransforms(x, w);
+    // 仅在初始化 / resize / 二级页返回时强制落位一次，防止从 left:0 飞入
     void pill.offsetWidth;
     pill.classList.remove('no-tr');
     slider.classList.remove('no-tr');
-    curX = x;
-    curW = w;
     inited = true;
   }
 
+  function clearTransientFlags(){
+    clearTimeout(holdTimer);
+    clearTimeout(clearGuardTimer);
+    bar.classList.remove('is-clear', 'is-hold', 'is-dragging');
+    clearInlineLensDeform();
+    hitTab = null;
+  }
+
+  /* 动画结束仅清理 .is-clear 标记与 fly 类（全程 opacity:1，绝不影响可见性） */
+  refract.addEventListener('animationend', e => {
+    if(e.target !== refract) return;
+    if(!isDown && !isDragging){
+      slider.classList.remove('fly-a', 'fly-b');
+      bar.classList.remove('is-clear');
+    }
+  });
+
   function triggerFlyAnimation(){
     if(isReduced()) return;
+    flyGen++;
+    const gen = flyGen;
     flySlot = (flySlot === 'a') ? 'b' : 'a';
+    // A/B 交替不同关键帧名直接重播，无需强排 offsetWidth
     slider.classList.remove('fly-a', 'fly-b');
-    void slider.offsetWidth;
     slider.classList.add('fly-' + flySlot);
+    clearTimeout(clearGuardTimer);
+    // 仅防页面切后台漏触发 animationend 导致 .is-clear 滞留，不控制显隐
+    clearGuardTimer = setTimeout(() => {
+      if(gen === flyGen && !isDown && !isDragging){
+        slider.classList.remove('fly-a', 'fly-b');
+        bar.classList.remove('is-clear');
+      }
+    }, 450);
   }
 
   function syncTab(v, forceSnap){
     activeView = v || activeView;
+    syncFocusAndBadges(activeView);
     const m = measureTarget(activeView);
     if(!m){
-      // 若底栏当前为 display:none，等下一帧或 chrome() 恢复显示后再对齐
+      // 处理 nav() 先调 setTab() 后调 chrome() 显示 #tabbar 的时序
       requestAnimationFrame(() => {
         const m2 = measureTarget(activeView);
         if(m2) placeImmediate(m2.x, m2.w);
@@ -7539,43 +7808,42 @@ if ('serviceWorker' in navigator) {
 
     const snap = !!forceSnap || !inited || isReduced();
     if(snap){
-      resetGestureClasses();
-      slider.classList.remove('fly-a', 'fly-b');
+      fromDragRelease = false;
+      clearTransientFlags();
       placeImmediate(m.x, m.w);
       return;
     }
 
     const moved = Math.abs(m.x - curX) > 1 || Math.abs(m.w - curW) > 1;
-    pill.style.width = m.w.toFixed(2) + 'px';
-    slider.style.width = m.w.toFixed(2) + 'px';
-    const tf = `translate3d(${m.x.toFixed(2)}px,0,0)`;
-    pill.style.transform = tf;
-    slider.style.transform = tf;
-    curX = m.x;
-    curW = m.w;
+    bar.classList.remove('is-hold', 'is-dragging');
+    clearInlineLensDeform();
+    setPositionTransforms(m.x, m.w);
 
-    // 结束拖拽态（若有），确保实体白药丸立即回到 opacity:1
-    bar.classList.remove('is-dragging');
-    clearLensHit();
+    if(fromDragRelease){
+      // 从拖动直接松手切页：透镜已处于张开态，直接平滑回缩至 1x，避免 fly-a 0% 闪缩
+      fromDragRelease = false;
+      slider.classList.remove('fly-a', 'fly-b');
+      clearTimeout(clearGuardTimer);
+      clearGuardTimer = setTimeout(() => {
+        if(!isDown && !isDragging) bar.classList.remove('is-clear');
+      }, 390);
+      return;
+    }
 
     if(moved){
       bar.classList.add('is-clear');
       triggerFlyAnimation();
-      clearTimeout(clearTimer);
-      clearTimer = setTimeout(() => {
-        bar.classList.remove('is-clear');
-      }, 390);
     }else{
+      slider.classList.remove('fly-a', 'fly-b');
       bar.classList.remove('is-clear');
     }
   }
 
-  // 暴露给主脚本 setTab(v) 与 chrome() 调用
   window.__lgTabSync = function(v, forceSnap){
     syncTab(v, forceSnap);
   };
 
-  /* -------------------- 触摸/拖动果冻手感 -------------------- */
+  /* -------------------- 3. 手势长按与拖动果冻透镜 -------------------- */
   function nearestTab(tabs, centerX){
     let best = tabs[0], bestD = 1e9;
     for(let i = 0; i < tabs.length; i++){
@@ -7600,16 +7868,27 @@ if ('serviceWorker' in navigator) {
     lastT = performance.now();
     dragVx = 0;
     barLeft = bar.getBoundingClientRect().left;
+
+    clearTimeout(holdTimer);
+    if(!isReduced()){
+      holdTimer = setTimeout(() => {
+        if(!isDown || isDragging) return;
+        slider.classList.remove('fly-a', 'fly-b');
+        bar.classList.add('is-clear', 'is-hold');
+      }, CFG.holdDelay);
+    }
   });
 
   bar.addEventListener('pointermove', e => {
     if(!isDown || e.pointerId !== pointerId) return;
     const dx = e.clientX - startX;
     if(!isDragging){
-      if(Math.abs(dx) < 5) return;
+      if(Math.abs(dx) < CFG.dragThreshold) return;
       isDragging = true;
-      clearTimeout(clearTimer);
+      clearTimeout(holdTimer);
+      clearTimeout(clearGuardTimer);
       slider.classList.remove('fly-a', 'fly-b');
+      bar.classList.remove('is-hold');
       bar.classList.add('is-clear', 'is-dragging');
       slider.classList.add('no-tr');
       pill.classList.add('no-tr');
@@ -7618,13 +7897,9 @@ if ('serviceWorker' in navigator) {
 
     const tabs = getTabs();
     if(!tabs.length) return;
-    const first = tabs[0], last = tabs[tabs.length - 1];
-    const minX = first.offsetLeft;
-    const maxX = last.offsetLeft;
     const rawX = e.clientX - barLeft - curW * 0.5;
-    // 左右边缘轻微橡皮筋阻尼
-    const nextX = rawX < minX ? minX - (minX - rawX) * 0.25
-                : rawX > maxX ? maxX + (rawX - maxX) * 0.25
+    const nextX = rawX < minX ? minX - (minX - rawX) * CFG.edgeRubber
+                : rawX > maxX ? maxX + (rawX - maxX) * CFG.edgeRubber
                 : rawX;
 
     const now = performance.now();
@@ -7634,30 +7909,32 @@ if ('serviceWorker' in navigator) {
     lastX = e.clientX;
     lastT = now;
 
-    curX = nextX;
-    const tf = `translate3d(${nextX.toFixed(2)}px,0,0)`;
-    slider.style.transform = tf;
-    pill.style.transform = tf;
+    // 同步推进透镜轨、托底药丸与克隆反向轨
+    setPositionTransforms(nextX, curW);
 
-    // 拖动速度果冻拉伸（仅作用于合成层 transform）
-    const refract = slider.querySelector('.tab-lens-refract');
-    if(refract && !isReduced()){
-      const stretch = Math.min(0.20, Math.abs(dragVx) * 0.00018);
-      const sx = (1.13 + stretch).toFixed(4);
-      const sy = (1.24 - stretch * 0.35).toFixed(4);
-      refract.style.transform = `scale(${sx},${sy}) translateZ(0)`;
+    if(!isReduced()){
+      const stretch = Math.min(CFG.maxStretch, Math.abs(dragVx) * CFG.velStretchGain);
+      const sx = CFG.dragBaseSX + stretch;
+      const sy = CFG.dragBaseSY - stretch * CFG.squashRatio;
+      const M = CFG.dragMagnify;
+      const cx = M / sx;
+      const cy = M / sy;
+      const specShift = Math.max(-14, Math.min(14, dragVx * 0.012));
+      refract.style.transform = `scale(${sx.toFixed(4)},${sy.toFixed(4)}) translateZ(0)`;
+      counterEl.style.transform = `scale(${cx.toFixed(4)},${cy.toFixed(4)}) translateZ(0)`;
+      specEl.style.transform = `translate3d(${specShift.toFixed(2)}px,0,0)`;
     }
 
     const near = nearestTab(tabs, nextX + curW * 0.5);
     if(near && near !== hitTab){
-      clearLensHit();
       hitTab = near;
-      near.classList.add('lens-hit');
+      if(!CFG.tintAllInLens) syncFocusAndBadges(near.dataset.v || '');
     }
   });
 
   function finishPointer(e){
     if(!isDown || (pointerId !== null && e.pointerId !== pointerId)) return;
+    clearTimeout(holdTimer);
     const wasDrag = isDragging;
     const releaseVx = dragVx;
     isDown = false;
@@ -7665,39 +7942,70 @@ if ('serviceWorker' in navigator) {
     try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
     pointerId = null;
 
-    const refract = slider.querySelector('.tab-lens-refract');
-    if(refract) refract.style.transform = '';
     slider.classList.remove('no-tr');
     pill.classList.remove('no-tr');
 
     if(wasDrag){
       bar.dataset.lgSuppress = String(Date.now());
       const tabs = getTabs();
-      const flick = Math.abs(releaseVx) > 360 ? Math.max(-curW * 0.5, Math.min(curW * 0.5, releaseVx * 0.06)) : 0;
+      const flick = Math.abs(releaseVx) > 360
+        ? Math.max(-curW * 0.5, Math.min(curW * 0.5, releaseVx * CFG.flickFactor))
+        : 0;
       const target = nearestTab(tabs, curX + curW * 0.5 + flick) || hitTab;
-      clearLensHit();
-      bar.classList.remove('is-dragging');
+      hitTab = null;
+
       if(target && target.dataset.v && target.dataset.v !== view && typeof nav === 'function'){
+        fromDragRelease = true;
         nav(target.dataset.v);
       }else{
+        fromDragRelease = true;
         syncTab(activeView, false);
       }
     }else{
-      resetGestureClasses();
+      // 轻点或原地长按松手：平滑收缩回 1x（轻点由原生 .tab.onclick 触发 nav()）
+      bar.classList.remove('is-hold', 'is-dragging');
+      clearInlineLensDeform();
+      if(!slider.classList.contains('fly-a') && !slider.classList.contains('fly-b')){
+        bar.classList.remove('is-clear');
+      }
     }
   }
 
   bar.addEventListener('pointerup', finishPointer);
   bar.addEventListener('pointercancel', finishPointer);
-  window.addEventListener('blur', resetGestureClasses, {passive: true});
-
-  let resizeTimer = 0;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => syncTab(activeView, true), 80);
+  window.addEventListener('blur', () => {
+    isDown = false; isDragging = false; pointerId = null;
+    clearTransientFlags();
   }, {passive: true});
 
-  // 首次对齐当前激活 Tab
+  /* -------------------- 4. 屏幕旋转与二级页返回自校准 -------------------- */
+  let resizeTimer = 0;
+  function onViewportResize(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      curBarW = 0;
+      syncTab(activeView, true);
+    }, 80);
+  }
+  window.addEventListener('resize', onViewportResize, {passive: true});
+  window.addEventListener('orientationchange', onViewportResize, {passive: true});
+
+  // 不改 chrome() 业务代码，直接监听 #tabbar 从 display:none 恢复可见，微任务内同步对齐
+  if(typeof MutationObserver === 'function'){
+    let wasHidden = (bar.style.display === 'none');
+    new MutationObserver(() => {
+      const hidden = (bar.style.display === 'none');
+      if(wasHidden && !hidden){
+        const cur = bar.querySelector('.tab.on');
+        const targetV = cur ? cur.dataset.v : activeView;
+        curBarW = 0;
+        syncTab(targetV, true);
+      }
+      wasHidden = hidden;
+    }).observe(bar, {attributes: true, attributeFilter: ['style']});
+  }
+
+  // 首屏对齐
   requestAnimationFrame(() => {
     const cur = bar.querySelector('.tab.on');
     syncTab(cur ? cur.dataset.v : 'home', true);
