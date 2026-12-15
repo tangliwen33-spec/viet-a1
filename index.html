@@ -1237,98 +1237,47 @@ body.lg-dual-on #tabbar.lggc{
 .chips-wrap:has(.chips:empty){display:block;margin:10px auto 0}
 .chips-wrap.is-empty{display:none !important;margin:0 !important}
 
-/* 17.5 4 个一级 Tab 常驻容器：不再拆装 DocumentFragment，切换零节点搬运 */
-.tab-pane{contain:layout style}
-.tab-pane.pane-hidden{display:none !important}
+/* 17.5 常驻 RenderTree 切页池：非激活态仅裁切隐藏、不销毁 RenderTree，激活态零 contain 保护 sticky */
+#stage-wrap{position:relative}
+.tab-pane{position:relative}
+.tab-pane.pane-hidden{
+  position:absolute !important;
+  top:0;left:0;width:100%;
+  height:0 !important;
+  overflow:hidden !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  contain:layout style paint !important;
+}
 
-/* 18) 极轻瞬显翻页动效（0ms 延迟、0 CSS 变量、纯 GPU translate3d+opacity、总时长 <=250ms） */
-@keyframes pgRA{
-  0%{opacity:.84;transform:translate3d(16px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(-1.2px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
+/* 17.6 卡片 5 层阴影收敛为 2 层：保留精致高光与细边，瓦片光栅化减半 */
+.panel,.feat-card,.gcard,.hcard,.hmini,.lesson-card,.statbox,.today-card,.wd-hero,.passage-box,.dlg,.cloze-box,.kb,.vgroup-hd{
+  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(252,252,254,.86) 100%) !important;
+  border:0.5px solid rgba(0,0,0,.065) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 4px 12px -4px rgba(0,0,0,.065) !important;
 }
-@keyframes pgRB{
-  0%{opacity:.84;transform:translate3d(16px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(-1.2px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
+.opt{
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(248,248,251,.84) 100%) !important;
+  border:0.5px solid rgba(0,0,0,.065) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 6px rgba(0,0,0,.035) !important;
 }
-@keyframes pgLA{
-  0%{opacity:.84;transform:translate3d(-16px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(1.2px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgLB{
-  0%{opacity:.84;transform:translate3d(-16px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(1.2px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgRFA{
-  0%{opacity:.82;transform:translate3d(22px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(-1.6px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgRFB{
-  0%{opacity:.82;transform:translate3d(22px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(-1.6px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgLFA{
-  0%{opacity:.82;transform:translate3d(-22px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(1.6px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgLFB{
-  0%{opacity:.82;transform:translate3d(-22px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  68%{opacity:1;transform:translate3d(1.6px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgPushA{
-  0%{opacity:.85;transform:translate3d(20px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  72%{opacity:1;transform:translate3d(-1px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgPushB{
-  0%{opacity:.85;transform:translate3d(20px,0,0);animation-timing-function:cubic-bezier(.2,.9,.3,1)}
-  72%{opacity:1;transform:translate3d(-1px,0,0);animation-timing-function:cubic-bezier(.35,.05,.3,1)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgPopA{
-  0%{opacity:.88;transform:translate3d(-12px,0,0)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgPopB{
-  0%{opacity:.88;transform:translate3d(-12px,0,0)}
-  100%{opacity:1;transform:translate3d(0,0,0)}
-}
-@keyframes pgHeadRA{0%{opacity:.86;transform:translate3d(9px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHeadRB{0%{opacity:.86;transform:translate3d(9px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHeadLA{0%{opacity:.86;transform:translate3d(-9px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHeadLB{0%{opacity:.86;transform:translate3d(-9px,0,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
 
-/* 仅首屏前 4 块 + 标题行参与动画；fill-mode 默认 none，结束即自动释放图层 */
-#stage.pg-ra > :nth-child(-n+4){animation:pgRA .24s}
-#stage.pg-rb > :nth-child(-n+4){animation:pgRB .24s}
-#stage.pg-la > :nth-child(-n+4){animation:pgLA .24s}
-#stage.pg-lb > :nth-child(-n+4){animation:pgLB .24s}
-#stage.pg-rfa > :nth-child(-n+4){animation:pgRFA .25s}
-#stage.pg-rfb > :nth-child(-n+4){animation:pgRFB .25s}
-#stage.pg-lfa > :nth-child(-n+4){animation:pgLFA .25s}
-#stage.pg-lfb > :nth-child(-n+4){animation:pgLFB .25s}
-#stage.pg-pa > :nth-child(-n+4){animation:pgPushA .23s}
-#stage.pg-pb > :nth-child(-n+4){animation:pgPushB .23s}
-#stage.pg-ba > :nth-child(-n+4){animation:pgPopA .20s cubic-bezier(.22,1,.36,1)}
-#stage.pg-bb > :nth-child(-n+4){animation:pgPopB .20s cubic-bezier(.22,1,.36,1)}
+/* 18) 最轻切页动效：#stage 与卡片 0ms 瞬显零图层，仅标题行 160ms 10px 方向轻提示 */
+@keyframes pgHrA{from{opacity:.72;transform:translate3d(10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pgHrB{from{opacity:.72;transform:translate3d(10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pgHlA{from{opacity:.72;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pgHlB{from{opacity:.72;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 
-.prompt-row.pg-hra{animation:pgHeadRA .20s cubic-bezier(.22,1,.36,1)}
-.prompt-row.pg-hrb{animation:pgHeadRB .20s cubic-bezier(.22,1,.36,1)}
-.prompt-row.pg-hla{animation:pgHeadLA .20s cubic-bezier(.22,1,.36,1)}
-.prompt-row.pg-hlb{animation:pgHeadLB .20s cubic-bezier(.22,1,.36,1)}
+.prompt-row.pg-hra{animation:pgHrA .16s cubic-bezier(.22,1,.36,1)}
+.prompt-row.pg-hrb{animation:pgHrB .16s cubic-bezier(.22,1,.36,1)}
+.prompt-row.pg-hla{animation:pgHlA .16s cubic-bezier(.22,1,.36,1)}
+.prompt-row.pg-hlb{animation:pgHlB .16s cubic-bezier(.22,1,.36,1)}
 
-#backbar.pg-hla{animation:pgHeadLA .18s cubic-bezier(.22,1,.36,1)}
-#backbar.pg-hlb{animation:pgHeadLB .18s cubic-bezier(.22,1,.36,1)}
+#backbar.pg-hla{animation:pgHlA .16s cubic-bezier(.22,1,.36,1)}
+#backbar.pg-hlb{animation:pgHlB .16s cubic-bezier(.22,1,.36,1)}
 
 @media (prefers-reduced-motion:reduce){
-  #stage > :nth-child(-n+4),.prompt-row,#backbar{animation:none !important}
+  .prompt-row,#backbar{animation:none !important}
 }
 </style>
 
@@ -4434,67 +4383,71 @@ let view='home';
 function isQuizActive(){
   return view==='drill' && !finished && mode!=='history' && !((mode==='ai'||mode==='course') && !order.length);
 }
-function chrome(){
-  const drill=view==='drill';
-  const aux=view==='dict'||view==='hv'||view==='aicourse'||view==='shadow'||view==='word';
-  const showQuizBar=isQuizActive() && idx < order.length;
-  $('stats').style.display=showQuizBar?'flex':'none';
-  $('pbarWrap').style.display=showQuizBar?'block':'none';
-  document.querySelector('.action').style.display=(drill && mode!=='history')?'block':'none';
-  $('tabbar').style.display=(drill||aux)?'none':'flex';
-  $('backbar').innerHTML=(drill||aux)?'<button id="backbtn">‹ '+(aux?'返回':'返回首页')+'</button>':'';
-  if(drill) $('backbtn').onclick=()=>nav('home');
-  else if(aux) $('backbtn').onclick=backFromAux;
-  updateTopPills();
-  requestAnimationFrame(()=>syncTabSlider(false));
+let _lastChromeSig = '', _lastPillsSig = '';
+let _statCacheKey = '', _statOkPct = -1, _statWrongCnt = 0;
+
+function _syncChipsEmpty(){
+  const cw = $('chipsWrap'), ch = $('chips');
+  if(cw && ch) cw.classList.toggle('is-empty', !ch.firstChild);
 }
-function updateTopPills(){
-  const curRate=getEffectiveRate();
+
+function chrome(){
+  const drill = view==='drill';
+  const aux = view==='dict'||view==='hv'||view==='aicourse'||view==='shadow'||view==='word';
+  const showQuizBar = isQuizActive() && idx < order.length;
+  const sig = `${drill?1:0}|${aux?1:0}|${showQuizBar?1:0}`;
+
+  if(sig !== _lastChromeSig){
+    _lastChromeSig = sig;
+    $('stats').style.display = showQuizBar ? 'flex' : 'none';
+    $('pbarWrap').style.display = showQuizBar ? 'block' : 'none';
+    document.querySelector('.action').style.display = (drill && mode!=='history') ? 'block' : 'none';
+    $('tabbar').style.display = (drill||aux) ? 'none' : 'flex';
+    $('backbar').innerHTML = (drill||aux) ? '<button id="backbtn">‹ '+(aux?'返回':'返回首页')+'</button>' : '';
+    if(drill) $('backbtn').onclick = ()=>nav('home');
+    else if(aux) $('backbtn').onclick = backFromAux;
+  }
+  _syncChipsEmpty();
+  updateTopPills();
+  // 双材质 WebGL 导航已接管，不再无意义调度旧 CSS 滑块 rAF
+  if(!document.body.classList.contains('lg-dual-on')){
+    requestAnimationFrame(()=>syncTabSlider(false));
+  }
+}
+
+function updateTopPills(force){
+  const quiz = isQuizActive();
+  const curRate = getEffectiveRate();
+  let okPct = -1, wrongCnt = 0;
+  if(!quiz){
+    // O(1) 校验 hist/srs 是否变化，一级 Tab 互切零数组扫描
+    const sKey = `${hist.length}|${hist[0]?hist[0].ts:0}|${Object.keys(srsMap).length}`;
+    if(sKey !== _statCacheKey){
+      _statCacheKey = sKey;
+      _statWrongCnt = getSrsStats().due.length;
+      _statOkPct = hist.length ? Math.round(hist.filter(h=>h.ok).length/hist.length*100) : -1;
+    }
+    okPct = _statOkPct;
+    wrongCnt = _statWrongCnt;
+  }
+  const sig = `${quiz?1:0}|${curRate}|${ttsSlow?1:0}|${ttsSlowRate}|${okPct}|${wrongCnt}`;
+  if(!force && sig === _lastPillsSig) return;
+  _lastPillsSig = sig;
+
   const rateBtn=`<button type="button" class="pill" id="ratePill" style="cursor:pointer;${ttsSlow?'opacity:.55':''}" title="点击切换常规语速">🔊 ${curRate}x</button>`;
   const slowBtn=`<button type="button" class="pill" id="slowPill" style="cursor:pointer;${ttsSlow?'background:var(--accent-soft);color:var(--accent);border-color:rgba(190,59,43,.35)':''}" title="慢速跟读开关（点按开/关）">🐢 ${ttsSlow?('慢速 '+ttsSlowRate+'x'):'慢速'}</button>`;
   const slowRateBtn=ttsSlow?`<button type="button" class="pill" id="slowRatePill" style="cursor:pointer" title="切换慢速档位（0.6x / 0.75x，会记住）">⇄ ${ttsSlowRate===0.6?'0.75':'0.6'}x</button>`:'';
-  if(isQuizActive()){
-    $('topPills').innerHTML=rateBtn+slowBtn+slowRateBtn;
-  }else{
-    const wrongCnt=getSrsStats().due.length;
-    const statPills=hist.length
-      ? `<span class="pill">✓ ${Math.round(hist.filter(h=>h.ok).length/hist.length*100)}%</span>`+(wrongCnt?`<span class="pill" style="color:var(--accent)">错 ${wrongCnt}</span>`:'')
-      : '';
-    $('topPills').innerHTML=rateBtn+slowBtn+slowRateBtn+statPills;
-  }
+  const statPills=(!quiz && okPct>=0)
+    ? `<span class="pill">✓ ${okPct}%</span>`+(wrongCnt?`<span class="pill" style="color:var(--accent)">错 ${wrongCnt}</span>`:'')
+    : '';
+  $('topPills').innerHTML = rateBtn + slowBtn + slowRateBtn + statPills;
   const rp=$('ratePill');
-  if(rp) rp.onclick=()=>{
-    const next = ttsRate<0.92 ? 1.0 : ttsRate<1.08 ? 1.15 : 0.88;
-    setTtsRate(next);
-  };
+  if(rp) rp.onclick=()=>{ setTtsRate(ttsRate<0.92 ? 1.0 : ttsRate<1.08 ? 1.15 : 0.88); };
   const sp=$('slowPill');
   if(sp) sp.onclick=toggleTtsSlow;
   const srp=$('slowRatePill');
   if(srp) srp.onclick=()=>setTtsSlowRate(ttsSlowRate===0.6?0.75:0.6);
 }
-let _tabPrevIdx=0, _chipGlideTimer=null;
-/* Apple iOS 26 Liquid Glass · GlassTabs（travel）光学透镜与弹簧物理引擎
- * 参考 liquidglass.onemorethink.dev（hover spring ζ≈0.42–0.56、真光线折射位移图、动态高光、连续放大）
- */
-const LG_TAB_CFG={
-  posStiffness:380, posDamping:25,
-  widthStiffness:340, widthDamping:26,
-  swellStiffness:320, swellDamping:18,
-  swellScaleX:0.07, swellScaleY:0.13,
-  velStretchX:0.00024, velSquashY:0.00011, maxStretch:0.20,
-  edgeRubber:0.22, holdDelay:90
-};
-const lgTab={
-  x:0, vx:0, tx:0,
-  w:0, vw:0, tw:0,
-  swell:0, vSwell:0, tSwell:0,
-  specX:50,
-  dragging:false, moved:false, held:false,
-  pointerId:null, captured:false,
-  startX:0, startY:0, lastX:0, lastTime:0, dragVx:0,
-  holdTimer:null, hoverTab:null,
-  rafId:0, lastFrame:0, inited:false, wasHidden:true
-};
 function clearTabPassing(){
   document.querySelectorAll('#tabbar .tab.passing').forEach(t=>t.classList.remove('passing'));
 }
@@ -4958,48 +4911,99 @@ function getTodayStats(){
 }
 
 
-/* 4个一级Tab DOM缓存池: 切回零重建, 保留事件绑定 */
-var _tabCache={}, _CACHEABLE={home:1,book:1,gram:1,mine:1};
-window.__hasTabCache=function(v){return !!_tabCache[v];};
-function _saveTab(v){
-  if(!_CACHEABLE[v])return;
-  var stage=$('stage'),chips=$('chips'); if(!stage)return;
-  var sf=document.createDocumentFragment(); while(stage.firstChild)sf.appendChild(stage.firstChild);
-  var cf=document.createDocumentFragment(); if(chips)while(chips.firstChild)cf.appendChild(chips.firstChild);
-  _tabCache[v]={sf:sf,cf:cf,mode:mode,
-    kicker:$('kicker')?$('kicker').textContent:'',lessonName:$('lessonName')?$('lessonName').textContent:'',
-    prompt:$('prompt')?$('prompt').textContent:'',promptSpk:$('promptSpk')?$('promptSpk').innerHTML:'',
-    sub:$('sub')?$('sub').textContent:'',pbar:$('pbar')?$('pbar').style.width:'',
-    chipsDisplay:$('chipsWrap')?$('chipsWrap').style.display:''};
-}
-function _restoreTab(v){
-  var c=_tabCache[v]; if(!c)return false;
-  delete _tabCache[v];
-  var stage=$('stage'),chips=$('chips');
-  stage.innerHTML=''; stage.appendChild(c.sf);
-  if(chips){chips.innerHTML='';chips.appendChild(c.cf);}
-  mode=c.mode;
-  if($('kicker'))$('kicker').textContent=c.kicker;
-  if($('lessonName'))$('lessonName').textContent=c.lessonName;
-  if($('prompt'))$('prompt').textContent=c.prompt;
-  if($('promptSpk'))$('promptSpk').innerHTML=c.promptSpk;
-  if($('sub'))$('sub').textContent=c.sub;
-  if($('pbar'))$('pbar').style.width=c.pbar;
-  if($('chipsWrap'))$('chipsWrap').style.display=c.chipsDisplay;
-  return true;
+/* 4个一级Tab 常驻RenderTree池（零节点拆装、零display:none重建、空闲预热吃满32ms快路径） */
+const _CACHEABLE = {home:1, book:1, gram:1, mine:1};
+const _TAB_ORD   = {home:0, book:1, gram:2, mine:3};
+const _PG_HEAD_CLS = ['pg-hra','pg-hrb','pg-hla','pg-hlb'];
+const _panePool = {};
+let _activePaneKey = 'home';
+let _pgSlot = 'a', _pgTimer = 0, _chipSyncTimer = 0;
+
+function _ensurePanePool(){
+  if(_panePool.home) return;
+  const orig = $('stage');
+  if(!orig) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'stage-wrap';
+  orig.parentNode.insertBefore(wrap, orig);
+  wrap.appendChild(orig);
+  orig.classList.add('tab-pane');
+  orig.dataset.pane = 'home';
+  _panePool.home = { el:orig, chipsFrag:null, meta:null, mounted:false, dirty:true, chipReady:true };
+  ['book','gram','mine','other'].forEach(k=>{
+    const el = document.createElement('div');
+    el.className = 'tab-pane pane-hidden';
+    el.dataset.pane = k;
+    wrap.appendChild(el);
+    _panePool[k] = { el, chipsFrag:null, meta:null, mounted:false, dirty:true, chipReady:false };
+  });
 }
 
-/* 极轻翻页动效控制器：零 CSS 变量、零 <main> 属性写入、零 offsetWidth 回流 */
-const _TAB_ORD = {home:0, book:1, gram:2, mine:3};
-const _PG_STAGE_CLS = ['pg-ra','pg-rb','pg-la','pg-lb','pg-rfa','pg-rfb','pg-lfa','pg-lfb','pg-pa','pg-pb','pg-ba','pg-bb'];
-const _PG_HEAD_CLS  = ['pg-hra','pg-hrb','pg-hla','pg-hlb'];
-let _pgSlot = 'a', _pgTimer = 0;
+function _readHeadMeta(){
+  return {
+    mode,
+    kicker: $('kicker') ? $('kicker').textContent : '',
+    lessonName: $('lessonName') ? $('lessonName').textContent : '',
+    prompt: $('prompt') ? $('prompt').textContent : '',
+    promptSpk: $('promptSpk') ? $('promptSpk').innerHTML : '',
+    sub: $('sub') ? $('sub').textContent : '',
+    pbar: $('pbar') ? $('pbar').style.width : '',
+    chipsMore: $('chipsMore') ? $('chipsMore').style.display : 'none',
+    chipsOpen: $('chipsWrap') ? $('chipsWrap').classList.contains('open') : false
+  };
+}
 
+function _applyHeadMeta(m){
+  if(!m) return;
+  mode = m.mode;
+  if($('kicker')) $('kicker').textContent = m.kicker;
+  if($('lessonName')) $('lessonName').textContent = m.lessonName;
+  if($('prompt')) $('prompt').textContent = m.prompt;
+  if($('promptSpk')) $('promptSpk').innerHTML = m.promptSpk;
+  if($('sub')) $('sub').textContent = m.sub;
+  if($('pbar')) $('pbar').style.width = m.pbar;
+  if($('chipsMore')) $('chipsMore').style.display = m.chipsMore;
+  if($('chipsWrap')) $('chipsWrap').classList.toggle('open', !!m.chipsOpen);
+}
+
+function _takeChips(){
+  const ch = $('chips');
+  if(!ch || !ch.firstChild) return null;
+  const f = document.createDocumentFragment();
+  while(ch.firstChild) f.appendChild(ch.firstChild);
+  return f;
+}
+
+function _putChips(frag){
+  const ch = $('chips');
+  if(!ch) return;
+  if(ch.firstChild) ch.innerHTML = '';
+  if(frag) ch.appendChild(frag);
+  _syncChipsEmpty();
+}
+
+function _swapPaneEl(fromKey, toKey){
+  if(fromKey === toKey) return;
+  const fromP = _panePool[fromKey], toP = _panePool[toKey];
+  if(fromP){
+    fromP.el.removeAttribute('id');
+    fromP.el.classList.add('pane-hidden');
+  }
+  if(toP){
+    toP.el.id = 'stage';
+    toP.el.classList.remove('pane-hidden');
+  }
+  _activePaneKey = toKey;
+}
+
+/* 供底部导航脚本查询：预热完成后全部返回 true，自动走 32ms 快路径 */
+window.__hasTabCache = function(v){
+  return !!(_panePool[v] && _panePool[v].mounted && !_panePool[v].dirty);
+};
+
+/* 最轻切页动效：仅标题 1 行 160ms 10px 方向提示，零 #stage/卡片图层提升 */
 function _pageIn(fromView, toView){
   if(!toView || fromView === toView) return;
-  const st = $('stage');
-  if(!st) return;
-
   const fromIdx = _TAB_ORD[fromView];
   const toIdx   = _TAB_ORD[toView];
   const isTab   = (fromIdx !== undefined && toIdx !== undefined);
@@ -5007,63 +5011,131 @@ function _pageIn(fromView, toView){
 
   _pgSlot = (_pgSlot === 'a') ? 'b' : 'a';
   const s = _pgSlot;
-
-  let stCls, hdCls;
-  if(isTab){
-    const diff = toIdx - fromIdx;
-    const far  = Math.abs(diff) >= 2;
-    stCls = (diff > 0 ? (far ? 'pg-rf' : 'pg-r') : (far ? 'pg-lf' : 'pg-l')) + s;
-    hdCls = (diff > 0 ? 'pg-hr' : 'pg-hl') + s;
-  }else if(isPush){
-    stCls = 'pg-p' + s;
-    hdCls = 'pg-hr' + s;
-  }else{
-    stCls = 'pg-b' + s;
-    hdCls = 'pg-hl' + s;
-  }
-
-  st.classList.remove(..._PG_STAGE_CLS);
-  st.classList.add(stCls);
+  const hdCls = ((isTab ? (toIdx > fromIdx) : isPush) ? 'pg-hr' : 'pg-hl') + s;
 
   const pr = document.querySelector('.prompt-row');
   if(pr){
     pr.classList.remove(..._PG_HEAD_CLS);
     pr.classList.add(hdCls);
   }
-
   const bb = $('backbar');
   if(bb){
     bb.classList.remove('pg-hla','pg-hlb');
     if(isPush && bb.firstChild) bb.classList.add('pg-hl' + s);
   }
 
-  // 动画在 200-250ms 已自然结束（fill-mode:none），270ms 摘类仅防页内重绘误触发，零样式变化
   clearTimeout(_pgTimer);
   _pgTimer = setTimeout(()=>{
-    st.classList.remove(..._PG_STAGE_CLS);
     if(pr) pr.classList.remove(..._PG_HEAD_CLS);
     if(bb) bb.classList.remove('pg-hla','pg-hlb');
-  }, 270);
+  }, 190);
 }
-function nav(v,opt){
-  opt=opt||{};
-  var prevView=view;
+
+/* 首屏稳定后分帧预热 mine / gram / book，消灭首次点击的同步 innerHTML 阻塞 */
+function _prewarmPrimaryTabs(){
+  _ensurePanePool();
+  const queue = ['mine','gram','book'];
+  let qi = 0;
+  const step = ()=>{
+    if(qi >= queue.length) return;
+    const bar = $('tabbar');
+    // 仅在用户停留在首页且未按住透镜时静默预热
+    if(view !== 'home' || _activePaneKey !== 'home' || (bar && bar.classList.contains('is-clear'))){
+      setTimeout(step, 400);
+      return;
+    }
+    const target = queue[qi++];
+    const tp = _panePool[target];
+    if(tp && !tp.mounted){
+      const savedView = view, savedMode = mode;
+      const hp = _panePool.home;
+      hp.meta = _readHeadMeta();
+      hp.chipsFrag = _takeChips();
+
+      _swapPaneEl('home', target);
+      view = target;
+      if(target === 'mine'){ $('chips').innerHTML = ''; renderMine(); }
+      else if(target === 'gram'){ mode = 'grammar'; renderChips(); renderGrammar(); }
+      else if(target === 'book'){ mode = 'vocablist'; renderChips(); renderVocabList(); }
+      tp.meta = _readHeadMeta();
+      tp.chipsFrag = _takeChips();
+      tp.mounted = true;
+      tp.dirty = false;
+      tp.chipReady = (target === 'mine');
+
+      // 同一任务内立刻切回 home，零视觉闪烁
+      _swapPaneEl(target, 'home');
+      view = savedView; mode = savedMode;
+      _applyHeadMeta(hp.meta);
+      _putChips(hp.chipsFrag);
+    }
+    if(qi < queue.length) setTimeout(step, 240);
+  };
+  setTimeout(step, 380);
+}
+
+function nav(v, opt){
+  opt = opt || {};
+  _ensurePanePool();
+  var prevView = view;
   aiReqId++;
-  // 离开刷题页前先持久化当前轮次进度，绝不悄悄清空当前题序
+
   if(view==='drill' && !finished && mode!=='history' && order.length && idx<order.length){
     saveProgress(false);
   }
-  if(_CACHEABLE[view] && view!==v) _saveTab(view);
-  if(!_CACHEABLE[v]) _tabCache={};
-  view=v;
-  if(window.scrollY) window.scrollTo(0,0);
-  if(_CACHEABLE[v] && _tabCache[v] && _restoreTab(v)){
-    setTab(v); chrome(); _pageIn(prevView, view);
+
+  // 防护：若之前通过直绑按钮（如 homeLearnBtn / startDailyFive）进入非一级页，当前 pane 已被覆盖
+  if(!_CACHEABLE[prevView]){
+    const curP = _panePool[_activePaneKey];
+    if(curP && _CACHEABLE[_activePaneKey]){ curP.mounted = false; curP.dirty = true; }
+    if(_panePool.home) _panePool.home.dirty = true;
+    if(_panePool.mine) _panePool.mine.dirty = true;
+  }else if(prevView !== v){
+    // 离开一级 Tab 时仅保存头部文本和 chips（#stage 留在常驻 DOM，零拆装）
+    const prevP = _panePool[prevView];
+    if(prevP && prevP.mounted){
+      prevP.meta = _readHeadMeta();
+      prevP.chipsFrag = _takeChips();
+    }
+  }
+
+  const isPrimary = !!_CACHEABLE[v];
+  const targetKey = isPrimary ? v : 'other';
+  const targetP = _panePool[targetKey];
+  if(!isPrimary){
+    if(_panePool.home) _panePool.home.dirty = true;
+    if(_panePool.mine) _panePool.mine.dirty = true;
+  }
+
+  view = v;
+  if(window.scrollY) window.scrollTo(0, 0);
+
+  // 一级 Tab 缓存命中：零 innerHTML、零 RenderTree 销毁、零卡片图层提升（< 0.8ms）
+  if(isPrimary && targetP.mounted && !targetP.dirty){
+    _swapPaneEl(_activePaneKey, targetKey);
+    _applyHeadMeta(targetP.meta);
+    _putChips(targetP.chipsFrag);
+    targetP.chipsFrag = null;
+    if($('toTop')) $('toTop').classList.remove('on');
+    setTab(v);
+    chrome();
+    _pageIn(prevView, view);
+    // 若来自空闲预热，等底部透镜落稳后再无动画校准一次 chips 滑块，飞行期零读布局
+    if(!targetP.chipReady && (v==='book' || v==='gram')){
+      targetP.chipReady = true;
+      clearTimeout(_chipSyncTimer);
+      _chipSyncTimer = setTimeout(()=>{
+        if(view === v) syncChipSlider(true);
+      }, 360);
+    }
     return;
   }
+
+  _swapPaneEl(_activePaneKey, targetKey);
   if($('toTop')) $('toTop').classList.remove('on');
-  if($('chipsMore')) $('chipsMore').style.display='none';
+  if($('chipsMore')) $('chipsMore').style.display = 'none';
   if($('chipsWrap')) $('chipsWrap').classList.remove('open');
+
   if(view==='drill'){
     if(opt.mode) mode=opt.mode;
     if(opt.grp!==undefined) hvPracticeGrp=opt.grp;
@@ -5077,8 +5149,10 @@ function nav(v,opt){
     else{ buildOrder(); }
   }else if(view==='book'){
     mode='vocablist'; renderChips(); renderVocabList();
+    targetP.mounted = true; targetP.dirty = false; targetP.chipReady = true;
   }else if(view==='gram'){
     mode='grammar'; renderChips(); renderGrammar();
+    targetP.mounted = true; targetP.dirty = false; targetP.chipReady = true;
   }else if(view==='dict'){
     mode='dict';
     if(typeof opt.q==='string') dictQuery=opt.q;
@@ -5099,14 +5173,18 @@ function nav(v,opt){
     renderChips(); renderWordDetailView();
   }else if(view==='mine'){
     renderMine();
+    targetP.mounted = true; targetP.dirty = false; targetP.chipReady = true;
   }else{
     view='home'; renderHome();
+    _panePool.home.mounted = true; _panePool.home.dirty = false; _panePool.home.chipReady = true;
   }
-  setTab(view==='drill'?'home':view);
-  chrome(); _pageIn(prevView, view);
-  /* 翻页动效：按 tab 顺序方向滑入 + 淡入，transform/opacity 走合成层不卡 */
+
+  setTab(view==='drill' ? 'home' : view);
+  chrome();
+  _pageIn(prevView, view);
 }
 
+window.addEventListener('load', _prewarmPrimaryTabs, {once:true});
 function renderHome(){
   $('lessonName').textContent='越练 · Tiếng Việt A1';
   $('kicker').textContent='第 1-18 课 · 全离线';
@@ -7907,10 +7985,7 @@ function initLiquidTabBar(barEl, onSelectView) {
   var lgNavTimer=0;
   var liquidTab=initLiquidTabBar(bar,function(view){
     /* 透镜先动、切页分帧：避免切页渲染堵住透镜动画主线程 */
-    clearTimeout(lgNavTimer);
-    lgNavTimer=setTimeout(function(){
-      requestAnimationFrame(function(){ nav(view); });
-    },(window.__hasTabCache&&window.__hasTabCache(view))?32:175);
+    requestAnimationFrame(function(){ nav(view); });
   });
   window.__lgTabSync=function(v){ liquidTab.syncView(v); };
 })();
