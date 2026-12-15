@@ -188,7 +188,6 @@
 
   /* 顶部横向标签：Apple Liquid Glass Segmented Capsule */
   .chips-wrap{position:relative;max-width:580px;margin:10px auto 0;padding:0 16px}
-  .chips-wrap:has(.chips:empty){display:none;margin:0}
   .chips{
     position:relative;display:flex;align-items:center;gap:3px;padding:4px 68px 4px 4px;
     overflow-x:auto;scrollbar-width:none;border-radius:999px;
@@ -1212,45 +1211,56 @@ body::before,body::after{display:none !important;content:none !important}
 #homeVoiceRow:empty{display:none !important;margin:0 !important}
 .hcard,.feat-card,.gcard,.hmini,.lesson-card,.opt{transition:transform .14s cubic-bezier(.2,0,0,1),background .14s ease !important}
 /* 17) 点击零卡顿补丁：消除 is-clear 重绘、残留模糊、:has(:empty) 重排、body 渐变重绘 */
-/* 17.1 浅灰纯底 #F2F2F7，切页改变文档高度时不再全屏重绘渐变 */
+/* 17) 导航零掉帧 + 切页即时补丁（封堵模糊漏网 / 减合成层 / 屏外跳过 / 零 :has） */
+/* 17.1 浅灰纯底 #F2F2F7 */
 body{background:#F2F2F7 !important}
 
-/* 17.2 清理第 8 节遗漏的 4 处实时 backdrop-filter（尤其吸顶 .top 里的 .avatar） */
-.avatar,.chip-slider,#voiceSelect,input[data-key-in],.spk2{
-  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+/* 17.2 封堵所有残留 backdrop-filter（重点修复 main .chip 权重漏网，mine 页立减 5 个实时模糊层） */
+.avatar,.chip-slider,#voiceSelect,input[data-key-in],.spk2,main .chip{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
 }
 
-/* 17.3 #tabbar.is-clear 改走 GPU 合成层 opacity，不再因 color:transparent 重绘文字/SVG/6层阴影 */
-body.lg-dual-on .tab{will-change:opacity}
+/* 17.3 精简 #tabbar 合成层（11层 -> 3层核心层），消除切 .on 时的透明层重绘 */
+body.lg-dual-on .tab{will-change:auto !important}
+body.lg-dual-on .tab .tibg{will-change:auto !important}
+#lg-regular-pill{will-change:transform,opacity !important}
 #tabbar.is-clear .tab,#tabbar.is-clear .tab.on{
-  color:var(--ink2) !important;
   opacity:0 !important;
+  visibility:hidden !important;
 }
-#tabbar.is-clear .tab.on{color:var(--accent) !important}
 #tabbar.is-clear #lg-regular-pill{opacity:0 !important}
-/* 收敛 #tabbar 阴影层数，减少按下首帧光栅化成本同时保持精致立体感 */
 body.lg-dual-on #tabbar.lggc{
   box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px -6px rgba(0,0,0,.11) !important;
 }
 
-/* 17.4 用显式 .is-empty 替代昂贵的 :has(.chips:empty) 祖先失效 */
-.chips-wrap:has(.chips:empty){display:block;margin:10px auto 0}
+/* 17.4 纯 class 控制空 chips 显隐，彻底零 :has() 选择器扫描 */
 .chips-wrap.is-empty{display:none !important;margin:0 !important}
 
-/* 17.5 常驻 RenderTree 切页池：非激活态仅裁切隐藏、不销毁 RenderTree，激活态零 contain 保护 sticky */
+/* 17.5 常驻 Pane 池：用 content-visibility:hidden 替代 position:absolute+height:0，
+        不重建 Containing Block、彻底跳过隐藏页样式/布局/绘制；旧版 Safari 自动回退 display:none */
 #stage-wrap{position:relative}
 .tab-pane{position:relative}
-.tab-pane.pane-hidden{
-  position:absolute !important;
-  top:0;left:0;width:100%;
-  height:0 !important;
-  overflow:hidden !important;
-  visibility:hidden !important;
-  pointer-events:none !important;
-  contain:layout style paint !important;
+.tab-pane.pane-hidden{display:none !important}
+@supports (content-visibility:hidden){
+  .tab-pane.pane-hidden{
+    display:block !important;
+    content-visibility:hidden !important;
+    height:0 !important;
+    overflow:hidden !important;
+    pointer-events:none !important;
+  }
 }
 
-/* 17.6 卡片 5 层阴影收敛为 2 层：保留精致高光与细边，瓦片光栅化减半 */
+/* 17.5b 仅对 gram / book 长列表卡片启用屏外跳过（不影响首页，切入瞬间只光栅化首屏 3-4 张卡） */
+.tab-pane[data-pane="gram"] .panel,
+.tab-pane[data-pane="book"] .vgroup-hd,
+.tab-pane[data-pane="book"] .hv-row{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 136px;
+}
+
+/* 17.6 卡片 2 层精致液态玻璃高光与柔和阴影（保持不变） */
 .panel,.feat-card,.gcard,.hcard,.hmini,.lesson-card,.statbox,.today-card,.wd-hero,.passage-box,.dlg,.cloze-box,.kb,.vgroup-hd{
   background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(252,252,254,.86) 100%) !important;
   border:0.5px solid rgba(0,0,0,.065) !important;
@@ -1262,22 +1272,14 @@ body.lg-dual-on #tabbar.lggc{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 6px rgba(0,0,0,.035) !important;
 }
 
-/* 18) 最轻切页动效：#stage 与卡片 0ms 瞬显零图层，仅标题行 160ms 10px 方向轻提示 */
-@keyframes pgHrA{from{opacity:.72;transform:translate3d(10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHrB{from{opacity:.72;transform:translate3d(10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHlA{from{opacity:.72;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHlB{from{opacity:.72;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-
-.prompt-row.pg-hra{animation:pgHrA .16s cubic-bezier(.22,1,.36,1)}
-.prompt-row.pg-hrb{animation:pgHrB .16s cubic-bezier(.22,1,.36,1)}
-.prompt-row.pg-hla{animation:pgHlA .16s cubic-bezier(.22,1,.36,1)}
-.prompt-row.pg-hlb{animation:pgHlB .16s cubic-bezier(.22,1,.36,1)}
-
-#backbar.pg-hla{animation:pgHlA .16s cubic-bezier(.22,1,.36,1)}
-#backbar.pg-hlb{animation:pgHlB .16s cubic-bezier(.22,1,.36,1)}
+/* 18) 一级 Tab 切换零额外动画抢帧，仅二级页返回栏保留极轻进入反馈 */
+@keyframes pgHlA{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes pgHlB{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+#backbar.pg-hla{animation:pgHlA .15s cubic-bezier(.22,1,.36,1)}
+#backbar.pg-hlb{animation:pgHlB .15s cubic-bezier(.22,1,.36,1)}
 
 @media (prefers-reduced-motion:reduce){
-  .prompt-row,#backbar{animation:none !important}
+  #backbar{animation:none !important}
 }
 </style>
 
@@ -4911,13 +4913,13 @@ function getTodayStats(){
 }
 
 
-/* 4个一级Tab 常驻RenderTree池（零节点拆装、零display:none重建、空闲预热吃满32ms快路径） */
+/* 4个一级Tab 常驻池（零模糊漏网、零飞行中读布局、零并发抢帧） */
 const _CACHEABLE = {home:1, book:1, gram:1, mine:1};
 const _TAB_ORD   = {home:0, book:1, gram:2, mine:3};
-const _PG_HEAD_CLS = ['pg-hra','pg-hrb','pg-hla','pg-hlb'];
-const _panePool = {};
+const _panePool  = {};
 let _activePaneKey = 'home';
 let _pgSlot = 'a', _pgTimer = 0, _chipSyncTimer = 0;
+let _isPrewarming = false;
 
 function _ensurePanePool(){
   if(_panePool.home) return;
@@ -4929,13 +4931,13 @@ function _ensurePanePool(){
   wrap.appendChild(orig);
   orig.classList.add('tab-pane');
   orig.dataset.pane = 'home';
-  _panePool.home = { el:orig, chipsFrag:null, meta:null, mounted:false, dirty:true, chipReady:true };
+  _panePool.home = { el:orig, chipsFrag:null, hasChips:false, meta:null, mounted:false, dirty:true, chipReady:true };
   ['book','gram','mine','other'].forEach(k=>{
     const el = document.createElement('div');
     el.className = 'tab-pane pane-hidden';
     el.dataset.pane = k;
     wrap.appendChild(el);
-    _panePool[k] = { el, chipsFrag:null, meta:null, mounted:false, dirty:true, chipReady:false };
+    _panePool[k] = { el, chipsFrag:null, hasChips:false, meta:null, mounted:false, dirty:true, chipReady:false };
   });
 }
 
@@ -4977,7 +4979,7 @@ function _takeChips(){
 function _putChips(frag){
   const ch = $('chips');
   if(!ch) return;
-  if(ch.firstChild) ch.innerHTML = '';
+  if(ch.firstChild) ch.textContent = '';
   if(frag) ch.appendChild(frag);
   _syncChipsEmpty();
 }
@@ -4996,82 +4998,77 @@ function _swapPaneEl(fromKey, toKey){
   _activePaneKey = toKey;
 }
 
-/* 供底部导航脚本查询：预热完成后全部返回 true，自动走 32ms 快路径 */
+/* 供底部导航脚本查询缓存状态 */
 window.__hasTabCache = function(v){
   return !!(_panePool[v] && _panePool[v].mounted && !_panePool[v].dirty);
 };
 
-/* 最轻切页动效：仅标题 1 行 160ms 10px 方向提示，零 #stage/卡片图层提升 */
+/* 一级 Tab 零动画抢帧，仅推入二级页时保留返回按钮轻提示 */
 function _pageIn(fromView, toView){
   if(!toView || fromView === toView) return;
-  const fromIdx = _TAB_ORD[fromView];
-  const toIdx   = _TAB_ORD[toView];
-  const isTab   = (fromIdx !== undefined && toIdx !== undefined);
-  const isPush  = (fromIdx !== undefined && toIdx === undefined);
-
+  const isPush = (_TAB_ORD[fromView] !== undefined && _TAB_ORD[toView] === undefined);
+  if(!isPush) return;
   _pgSlot = (_pgSlot === 'a') ? 'b' : 'a';
-  const s = _pgSlot;
-  const hdCls = ((isTab ? (toIdx > fromIdx) : isPush) ? 'pg-hr' : 'pg-hl') + s;
-
-  const pr = document.querySelector('.prompt-row');
-  if(pr){
-    pr.classList.remove(..._PG_HEAD_CLS);
-    pr.classList.add(hdCls);
-  }
   const bb = $('backbar');
-  if(bb){
+  if(bb && bb.firstChild){
     bb.classList.remove('pg-hla','pg-hlb');
-    if(isPush && bb.firstChild) bb.classList.add('pg-hl' + s);
+    bb.classList.add('pg-hl' + _pgSlot);
+    clearTimeout(_pgTimer);
+    _pgTimer = setTimeout(()=>{ bb.classList.remove('pg-hla','pg-hlb'); }, 180);
   }
-
-  clearTimeout(_pgTimer);
-  _pgTimer = setTimeout(()=>{
-    if(pr) pr.classList.remove(..._PG_HEAD_CLS);
-    if(bb) bb.classList.remove('pg-hla','pg-hlb');
-  }, 190);
 }
 
-/* 首屏稳定后分帧预热 mine / gram / book，消灭首次点击的同步 innerHTML 阻塞 */
+/* 空闲分步预热 mine / gram / book，彻底避开首屏交互与透镜按住态 */
 function _prewarmPrimaryTabs(){
   _ensurePanePool();
   const queue = ['mine','gram','book'];
   let qi = 0;
+  const schedule = (fn, delay)=>{
+    if(typeof requestIdleCallback === 'function'){
+      setTimeout(()=>requestIdleCallback(fn, {timeout:1200}), delay);
+    }else{
+      setTimeout(fn, delay);
+    }
+  };
   const step = ()=>{
     if(qi >= queue.length) return;
     const bar = $('tabbar');
-    // 仅在用户停留在首页且未按住透镜时静默预热
     if(view !== 'home' || _activePaneKey !== 'home' || (bar && bar.classList.contains('is-clear'))){
-      setTimeout(step, 400);
+      schedule(step, 500);
       return;
     }
     const target = queue[qi++];
     const tp = _panePool[target];
     if(tp && !tp.mounted){
+      _isPrewarming = true;
       const savedView = view, savedMode = mode;
       const hp = _panePool.home;
       hp.meta = _readHeadMeta();
       hp.chipsFrag = _takeChips();
+      hp.hasChips = !!hp.chipsFrag;
 
       _swapPaneEl('home', target);
       view = target;
-      if(target === 'mine'){ $('chips').innerHTML = ''; renderMine(); }
+      if(target === 'mine'){ $('chips').textContent = ''; renderMine(); }
       else if(target === 'gram'){ mode = 'grammar'; renderChips(); renderGrammar(); }
       else if(target === 'book'){ mode = 'vocablist'; renderChips(); renderVocabList(); }
       tp.meta = _readHeadMeta();
       tp.chipsFrag = _takeChips();
+      tp.hasChips = !!tp.chipsFrag;
       tp.mounted = true;
       tp.dirty = false;
       tp.chipReady = (target === 'mine');
 
-      // 同一任务内立刻切回 home，零视觉闪烁
       _swapPaneEl(target, 'home');
       view = savedView; mode = savedMode;
       _applyHeadMeta(hp.meta);
-      _putChips(hp.chipsFrag);
+      if(hp.hasChips) _putChips(hp.chipsFrag);
+      else _syncChipsEmpty();
+      _isPrewarming = false;
     }
-    if(qi < queue.length) setTimeout(step, 240);
+    if(qi < queue.length) schedule(step, 350);
   };
-  setTimeout(step, 380);
+  schedule(step, 750);
 }
 
 function nav(v, opt){
@@ -5084,18 +5081,20 @@ function nav(v, opt){
     saveProgress(false);
   }
 
-  // 防护：若之前通过直绑按钮（如 homeLearnBtn / startDailyFive）进入非一级页，当前 pane 已被覆盖
+  let prevHadChips = false;
   if(!_CACHEABLE[prevView]){
     const curP = _panePool[_activePaneKey];
     if(curP && _CACHEABLE[_activePaneKey]){ curP.mounted = false; curP.dirty = true; }
     if(_panePool.home) _panePool.home.dirty = true;
     if(_panePool.mine) _panePool.mine.dirty = true;
+    prevHadChips = !!($('chips') && $('chips').firstChild);
   }else if(prevView !== v){
-    // 离开一级 Tab 时仅保存头部文本和 chips（#stage 留在常驻 DOM，零拆装）
     const prevP = _panePool[prevView];
     if(prevP && prevP.mounted){
       prevP.meta = _readHeadMeta();
       prevP.chipsFrag = _takeChips();
+      prevP.hasChips = !!prevP.chipsFrag;
+      prevHadChips = prevP.hasChips;
     }
   }
 
@@ -5110,23 +5109,27 @@ function nav(v, opt){
   view = v;
   if(window.scrollY) window.scrollTo(0, 0);
 
-  // 一级 Tab 缓存命中：零 innerHTML、零 RenderTree 销毁、零卡片图层提升（< 0.8ms）
+  /* 一级 Tab 缓存命中：零 innerHTML、零无意义 chips 拆装、零飞行期读布局 */
   if(isPrimary && targetP.mounted && !targetP.dirty){
     _swapPaneEl(_activePaneKey, targetKey);
     _applyHeadMeta(targetP.meta);
-    _putChips(targetP.chipsFrag);
-    targetP.chipsFrag = null;
+    if(prevHadChips || targetP.hasChips){
+      _putChips(targetP.chipsFrag);
+      targetP.chipsFrag = null;
+    }
     if($('toTop')) $('toTop').classList.remove('on');
     setTab(v);
     chrome();
-    _pageIn(prevView, view);
-    // 若来自空闲预热，等底部透镜落稳后再无动画校准一次 chips 滑块，飞行期零读布局
+    /* 推迟至 480ms（透镜 350-450ms 完全静止后）再校准 chips 滑块，彻底避开回弹帧 */
     if(!targetP.chipReady && (v==='book' || v==='gram')){
       targetP.chipReady = true;
       clearTimeout(_chipSyncTimer);
       _chipSyncTimer = setTimeout(()=>{
-        if(view === v) syncChipSlider(true);
-      }, 360);
+        const bar = $('tabbar');
+        if(view === v && (!bar || !bar.classList.contains('is-clear'))){
+          syncChipSlider(true);
+        }
+      }, 480);
     }
     return;
   }
@@ -5150,9 +5153,11 @@ function nav(v, opt){
   }else if(view==='book'){
     mode='vocablist'; renderChips(); renderVocabList();
     targetP.mounted = true; targetP.dirty = false; targetP.chipReady = true;
+    targetP.hasChips = !!($('chips') && $('chips').firstChild);
   }else if(view==='gram'){
     mode='grammar'; renderChips(); renderGrammar();
     targetP.mounted = true; targetP.dirty = false; targetP.chipReady = true;
+    targetP.hasChips = !!($('chips') && $('chips').firstChild);
   }else if(view==='dict'){
     mode='dict';
     if(typeof opt.q==='string') dictQuery=opt.q;
@@ -5174,9 +5179,11 @@ function nav(v, opt){
   }else if(view==='mine'){
     renderMine();
     targetP.mounted = true; targetP.dirty = false; targetP.chipReady = true;
+    targetP.hasChips = false;
   }else{
     view='home'; renderHome();
     _panePool.home.mounted = true; _panePool.home.dirty = false; _panePool.home.chipReady = true;
+    _panePool.home.hasChips = false;
   }
 
   setTab(view==='drill' ? 'home' : view);
