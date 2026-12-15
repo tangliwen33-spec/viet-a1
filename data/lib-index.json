@@ -1,0 +1,34 @@
+{
+ "words": {
+  "total_in": 4144,
+  "dup_existing": 543,
+  "dup_internal": 332,
+  "added": 3269,
+  "by_level": {
+   "词书": 596,
+   "B1": 1611,
+   "A2": 561,
+   "A1": 276,
+   "B2": 225
+  }
+ },
+ "courses": {
+  "units": 60,
+  "lessons": 240,
+  "exercises_in": 934,
+  "exercises_dup_existing": 34,
+  "exercises_added": 900
+ },
+ "book": {
+  "courses": 46,
+  "items_in": 602,
+  "dup_internal": 41,
+  "items_added": 561
+ },
+ "alphabet": {
+  "items": 56,
+  "examples": 44
+ },
+ "pages": 2,
+ "source": "用户上传资料（yuexue 公开数据抓取，2026-12-14）"
+}
