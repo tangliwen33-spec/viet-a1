@@ -1187,45 +1187,69 @@ body::after{display:none !important}
 .tab .tibg{transform:translate3d(calc(var(--lens-shift) * 1.8px),calc(var(--lens-prox) * -2px),0) scale(calc(1 + var(--lens-prox) * 0.20))}
 
 
-/* 13) 纯 CSS 120Hz 双材质液态果冻导航（零 WebGL / 零 rAF / 零 backdrop-filter / 零重绘） */
+/* 13) 纯 CSS 120Hz 双材质液态果冻导航（常驻实体白药丸 + 顶层果冻水滴罩，零重绘） */
 body.lg-dual-on .tab-caustic,
 body.lg-dual-on #lg-canvas{display:none !important}
 
-/* 底栏主体：浅白磨砂质感（纯渐变模拟，零实时模糊） */
+/* 底栏主体：独立 GPU 合成层锚定，防止 iOS Safari 滚动/切页时固定定位图块闪烁 */
 body.lg-dual-on #tabbar.lggc{
-  padding:4px;
-  background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(246,246,250,.86) 100%) !important;
+  padding:4px !important;
+  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(244,245,250,.90) 100%) !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
-  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.96),0 8px 22px -6px rgba(0,0,0,.11) !important;
+  border:0.5px solid rgba(255,255,255,.96) !important;
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.98),0 8px 22px -6px rgba(0,0,0,.11) !important;
+  transform:translate3d(0,0,0);
+  -webkit-transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  isolation:isolate;
+  contain:layout style;
 }
 
-/* 图标与文字：常驻 Retina 清晰显示，仅经过/选中时做极轻 GPU 微膨 */
+/* 图标与文字：常驻 Retina 清晰，统一字重防 1px 抖动，经过/选中时做轻 GPU 微膨 */
 body.lg-dual-on .tab{
-  transform:none !important;
+  transform:translateZ(0) !important;
+  font-weight:600 !important;
   transition:color .16s ease !important;
   will-change:auto !important;
 }
+body.lg-dual-on .tab.on{
+  color:var(--accent) !important;
+  font-weight:650 !important;
+}
 body.lg-dual-on .tab .tibg{
   transform:scale(1) translate3d(0,0,0) !important;
-  transition:transform .22s cubic-bezier(.22,1.25,.36,1) !important;
+  transition:transform .24s cubic-bezier(.22,1.25,.36,1) !important;
   will-change:transform !important;
 }
-body.lg-dual-on #tabbar.is-clear .tab.lens-hit .tibg{
-  transform:scale(1.16) translate3d(0,-1.5px,0) !important;
+body.lg-dual-on #tabbar.is-clear .tab.lens-hit .tibg,
+body.lg-dual-on .tab.on .tibg{
+  transform:scale(1.12) translate3d(0,-1px,0) !important;
 }
 
-/* z=1 静止承托磨砂白药丸（Regular 态） */
+/* z=1 实体磨砂白药丸：切页飞行全程保持可见并同频滑动，不再用 lgPillHide 把它藏没 */
 #lg-regular-pill{
   position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(247,247,251,.88) 100%);
-  box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 #fff,inset 0 -1px 1.5px rgba(0,0,0,.04);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F5F6FB 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(0,0,0,.05),
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 1.5px rgba(0,122,255,.06),
+    0 3px 10px -2px rgba(0,0,0,.09);
   pointer-events:none;z-index:1;
-  will-change:transform,opacity;
-  transition:transform .36s cubic-bezier(.22,1.14,.36,1),opacity .14s ease;
+  opacity:1;
+  will-change:transform;
+  transition:transform .38s cubic-bezier(.22,1.16,.36,1),opacity .14s ease;
 }
-#tabbar.is-clear #lg-regular-pill{opacity:0 !important}
+@supports (transition-timing-function: linear(0,1)){
+  #lg-regular-pill{
+    transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1),opacity .14s ease;
+  }
+}
+/* 仅当手指真实按住拖动（is-dragging）时，底层白药丸让位给高透水滴，避免双层重影 */
+#tabbar.is-dragging #lg-regular-pill{opacity:0 !important}
 
-/* z=3 透明果冻透镜外框：仅负责水平位移，与内层膨胀完全分离 */
+/* z=3 透明果冻透镜外框：与 #lg-regular-pill 完全同步的水平位移轨道 */
 body.lg-dual-on #tabSlider{
   display:block !important;
   position:absolute !important;
@@ -1239,7 +1263,6 @@ body.lg-dual-on #tabSlider{
 }
 @supports (transition-timing-function: linear(0,1)){
   body.lg-dual-on #tabSlider{
-    /* 单次轻回弹物理曲线（ζ≈0.74，380ms 落定，120Hz 合成线程原生执行） */
     transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1);
   }
 }
@@ -1248,7 +1271,7 @@ body.lg-dual-on #tabSlider::after{display:none !important;content:none !importan
 body.lg-dual-on #tabSlider.no-tr,
 #lg-regular-pill.no-tr{transition:none !important}
 
-/* 透明液态玻璃水滴本体（Clear 态）：中心澄澈不糊字 + 银白折角高光环 + 底部聚光反光 */
+/* 透明液态玻璃水滴本体：叠加在白药丸上方制造凸起高光与果冻拉伸感 */
 body.lg-dual-on #tabSlider .tab-lens-refract{
   display:block !important;
   position:absolute;inset:0;border-radius:999px;pointer-events:none;
@@ -1257,60 +1280,60 @@ body.lg-dual-on #tabSlider .tab-lens-refract{
   will-change:transform,opacity;
   background:
     radial-gradient(120% 78% at 50% 6%,
-      rgba(255,255,255,.52) 0%,
-      rgba(255,255,255,.06) 44%,
-      rgba(255,255,255,.03) 74%,
-      rgba(255,255,255,.26) 100%);
-  border:0.5px solid rgba(255,255,255,.94);
+      rgba(255,255,255,.72) 0%,
+      rgba(244,249,255,.22) 48%,
+      rgba(235,244,255,.16) 76%,
+      rgba(255,255,255,.48) 100%);
+  border:0.5px solid rgba(255,255,255,.96);
   box-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,.98),
-    inset 0 -1.5px 2px rgba(0,0,0,.09),
-    inset 1.5px 0 2px rgba(255,255,255,.72),
-    inset -1.5px 0 2px rgba(255,255,255,.68),
-    0 0 0 0.5px rgba(0,0,0,.065),
-    0 10px 22px -6px rgba(0,0,0,.16);
+    inset 0 1.5px 1px rgba(255,255,255,1),
+    inset 0 -1.5px 2px rgba(0,122,255,.10),
+    inset 1.5px 0 2px rgba(255,255,255,.82),
+    inset -1.5px 0 2px rgba(255,255,255,.78),
+    0 0 0 0.5px rgba(0,122,255,.10),
+    0 10px 22px -6px rgba(0,0,0,.15);
   transition:transform .22s cubic-bezier(.22,1.22,.36,1),opacity .16s ease;
 }
 body.lg-dual-on #tabSlider .tab-lens-refract::before{
   content:"";position:absolute;inset:1.5px 12% auto 12%;height:42%;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,0) 100%);
+  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 100%);
 }
-/* 按住/拖动张开态：高出栏身变成晶莹果冻水滴 */
+/* 按住/拖动张开态：提高基底不透明度，在浅灰底栏上清晰凸起 */
 body.lg-dual-on #tabbar.is-clear #tabSlider .tab-lens-refract{
   opacity:1;
   transform:scale(1.13,1.24) translateZ(0);
 }
-/* 拖动时按速度弹性拉伸 */
 body.lg-dual-on #tabbar.is-dragging #tabSlider .tab-lens-refract{
-  transition:opacity .12s ease,transform .08s linear;
+  background:
+    radial-gradient(120% 82% at 50% 8%,
+      rgba(255,255,255,.96) 0%,
+      rgba(248,251,255,.84) 55%,
+      rgba(238,245,255,.90) 100%);
+  transition:opacity .10s ease,transform .08s linear;
 }
-/* 点击切页时的纯合成器果冻膨胀-收拢关键帧（A/B 交替免强排重播） */
+
+/* 点击切页时的果冻弹性形变关键帧（仅负责果冻膨胀-收拢，底层白药丸同步实体跟随） */
 @keyframes lgLensFlyA{
-  0%{opacity:.55;transform:scale(1.02,1.04) translateZ(0)}
-  28%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
-  74%{opacity:.92;transform:scale(1.06,1.10) translateZ(0)}
+  0%{opacity:.65;transform:scale(1.02,1.04) translateZ(0)}
+  30%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
+  74%{opacity:.90;transform:scale(1.05,1.09) translateZ(0)}
   100%{opacity:0;transform:scale(1,1) translateZ(0)}
 }
 @keyframes lgLensFlyB{
-  0%{opacity:.55;transform:scale(1.02,1.04) translateZ(0)}
-  28%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
-  74%{opacity:.92;transform:scale(1.06,1.10) translateZ(0)}
+  0%{opacity:.65;transform:scale(1.02,1.04) translateZ(0)}
+  30%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
+  74%{opacity:.90;transform:scale(1.05,1.09) translateZ(0)}
   100%{opacity:0;transform:scale(1,1) translateZ(0)}
 }
-@keyframes lgPillHideA{0%{opacity:.15}65%{opacity:0}100%{opacity:1}}
-@keyframes lgPillHideB{0%{opacity:.15}65%{opacity:0}100%{opacity:1}}
-
-body.lg-dual-on #tabSlider.fly-a .tab-lens-refract{animation:lgLensFlyA .38s ease-out both}
-body.lg-dual-on #tabSlider.fly-b .tab-lens-refract{animation:lgLensFlyB .38s ease-out both}
-#lg-regular-pill.fly-a{animation:lgPillHideA .38s ease-out both}
-#lg-regular-pill.fly-b{animation:lgPillHideB .38s ease-out both}
+body.lg-dual-on #tabSlider.fly-a .tab-lens-refract{animation:lgLensFlyA .38s ease-out forwards}
+body.lg-dual-on #tabSlider.fly-b .tab-lens-refract{animation:lgLensFlyB .38s ease-out forwards}
 
 /* 14-15) 顶/底悬浮栏纯渐变磨砂模拟 */
 .top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .top{background:linear-gradient(to bottom,rgba(242,242,247,.95) 0%,rgba(242,242,247,.84) 82%,rgba(242,242,247,0) 100%)}
 .action{background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
 
-/* 16-17) 浅灰纯底 + 清零残留模糊 + 常驻池 */
+/* 16-17) 浅灰纯底 + 清零残留模糊 + 常驻池隔离（杜绝旧页/新页文字重影） */
 body{background:#F2F2F7 !important}
 body::before,body::after{display:none !important;content:none !important}
 #homeVoiceRow:empty{display:none !important;margin:0 !important}
@@ -1320,8 +1343,17 @@ body::before,body::after{display:none !important;content:none !important}
 }
 .chips-wrap.is-empty{display:none !important;margin:0 !important}
 
-#stage-wrap{position:relative}
-.tab-pane{position:relative}
+#stage-wrap{
+  position:relative;
+  background:#F2F2F7;
+  contain:layout style;
+}
+.tab-pane{
+  position:relative;
+  background:#F2F2F7;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
 .tab-pane.pane-hidden{display:none !important}
 
 /* 卡片 2 层液态高光与柔和阴影 */
@@ -1341,45 +1373,10 @@ body::before,body::after{display:none !important;content:none !important}
 @keyframes pgHlB{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 #backbar.pg-hla{animation:pgHlA .15s cubic-bezier(.22,1,.36,1)}
 #backbar.pg-hlb{animation:pgHlB .15s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){#backbar,#tabSlider,.tab-lens-refract,#lg-regular-pill{animation:none !important;transition:none !important}}
-
-/* 14-15) 顶/底悬浮栏纯渐变磨砂模拟 */
-.top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
-.top{background:linear-gradient(to bottom,rgba(242,242,247,.95) 0%,rgba(242,242,247,.84) 82%,rgba(242,242,247,0) 100%)}
-.action{background:linear-gradient(to top,rgba(255,255,255,.95) 0%,rgba(255,255,255,.86) 78%,rgba(255,255,255,0) 100%)}
-
-/* 16-17) 浅灰纯底 + 清零残留模糊 + 常驻池 */
-body{background:#F2F2F7 !important}
-body::before,body::after{display:none !important;content:none !important}
-#homeVoiceRow:empty{display:none !important;margin:0 !important}
-.hcard,.feat-card,.gcard,.hmini,.lesson-card,.opt{transition:transform .14s cubic-bezier(.2,0,0,1),background .14s ease !important}
-.avatar,.chip-slider,#voiceSelect,input[data-key-in],.spk2,main .chip{
-  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+@media (prefers-reduced-motion:reduce){
+  #backbar,#tabSlider,.tab-lens-refract,#lg-regular-pill{animation:none !important;transition:none !important}
+  body.lg-dual-on #tabbar.is-dragging #lg-regular-pill{opacity:1 !important}
 }
-.chips-wrap.is-empty{display:none !important;margin:0 !important}
-
-#stage-wrap{position:relative}
-.tab-pane{position:relative}
-.tab-pane.pane-hidden{display:none !important}
-
-/* 卡片 2 层液态高光与柔和阴影 */
-.panel,.feat-card,.gcard,.hcard,.hmini,.lesson-card,.statbox,.today-card,.wd-hero,.passage-box,.dlg,.cloze-box,.kb,.vgroup-hd{
-  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(252,252,254,.86) 100%) !important;
-  border:0.5px solid rgba(0,0,0,.065) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 4px 12px -4px rgba(0,0,0,.065) !important;
-}
-.opt{
-  background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(248,248,251,.84) 100%) !important;
-  border:0.5px solid rgba(0,0,0,.065) !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 2px 6px rgba(0,0,0,.035) !important;
-}
-
-/* 18) 仅二级页返回栏轻提示 */
-@keyframes pgHlA{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes pgHlB{from{opacity:.72;transform:translate3d(-8px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-#backbar.pg-hla{animation:pgHlA .15s cubic-bezier(.22,1,.36,1)}
-#backbar.pg-hlb{animation:pgHlB .15s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){#backbar,#tabSlider,.tab-lens-refract,#lg-regular-pill{animation:none !important;transition:none !important}}
 </style>
 
 </head>
@@ -7452,230 +7449,259 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script id="lg-dual-nav-css">
-(function(){
-  'use strict';
+<script>
+(function initDualJellyTabbar(){
   const bar = document.getElementById('tabbar');
   const pill = document.getElementById('lg-regular-pill');
   const slider = document.getElementById('tabSlider');
-  const lens = slider ? slider.querySelector('.tab-lens-refract') : null;
-  if(!bar || !pill || !slider || !lens) return;
-
-  const tabs = [...bar.querySelectorAll('.tab')];
-  if(!tabs.length) return;
-  const views = tabs.map(t => t.dataset.v);
+  if(!bar || !pill || !slider) return;
 
   document.body.classList.add('lg-dual-on');
 
-  let slots = [];
-  let activeIdx = Math.max(0, tabs.findIndex(t => t.classList.contains('on')));
-  let hoverIdx = -1;
-  let internalNav = false;
-  let flySlot = 'a', flyTimer = 0;
+  const reducedMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isReduced = () => !!(reducedMQ && reducedMQ.matches);
 
-  let dragging = false, moved = false, held = false, pid = null;
-  let startX = 0, lastX = 0, lastT = 0, dragVx = 0, curX = 0, pressIdx = -1, holdTimer = 0;
+  const getTabs = () => Array.prototype.slice.call(bar.querySelectorAll('.tab'));
 
-  function measure(){
-    if(bar.style.display === 'none') return false;
-    const br = bar.getBoundingClientRect();
-    if(br.width < 40) return false;
-    slots = tabs.map(btn => {
-      const r = btn.getBoundingClientRect();
-      const left = r.left - br.left;
-      return { left, w: r.width, cx: left + r.width * 0.5 };
-    });
-    if(!dragging) snapTo(activeIdx);
-    return true;
+  let flySlot = 'a';
+  let clearTimer = 0;
+  let activeView = 'home';
+  let curX = 0, curW = 0, inited = false;
+
+  // 手势状态
+  let pointerId = null;
+  let isDown = false;
+  let isDragging = false;
+  let startX = 0;
+  let lastX = 0;
+  let lastT = 0;
+  let dragVx = 0;
+  let barLeft = 0;
+  let hitTab = null;
+
+  function clearLensHit(){
+    if(hitTab){ hitTab.classList.remove('lens-hit'); hitTab = null; }
   }
 
-  function setSliderX(cx, w){
-    const x = cx - w * 0.5;
-    slider.style.width = w.toFixed(1) + 'px';
-    slider.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  function resetGestureClasses(){
+    clearTimeout(clearTimer);
+    bar.classList.remove('is-clear', 'is-dragging');
+    clearLensHit();
   }
 
-  function setPillSlot(i){
-    const s = slots[i];
-    if(!s) return;
-    const w = Math.max(60, s.w - 4);
-    const x = s.cx - w * 0.5;
-    pill.style.width = w.toFixed(1) + 'px';
-    pill.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  function measureTarget(v){
+    if(bar.style.display === 'none' || !bar.offsetWidth) return null;
+    const tabs = getTabs();
+    if(!tabs.length) return null;
+    const target = tabs.find(t => t.dataset.v === v) || tabs.find(t => t.classList.contains('on')) || tabs[0];
+    const w = target.offsetWidth;
+    const x = target.offsetLeft;
+    if(!w) return null;
+    return { target, x, w, tabs };
   }
 
-  function snapTo(i){
-    const s = slots[i];
-    if(!s) return;
-    slider.classList.add('no-tr');
+  function placeImmediate(x, w){
     pill.classList.add('no-tr');
-    setSliderX(s.cx, s.w);
-    setPillSlot(i);
-    curX = s.cx;
-    requestAnimationFrame(()=>{
-      slider.classList.remove('no-tr');
-      pill.classList.remove('no-tr');
-    });
+    slider.classList.add('no-tr');
+    pill.style.width = w.toFixed(2) + 'px';
+    slider.style.width = w.toFixed(2) + 'px';
+    const tf = `translate3d(${x.toFixed(2)}px,0,0)`;
+    pill.style.transform = tf;
+    slider.style.transform = tf;
+    // 强制读取一次 layout 确保 no-tr 生效后再恢复 transition，防止从 left:0 飞入
+    void pill.offsetWidth;
+    pill.classList.remove('no-tr');
+    slider.classList.remove('no-tr');
+    curX = x;
+    curW = w;
+    inited = true;
   }
 
-  function setHover(i){
-    if(hoverIdx === i) return;
-    if(hoverIdx >= 0 && tabs[hoverIdx]) tabs[hoverIdx].classList.remove('lens-hit', 'passing');
-    hoverIdx = i;
-    if(hoverIdx >= 0 && tabs[hoverIdx]) tabs[hoverIdx].classList.add('lens-hit', 'passing');
+  function triggerFlyAnimation(){
+    if(isReduced()) return;
+    flySlot = (flySlot === 'a') ? 'b' : 'a';
+    slider.classList.remove('fly-a', 'fly-b');
+    void slider.offsetWidth;
+    slider.classList.add('fly-' + flySlot);
   }
 
-  function nearestIdx(x){
-    let best = 0, bestD = 1e9;
-    for(let i = 0; i < slots.length; i++){
-      const d = Math.abs(slots[i].cx - x);
-      if(d < bestD){ bestD = d; best = i; }
+  function syncTab(v, forceSnap){
+    activeView = v || activeView;
+    const m = measureTarget(activeView);
+    if(!m){
+      // 若底栏当前为 display:none，等下一帧或 chrome() 恢复显示后再对齐
+      requestAnimationFrame(() => {
+        const m2 = measureTarget(activeView);
+        if(m2) placeImmediate(m2.x, m2.w);
+      });
+      return;
+    }
+
+    const snap = !!forceSnap || !inited || isReduced();
+    if(snap){
+      resetGestureClasses();
+      slider.classList.remove('fly-a', 'fly-b');
+      placeImmediate(m.x, m.w);
+      return;
+    }
+
+    const moved = Math.abs(m.x - curX) > 1 || Math.abs(m.w - curW) > 1;
+    pill.style.width = m.w.toFixed(2) + 'px';
+    slider.style.width = m.w.toFixed(2) + 'px';
+    const tf = `translate3d(${m.x.toFixed(2)}px,0,0)`;
+    pill.style.transform = tf;
+    slider.style.transform = tf;
+    curX = m.x;
+    curW = m.w;
+
+    // 结束拖拽态（若有），确保实体白药丸立即回到 opacity:1
+    bar.classList.remove('is-dragging');
+    clearLensHit();
+
+    if(moved){
+      bar.classList.add('is-clear');
+      triggerFlyAnimation();
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(() => {
+        bar.classList.remove('is-clear');
+      }, 390);
+    }else{
+      bar.classList.remove('is-clear');
+    }
+  }
+
+  // 暴露给主脚本 setTab(v) 与 chrome() 调用
+  window.__lgTabSync = function(v, forceSnap){
+    syncTab(v, forceSnap);
+  };
+
+  /* -------------------- 触摸/拖动果冻手感 -------------------- */
+  function nearestTab(tabs, centerX){
+    let best = tabs[0], bestD = 1e9;
+    for(let i = 0; i < tabs.length; i++){
+      const c = tabs[i].offsetLeft + tabs[i].offsetWidth * 0.5;
+      const d = Math.abs(c - centerX);
+      if(d < bestD){ bestD = d; best = tabs[i]; }
     }
     return best;
   }
 
-  function rubber(x){
-    const lo = slots[0].cx, hi = slots[slots.length - 1].cx;
-    if(x < lo) return lo - (lo - x) * 0.22;
-    if(x > hi) return hi + (x - hi) * 0.22;
-    return x;
-  }
-
-  function clearFly(){
-    slider.classList.remove('fly-a', 'fly-b');
-    pill.classList.remove('fly-a', 'fly-b');
-  }
-
-  function triggerSwitch(targetIdx, fromDrag){
-    const changed = targetIdx !== activeIdx;
-    const targetView = views[targetIdx];
-    const targetSlot = slots[targetIdx];
-    if(!targetSlot) return;
-
-    activeIdx = targetIdx;
-    setHover(-1);
-    lens.style.transform = '';
-    bar.classList.remove('is-clear', 'is-dragging');
-    slider.classList.remove('no-tr');
-    pill.classList.remove('no-tr');
-
-    // 先切换业务页面（Frame 0 即时出内容），再在下一帧由 CoreAnimation 120Hz 独立滑行胶囊
-    if(changed && targetView && typeof window.nav === 'function'){
-      internalNav = true;
-      window.nav(targetView);
-      internalNav = false;
-    }
-
-    if(changed || fromDrag){
-      flySlot = (flySlot === 'a') ? 'b' : 'a';
-      const cls = 'fly-' + flySlot;
-      clearFly();
-      requestAnimationFrame(()=>{
-        setSliderX(targetSlot.cx, targetSlot.w);
-        setPillSlot(targetIdx);
-        slider.classList.add(cls);
-        pill.classList.add(cls);
-        curX = targetSlot.cx;
-      });
-      clearTimeout(flyTimer);
-      flyTimer = setTimeout(clearFly, 410);
-    }else{
-      setSliderX(targetSlot.cx, targetSlot.w);
-      setPillSlot(targetIdx);
-      curX = targetSlot.cx;
-    }
-  }
-
   bar.addEventListener('pointerdown', e => {
     if(e.button && e.button !== 0) return;
-    if(!slots.length && !measure()) return;
+    const m = measureTarget(activeView);
+    if(!m) return;
+    if(!inited) placeImmediate(m.x, m.w);
 
-    const br = bar.getBoundingClientRect();
-    const lx = e.clientX - br.left;
-    dragging = true; moved = false; held = false;
-    pid = e.pointerId;
-    startX = e.clientX; lastX = e.clientX; lastT = performance.now(); dragVx = 0;
-    pressIdx = nearestIdx(lx);
-
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(()=>{
-      if(!dragging) return;
-      held = true;
-      clearFly();
-      bar.classList.add('is-clear');
-      setHover(pressIdx);
-    }, 90);
+    isDown = true;
+    isDragging = false;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    lastX = e.clientX;
+    lastT = performance.now();
+    dragVx = 0;
+    barLeft = bar.getBoundingClientRect().left;
   });
 
   bar.addEventListener('pointermove', e => {
-    if(!dragging || e.pointerId !== pid) return;
+    if(!isDown || e.pointerId !== pointerId) return;
     const dx = e.clientX - startX;
-    if(!moved && Math.abs(dx) < (held ? 2 : 5)) return;
-
-    const br = bar.getBoundingClientRect();
-    if(!moved){
-      moved = true;
-      clearTimeout(holdTimer);
-      clearFly();
+    if(!isDragging){
+      if(Math.abs(dx) < 5) return;
+      isDragging = true;
+      clearTimeout(clearTimer);
+      slider.classList.remove('fly-a', 'fly-b');
       bar.classList.add('is-clear', 'is-dragging');
       slider.classList.add('no-tr');
+      pill.classList.add('no-tr');
       try{ bar.setPointerCapture(e.pointerId); }catch(err){}
     }
 
+    const tabs = getTabs();
+    if(!tabs.length) return;
+    const first = tabs[0], last = tabs[tabs.length - 1];
+    const minX = first.offsetLeft;
+    const maxX = last.offsetLeft;
+    const rawX = e.clientX - barLeft - curW * 0.5;
+    // 左右边缘轻微橡皮筋阻尼
+    const nextX = rawX < minX ? minX - (minX - rawX) * 0.25
+                : rawX > maxX ? maxX + (rawX - maxX) * 0.25
+                : rawX;
+
     const now = performance.now();
     const dt = Math.max(0.004, (now - lastT) / 1000);
-    dragVx = dragVx * 0.45 + ((e.clientX - lastX) / dt) * 0.55;
-    lastX = e.clientX; lastT = now;
+    const instVx = (e.clientX - lastX) / dt;
+    dragVx = dragVx * 0.45 + Math.max(-2200, Math.min(2200, instVx)) * 0.55;
+    lastX = e.clientX;
+    lastT = now;
 
-    curX = rubber(e.clientX - br.left);
-    const hit = nearestIdx(curX);
-    setHover(hit);
-    setSliderX(curX, slots[hit].w);
+    curX = nextX;
+    const tf = `translate3d(${nextX.toFixed(2)}px,0,0)`;
+    slider.style.transform = tf;
+    pill.style.transform = tf;
 
-    // 拖动速度驱动果冻弹性拉伸（纯 GPU transform）
-    const sp = Math.abs(dragVx);
-    const sx = (1.13 + Math.min(0.14, sp * 0.00018)).toFixed(3);
-    const sy = (1.24 - Math.min(0.08, sp * 0.00010)).toFixed(3);
-    lens.style.transform = `scale(${sx},${sy}) translateZ(0)`;
+    // 拖动速度果冻拉伸（仅作用于合成层 transform）
+    const refract = slider.querySelector('.tab-lens-refract');
+    if(refract && !isReduced()){
+      const stretch = Math.min(0.20, Math.abs(dragVx) * 0.00018);
+      const sx = (1.13 + stretch).toFixed(4);
+      const sy = (1.24 - stretch * 0.35).toFixed(4);
+      refract.style.transform = `scale(${sx},${sy}) translateZ(0)`;
+    }
+
+    const near = nearestTab(tabs, nextX + curW * 0.5);
+    if(near && near !== hitTab){
+      clearLensHit();
+      hitTab = near;
+      near.classList.add('lens-hit');
+    }
   });
 
-  function finish(e){
-    if(!dragging || (pid !== null && e.pointerId !== pid)) return;
-    clearTimeout(holdTimer);
-    const wasMoved = moved;
-    const vx = dragVx;
-    dragging = false; moved = false; held = false;
+  function finishPointer(e){
+    if(!isDown || (pointerId !== null && e.pointerId !== pointerId)) return;
+    const wasDrag = isDragging;
+    const releaseVx = dragVx;
+    isDown = false;
+    isDragging = false;
     try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
-    pid = null;
-    bar.dataset.lgSuppress = String(Date.now());
+    pointerId = null;
 
-    if(!slots.length) return;
-    if(wasMoved){
-      const flick = Math.abs(vx) > 360 ? Math.max(-52, Math.min(52, vx * 0.055)) : 0;
-      triggerSwitch(nearestIdx(curX + flick), true);
+    const refract = slider.querySelector('.tab-lens-refract');
+    if(refract) refract.style.transform = '';
+    slider.classList.remove('no-tr');
+    pill.classList.remove('no-tr');
+
+    if(wasDrag){
+      bar.dataset.lgSuppress = String(Date.now());
+      const tabs = getTabs();
+      const flick = Math.abs(releaseVx) > 360 ? Math.max(-curW * 0.5, Math.min(curW * 0.5, releaseVx * 0.06)) : 0;
+      const target = nearestTab(tabs, curX + curW * 0.5 + flick) || hitTab;
+      clearLensHit();
+      bar.classList.remove('is-dragging');
+      if(target && target.dataset.v && target.dataset.v !== view && typeof nav === 'function'){
+        nav(target.dataset.v);
+      }else{
+        syncTab(activeView, false);
+      }
     }else{
-      const targetIdx = pressIdx >= 0 ? pressIdx : activeIdx;
-      triggerSwitch(targetIdx, false);
+      resetGestureClasses();
     }
   }
 
-  bar.addEventListener('pointerup', finish);
-  bar.addEventListener('pointercancel', finish);
+  bar.addEventListener('pointerup', finishPointer);
+  bar.addEventListener('pointercancel', finishPointer);
+  window.addEventListener('blur', resetGestureClasses, {passive: true});
 
-  window.__lgTabSync = function(v){
-    const i = views.indexOf(v);
-    if(i < 0 || internalNav) return;
-    activeIdx = i;
-    requestAnimationFrame(()=>{ if(measure()) snapTo(i); });
-  };
-
-  let rzTimer = 0;
-  window.addEventListener('resize', ()=>{
-    clearTimeout(rzTimer);
-    rzTimer = setTimeout(measure, 120);
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => syncTab(activeView, true), 80);
   }, {passive: true});
 
-  measure();
+  // 首次对齐当前激活 Tab
+  requestAnimationFrame(() => {
+    const cur = bar.querySelector('.tab.on');
+    syncTab(cur ? cur.dataset.v : 'home', true);
+  });
 })();
 </script>
 </body>
