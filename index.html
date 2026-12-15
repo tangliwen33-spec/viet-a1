@@ -1241,14 +1241,88 @@ body.lg-dual-on #tabbar.lggc{
 .tab-pane{contain:layout style}
 .tab-pane.pane-hidden{display:none !important}
 
-@keyframes lgPageIn{0%{opacity:0;transform:scale(.97) translateY(10px)}60%{opacity:1;transform:scale(1.004) translateY(-1px)}100%{opacity:1;transform:scale(1) translateY(0)}}
-.lg-page-in{animation:lgPageIn .42s cubic-bezier(.34,1.25,.64,1);transform-origin:50% 0}
-@keyframes lgChildIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.lg-page-in #stage>*{animation:lgChildIn .45s cubic-bezier(.22,1,.36,1) both}
-.lg-page-in #stage>*:nth-child(2){animation-delay:.04s}
-.lg-page-in #stage>*:nth-child(3){animation-delay:.08s}
-.lg-page-in #stage>*:nth-child(n+4){animation-delay:.12s}
-@media (prefers-reduced-motion:reduce){.lg-page-in{animation:none}}
+/* 18) 苹果式方向弹性切页动效（零巨型层、零同步回流、与底部透镜节奏呼应） */
+@keyframes lgPageFade{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes lgHeadFlowA{
+  0%{transform:translate3d(var(--pg-hx,16px),var(--pg-hy,2px),0);animation-timing-function:cubic-bezier(.18,.92,.32,1)}
+  64%{transform:translate3d(var(--pg-hox,-1.2px),0,0);animation-timing-function:cubic-bezier(.34,.06,.30,1)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes lgHeadFlowB{
+  0%{transform:translate3d(var(--pg-hx,16px),var(--pg-hy,2px),0);animation-timing-function:cubic-bezier(.18,.92,.32,1)}
+  64%{transform:translate3d(var(--pg-hox,-1.2px),0,0);animation-timing-function:cubic-bezier(.34,.06,.30,1)}
+  100%{transform:translate3d(0,0,0)}
+}
+@keyframes lgCardFlowA{
+  0%{transform:translate3d(var(--pg-x,22px),var(--pg-y,6px),0) scale(var(--pg-s,.986));animation-timing-function:cubic-bezier(.18,.92,.32,1)}
+  62%{transform:translate3d(var(--pg-ox,-2.2px),var(--pg-oy,-1px),0) scale(var(--pg-os,1.003));animation-timing-function:cubic-bezier(.34,.06,.30,1)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes lgCardFlowB{
+  0%{transform:translate3d(var(--pg-x,22px),var(--pg-y,6px),0) scale(var(--pg-s,.986));animation-timing-function:cubic-bezier(.18,.92,.32,1)}
+  62%{transform:translate3d(var(--pg-ox,-2.2px),var(--pg-oy,-1px),0) scale(var(--pg-os,1.003));animation-timing-function:cubic-bezier(.34,.06,.30,1)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes lgBackSlideA{
+  from{opacity:0;transform:translate3d(-10px,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes lgBackSlideB{
+  from{opacity:0;transform:translate3d(-10px,0,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+
+/* 仅对顶部文字与首屏前 6 个卡片做合成层动效，绝不提升 <main> / #stage 巨型层 */
+main[data-pg-seq="a"] .kicker,
+main[data-pg-seq="a"] .prompt-row,
+main[data-pg-seq="a"] .sub{
+  animation:lgPageFade .14s ease-out both, lgHeadFlowA var(--pg-hdur,.33s) both;
+}
+main[data-pg-seq="b"] .kicker,
+main[data-pg-seq="b"] .prompt-row,
+main[data-pg-seq="b"] .sub{
+  animation:lgPageFade .14s ease-out both, lgHeadFlowB var(--pg-hdur,.33s) both;
+}
+main[data-pg-seq] .prompt-row{animation-delay:14ms,14ms}
+main[data-pg-seq] .sub{animation-delay:28ms,28ms}
+
+main[data-pg-seq="a"] #stage > :nth-child(-n+6){
+  animation:lgPageFade .16s ease-out both, lgCardFlowA var(--pg-dur,.38s) both;
+  transform-origin:50% 42%;
+}
+main[data-pg-seq="b"] #stage > :nth-child(-n+6){
+  animation:lgPageFade .16s ease-out both, lgCardFlowB var(--pg-dur,.38s) both;
+  transform-origin:50% 42%;
+}
+main[data-pg-seq] #stage > :nth-child(1){animation-delay:16ms,16ms}
+main[data-pg-seq] #stage > :nth-child(2){animation-delay:40ms,40ms}
+main[data-pg-seq] #stage > :nth-child(3){animation-delay:66ms,66ms}
+main[data-pg-seq] #stage > :nth-child(4){animation-delay:92ms,92ms}
+main[data-pg-seq] #stage > :nth-child(5){animation-delay:116ms,116ms}
+main[data-pg-seq] #stage > :nth-child(6){animation-delay:138ms,138ms}
+
+/* 顶部横向胶囊栏同步轻滑 */
+#chipsWrap[data-pg-seq="a"]{animation:lgPageFade .14s ease-out both, lgHeadFlowA .31s both}
+#chipsWrap[data-pg-seq="b"]{animation:lgPageFade .14s ease-out both, lgHeadFlowB .31s both}
+
+/* 二级页返回胶囊反向轻滑入 */
+#backbar[data-pg-seq="a"]{animation:lgBackSlideA .28s cubic-bezier(.22,1,.36,1) both}
+#backbar[data-pg-seq="b"]{animation:lgBackSlideB .28s cubic-bezier(.22,1,.36,1) both}
+
+@media (prefers-reduced-motion:reduce){
+  main[data-pg-seq] .kicker,
+  main[data-pg-seq] .prompt-row,
+  main[data-pg-seq] .sub,
+  main[data-pg-seq] #stage > :nth-child(-n+6),
+  #chipsWrap[data-pg-seq],
+  #backbar[data-pg-seq]{
+    animation:lgPageFade .12s ease-out both !important;
+    animation-delay:0ms !important;
+  }
+}
 </style>
 
 </head>
@@ -4908,7 +4982,85 @@ function _restoreTab(v){
   return true;
 }
 
-function _pageIn(){var m=document.querySelector('main');if(!m)return;m.classList.remove('lg-page-in');void m.offsetWidth;m.classList.add('lg-page-in');}
+/* 翻页方向与弹性节奏控制器：双动画名轮换，零 offsetWidth 强制同步回流 */
+const _TAB_ORD = {home:0, book:1, gram:2, mine:3};
+let _pgSeq = 'a', _pgCleanTimer = 0;
+
+function _pageIn(fromView, toView){
+  if(!toView || fromView === toView) return;
+  const m = document.querySelector('main');
+  if(!m) return;
+
+  const fromIdx = _TAB_ORD[fromView];
+  const toIdx   = _TAB_ORD[toView];
+  const isTabSwitch = (fromIdx !== undefined && toIdx !== undefined);
+  const isPush = (fromIdx !== undefined && toIdx === undefined);
+
+  let x, y, ox, oy, s, os, dur, hx, hy, hox, hdur;
+
+  if(isTabSwitch){
+    const diff = toIdx - fromIdx;
+    const dir  = diff > 0 ? 1 : -1;
+    const far  = Math.abs(diff) >= 2;
+    x   = dir * (far ? 32 : 22);
+    y   = far ? 7 : 6;
+    ox  = -dir * (far ? 3.0 : 2.2);
+    oy  = far ? -1.2 : -1.0;
+    s   = far ? 0.982 : 0.986;
+    os  = far ? 1.004 : 1.003;
+    dur = far ? '400ms' : '380ms';
+    hx  = dir * (far ? 22 : 16);
+    hy  = 2;
+    hox = -dir * 1.4;
+    hdur = '330ms';
+  }else if(isPush){
+    // 进入二级页（刷题 / 词典 / 汉越词 / AI课 / 跟读）
+    x = 28; y = 4; ox = -1.8; oy = -0.6; s = 0.988; os = 1.002; dur = '360ms';
+    hx = 20; hy = 2; hox = -1.0; hdur = '320ms';
+  }else{
+    // 从二级页返回一级 Tab
+    x = -18; y = 3; ox = 1.0; oy = 0; s = 0.990; os = 1.000; dur = '330ms';
+    hx = -14; hy = 1; hox = 0.6; hdur = '300ms';
+  }
+
+  // 轮换 a/b 动画名：无需 remove + offsetWidth + add，彻底消除同步布局重排
+  _pgSeq = (_pgSeq === 'a') ? 'b' : 'a';
+
+  const ms = m.style;
+  ms.setProperty('--pg-x', x + 'px');
+  ms.setProperty('--pg-y', y + 'px');
+  ms.setProperty('--pg-ox', ox + 'px');
+  ms.setProperty('--pg-oy', oy + 'px');
+  ms.setProperty('--pg-s', String(s));
+  ms.setProperty('--pg-os', String(os));
+  ms.setProperty('--pg-dur', dur);
+  ms.setProperty('--pg-hx', hx + 'px');
+  ms.setProperty('--pg-hy', hy + 'px');
+  ms.setProperty('--pg-hox', hox + 'px');
+  ms.setProperty('--pg-hdur', hdur);
+  m.dataset.pgSeq = _pgSeq;
+
+  const cw = $('chipsWrap'), ch = $('chips');
+  if(cw && ch && ch.firstChild){
+    cw.style.setProperty('--pg-hx', (hx * 0.85).toFixed(1) + 'px');
+    cw.style.setProperty('--pg-hy', '0px');
+    cw.style.setProperty('--pg-hox', (hox * 0.8).toFixed(1) + 'px');
+    cw.dataset.pgSeq = _pgSeq;
+  }
+
+  const bb = $('backbar');
+  if(bb && isPush && bb.firstChild){
+    bb.dataset.pgSeq = _pgSeq;
+  }
+
+  // 动效结束自动回收属性，释放临时合成层，确保 .vsearch-bar 的 sticky 滚动完全不受影响
+  clearTimeout(_pgCleanTimer);
+  _pgCleanTimer = setTimeout(()=>{
+    delete m.dataset.pgSeq;
+    if(cw) delete cw.dataset.pgSeq;
+    if(bb) delete bb.dataset.pgSeq;
+  }, 560);
+}
 function nav(v,opt){
   opt=opt||{};
   var prevView=view;
@@ -4922,7 +5074,7 @@ function nav(v,opt){
   view=v;
   window.scrollTo(0,0);
   if(_CACHEABLE[v] && _tabCache[v] && _restoreTab(v)){
-    setTab(v); chrome(); _pageIn();
+    setTab(v); chrome(); _pageIn(prevView, view);
     return;
   }
   if($('toTop')) $('toTop').classList.remove('on');
@@ -4967,7 +5119,7 @@ function nav(v,opt){
     view='home'; renderHome();
   }
   setTab(view==='drill'?'home':view);
-  chrome(); _pageIn();
+  chrome(); _pageIn(prevView, view);
   /* 翻页动效：按 tab 顺序方向滑入 + 淡入，transform/opacity 走合成层不卡 */
 }
 
