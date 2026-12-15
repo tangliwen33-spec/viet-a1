@@ -1187,123 +1187,157 @@ body::after{display:none !important}
 .tab .tibg{transform:translate3d(calc(var(--lens-shift) * 1.8px),calc(var(--lens-prox) * -2px),0) scale(calc(1 + var(--lens-prox) * 0.20))}
 
 
-/* 13) 纯 CSS 120Hz 双材质液态果冻导航（零 WebGL / 零 rAF / 零 backdrop-filter / 零重绘） */
+/* 13) 浅色 120Hz 液态玻璃真透镜导航（克隆裁剪局部放大 + 果冻双弹簧 + 零 backdrop-filter） */
 body.lg-dual-on .tab-caustic,
-body.lg-dual-on #lg-canvas{display:none !important}
+body.lg-dual-on #lg-canvas,
+body.lg-dual-on #tabSlider .tab-lens-refract{display:none !important}
 
-/* 底栏主体：浅白磨砂质感（纯渐变模拟，零实时模糊） */
+/* 底栏主体：微冷浅灰白托槽，衬出纯白凸透镜，零实时模糊 */
 body.lg-dual-on #tabbar.lggc{
-  padding:4px;
-  background:linear-gradient(180deg,rgba(255,255,255,.90) 0%,rgba(246,246,250,.86) 100%) !important;
+  padding:4px !important;
+  background:linear-gradient(180deg,rgba(248,248,252,.95) 0%,rgba(238,239,245,.93) 100%) !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
-  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.96),0 8px 22px -6px rgba(0,0,0,.11) !important;
+  border:0.5px solid rgba(255,255,255,.92) !important;
+  box-shadow:
+    0 0 0 0.5px rgba(15,23,42,.08),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(15,23,42,.04),
+    0 12px 28px -8px rgba(15,23,42,.13),
+    0 2px 6px rgba(15,23,42,.05) !important;
 }
 
-/* 图标与文字：常驻 Retina 清晰显示，仅经过/选中时做极轻 GPU 微膨 */
+/* 底层真实图标与文字：统一字重 600 防 1px 跳动，静止态 Retina 清晰 */
 body.lg-dual-on .tab{
   transform:none !important;
-  transition:color .16s ease !important;
+  font-weight:600 !important;
+  color:rgba(60,60,67,.72);
+  transition:color .14s ease !important;
   will-change:auto !important;
 }
-body.lg-dual-on .tab .tibg{
-  transform:scale(1) translate3d(0,0,0) !important;
-  transition:transform .22s cubic-bezier(.22,1.25,.36,1) !important;
-  will-change:transform !important;
+body.lg-dual-on .tab.on{
+  color:var(--accent);
+  font-weight:600 !important;
 }
-body.lg-dual-on #tabbar.is-clear .tab.lens-hit .tibg{
-  transform:scale(1.16) translate3d(0,-1.5px,0) !important;
+body.lg-dual-on .tab .tibg{
+  transform:none !important;
+  transition:none !important;
+  will-change:auto !important;
+}
+/* 透镜激活期底层保持中性灰，由透镜内克隆层统一呈现蓝色放大态，过渡更像光学遮罩 */
+body.lg-dual-on #tabbar.is-clear .tab{
+  color:rgba(60,60,67,.66);
 }
 
-/* z=1 静止承托磨砂白药丸（Regular 态） */
+/* z=1 静止承托纯白药丸（Regular 态） */
 #lg-regular-pill{
   position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(247,247,251,.88) 100%);
-  box-shadow:0 2px 8px rgba(0,0,0,.06),inset 0 1px 0 #fff,inset 0 -1px 1.5px rgba(0,0,0,.04);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F6F7FB 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(15,23,42,.05),
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 1.5px rgba(15,23,42,.04),
+    0 3px 10px -2px rgba(15,23,42,.09);
   pointer-events:none;z-index:1;
-  will-change:transform,opacity;
-  transition:transform .36s cubic-bezier(.22,1.14,.36,1),opacity .14s ease;
+  opacity:1;
+  transition:opacity .12s ease;
 }
 #tabbar.is-clear #lg-regular-pill{opacity:0 !important}
 
-/* z=3 透明果冻透镜外框：仅负责水平位移，与内层膨胀完全分离 */
+/* z=3 凸面液态玻璃透镜外框：由 rAF 驱动 translate3d + scale(sx, sy) */
 body.lg-dual-on #tabSlider{
   display:block !important;
   position:absolute !important;
   top:4px !important;left:0 !important;margin:0 !important;
   height:calc(100% - 8px) !important;
+  border-radius:999px !important;
   background:none !important;border:0 !important;box-shadow:none !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
   pointer-events:none !important;z-index:3 !important;
-  will-change:transform !important;
-  transition:transform .38s cubic-bezier(.22,1.16,.36,1);
-}
-@supports (transition-timing-function: linear(0,1)){
-  body.lg-dual-on #tabSlider{
-    /* 单次轻回弹物理曲线（ζ≈0.74，380ms 落定，120Hz 合成线程原生执行） */
-    transition:transform .38s linear(0, .09 4%, .32 11%, .61 20%, .84 30%, .98 40%, 1.042 52%, 1.036 63%, 1.012 75%, 1.001 88%, 1);
-  }
+  transform-origin:50% 50% !important;
+  opacity:0;
+  transition:none !important;
 }
 body.lg-dual-on #tabSlider::before,
 body.lg-dual-on #tabSlider::after{display:none !important;content:none !important}
-body.lg-dual-on #tabSlider.no-tr,
-#lg-regular-pill.no-tr{transition:none !important}
+/* 仅在活跃/拖拽/飞行期间申请独立合成层，静止时释放 */
+body.lg-dual-on #tabbar.is-clear #tabSlider,
+body.lg-dual-on #tabbar.is-clear .lg-lens-track,
+body.lg-dual-on #tabbar.is-clear .lg-lens-spec{
+  will-change:transform;
+}
 
-/* 透明液态玻璃水滴本体（Clear 态）：中心澄澈不糊字 + 银白折角高光环 + 底部聚光反光 */
-body.lg-dual-on #tabSlider .tab-lens-refract{
-  display:block !important;
-  position:absolute;inset:0;border-radius:999px;pointer-events:none;
-  opacity:0;
-  transform:scale(1,1) translateZ(0);
-  will-change:transform,opacity;
-  background:
-    radial-gradient(120% 78% at 50% 6%,
-      rgba(255,255,255,.52) 0%,
-      rgba(255,255,255,.06) 44%,
-      rgba(255,255,255,.03) 74%,
-      rgba(255,255,255,.26) 100%);
-  border:0.5px solid rgba(255,255,255,.94);
+/* 透镜内裁剪层：静态 clip-path 根治 iOS Safari 圆角子层溢出，高亮度晶底杜绝底层重影 */
+body.lg-dual-on .lg-lens-clip{
+  position:absolute;inset:0;border-radius:999px;overflow:hidden;
+  isolation:isolate;
+  -webkit-clip-path:inset(0 round 999px);
+  clip-path:inset(0 round 999px);
+  transform:translateZ(0);
+  background:radial-gradient(125% 96% at 50% 14%,
+    rgba(255,255,255,.99) 0%,
+    rgba(249,251,255,.95) 66%,
+    rgba(236,244,255,.97) 100%);
+}
+
+/* 克隆图标轨：与 #tabbar 内宽 1:1 对齐，由 rAF 施加反向位移 + 反缩放放大 */
+body.lg-dual-on .lg-lens-track{
+  position:absolute;left:0;top:0;
+  display:flex;align-items:center;justify-content:space-between;
+  transform-origin:0 0;
+  pointer-events:none;
+}
+body.lg-dual-on .lg-clone-tab{
+  flex:1;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:0;margin:0;border:0;background:none;
+  font-family:inherit;font-size:11px;font-weight:600;line-height:1.55;
+  color:var(--accent);
+  position:relative;
+}
+body.lg-dual-on .lg-clone-tab .tibg{
+  width:26px;height:24px;display:grid;place-items:center;background:transparent !important;
+}
+body.lg-dual-on .lg-clone-tab svg{
+  width:23px;height:23px;stroke:currentColor;fill:none;
+  stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round;
+}
+/* 若关闭 tintAllInLens，仅焦点项蓝色、路过项深灰 */
+body.lg-dual-on #tabbar.lg-lens-selective .lg-clone-tab{color:#1C1C1E}
+body.lg-dual-on #tabbar.lg-lens-selective .lg-clone-tab.is-focus{color:var(--accent)}
+
+/* 透镜顶部弯曲高光弧：独立合成层平移，不重绘渐变 */
+body.lg-dual-on .lg-lens-spec{
+  position:absolute;left:-14%;right:-14%;top:1px;height:48%;
+  border-radius:999px;pointer-events:none;z-index:2;
+  background:radial-gradient(56% 88% at 50% 0%,
+    rgba(255,255,255,.94) 0%,
+    rgba(255,255,255,.28) 54%,
+    rgba(255,255,255,0) 100%);
+  transform:translate3d(0,0,0);
+}
+
+/* 透镜外缘高光倒角 + 淡蓝折光底边 + 立体阴影（贴合浅灰底不发脏） */
+body.lg-dual-on .lg-lens-rim{
+  position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:4;
+  border:0.5px solid rgba(255,255,255,.98);
   box-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,.98),
-    inset 0 -1.5px 2px rgba(0,0,0,.09),
-    inset 1.5px 0 2px rgba(255,255,255,.72),
-    inset -1.5px 0 2px rgba(255,255,255,.68),
-    0 0 0 0.5px rgba(0,0,0,.065),
-    0 10px 22px -6px rgba(0,0,0,.16);
-  transition:transform .22s cubic-bezier(.22,1.22,.36,1),opacity .16s ease;
+    inset 0 1.5px 1px rgba(255,255,255,1),
+    inset 0 -1.5px 2.5px rgba(0,122,255,.11),
+    inset 1.5px 0 2px rgba(255,255,255,.88),
+    inset -1.5px 0 2px rgba(255,255,255,.86),
+    0 0 0 0.5px rgba(0,122,255,.13),
+    0 10px 24px -6px rgba(15,23,42,.18),
+    0 2px 6px rgba(0,122,255,.09);
 }
-body.lg-dual-on #tabSlider .tab-lens-refract::before{
-  content:"";position:absolute;inset:1.5px 12% auto 12%;height:42%;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,0) 100%);
-}
-/* 按住/拖动张开态：高出栏身变成晶莹果冻水滴 */
-body.lg-dual-on #tabbar.is-clear #tabSlider .tab-lens-refract{
-  opacity:1;
-  transform:scale(1.13,1.24) translateZ(0);
-}
-/* 拖动时按速度弹性拉伸 */
-body.lg-dual-on #tabbar.is-dragging #tabSlider .tab-lens-refract{
-  transition:opacity .12s ease,transform .08s linear;
-}
-/* 点击切页时的纯合成器果冻膨胀-收拢关键帧（A/B 交替免强排重播） */
-@keyframes lgLensFlyA{
-  0%{opacity:.55;transform:scale(1.02,1.04) translateZ(0)}
-  28%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
-  74%{opacity:.92;transform:scale(1.06,1.10) translateZ(0)}
-  100%{opacity:0;transform:scale(1,1) translateZ(0)}
-}
-@keyframes lgLensFlyB{
-  0%{opacity:.55;transform:scale(1.02,1.04) translateZ(0)}
-  28%{opacity:1;transform:scale(1.16,1.24) translateZ(0)}
-  74%{opacity:.92;transform:scale(1.06,1.10) translateZ(0)}
-  100%{opacity:0;transform:scale(1,1) translateZ(0)}
-}
-@keyframes lgPillHideA{0%{opacity:.15}65%{opacity:0}100%{opacity:1}}
-@keyframes lgPillHideB{0%{opacity:.15}65%{opacity:0}100%{opacity:1}}
 
-body.lg-dual-on #tabSlider.fly-a .tab-lens-refract{animation:lgLensFlyA .38s ease-out both}
-body.lg-dual-on #tabSlider.fly-b .tab-lens-refract{animation:lgLensFlyB .38s ease-out both}
-#lg-regular-pill.fly-a{animation:lgPillHideA .38s ease-out both}
-#lg-regular-pill.fly-b{animation:lgPillHideB .38s ease-out both}
+/* 预留徽标样式（主层与克隆层通用） */
+#tabbar .tab-badge{
+  position:absolute;top:5px;right:calc(50% - 19px);
+  min-width:15px;height:15px;padding:0 4px;border-radius:999px;
+  background:#FF3B30;color:#fff;font-size:10px;font-weight:700;line-height:15px;
+  text-align:center;box-shadow:0 0 0 1.5px #fff;
+}
+#tabbar .tab-badge:empty{display:none}
 
 /* 14-15) 顶/底悬浮栏纯渐变磨砂模拟 */
 .top,.action{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
@@ -7414,230 +7448,533 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
-<script id="lg-dual-nav-css">
-(function(){
-  'use strict';
+<script>
+/* =====================================================================
+   越词斩 · 浅色 120Hz 液态玻璃真透镜底栏（克隆裁剪局部放大 + 果冻双弹簧）
+   - 严格对接现有锚点：#tabbar, #lg-regular-pill, #tabSlider, .tab[data-v],
+     window.__lgTabSync, bar.dataset.lgSuppress, bar.classList('is-clear')
+   - 零业务侵入：不改 nav() / setTab() / chrome() / 数据与路由语义
+   ===================================================================== */
+(function initLiquidLensTabbar(){
   const bar = document.getElementById('tabbar');
   const pill = document.getElementById('lg-regular-pill');
   const slider = document.getElementById('tabSlider');
-  const lens = slider ? slider.querySelector('.tab-lens-refract') : null;
-  if(!bar || !pill || !slider || !lens) return;
-
-  const tabs = [...bar.querySelectorAll('.tab')];
-  if(!tabs.length) return;
-  const views = tabs.map(t => t.dataset.v);
+  if(!bar || !pill || !slider) return;
 
   document.body.classList.add('lg-dual-on');
 
-  let slots = [];
-  let activeIdx = Math.max(0, tabs.findIndex(t => t.classList.contains('on')));
-  let hoverIdx = -1;
-  let internalNav = false;
-  let flySlot = 'a', flyTimer = 0;
+  /* ==================== 可调物理与光学参数 ==================== */
+  const CFG = {
+    // 1. 位置主弹簧（决定切页飞行速度与落定单次轻回弹，约 380–420ms 落定）
+    posStiffness: 290,     // 刚度：越大越快（建议 240~360）
+    posDamping: 26.5,      // 阻尼：ζ ≈ 0.778，单次轻微过冲 ~2.5%（建议 22~32）
 
-  let dragging = false, moved = false, held = false, pid = null;
-  let startX = 0, lastX = 0, lastT = 0, dragVx = 0, curX = 0, pressIdx = -1, holdTimer = 0;
+    // 2. 透镜张开/收缩弹簧（按住膨胀、松手落定收缩）
+    swellStiffness: 350,   // 张开响应刚度（建议 280~440）
+    swellDamping: 25.5,    // 张开阻尼：ζ ≈ 0.68（带一点水滴弹性）
+
+    // 3. 果冻速度拉伸弹簧（赋予拉伸“黏连滞后”与刹停回缩感）
+    stretchStiffness: 260,
+    stretchDamping: 21,
+    velStretchGain: 0.00024, // 速度 -> 拉伸系数（px/s）
+    maxStretch: 0.24,        // 最大横向果冻拉伸增量（+24%）
+    squashRatio: 0.34,       // 横向拉长时的纵向体积守恒收缩比例
+
+    // 4. 光学放大与几何尺寸
+    magnifyGain: 0.24,     // 透镜内图标最大放大增量（1.00 -> 1.24x，建议 0.18~0.30）
+    swellScaleX: 0.13,     // 静止按下张开时胶囊宽放大（+13%）
+    swellScaleY: 0.18,     // 静止按下张开时胶囊高凸起（+18%，微微高出底栏）
+    liftY: -0.8,           // 张开时轻微上浮像素
+
+    // 5. 手势与视觉选项
+    dragThreshold: 5,      // 判定为拖动的水平像素阈值
+    edgeRubber: 0.28,      // 左右边界橡皮筋阻尼系数
+    flickFactor: 0.065,    // 快速甩手时的目标槽位预测系数
+    tintAllInLens: true,   // true: 落入透镜内的图标统一变蓝；false: 仅当前焦点项变蓝
+    subStep: 1 / 240       // 固定物理子步长，保证 60Hz / 120Hz 手感完全一致
+  };
+
+  const reducedMotionMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isReducedMotion = () => !!(reducedMotionMQ && reducedMotionMQ.matches);
+
+  bar.classList.toggle('lg-lens-selective', !CFG.tintAllInLens);
+
+  /* ==================== 1. 构建并同步克隆图标层 ==================== */
+  let clipEl = slider.querySelector('.lg-lens-clip');
+  let trackEl = slider.querySelector('.lg-lens-track');
+  let specEl = slider.querySelector('.lg-lens-spec');
+  let rimEl = slider.querySelector('.lg-lens-rim');
+
+  if(!clipEl){
+    clipEl = document.createElement('span');
+    clipEl.className = 'lg-lens-clip';
+    clipEl.setAttribute('aria-hidden', 'true');
+
+    trackEl = document.createElement('span');
+    trackEl.className = 'lg-lens-track';
+    trackEl.setAttribute('aria-hidden', 'true');
+
+    specEl = document.createElement('span');
+    specEl.className = 'lg-lens-spec';
+    specEl.setAttribute('aria-hidden', 'true');
+
+    rimEl = document.createElement('span');
+    rimEl.className = 'lg-lens-rim';
+    rimEl.setAttribute('aria-hidden', 'true');
+
+    clipEl.appendChild(trackEl);
+    clipEl.appendChild(specEl);
+    slider.appendChild(clipEl);
+    slider.appendChild(rimEl);
+  }
+
+  const getTabs = () => Array.prototype.slice.call(bar.querySelectorAll('.tab'));
+  let cloneNodes = [];
+
+  function buildClones(){
+    const tabs = getTabs();
+    trackEl.textContent = '';
+    cloneNodes = tabs.map(tab => {
+      const c = document.createElement('span');
+      c.className = 'lg-clone-tab';
+      c.dataset.v = tab.dataset.v || '';
+      c.setAttribute('aria-hidden', 'true');
+      // 深拷贝真实按钮内容（SVG 图标 + 文字 + 未来可能新增的徽标）
+      Array.prototype.forEach.call(tab.childNodes, node => {
+        c.appendChild(node.cloneNode(true));
+      });
+      trackEl.appendChild(c);
+      return c;
+    });
+  }
+
+  /* 同步选中态与动态徽标（供外部新增徽标时调用 window.__lgSyncTabBadges()） */
+  function syncCloneState(focusIdx){
+    const tabs = getTabs();
+    if(cloneNodes.length !== tabs.length) buildClones();
+    for(let i = 0; i < tabs.length; i++){
+      const src = tabs[i];
+      const dst = cloneNodes[i];
+      if(!dst) continue;
+      const isFocus = (focusIdx >= 0) ? (i === focusIdx) : src.classList.contains('on');
+      dst.classList.toggle('is-focus', isFocus);
+
+      // 同步徽标（若业务未来在 button.tab 内挂了 .tab-badge）
+      const srcBadge = src.querySelector('.tab-badge');
+      let dstBadge = dst.querySelector('.tab-badge');
+      if(srcBadge){
+        if(!dstBadge){
+          dstBadge = document.createElement('span');
+          dstBadge.className = 'tab-badge';
+          dst.appendChild(dstBadge);
+        }
+        if(dstBadge.textContent !== srcBadge.textContent){
+          dstBadge.textContent = srcBadge.textContent;
+        }
+      }else if(dstBadge){
+        dstBadge.remove();
+      }
+    }
+  }
+  window.__lgSyncTabBadges = () => syncCloneState(-1);
+  buildClones();
+
+  /* ==================== 2. 几何缓存（绝不在 rAF 内读布局） ==================== */
+  const geo = {
+    valid: false,
+    barW: 0,
+    padL: 4,
+    padR: 4,
+    baseW: 0,
+    baseH: 54,
+    minCx: 0,
+    maxCx: 0,
+    centers: [],
+    views: []
+  };
 
   function measure(){
-    if(bar.style.display === 'none') return false;
-    const br = bar.getBoundingClientRect();
-    if(br.width < 40) return false;
-    slots = tabs.map(btn => {
-      const r = btn.getBoundingClientRect();
-      const left = r.left - br.left;
-      return { left, w: r.width, cx: left + r.width * 0.5 };
-    });
-    if(!dragging) snapTo(activeIdx);
+    if(bar.style.display === 'none' || !bar.offsetWidth){
+      geo.valid = false;
+      return false;
+    }
+    const tabs = getTabs();
+    if(!tabs.length) return false;
+
+    const cs = getComputedStyle(bar);
+    const padL = parseFloat(cs.paddingLeft) || 4;
+    const padR = parseFloat(cs.paddingRight) || 4;
+    const barW = bar.clientWidth;
+    const first = tabs[0];
+    const baseW = first.offsetWidth;
+    const baseH = first.offsetHeight || 54;
+    if(!baseW || !barW) return false;
+
+    geo.barW = barW;
+    geo.padL = padL;
+    geo.padR = padR;
+    geo.baseW = baseW;
+    geo.baseH = baseH;
+    geo.centers = tabs.map(t => t.offsetLeft + t.offsetWidth * 0.5);
+    geo.views = tabs.map(t => t.dataset.v || '');
+    geo.minCx = geo.centers[0];
+    geo.maxCx = geo.centers[geo.centers.length - 1];
+    geo.valid = true;
+
+    // 一次性写入固定尺寸，后续动画全程零宽高改写
+    pill.style.width = baseW.toFixed(2) + 'px';
+    slider.style.width = baseW.toFixed(2) + 'px';
+    slider.style.height = baseH.toFixed(2) + 'px';
+    trackEl.style.width = barW.toFixed(2) + 'px';
+    trackEl.style.height = baseH.toFixed(2) + 'px';
+    trackEl.style.paddingLeft = padL + 'px';
+    trackEl.style.paddingRight = padR + 'px';
     return true;
   }
 
-  function setSliderX(cx, w){
-    const x = cx - w * 0.5;
-    slider.style.width = w.toFixed(1) + 'px';
-    slider.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
-  }
+  /* ==================== 3. 物理状态机 ==================== */
+  const st = {
+    inited: false,
+    activeIdx: 0,
+    x: 0, tx: 0, vx: 0,
+    swell: 0, tSwell: 0, vSwell: 0,
+    stretch: 0, vStretch: 0,
+    specX: 0,
+    rafId: 0,
+    lastTime: 0,
+    // 手势
+    down: false,
+    dragging: false,
+    pointerId: null,
+    captured: false,
+    startClientX: 0,
+    lastClientX: 0,
+    lastMoveTime: 0,
+    dragVx: 0,
+    barRectLeft: 0,
+    hoverIdx: -1
+  };
 
-  function setPillSlot(i){
-    const s = slots[i];
-    if(!s) return;
-    const w = Math.max(60, s.w - 4);
-    const x = s.cx - w * 0.5;
-    pill.style.width = w.toFixed(1) + 'px';
-    pill.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+  function clamp(v, lo, hi){ return v < lo ? lo : (v > hi ? hi : v); }
+  function rubber(v, lo, hi){
+    if(v < lo) return lo - (lo - v) * CFG.edgeRubber;
+    if(v > hi) return hi + (v - hi) * CFG.edgeRubber;
+    return v;
   }
-
-  function snapTo(i){
-    const s = slots[i];
-    if(!s) return;
-    slider.classList.add('no-tr');
-    pill.classList.add('no-tr');
-    setSliderX(s.cx, s.w);
-    setPillSlot(i);
-    curX = s.cx;
-    requestAnimationFrame(()=>{
-      slider.classList.remove('no-tr');
-      pill.classList.remove('no-tr');
-    });
-  }
-
-  function setHover(i){
-    if(hoverIdx === i) return;
-    if(hoverIdx >= 0 && tabs[hoverIdx]) tabs[hoverIdx].classList.remove('lens-hit', 'passing');
-    hoverIdx = i;
-    if(hoverIdx >= 0 && tabs[hoverIdx]) tabs[hoverIdx].classList.add('lens-hit', 'passing');
-  }
-
-  function nearestIdx(x){
+  function nearestIdx(cx){
     let best = 0, bestD = 1e9;
-    for(let i = 0; i < slots.length; i++){
-      const d = Math.abs(slots[i].cx - x);
+    for(let i = 0; i < geo.centers.length; i++){
+      const d = Math.abs(geo.centers[i] - cx);
       if(d < bestD){ bestD = d; best = i; }
     }
     return best;
   }
 
-  function rubber(x){
-    const lo = slots[0].cx, hi = slots[slots.length - 1].cx;
-    if(x < lo) return lo - (lo - x) * 0.22;
-    if(x > hi) return hi + (x - hi) * 0.22;
-    return x;
-  }
+  /* ==================== 4. 渲染帧（纯 transform + opacity） ==================== */
+  function paint(active){
+    if(!geo.valid) return;
+    const halfW = geo.baseW * 0.5;
+    const halfH = geo.baseH * 0.5;
+    const leftX = st.x - halfW;
 
-  function clearFly(){
-    slider.classList.remove('fly-a', 'fly-b');
-    pill.classList.remove('fly-a', 'fly-b');
-  }
+    // 静止药丸始终同步位置，松手切换瞬间无闪跳
+    pill.style.transform = `translate3d(${leftX.toFixed(2)}px,0,0)`;
 
-  function triggerSwitch(targetIdx, fromDrag){
-    const changed = targetIdx !== activeIdx;
-    const targetView = views[targetIdx];
-    const targetSlot = slots[targetIdx];
-    if(!targetSlot) return;
-
-    activeIdx = targetIdx;
-    setHover(-1);
-    lens.style.transform = '';
-    bar.classList.remove('is-clear', 'is-dragging');
-    slider.classList.remove('no-tr');
-    pill.classList.remove('no-tr');
-
-    // 先切换业务页面（Frame 0 即时出内容），再在下一帧由 CoreAnimation 120Hz 独立滑行胶囊
-    if(changed && targetView && typeof window.nav === 'function'){
-      internalNav = true;
-      window.nav(targetView);
-      internalNav = false;
+    if(!active || isReducedMotion()){
+      bar.classList.remove('is-clear');
+      slider.style.opacity = '0';
+      slider.style.transform = `translate3d(${leftX.toFixed(2)}px,0,0) scale(1,1)`;
+      return;
     }
 
-    if(changed || fromDrag){
-      flySlot = (flySlot === 'a') ? 'b' : 'a';
-      const cls = 'fly-' + flySlot;
-      clearFly();
-      requestAnimationFrame(()=>{
-        setSliderX(targetSlot.cx, targetSlot.w);
-        setPillSlot(targetIdx);
-        slider.classList.add(cls);
-        pill.classList.add(cls);
-        curX = targetSlot.cx;
+    bar.classList.add('is-clear');
+    const sw = clamp(st.swell, 0, 1.25);
+    const str = clamp(st.stretch, -0.06, CFG.maxStretch);
+
+    // 胶囊果冻缩放
+    const sx = Math.max(0.85, 1 + sw * CFG.swellScaleX + str);
+    const sy = Math.max(0.85, 1 + sw * CFG.swellScaleY - str * CFG.squashRatio);
+    const dy = sw * CFG.liftY;
+
+    // 透镜内图标光学放大倍率（等比不畸变）
+    const M = 1 + clamp(sw, 0, 1.15) * CFG.magnifyGain;
+
+    // 核心对齐闭式解：kx = M/sx, ky = M/sy, tx = W0/2 - kx*Cx, ty = H0/2*(1-ky) - dy/sy
+    const kx = M / sx;
+    const ky = M / sy;
+    const tx = halfW - kx * st.x;
+    const ty = halfH * (1 - ky) - dy / sy;
+
+    // 前 18% 张开阶段快速淡入透镜（此时 M ≈ 1.0，与底层无缝融合）
+    const lensOpacity = clamp(sw * 5.2, 0, 1);
+
+    slider.style.opacity = lensOpacity.toFixed(3);
+    slider.style.transform = `translate3d(${leftX.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+    trackEl.style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${kx.toFixed(4)},${ky.toFixed(4)})`;
+    specEl.style.transform = `translate3d(${st.specX.toFixed(2)}px,0,0)`;
+  }
+
+  function stopLoop(){
+    if(st.rafId){ cancelAnimationFrame(st.rafId); st.rafId = 0; }
+  }
+
+  function tick(now){
+    if(!geo.valid || bar.style.display === 'none'){
+      st.rafId = 0;
+      bar.classList.remove('is-clear');
+      return;
+    }
+    const rawDt = st.lastTime ? (now - st.lastTime) / 1000 : 0.016;
+    st.lastTime = now;
+    let rem = clamp(rawDt, 0.002, 0.032);
+
+    // 固定子步长积分：60Hz 与 120Hz ProMotion 曲线完全一致
+    while(rem > 1e-5){
+      const h = rem > CFG.subStep ? CFG.subStep : rem;
+      rem -= h;
+
+      // 1) 位置弹簧（仅非拖拽时由弹簧驱动）
+      if(!st.dragging){
+        const ax = (st.tx - st.x) * CFG.posStiffness - st.vx * CFG.posDamping;
+        st.vx += ax * h;
+        st.x += st.vx * h;
+
+        // 接近目标槽位最后 34% 宽度时开始自然收缩落定
+        if(!st.down && st.tSwell > 0 && Math.abs(st.tx - st.x) < geo.baseW * 0.34){
+          st.tSwell = 0;
+        }
+      }else{
+        // 拖拽松手前，拖动速度随时间轻微衰减，停住手指时果冻自然恢复圆润
+        st.dragVx *= Math.pow(0.08, h);
+      }
+
+      // 2) 张开/收缩弹簧
+      const asw = (st.tSwell - st.swell) * CFG.swellStiffness - st.vSwell * CFG.swellDamping;
+      st.vSwell += asw * h;
+      st.swell += st.vSwell * h;
+      if(st.swell < 0 && st.tSwell === 0){ st.swell = 0; st.vSwell = 0; }
+
+      // 3) 速度驱动果冻拉伸弹簧（带黏连回弹）
+      const spd = Math.abs(st.dragging ? st.dragVx : st.vx);
+      const targetStretch = Math.min(CFG.maxStretch, spd * CFG.velStretchGain);
+      const astr = (targetStretch - st.stretch) * CFG.stretchStiffness - st.vStretch * CFG.stretchDamping;
+      st.vStretch += astr * h;
+      st.stretch += st.vStretch * h;
+
+      // 4) 顶部高光随速度方向平滑流动
+      const signedV = st.dragging ? st.dragVx : st.vx;
+      const targetSpec = clamp(signedV * 0.014, -14, 14);
+      st.specX += (targetSpec - st.specX) * Math.min(1, h * 18);
+    }
+
+    const focusIdx = st.dragging ? st.hoverIdx : nearestIdx(st.x);
+    if(!CFG.tintAllInLens) syncCloneState(focusIdx);
+
+    const settled = !st.down && !st.dragging
+      && Math.abs(st.tx - st.x) < 0.16 && Math.abs(st.vx) < 0.9
+      && st.tSwell === 0 && st.swell < 0.004 && Math.abs(st.vSwell) < 0.03
+      && Math.abs(st.stretch) < 0.003 && Math.abs(st.vStretch) < 0.03;
+
+    if(settled){
+      st.x = st.tx; st.vx = 0;
+      st.swell = 0; st.vSwell = 0;
+      st.stretch = 0; st.vStretch = 0;
+      st.specX = 0;
+      paint(false);
+      st.rafId = 0;
+      return;
+    }
+
+    paint(true);
+    st.rafId = requestAnimationFrame(tick);
+  }
+
+  function ensureLoop(){
+    if(isReducedMotion()){
+      st.x = st.tx; st.vx = 0; st.swell = 0; st.stretch = 0;
+      paint(false);
+      return;
+    }
+    if(!st.rafId){
+      st.lastTime = performance.now();
+      st.rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  /* ==================== 5. 对接外部 setTab / 路由同步 ==================== */
+  function syncToView(viewName, snap){
+    if(!measure()){
+      // 处理 nav() 先调 setTab() 后调 chrome() 显示 #tabbar 的时序
+      requestAnimationFrame(() => {
+        if(measure()) syncToView(viewName, true);
       });
-      clearTimeout(flyTimer);
-      flyTimer = setTimeout(clearFly, 410);
-    }else{
-      setSliderX(targetSlot.cx, targetSlot.w);
-      setPillSlot(targetIdx);
-      curX = targetSlot.cx;
+      return;
+    }
+    const idx = Math.max(0, geo.views.indexOf(viewName));
+    const prevIdx = st.activeIdx;
+    st.activeIdx = idx;
+    st.tx = geo.centers[idx];
+    syncCloneState(idx);
+
+    if(snap || !st.inited || isReducedMotion()){
+      stopLoop();
+      st.inited = true;
+      st.x = st.tx; st.vx = 0;
+      st.swell = 0; st.tSwell = 0; st.vSwell = 0;
+      st.stretch = 0; st.vStretch = 0;
+      st.specX = 0;
+      paint(false);
+      return;
+    }
+
+    const hops = Math.abs(idx - prevIdx);
+    if(hops > 0 && !st.dragging){
+      // 点击切页：瞬间鼓起成透镜并携带初始速度冲量，飞抵后自动收缩
+      st.tSwell = hops > 1 ? 1.05 : 0.96;
+      st.vSwell = Math.max(st.vSwell, hops > 1 ? 6.2 : 4.8);
+      ensureLoop();
+    }else if(st.swell > 0.01 || Math.abs(st.tx - st.x) > 0.5){
+      st.tSwell = 0;
+      ensureLoop();
     }
   }
 
+  window.__lgTabSync = function(v){
+    syncToView(v, false);
+  };
+
+  /* ==================== 6. 触摸/指针拖动与按压果冻交互 ==================== */
   bar.addEventListener('pointerdown', e => {
     if(e.button && e.button !== 0) return;
-    if(!slots.length && !measure()) return;
+    if(!measure()) return;
+    if(!st.inited){
+      const cur = bar.querySelector('.tab.on');
+      syncToView(cur ? cur.dataset.v : geo.views[0], true);
+    }
 
-    const br = bar.getBoundingClientRect();
-    const lx = e.clientX - br.left;
-    dragging = true; moved = false; held = false;
-    pid = e.pointerId;
-    startX = e.clientX; lastX = e.clientX; lastT = performance.now(); dragVx = 0;
-    pressIdx = nearestIdx(lx);
+    st.down = true;
+    st.dragging = false;
+    st.captured = false;
+    st.pointerId = e.pointerId;
+    st.startClientX = e.clientX;
+    st.lastClientX = e.clientX;
+    st.lastMoveTime = performance.now();
+    st.dragVx = 0;
+    st.barRectLeft = bar.getBoundingClientRect().left;
+    st.hoverIdx = st.activeIdx;
 
-    clearTimeout(holdTimer);
-    holdTimer = setTimeout(()=>{
-      if(!dragging) return;
-      held = true;
-      clearFly();
-      bar.classList.add('is-clear');
-      setHover(pressIdx);
-    }, 90);
+    if(!isReducedMotion()){
+      // 手指一按下即轻微鼓起，准备进入透镜态
+      st.tSwell = 0.88;
+      st.vSwell = Math.max(st.vSwell, 3.2);
+      ensureLoop();
+    }
   });
 
   bar.addEventListener('pointermove', e => {
-    if(!dragging || e.pointerId !== pid) return;
-    const dx = e.clientX - startX;
-    if(!moved && Math.abs(dx) < (held ? 2 : 5)) return;
+    if(!st.down || e.pointerId !== st.pointerId || !geo.valid) return;
+    const dx = e.clientX - st.startClientX;
 
-    const br = bar.getBoundingClientRect();
-    if(!moved){
-      moved = true;
-      clearTimeout(holdTimer);
-      clearFly();
-      bar.classList.add('is-clear', 'is-dragging');
-      slider.classList.add('no-tr');
-      try{ bar.setPointerCapture(e.pointerId); }catch(err){}
+    if(!st.dragging){
+      if(Math.abs(dx) < CFG.dragThreshold) return;
+      st.dragging = true;
+      st.tSwell = 1.0;
+      st.vSwell = Math.max(st.vSwell, 4.0);
+      try{ bar.setPointerCapture(e.pointerId); st.captured = true; }catch(err){}
     }
 
     const now = performance.now();
-    const dt = Math.max(0.004, (now - lastT) / 1000);
-    dragVx = dragVx * 0.45 + ((e.clientX - lastX) / dt) * 0.55;
-    lastX = e.clientX; lastT = now;
+    const dt = Math.max(0.004, (now - st.lastMoveTime) / 1000);
+    const instVx = (e.clientX - st.lastClientX) / dt;
+    // 低通滤波防 iOS 触控采样抖动
+    st.dragVx = st.dragVx * 0.45 + clamp(instVx, -2400, 2400) * 0.55;
+    st.lastClientX = e.clientX;
+    st.lastMoveTime = now;
 
-    curX = rubber(e.clientX - br.left);
-    const hit = nearestIdx(curX);
-    setHover(hit);
-    setSliderX(curX, slots[hit].w);
-
-    // 拖动速度驱动果冻弹性拉伸（纯 GPU transform）
-    const sp = Math.abs(dragVx);
-    const sx = (1.13 + Math.min(0.14, sp * 0.00018)).toFixed(3);
-    const sy = (1.24 - Math.min(0.08, sp * 0.00010)).toFixed(3);
-    lens.style.transform = `scale(${sx},${sy}) translateZ(0)`;
+    const rawCx = e.clientX - st.barRectLeft;
+    st.x = rubber(rawCx, geo.minCx, geo.maxCx);
+    st.vx = 0;
+    st.hoverIdx = nearestIdx(st.x);
+    ensureLoop();
   });
 
-  function finish(e){
-    if(!dragging || (pid !== null && e.pointerId !== pid)) return;
-    clearTimeout(holdTimer);
-    const wasMoved = moved;
-    const vx = dragVx;
-    dragging = false; moved = false; held = false;
-    try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
-    pid = null;
-    bar.dataset.lgSuppress = String(Date.now());
+  function onPointerFinish(e){
+    if(!st.down || (st.pointerId !== null && e.pointerId !== st.pointerId)) return;
+    const wasDrag = st.dragging;
+    const releaseVx = st.dragVx;
 
-    if(!slots.length) return;
-    if(wasMoved){
-      const flick = Math.abs(vx) > 360 ? Math.max(-52, Math.min(52, vx * 0.055)) : 0;
-      triggerSwitch(nearestIdx(curX + flick), true);
+    st.down = false;
+    st.dragging = false;
+    if(st.captured){
+      try{ bar.releasePointerCapture(e.pointerId); }catch(err){}
+      st.captured = false;
+    }
+    st.pointerId = null;
+
+    if(wasDrag && geo.valid){
+      // 抑制松手后浏览器补发的 click 事件，防止重复触发 nav()
+      bar.dataset.lgSuppress = String(Date.now());
+      const flickShift = Math.abs(releaseVx) > 360
+        ? clamp(releaseVx * CFG.flickFactor, -geo.baseW * 0.55, geo.baseW * 0.55)
+        : 0;
+      const targetIdx = nearestIdx(st.x + flickShift);
+      const targetView = geo.views[targetIdx];
+
+      st.vx = clamp(releaseVx, -1600, 1600);
+      st.tSwell = 0;
+      st.tx = geo.centers[targetIdx];
+      st.activeIdx = targetIdx;
+
+      if(targetView && typeof nav === 'function' && targetView !== view){
+        nav(targetView);
+      }else{
+        syncCloneState(targetIdx);
+        ensureLoop();
+      }
     }else{
-      const targetIdx = pressIdx >= 0 ? pressIdx : activeIdx;
-      triggerSwitch(targetIdx, false);
+      // 轻点未拖动：留给原生 .tab.onclick 触发 nav()，若点的就是当前页则自然回缩
+      st.tSwell = 0;
+      ensureLoop();
     }
   }
 
-  bar.addEventListener('pointerup', finish);
-  bar.addEventListener('pointercancel', finish);
+  bar.addEventListener('pointerup', onPointerFinish);
+  bar.addEventListener('pointercancel', onPointerFinish);
 
-  window.__lgTabSync = function(v){
-    const i = views.indexOf(v);
-    if(i < 0 || internalNav) return;
-    activeIdx = i;
-    requestAnimationFrame(()=>{ if(measure()) snapTo(i); });
-  };
+  /* ==================== 7. 显隐恢复与屏幕旋转重测 ==================== */
+  let resizeTimer = 0;
+  function onResize(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if(measure()){
+        const cur = bar.querySelector('.tab.on');
+        syncToView(cur ? cur.dataset.v : geo.views[st.activeIdx], true);
+      }
+    }, 80);
+  }
+  window.addEventListener('resize', onResize, {passive: true});
+  window.addEventListener('orientationchange', onResize, {passive: true});
 
-  let rzTimer = 0;
-  window.addEventListener('resize', ()=>{
-    clearTimeout(rzTimer);
-    rzTimer = setTimeout(measure, 120);
-  }, {passive: true});
+  // 监听 #tabbar 从 display:none 恢复为 display:flex（二级页返回一级页）
+  if(typeof MutationObserver === 'function'){
+    let wasHidden = (bar.style.display === 'none');
+    new MutationObserver(() => {
+      const hidden = (bar.style.display === 'none');
+      if(wasHidden && !hidden){
+        requestAnimationFrame(() => {
+          const cur = bar.querySelector('.tab.on');
+          syncToView(cur ? cur.dataset.v : geo.views[st.activeIdx], true);
+        });
+      }
+      wasHidden = hidden;
+    }).observe(bar, {attributes: true, attributeFilter: ['style']});
+  }
 
-  measure();
+  // 首次对齐
+  requestAnimationFrame(() => {
+    const cur = bar.querySelector('.tab.on');
+    syncToView(cur ? cur.dataset.v : 'home', true);
+  });
 })();
 </script>
 </body>
