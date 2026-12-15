@@ -1211,6 +1211,35 @@ body{background:radial-gradient(90% 52% at 50% -8%,rgba(255,255,255,.92) 0%,rgba
 body::before,body::after{display:none !important;content:none !important}
 #homeVoiceRow:empty{display:none !important;margin:0 !important}
 .hcard,.feat-card,.gcard,.hmini,.lesson-card,.opt{transition:transform .14s cubic-bezier(.2,0,0,1),background .14s ease !important}
+/* 17) 点击零卡顿补丁：消除 is-clear 重绘、残留模糊、:has(:empty) 重排、body 渐变重绘 */
+/* 17.1 浅灰纯底 #F2F2F7，切页改变文档高度时不再全屏重绘渐变 */
+body{background:#F2F2F7 !important}
+
+/* 17.2 清理第 8 节遗漏的 4 处实时 backdrop-filter（尤其吸顶 .top 里的 .avatar） */
+.avatar,.chip-slider,#voiceSelect,input[data-key-in],.spk2{
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+}
+
+/* 17.3 #tabbar.is-clear 改走 GPU 合成层 opacity，不再因 color:transparent 重绘文字/SVG/6层阴影 */
+body.lg-dual-on .tab{will-change:opacity}
+#tabbar.is-clear .tab,#tabbar.is-clear .tab.on{
+  color:var(--ink2) !important;
+  opacity:0 !important;
+}
+#tabbar.is-clear .tab.on{color:var(--accent) !important}
+#tabbar.is-clear #lg-regular-pill{opacity:0 !important}
+/* 收敛 #tabbar 阴影层数，减少按下首帧光栅化成本同时保持精致立体感 */
+body.lg-dual-on #tabbar.lggc{
+  box-shadow:0 0 0 0.5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.95),0 8px 22px -6px rgba(0,0,0,.11) !important;
+}
+
+/* 17.4 用显式 .is-empty 替代昂贵的 :has(.chips:empty) 祖先失效 */
+.chips-wrap:has(.chips:empty){display:block;margin:10px auto 0}
+.chips-wrap.is-empty{display:none !important;margin:0 !important}
+
+/* 17.5 4 个一级 Tab 常驻容器：不再拆装 DocumentFragment，切换零节点搬运 */
+.tab-pane{contain:layout style}
+.tab-pane.pane-hidden{display:none !important}
 </style>
 
 </head>
@@ -4682,7 +4711,8 @@ function syncChipSlider(noAnim){
 }
 function setTab(v){
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
-  requestAnimationFrame(()=>syncTabSlider(false));
+  if(window.__lgTabSync) window.__lgTabSync(v);
+  else requestAnimationFrame(()=>syncTabSlider(false));
 }
 /* 底部苹果液态玻璃透镜手势：按住即膨胀成透明透镜、拖动实时跟随并放大折射经过图标、松手惯性弹簧吸附包住选中项 */
 function wireLiquidTabbar(){
@@ -4882,11 +4912,6 @@ function nav(v,opt){
   window.scrollTo(0,0);
   if(_CACHEABLE[v] && _tabCache[v] && _restoreTab(v)){
     setTab(v); chrome();
-    var _st=$('stage');
-    if(_st&&_st.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      _st.getAnimations().forEach(function(an){an.cancel();});
-      _st.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});
-    }
     return;
   }
   if($('toTop')) $('toTop').classList.remove('on');
@@ -4933,19 +4958,6 @@ function nav(v,opt){
   setTab(view==='drill'?'home':view);
   chrome();
   /* 翻页动效：按 tab 顺序方向滑入 + 淡入，transform/opacity 走合成层不卡 */
-  if(prevView!==view && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var order={home:0,book:1,gram:2,mine:3};
-    var dir=(order[view]!==undefined&&order[prevView]!==undefined)?Math.sign(order[view]-order[prevView]):1;
-    if(dir===0)dir=1;
-    [document.querySelector('main'),document.getElementById('chipsWrap')].forEach(function(el){
-      if(!el||!el.animate)return;
-      el.getAnimations().forEach(function(an){an.cancel();});
-      el.animate([
-        {opacity:0,transform:'translate3d('+(dir*14)+'px,4px,0)'},
-        {opacity:1,transform:'translate3d(0,0,0) scale(1)'}
-      ],{duration:200,easing:'cubic-bezier(.22,1,.36,1)'});
-    });
-  }
 }
 
 function renderHome(){
@@ -7678,6 +7690,7 @@ function initLiquidTabBar(barEl, onSelectView) {
         state.hasMoved = false;
         state.pointerId = e.pointerId;
         state.startClientX = e.clientX;
+        state.barLeft = rect.left;
         state.targetClear = 1;
 
         const onActive = Math.abs(localX - curCenter) <= clearW * 0.52;
@@ -7693,8 +7706,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       barEl.addEventListener('pointermove', (e) => {
         if (!state.isDragging || e.pointerId !== state.pointerId) return;
         if (Math.abs(e.clientX - state.startClientX) > 4) state.hasMoved = true;
-        const rect = barEl.getBoundingClientRect();
-        const localX = e.clientX - rect.left;
+        const localX = e.clientX - (state.barLeft||0);
         state.targetX = Math.max(minCenterX, Math.min(maxCenterX, localX + state.dragOffsetX));
         wakeClear();
       });
@@ -7728,13 +7740,13 @@ function initLiquidTabBar(barEl, onSelectView) {
       });
 
       measure();
+      if (hasWebGL) { state.clearMix=0.02; renderClearLens(); state.clearMix=0; gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); }
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(measure);
       }
 
       return {
         syncView(view) {
-          if (Math.abs(barEl.getBoundingClientRect().width - barW) > 1) measure();
           const idx = tabs.findIndex(t => t.dataset.v === view);
           if (idx !== -1 && idx !== state.activeIndex) {
             setActiveIndex(idx, false, true);
@@ -7753,10 +7765,7 @@ function initLiquidTabBar(barEl, onSelectView) {
       requestAnimationFrame(function(){ nav(view); });
     },(window.__hasTabCache&&window.__hasTabCache(view))?32:175);
   });
-  new MutationObserver(function(){
-    var on=bar.querySelector('.tab.on');
-    if(on) liquidTab.syncView(on.dataset.v);
-  }).observe(bar,{attributes:true,attributeFilter:['class'],subtree:true});
+  window.__lgTabSync=function(v){ liquidTab.syncView(v); };
 })();
 </script>
 </body>
