@@ -1221,6 +1221,125 @@
   color:var(--lx-sel-ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer;
 }
 .lib-more:active{transform:scale(.98)}
+/* 词库专项练习闭环（借鉴越南语轻松练 · 浅灰蓝选中 · 零模糊轻量化，仅作用域 .lib-wrap） */
+.lib-wrap.is-practicing .lib-search{display:none}
+.lib-pbox{
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:16px;
+  padding:14px 15px;margin:0 0 10px;box-shadow:var(--lx-sh);
+}
+.lib-pbox-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lib-pbox-title{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:750;color:var(--ink)}
+.lib-pbox-stat{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.lib-pbox-stat b{color:var(--lx-sel-ink);font-weight:700}
+.lib-pbar{height:5px;border-radius:99px;background:var(--lx-soft);margin:9px 0 8px;overflow:hidden}
+.lib-pbar>i{display:block;height:100%;border-radius:99px;background:#4A7EC0;transition:width .22s ease}
+.lib-pbox-desc{font-size:12.5px;color:var(--ink3);line-height:1.48}
+.lib-pbox-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px}
+.lib-psizes{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.lib-psize{
+  border:1px solid var(--lx-bd);background:var(--lx-soft);color:var(--ink2);
+  border-radius:999px;height:27px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;
+  cursor:pointer;transition:background-color .12s ease,color .12s ease,transform .12s ease;
+}
+.lib-psize:active{transform:scale(.95)}
+.lib-psize.on{background:var(--lx-sel-bg);color:var(--lx-sel-ink);border-color:var(--lx-sel-bd);font-weight:700}
+.lib-pacts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px}
+.lib-pbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:39px;padding:0 14px;border-radius:12px;font:inherit;font-size:13.5px;font-weight:700;
+  cursor:pointer;border:1px solid var(--lx-bd);background:var(--lx-soft);color:var(--ink);
+  transition:transform .12s ease,background-color .13s ease,border-color .13s ease;
+}
+.lib-pbtn:active:not(:disabled){transform:scale(.97)}
+.lib-pbtn.pri{background:var(--lx-sel-bg);color:var(--lx-sel-ink);border-color:var(--lx-sel-bd);flex:1;min-width:138px}
+.lib-pbtn.warn{background:#FDF1F0;color:#B83227;border-color:rgba(184,50,39,.24)}
+.lib-pbtn.ghost{background:transparent;color:var(--ink3);font-size:12.5px;font-weight:600;padding:0 10px;border-color:transparent}
+.lib-pbtn:disabled{opacity:.48;cursor:default}
+.lib-stbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 0 9px}
+.lib-stpills{display:flex;gap:5px;flex-wrap:wrap}
+.lib-stpill{
+  border:1px solid var(--lx-bd);background:var(--lx-card);color:var(--ink2);
+  border-radius:999px;height:27px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.lib-stpill:active{transform:scale(.95)}
+.lib-stpill.on{background:var(--lx-sel-bg);color:var(--lx-sel-ink);border-color:var(--lx-sel-bd);font-weight:700}
+.lib-stbadge{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;
+  font-size:11px;font-weight:700;
+}
+.lib-stbadge.ok{background:#E8F6EC;color:#1F7A3A}
+.lib-stbadge.bad{background:#FDECEC;color:#C03227}
+/* 专项练习答题卡 */
+.lib-qcard{
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:18px;
+  padding:15px;margin:0 0 10px;box-shadow:var(--lx-sh);
+}
+.lib-qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.lib-qtags{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lib-qmode{
+  display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:var(--lx-sel-bg);color:var(--lx-sel-ink);
+  border:1px solid var(--lx-sel-bd);
+}
+.lib-qretry{
+  display:inline-flex;align-items:center;height:23px;padding:0 9px;border-radius:999px;
+  font-size:11.5px;font-weight:700;background:#FFF4E5;color:#A65600;
+  border:1px solid rgba(166,86,0,.22);
+}
+.lib-qstage{
+  text-align:center;padding:16px 12px 13px;border-radius:14px;background:#F7F9FC;
+  border:0.5px solid var(--lx-bd);
+}
+.lib-qword{font-size:27px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.28;word-break:break-word}
+.lib-qaudio-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;padding:0 22px;border-radius:999px;font:inherit;font-size:15px;font-weight:700;
+  background:var(--lx-sel-bg);color:var(--lx-sel-ink);border:1px solid var(--lx-sel-bd);
+  cursor:pointer;transition:transform .12s ease,background-color .13s ease;
+}
+.lib-qaudio-btn:active{transform:scale(.96)}
+.lib-qaudio-sub{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.lib-qhint{margin-top:10px;font-size:18px;font-weight:750;color:var(--lx-sel-ink)}
+.lib-qtip{margin-top:7px;font-size:12.5px;color:var(--ink3)}
+.lib-qopts-grid{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.lib-qchoice{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  min-height:50px;padding:11px 13px;border-radius:14px;
+  background:var(--lx-card);border:1px solid var(--lx-bd);color:var(--ink);
+  font:inherit;font-size:15px;font-weight:600;line-height:1.42;cursor:pointer;
+  transition:transform .11s ease,background-color .13s ease,border-color .13s ease;
+}
+.lib-qchoice:active:not(:disabled){transform:scale(.985);background:var(--lx-sel-bg);border-color:var(--lx-sel-bd)}
+.lib-qchoice .lib-qk{
+  width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;
+  font-size:12px;font-weight:750;background:var(--lx-soft);color:var(--ink2);
+}
+.lib-qchoice .lib-qt{flex:1;min-width:0}
+.lib-qchoice .lib-qm{flex:none;font-size:15px;font-weight:800}
+.lib-qchoice.is-ok{background:#EAF7EE;border-color:rgba(31,122,58,.38);color:#175D2B}
+.lib-qchoice.is-ok .lib-qk{background:#1F7A3A;color:#FFFFFF}
+.lib-qchoice.is-bad{background:#FDEEEE;border-color:rgba(192,50,39,.38);color:#9B2219}
+.lib-qchoice.is-bad .lib-qk{background:#C03227;color:#FFFFFF}
+.lib-qchoice.is-dim{opacity:.48}
+.lib-qfb{
+  margin-top:12px;padding:12px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;
+  background:#F6F8FC;border:1px solid var(--lx-bd);
+}
+.lib-qfb.ok{background:#EEF8F1;border-color:rgba(31,122,58,.24)}
+.lib-qfb.bad{background:#FEF1F1;border-color:rgba(192,50,39,.22)}
+.lib-qfb-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:750;margin-bottom:5px}
+.lib-qfb.ok .lib-qfb-hd{color:#1F7A3A}
+.lib-qfb.bad .lib-qfb-hd{color:#B83227}
+.lib-qfb-word{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+.lib-qfoot{display:flex;align-items:center;gap:8px;margin-top:12px}
+.lib-qfoot .lib-pbtn.pri{height:44px;font-size:15px;border-radius:14px}
+.lib-sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.lib-sum-cell{
+  background:#F6F8FC;border:0.5px solid var(--lx-bd);border-radius:13px;
+  padding:11px 8px;text-align:center;
+}
+.lib-sum-cell b{display:block;font-size:21px;font-weight:800;color:var(--lx-sel-ink);font-variant-numeric:tabular-nums}
+.lib-sum-cell span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
 </style>
 <style id="lggc-liquid-glass">
 /* ============================================================
@@ -6909,14 +7028,77 @@ function renderShadowView(){
   $('stage').querySelectorAll('.spk2[data-s]').forEach(b=>b.onclick=()=>speakVi(b.dataset.s,b,ttsSlowRate));
 }
 
-/* ===== 资料库单独板块：越学学习 App 风格 · data/lib-*.json 按需加载 · 浅灰蓝选中 ===== */
+/* ===== 资料库单独板块：越学学习 App 风格 · data/lib-*.json 按需加载 · 浅灰蓝选中 · 词库专项练习闭环 ===== */
 let libTab='words', libLevel='all', libQuery='', libLimit=60;
+let libWordStatus='all';
 let libCourseLevel='all', libUnitIdx=null, libOpenLesson=0;
 let libSceneCat='all', libSceneIdx=null, libSceneLimit=40;
 let libAlphaIdx=0, libOpenGuides=new Set([0]);
 let _libReqId=0;
 const _libCache={};
 const _libNormCache=new WeakMap();
+const LIB_PRAC_KEY='vn_a1_lib_prac_v1';
+const LIB_WORD_LEVELS=[
+  ['all','全部'],
+  ['a1','A1 入门'],
+  ['a2','A2 基础'],
+  ['b1','B1 进阶'],
+  ['b2','B2 中高'],
+  ['book','词书精选']
+];
+const LIB_PRAC_SIZES=[10,15,20,30];
+let libPrac={
+  active:false,
+  done:false,
+  scope:'all',
+  wrongOnlyLv:'all',
+  queue:[],
+  pos:0,
+  pool:[],
+  opts:[],
+  answered:false,
+  pickedIdx:-1,
+  lastWasOk:false,
+  lastGapText:'',
+  showHint:false,
+  targetTotal:0,
+  resolvedKeys:new Set(),
+  wrongEverKeys:new Set(),
+  wrongItems:[],
+  firstTryRight:0,
+  retryCleared:0
+};
+
+function libWordKey(w){
+  return String((w&&w.vi)||'').normalize('NFC').trim().toLowerCase();
+}
+function libWordLvlCode(lv){
+  const k=String(lv||'').toLowerCase();
+  if(k.includes('a2')) return 'a2';
+  if(k.includes('b1')) return 'b1';
+  if(k.includes('b2')) return 'b2';
+  if(k.includes('book')||k.includes('词书')) return 'book';
+  return 'a1';
+}
+function libLevelLabel(code){
+  if(code==='wrong') return '错词本';
+  const hit=LIB_WORD_LEVELS.find(x=>x[0]===code);
+  return hit?hit[1]:'全部';
+}
+function libLoadPracStore(){
+  let d=null;
+  try{ d=JSON.parse(localStorage.getItem(LIB_PRAC_KEY)||'null'); }catch(e){ d=null; }
+  if(!d || typeof d!=='object') d={};
+  if(!d.mastered || typeof d.mastered!=='object' || Array.isArray(d.mastered)) d.mastered={};
+  if(!d.wrong || typeof d.wrong!=='object' || Array.isArray(d.wrong)) d.wrong={};
+  if(!LIB_PRAC_SIZES.includes(+d.batchSize)) d.batchSize=15;
+  d.totalAnswered=+d.totalAnswered||0;
+  d.totalRight=+d.totalRight||0;
+  return d;
+}
+function libSavePracStore(store){
+  safeSetItem(LIB_PRAC_KEY, JSON.stringify(store));
+}
 
 async function libLoad(name){
   if(_libCache[name]) return _libCache[name];
@@ -6925,6 +7107,23 @@ async function libLoad(name){
   const data=await r.json();
   _libCache[name]=data;
   return data;
+}
+async function libLoadWordsForLevel(lv){
+  const load=lv==='all'?['a1','a2','b1','b2','book']:[lv];
+  const chunks=await Promise.all(load.map(l=>libLoad('lib-words-'+l).then(arr=>{
+    const list=Array.isArray(arr)?arr:[];
+    const defLv=l==='book'?'词书':l.toUpperCase();
+    for(let k=0;k<list.length;k++){
+      if(list[k]){
+        if(!list[k].level) list[k].level=defLv;
+        if(!list[k]._lvCode) list[k]._lvCode=l;
+      }
+    }
+    return list;
+  })));
+  let items=[];
+  for(let i=0;i<chunks.length;i++) items=items.concat(chunks[i]);
+  return items;
 }
 function libNorm(s){
   return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
@@ -6988,12 +7187,417 @@ function libTabPlaceholder(t){
   if(t==='alpha') return '搜索字母或发音规则';
   return '搜索词库：越南语、中文或词性（可不带声调）';
 }
+
+/* ---------- 词库专项练习闭环核心逻辑 ---------- */
+function libSyncPracticeWrap(){
+  const wrap=document.querySelector('#stage .lib-wrap');
+  if(wrap) wrap.classList.toggle('is-practicing', !!(libTab==='words' && libPrac.active));
+}
+function exitLibPractice(redraw){
+  libPrac.active=false;
+  libPrac.done=false;
+  libSyncPracticeWrap();
+  if(redraw) drawLibBody();
+}
+function libCollectCachedWords(){
+  let out=[];
+  ['a1','a2','b1','b2','book'].forEach(l=>{
+    const arr=_libCache['lib-words-'+l];
+    if(Array.isArray(arr) && arr.length) out=out.concat(arr);
+  });
+  return out;
+}
+function buildLibPracOptions(item, pool){
+  const target=item.w;
+  const targetKey=item.key;
+  const targetZh=String(target.zh||'').trim();
+  const targetZhNorm=targetZh.toLowerCase();
+  const targetLv=libWordLvlCode(target.level);
+  const usedZh=new Set([targetZhNorm]);
+  const sameLv=[], otherLv=[];
+  for(let i=0;i<pool.length;i++){
+    const cand=pool[i];
+    if(!cand || !cand.vi || !cand.zh) continue;
+    if(libWordKey(cand)===targetKey) continue;
+    const z=String(cand.zh).trim();
+    if(!z || usedZh.has(z.toLowerCase())) continue;
+    if(libWordLvlCode(cand.level)===targetLv) sameLv.push(cand);
+    else otherLv.push(cand);
+  }
+  const pickFrom=(arr, out)=>{
+    const sh=shuffle(arr);
+    sh.sort((a,b)=>Math.abs(String(a.zh).length-targetZh.length)-Math.abs(String(b.zh).length-targetZh.length)+(Math.random()*6-3));
+    for(let i=0;i<sh.length && out.length<3;i++){
+      const z=String(sh[i].zh).trim();
+      const zn=z.toLowerCase();
+      if(!usedZh.has(zn)){
+        usedZh.add(zn);
+        out.push({zh:z, key:libWordKey(sh[i]), ok:false});
+      }
+    }
+  };
+  const distractors=[];
+  pickFrom(sameLv, distractors);
+  if(distractors.length<3) pickFrom(otherLv, distractors);
+  if(distractors.length<3 && typeof VOCAB!=='undefined' && Array.isArray(VOCAB)){
+    pickFrom(VOCAB, distractors);
+  }
+  return shuffle([{zh:targetZh, key:targetKey, ok:true}, ...distractors]);
+}
+async function startLibPractice(scope, wrongOnlyLv){
+  const box=$('libBody');
+  const reqId=++_libReqId;
+  const store=libLoadPracStore();
+  const isWrong=(scope==='wrong');
+  if(!isWrong) libLevel=scope;
+  if(box) box.innerHTML='<div class="lib-empty">正在准备专项练习题组…</div>';
+  try{
+    let pool=[];
+    let chosen=[];
+    if(isWrong){
+      const lvFilter=(wrongOnlyLv && wrongOnlyLv!=='all')?wrongOnlyLv:'all';
+      const allWrong=Object.keys(store.wrong).map(k=>store.wrong[k]).filter(x=>x&&x.vi&&x.zh);
+      let scopedWrong=lvFilter==='all'?allWrong:allWrong.filter(x=>libWordLvlCode(x.level)===lvFilter);
+      if(!scopedWrong.length && allWrong.length){
+        scopedWrong=allWrong;
+        wrongOnlyLv='all';
+      }
+      if(!scopedWrong.length){
+        showToast('当前还没有错词，先开始一轮词库练习吧');
+        exitLibPractice(true);
+        return;
+      }
+      scopedWrong.sort((a,b)=>(b.c||1)-(a.c||1) || (b.ts||0)-(a.ts||0));
+      chosen=scopedWrong.slice(0, store.batchSize||15);
+      pool=libCollectCachedWords();
+      if(pool.length<20){
+        const fallbackLv=(lvFilter!=='all')?lvFilter:(libLevel!=='all'?libLevel:'a1');
+        try{ pool=pool.concat(await libLoadWordsForLevel(fallbackLv)); }catch(e){}
+      }
+      if(reqId!==_libReqId) return;
+    }else{
+      const rawItems=await libLoadWordsForLevel(scope);
+      if(reqId!==_libReqId) return;
+      const valid=[], seen=new Set();
+      for(let i=0;i<rawItems.length;i++){
+        const w=rawItems[i];
+        if(!w || !w.vi || !w.zh) continue;
+        const k=libWordKey(w);
+        if(!k || seen.has(k)) continue;
+        seen.add(k);
+        valid.push(w);
+      }
+      if(!valid.length){
+        showToast('该等级暂无可练习词条');
+        exitLibPractice(true);
+        return;
+      }
+      pool=valid;
+      const wrongList=[], unmastered=[], mastered=[];
+      for(let i=0;i<valid.length;i++){
+        const w=valid[i], k=libWordKey(w);
+        if(store.wrong[k]) wrongList.push(w);
+        else if(!store.mastered[k]) unmastered.push(w);
+        else mastered.push(w);
+      }
+      const ranked=[...shuffle(wrongList), ...shuffle(unmastered), ...shuffle(mastered)];
+      chosen=shuffle(ranked.slice(0, Math.min(store.batchSize||15, ranked.length)));
+    }
+    const queue=chosen.map((w, i)=>({
+      w,
+      key:libWordKey(w),
+      mode:(i%2===0)?'word':'audio',
+      isRetry:false,
+      failCount:0
+    }));
+    libPrac={
+      active:true,
+      done:false,
+      scope:isWrong?'wrong':scope,
+      wrongOnlyLv:isWrong?(wrongOnlyLv||'all'):'all',
+      queue,
+      pos:0,
+      pool,
+      opts:buildLibPracOptions(queue[0], pool),
+      answered:false,
+      pickedIdx:-1,
+      lastWasOk:false,
+      lastGapText:'',
+      showHint:false,
+      targetTotal:queue.length,
+      resolvedKeys:new Set(),
+      wrongEverKeys:new Set(),
+      wrongItems:[],
+      firstTryRight:0,
+      retryCleared:0
+    };
+    libSyncPracticeWrap();
+    drawLibPractice();
+    if(queue[0] && queue[0].mode==='audio'){
+      speakVi(queue[0].w.vi);
+    }
+  }catch(e){
+    if(reqId!==_libReqId) return;
+    exitLibPractice(false);
+    if(box) box.innerHTML=`<div class="lib-empty">练习词库加载失败（${esc(e.message)}）。<br>本地直接打开 HTML 时浏览器可能拦截 data/ 读取，部署到网站后正常。</div>`;
+  }
+}
+function answerLibPrac(optIdx){
+  if(!libPrac.active || libPrac.done || libPrac.answered) return;
+  const cur=libPrac.queue[libPrac.pos];
+  if(!cur) return;
+  const store=libLoadPracStore();
+  const isOk=(optIdx>=0 && libPrac.opts[optIdx] && !!libPrac.opts[optIdx].ok);
+  libPrac.answered=true;
+  libPrac.pickedIdx=optIdx;
+  libPrac.lastWasOk=isOk;
+  store.totalAnswered=(store.totalAnswered||0)+1;
+
+  if(isOk){
+    store.totalRight=(store.totalRight||0)+1;
+    libPrac.resolvedKeys.add(cur.key);
+    if(!cur.isRetry) libPrac.firstTryRight++;
+    else libPrac.retryCleared++;
+
+    if(libPrac.scope==='wrong'){
+      delete store.wrong[cur.key];
+      store.mastered[cur.key]=Date.now();
+      libPrac.lastGapText='已移出错词本并记为「已掌握」';
+    }else if(!libPrac.wrongEverKeys.has(cur.key)){
+      store.mastered[cur.key]=Date.now();
+      delete store.wrong[cur.key];
+      libPrac.lastGapText='一次答对，已记为「已掌握」';
+    }else{
+      libPrac.lastGapText='复现答对！本轮已攻克（仍保留在错词本，随时可专项巩固）';
+    }
+  }else{
+    libPrac.wrongEverKeys.add(cur.key);
+    if(!libPrac.wrongItems.some(x=>libWordKey(x)===cur.key)){
+      libPrac.wrongItems.push(cur.w);
+    }
+    delete store.mastered[cur.key];
+    const prev=store.wrong[cur.key];
+    store.wrong[cur.key]={
+      c:((prev&&prev.c)||0)+1,
+      ts:Date.now(),
+      vi:cur.w.vi||'',
+      zh:cur.w.zh||'',
+      level:cur.w.level||'',
+      pos:cur.w.pos||'',
+      pron:cur.w.pron||'',
+      ex:cur.w.ex||'',
+      exZh:cur.w.exZh||''
+    };
+    const rem=libPrac.queue.length-1-libPrac.pos;
+    const gap=rem<=1?rem:Math.min(rem, 2+Math.floor(Math.random()*3));
+    const nextMode=cur.mode==='word'?'audio':'word';
+    libPrac.queue.splice(libPrac.pos+1+gap, 0, {
+      w:cur.w,
+      key:cur.key,
+      mode:nextMode,
+      isRetry:true,
+      failCount:(cur.failCount||0)+1
+    });
+    const modeZh=nextMode==='audio'?'听音选义':'看词选义';
+    libPrac.lastGapText=gap===0
+      ? ('已记入错词本，下一题立即以「'+modeZh+'」复现')
+      : ('已记入错词本，将在 '+gap+' 题后切换为「'+modeZh+'」复现');
+  }
+  libSavePracStore(store);
+  drawLibPractice();
+}
+function nextLibPrac(){
+  if(!libPrac.active || libPrac.done) return;
+  libPrac.pos++;
+  if(libPrac.pos>=libPrac.queue.length){
+    libPrac.done=true;
+    drawLibPractice();
+    return;
+  }
+  const nextCur=libPrac.queue[libPrac.pos];
+  libPrac.opts=buildLibPracOptions(nextCur, libPrac.pool);
+  libPrac.answered=false;
+  libPrac.pickedIdx=-1;
+  libPrac.lastWasOk=false;
+  libPrac.lastGapText='';
+  libPrac.showHint=false;
+  drawLibPractice();
+  if(nextCur && nextCur.mode==='audio'){
+    speakVi(nextCur.w.vi);
+  }
+}
+function drawLibPractice(){
+  const box=$('libBody');
+  if(!box) return;
+  const store=libLoadPracStore();
+  const totalWrongAll=Object.keys(store.wrong).length;
+  const scopePills=LIB_WORD_LEVELS.map(l=>`<button type="button" class="lib-pill ${libPrac.scope===l[0]?'on':''}" data-lp-scope="${l[0]}">${l[0]==='all'?'全部':l[1].split(' ')[0]}</button>`).join('')
+    +`<button type="button" class="lib-pill ${libPrac.scope==='wrong'?'on':''}" data-lp-scope="wrong">错词本${totalWrongAll?' ('+totalWrongAll+')':''}</button>`;
+
+  if(libPrac.done){
+    const pct=libPrac.targetTotal?Math.round(libPrac.firstTryRight/libPrac.targetTotal*100):100;
+    const scopeName=libPrac.scope==='wrong'
+      ? (libPrac.wrongOnlyLv==='all'?'错词本':(libLevelLabel(libPrac.wrongOnlyLv)+' 错词'))
+      : libLevelLabel(libPrac.scope);
+    box.innerHTML=`<div class="lib-subbar">
+        <button type="button" class="lib-back" data-lp-exit="1">‹ 返回词库</button>
+        <span class="lib-chip">${esc(scopeName)} · 本轮结算</span>
+      </div>
+      <div class="lib-filters">${scopePills}</div>
+      <div class="lib-qcard">
+        <div class="lib-pbox-top">
+          <div class="lib-pbox-title">🎯 本轮专项练习完成</div>
+          <span class="lib-lvl">${esc(scopeName)}</span>
+        </div>
+        <div class="lib-sum-grid">
+          <div class="lib-sum-cell"><b>${libPrac.resolvedKeys.size}</b><span>本轮攻克词数</span></div>
+          <div class="lib-sum-cell"><b>${pct}%</b><span>首次正确率</span></div>
+          <div class="lib-sum-cell"><b>${libPrac.retryCleared}</b><span>错词复现攻克</span></div>
+        </div>
+        <div class="lib-pbox-desc">所有掌握记录与错词本已自动保存到本地。</div>
+        <div class="lib-pacts">
+          <button type="button" class="lib-pbtn pri" data-lp-again="1">▶ 再来一组</button>
+          ${totalWrongAll?`<button type="button" class="lib-pbtn warn" data-lp-scope="wrong">攻克错词本 (${totalWrongAll})</button>`:''}
+          <button type="button" class="lib-pbtn" data-lp-exit="1">返回词库</button>
+        </div>
+      </div>`
+      +(libPrac.wrongItems.length?`<div class="lib-meta" style="margin-top:12px"><span>本轮错词回顾 · <b>${libPrac.wrongItems.length}</b> 词</span><span>点按钮跟读</span></div>`
+        +libPrac.wrongItems.map(w=>`<div class="lib-card">
+          <div class="lib-wtop">
+            <div class="lib-whead">
+              <span class="lib-vi" lang="vi">${esc(w.vi)}</span>
+              ${w.level?`<span class="lib-lvl ${libLvlClass(w.level)}">${esc(w.level)}</span>`:''}
+              ${w.pos?`<span class="lib-pos">${esc(w.pos)}</span>`:''}
+            </div>
+            <div class="lib-acts">
+              <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">🔊</button>
+              <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" title="慢速跟读">🐢</button>
+            </div>
+          </div>
+          <div class="lib-wmean"><span class="lib-zh">${esc(w.zh||'')}</span>${w.pron?`<span class="lib-pron">${esc(w.pron)}</span>`:''}</div>
+        </div>`).join(''):'');
+    return;
+  }
+
+  const cur=libPrac.queue[libPrac.pos];
+  if(!cur){ libPrac.done=true; drawLibPractice(); return; }
+  const w=cur.w;
+  const doneCnt=libPrac.resolvedKeys.size;
+  const totCnt=Math.max(1, libPrac.targetTotal);
+  const pct=Math.min(100, Math.round(doneCnt/totCnt*100));
+  const pendingRetry=libPrac.queue.slice(libPrac.pos).filter(x=>x.isRetry).length;
+  const isAudio=(cur.mode==='audio');
+  const nextLabel=(libPrac.pos+1>=libPrac.queue.length)?'查看本轮结果 →':'下一题 →';
+
+  const stageHtml=isAudio
+    ? `<button type="button" class="lib-qaudio-btn" data-lib-say="${esc(w.vi)}">🔊 播放读音</button>
+       <div class="lib-qaudio-sub">
+         <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="padding:0 12px">🐢 慢速 ${ttsSlowRate}x</button>
+         ${(!libPrac.answered && !libPrac.showHint)?`<button type="button" class="lib-say" data-lp-hint="1" style="padding:0 12px">👁 看词提示</button>`:''}
+       </div>
+       ${(libPrac.showHint || libPrac.answered)?`<div class="lib-qhint" lang="vi">${esc(w.vi)}</div>`:`<div class="lib-qtip">听越南语发音，选出对应中文释义</div>`}`
+    : `<div class="lib-qword" lang="vi">${esc(w.vi)}</div>
+       <div class="lib-qaudio-sub">
+         <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" style="padding:0 12px">🔊 朗读</button>
+         <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="padding:0 12px">🐢 慢速 ${ttsSlowRate}x</button>
+       </div>
+       <div class="lib-qtip">看越南语词卡，选出对应中文释义</div>`;
+
+  const optsHtml=libPrac.opts.map((o, i)=>{
+    let cls='lib-qchoice';
+    let mark='';
+    if(libPrac.answered){
+      if(o.ok){ cls+=' is-ok'; mark='✓'; }
+      else if(i===libPrac.pickedIdx){ cls+=' is-bad'; mark='✕'; }
+      else cls+=' is-dim';
+    }
+    return `<button type="button" class="${cls}" data-lp-opt="${i}" ${libPrac.answered?'disabled':''}>
+      <span class="lib-qk">${String.fromCharCode(65+i)}</span>
+      <span class="lib-qt">${esc(o.zh)}</span>
+      <span class="lib-qm">${mark}</span>
+    </button>`;
+  }).join('');
+
+  const fbHtml=libPrac.answered
+    ? `<div class="lib-qfb ${libPrac.lastWasOk?'ok':'bad'}">
+        <div class="lib-qfb-hd">
+          <span>${libPrac.lastWasOk?'✓ 回答正确':(libPrac.pickedIdx===-2?'已标记不认识':'✕ 选错了')}</span>
+          <span style="font-size:12px;font-weight:600">${esc(libPrac.lastGapText)}</span>
+        </div>
+        <div class="lib-qfb-word">
+          <div>
+            <b lang="vi" style="font-size:16px;color:var(--ink)">${esc(w.vi)}</b>
+            ${w.pron?` <span class="lib-pron">${esc(w.pron)}</span>`:''}
+            <span style="margin-left:6px;color:var(--ink2)">${esc(w.zh||'')}</span>
+          </div>
+          <div class="lib-acts">
+            <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" style="height:26px;min-width:28px;padding:0 8px">🔊</button>
+            <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="height:26px;min-width:28px;padding:0 8px">🐢</button>
+          </div>
+        </div>
+        ${w.ex?`<div class="lib-wex" style="margin-top:8px">
+          <div class="lib-wex-top">
+            <div class="lib-wex-vi" lang="vi">${esc(w.ex)}</div>
+            <button type="button" class="lib-say" data-lib-say="${esc(w.ex)}" style="height:25px;min-width:26px;padding:0 7px;font-size:11.5px">🔊</button>
+          </div>
+          ${w.exZh?`<div class="lib-wex-zh">${esc(w.exZh)}</div>`:''}
+        </div>`:''}
+      </div>`
+    : '';
+
+  box.innerHTML=`<div class="lib-subbar">
+      <button type="button" class="lib-back" data-lp-exit="1">‹ 返回词库</button>
+      <span class="lib-chip">已攻克 ${doneCnt}/${totCnt}${pendingRetry?' · 待复现 '+pendingRetry:''}</span>
+    </div>
+    <div class="lib-filters">${scopePills}</div>
+    <div class="lib-pbar" style="margin:0 0 10px"><i style="width:${pct}%"></i></div>
+    <div class="lib-qcard">
+      <div class="lib-qhead">
+        <div class="lib-qtags">
+          <span class="lib-qmode">${isAudio?'🎧 听音选义':'📖 看词选义'}</span>
+          ${cur.isRetry?`<span class="lib-qretry">🔁 错词复现${cur.failCount>1?' ×'+cur.failCount:''}</span>`:''}
+        </div>
+        <div class="lib-qtags">
+          ${w.level?`<span class="lib-lvl ${libLvlClass(w.level)}">${esc(w.level)}</span>`:''}
+          ${(w.pos && (!isAudio || libPrac.answered))?`<span class="lib-pos">${esc(w.pos)}</span>`:''}
+        </div>
+      </div>
+      <div class="lib-qstage">${stageHtml}</div>
+      <div class="lib-qopts-grid">${optsHtml}</div>
+      ${fbHtml}
+      <div class="lib-qfoot">
+        ${libPrac.answered
+          ? `<button type="button" class="lib-pbtn pri" data-lp-next="1">${nextLabel}</button>`
+          : `<button type="button" class="lib-pbtn pri" disabled>请选择正确的中文释义</button>
+             <button type="button" class="lib-pbtn" data-lp-skip="1">不认识</button>`}
+      </div>
+    </div>`;
+}
+
+if(!window.__libPracKeyWired){
+  window.__libPracKeyWired=true;
+  document.addEventListener('keydown', e=>{
+    if(view!=='lib' || libTab!=='words' || !libPrac.active || libPrac.done) return;
+    const tag=(document.activeElement&&document.activeElement.tagName)||'';
+    if(tag==='INPUT' || tag==='TEXTAREA') return;
+    if(!libPrac.answered && ['1','2','3','4'].includes(e.key)){
+      const i=(+e.key)-1;
+      if(libPrac.opts[i]){ e.preventDefault(); answerLibPrac(i); }
+    }else if(libPrac.answered && (e.key==='Enter' || e.key===' ')){
+      e.preventDefault(); nextLibPrac();
+    }else if(e.key==='r' || e.key==='R'){
+      const cur=libPrac.queue[libPrac.pos];
+      if(cur && cur.w && cur.w.vi){ e.preventDefault(); speakVi(cur.w.vi); }
+    }
+  });
+}
+
 async function renderLibView(){
   $('lessonName').textContent='扩展资料库';
   $('kicker').textContent='独立资料库 · 按需加载';
   $('prompt').textContent='越学资料库';
   $('promptSpk').innerHTML='';
-  $('sub').textContent='词库分级 · 课程目录 · 实用场景 · 字母发音';
+  $('sub').textContent='词库分级与专项练习 · 课程目录 · 实用场景 · 字母发音';
   $('chips').innerHTML='';
   const tabs=[
     ['words','词库','<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>'],
@@ -7001,7 +7605,7 @@ async function renderLibView(){
     ['book','场景手册','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg>'],
     ['alpha','字母','<svg viewBox="0 0 24 24"><path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 12h4v6h-4z"/></svg>']
   ];
-  $('stage').innerHTML=`<div class="lib-wrap">
+  $('stage').innerHTML=`<div class="lib-wrap ${(libTab==='words'&&libPrac.active)?'is-practicing':''}">
     <div class="lib-nav" role="tablist">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${libTab===t[0]}" data-lt="${t[0]}" class="${libTab===t[0]?'on':''}">${t[2]}<span>${t[1]}</span></button>`).join('')}</div>
     <div class="lib-search">
       <span class="lib-si" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
@@ -7014,10 +7618,12 @@ async function renderLibView(){
   $('stage').querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{
     const next=b.dataset.lt;
     if(next===libTab){
+      if(next==='words' && libPrac.active){ exitLibPractice(true); return; }
       if(next==='courses' && libUnitIdx!==null){ libUnitIdx=null; drawLibBody(); }
       else if(next==='book' && libSceneIdx!==null){ libSceneIdx=null; drawLibBody(); }
       return;
     }
+    exitLibPractice(false);
     libTab=next; libLimit=60; libSceneLimit=40;
     libUnitIdx=null; libSceneIdx=null;
     renderLibView();
@@ -7037,7 +7643,8 @@ async function renderLibView(){
     drawLibBody();
   };
   wireLibBodyEvents();
-  drawLibBody();
+  if(libTab==='words' && libPrac.active) drawLibPractice();
+  else drawLibBody();
 }
 
 function wireLibBodyEvents(){
@@ -7049,6 +7656,61 @@ function wireLibBodyEvents(){
     if(say){ e.stopPropagation(); speakVi(say.dataset.libSay, say); return; }
     const slow=e.target.closest('[data-lib-slow]');
     if(slow){ e.stopPropagation(); speakVi(slow.dataset.libSlow, slow, ttsSlowRate); return; }
+
+    /* 词库专项练习闭环事件 */
+    const ps=e.target.closest('[data-lp-size]');
+    if(ps){
+      const store=libLoadPracStore();
+      store.batchSize=+ps.dataset.lpSize||15;
+      libSavePracStore(store);
+      drawLibBody(); return;
+    }
+    const pst=e.target.closest('[data-lp-start]');
+    if(pst){ startLibPractice(pst.dataset.lpStart); return; }
+    const pwr=e.target.closest('[data-lp-wrong]');
+    if(pwr){ startLibPractice('wrong', pwr.dataset.lpWrong||'all'); return; }
+    if(e.target.closest('[data-lp-reset]')){
+      openModal({
+        title:'清空词库专项进度',
+        desc:'将清空扩展资料库词库的「已掌握」与「错词本」记录（不影响主课程刷题与错题复习），确定继续吗？',
+        confirmText:'确认清空',
+        danger:true,
+        onConfirm:()=>{
+          const store=libLoadPracStore();
+          store.mastered={}; store.wrong={}; store.totalAnswered=0; store.totalRight=0;
+          libSavePracStore(store);
+          libWordStatus='all';
+          showToast('已清空资料库词库练习进度');
+          drawLibBody();
+        }
+      });
+      return;
+    }
+    const wst=e.target.closest('[data-lwst]');
+    if(wst){ libWordStatus=wst.dataset.lwst; libLimit=60; drawLibBody(); return; }
+    if(e.target.closest('[data-lp-exit]')){ exitLibPractice(true); return; }
+    const lps=e.target.closest('[data-lp-scope]');
+    if(lps){
+      const sc=lps.dataset.lpScope;
+      if(sc==='wrong') startLibPractice('wrong', 'all');
+      else startLibPractice(sc);
+      return;
+    }
+    if(e.target.closest('[data-lp-again]')){
+      if(libPrac.scope==='wrong') startLibPractice('wrong', libPrac.wrongOnlyLv);
+      else startLibPractice(libPrac.scope);
+      return;
+    }
+    if(e.target.closest('[data-lp-hint]')){
+      libPrac.showHint=true;
+      drawLibPractice(); return;
+    }
+    const optBtn=e.target.closest('[data-lp-opt]');
+    if(optBtn && !optBtn.disabled){ answerLibPrac(+optBtn.dataset.lpOpt); return; }
+    if(e.target.closest('[data-lp-skip]')){ answerLibPrac(-2); return; }
+    if(e.target.closest('[data-lp-next]')){ nextLibPrac(); return; }
+
+    /* 原有资料库筛选与浏览事件 */
     const ll=e.target.closest('[data-ll]');
     if(ll){ libLevel=ll.dataset.ll; libLimit=60; drawLibBody(); return; }
     const cl=e.target.closest('[data-clv]');
@@ -7088,26 +7750,96 @@ function wireLibBodyEvents(){
 
 async function drawLibBody(){
   const box=$('libBody'); if(!box) return;
+  if(libTab==='words' && libPrac.active){
+    libSyncPracticeWrap();
+    drawLibPractice();
+    return;
+  }
+  libSyncPracticeWrap();
   const reqId=++_libReqId;
   const q=libNorm(libQuery.trim());
   try{
     if(libTab==='words'){
-      const levels=[['all','全部'],['a1','A1 入门'],['a2','A2 基础'],['b1','B1 进阶'],['b2','B2 中高'],['book','词书精选']];
-      const load=libLevel==='all'?['a1','a2','b1','b2','book']:[libLevel];
-      const chunks=await Promise.all(load.map(l=>libLoad('lib-words-'+l).then(arr=>{const list=Array.isArray(arr)?arr:[];const defLv=l==='book'?'词书':l.toUpperCase();for(let k=0;k<list.length;k++){if(list[k]&&!list[k].level) list[k].level=defLv;}return list;})));
+      const items=await libLoadWordsForLevel(libLevel);
       if(reqId!==_libReqId) return;
-      let items=[];
-      for(let i=0;i<chunks.length;i++) items=items.concat(chunks[i]);
-      const filtered=q?items.filter(w=>libItemText(w,'word').includes(q)):items;
+      const store=libLoadPracStore();
+      let lvMastered=0, lvWrong=0, lvValid=0;
+      const seenKeys=new Set();
+      for(let i=0;i<items.length;i++){
+        const k=libWordKey(items[i]);
+        if(!k || seenKeys.has(k)) continue;
+        seenKeys.add(k);
+        lvValid++;
+        if(store.mastered[k]) lvMastered++;
+        if(store.wrong[k]) lvWrong++;
+      }
+      const totalWrongAll=Object.keys(store.wrong).length;
+      const lvPct=lvValid?Math.round(lvMastered/lvValid*100):0;
+      const curLvName=libLevelLabel(libLevel);
+      const hasAnyProgress=lvMastered>0 || totalWrongAll>0 || store.totalAnswered>0;
+
+      let filtered=q?items.filter(w=>libItemText(w,'word').includes(q)):items;
+      if(libWordStatus==='mastered'){
+        filtered=filtered.filter(w=>!!store.mastered[libWordKey(w)]);
+      }else if(libWordStatus==='unmastered'){
+        filtered=filtered.filter(w=>!store.mastered[libWordKey(w)]);
+      }else if(libWordStatus==='wrong'){
+        filtered=filtered.filter(w=>!!store.wrong[libWordKey(w)]);
+      }
       const shown=filtered.slice(0,libLimit);
-      box.innerHTML=`<div class="lib-filters">${levels.map(l=>`<button type="button" class="lib-pill ${libLevel===l[0]?'on':''}" data-ll="${l[0]}">${l[1]}</button>`).join('')}</div>
-      <div class="lib-meta"><span>共 <b>${filtered.length}</b> 条词目（已与主课去重）</span><span>${libLevel==='all'?'全等级':levels.find(x=>x[0]===libLevel)[1]}</span></div>`
-      +(shown.length?shown.map(w=>`<div class="lib-card">
+
+      const wrongBtnHtml=(libLevel!=='all' && lvWrong>0)
+        ? `<button type="button" class="lib-pbtn warn" data-lp-wrong="${esc(libLevel)}">错词复现 (${lvWrong})</button>`
+        : (totalWrongAll>0
+          ? `<button type="button" class="lib-pbtn warn" data-lp-wrong="all">${libLevel==='all'?'错词复现':'全部错词'} (${totalWrongAll})</button>`
+          : `<button type="button" class="lib-pbtn" disabled>错词本 (0)</button>`);
+
+      const pracCardHtml=`<div class="lib-pbox">
+        <div class="lib-pbox-top">
+          <div class="lib-pbox-title">
+            <span>词库专项练习</span>
+            <span class="lib-lvl ${libLvlClass(libLevel)}">${esc(curLvName)}</span>
+          </div>
+          <span class="lib-pbox-stat">已掌握 <b>${lvMastered}</b> / ${lvValid}（${lvPct}%）</span>
+        </div>
+        <div class="lib-pbar"><i style="width:${lvPct}%"></i></div>
+        <div class="lib-pbox-desc">看词选义 + 听音选义交替 · 错词隔 2–4 题换题型复现 · 进度与错题本地保存</div>
+        <div class="lib-pbox-row">
+          <div class="lib-psizes">
+            <span style="font-size:12px;color:var(--ink3)">每轮</span>
+            ${LIB_PRAC_SIZES.map(sz=>`<button type="button" class="lib-psize ${store.batchSize===sz?'on':''}" data-lp-size="${sz}">${sz} 词</button>`).join('')}
+          </div>
+          ${hasAnyProgress?`<button type="button" class="lib-pbtn ghost" data-lp-reset="1" style="height:27px">重置进度</button>`:''}
+        </div>
+        <div class="lib-pacts">
+          <button type="button" class="lib-pbtn pri" data-lp-start="${esc(libLevel)}" ${lvValid?'':'disabled'}>${lvMastered>0?'▶ 继续专项练习':'▶ 开始专项练习'}</button>
+          ${wrongBtnHtml}
+        </div>
+      </div>`;
+
+      box.innerHTML=`<div class="lib-filters">${LIB_WORD_LEVELS.map(l=>`<button type="button" class="lib-pill ${libLevel===l[0]?'on':''}" data-ll="${l[0]}">${l[1]}</button>`).join('')}</div>`
+      +pracCardHtml
+      +`<div class="lib-stbar">
+        <div class="lib-stpills">
+          <button type="button" class="lib-stpill ${libWordStatus==='all'?'on':''}" data-lwst="all">全部 (${lvValid})</button>
+          <button type="button" class="lib-stpill ${libWordStatus==='unmastered'?'on':''}" data-lwst="unmastered">未掌握 (${Math.max(0,lvValid-lvMastered)})</button>
+          <button type="button" class="lib-stpill ${libWordStatus==='mastered'?'on':''}" data-lwst="mastered">已掌握 (${lvMastered})</button>
+          <button type="button" class="lib-stpill ${libWordStatus==='wrong'?'on':''}" data-lwst="wrong">错词 (${lvWrong})</button>
+        </div>
+      </div>
+      <div class="lib-meta"><span>当前显示 <b>${filtered.length}</b> 条词目（已与主课去重）</span><span>${esc(curLvName)}</span></div>`
+      +(shown.length?shown.map(w=>{
+        const wk=libWordKey(w);
+        const isM=!!store.mastered[wk];
+        const wRec=store.wrong[wk];
+        return `<div class="lib-card">
         <div class="lib-wtop">
           <div class="lib-whead">
             <span class="lib-vi" lang="vi">${esc(w.vi)}</span>
             ${w.level?`<span class="lib-lvl ${libLvlClass(w.level)}">${esc(w.level)}</span>`:''}
             ${w.pos?`<span class="lib-pos">${esc(w.pos)}</span>`:''}
+            ${isM?`<span class="lib-stbadge ok">已掌握</span>`:''}
+            ${wRec?`<span class="lib-stbadge bad">错 ×${wRec.c||1}</span>`:''}
           </div>
           <div class="lib-acts">
             <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">🔊</button>
@@ -7125,7 +7857,8 @@ async function drawLibBody(){
           </div>
           ${w.exZh?`<div class="lib-wex-zh">${esc(w.exZh)}</div>`:''}
         </div>`:''}
-      </div>`).join(''):`<div class="lib-empty">没有找到匹配的词条，试试换个关键词或切换等级</div>`)
+      </div>`;
+      }).join(''):`<div class="lib-empty">没有找到匹配的词条，试试换个关键词、等级或掌握状态</div>`)
       +(filtered.length>libLimit?`<button type="button" class="lib-more" id="libMore">加载更多（已显示 ${libLimit} / ${filtered.length}）</button>`:'');
     }else if(libTab==='courses'){
       const raw=await libLoad('lib-courses');
