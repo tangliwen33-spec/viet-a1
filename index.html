@@ -2194,6 +2194,267 @@ main .sub{font-size:13px !important;margin:4px 0 0 !important}
 
 </style>
 
+
+<style id="viet-a1-media-upgrade">
+/* =====================================================================
+   21) 质感配图 + 统一卡片 + 留白呼吸感 + 首页一键直达 + 浅灰蓝导航校准
+   - 仅使用 transform / opacity 动画，零 backdrop-filter，不卡顿
+   - 固定 aspect-ratio 防 CLS，图片失败平滑渐变兜底
+   ===================================================================== */
+:root{
+  --va-r:16px;
+  --va-gap:12px;
+  --va-sel-bg:#E7EFFA;
+  --va-sel-bd:rgba(52,108,176,.28);
+  --va-sel-ink:#24548C;
+  --va-border:rgba(15,23,42,.075);
+  --va-shadow:0 2px 12px -4px rgba(15,23,42,.07),0 1px 2px rgba(15,23,42,.03);
+}
+
+/* 1) 呼吸感与移动端优先 + 桌面端兼顾 */
+main{
+  max-width:600px;
+  padding:0 16px 24px !important;
+}
+.top,#backbar,.chips-wrap{
+  max-width:600px;
+}
+@media (min-width:768px){
+  main,.top,#backbar,.chips-wrap{
+    max-width:760px !important;
+  }
+  .ui-grid2,.feat2,.big2,.hgrid2,.lib-sgrid{
+    gap:14px !important;
+  }
+  .lib-sgrid{
+    grid-template-columns:repeat(3,1fr) !important;
+  }
+  .va-quick-grid{
+    grid-template-columns:repeat(4,1fr) !important;
+  }
+}
+
+/* 2) 底部导航定版结构/顺序/图标/文字不动，选中态校准为浅灰蓝，仅用 transform/opacity */
+body.lg-dual-on #tabbar.lggc{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  box-shadow:0 0 0 0.5px rgba(15,23,42,.08),0 8px 20px -6px rgba(15,23,42,.12) !important;
+}
+body.lg-dual-on #lg-regular-pill{
+  background:var(--va-sel-bg) !important;
+  box-shadow:inset 0 0 0 1px var(--va-sel-bd) !important;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .14s ease !important;
+}
+body.lg-dual-on .tab{
+  will-change:auto !important;
+}
+body.lg-dual-on .tab.on,
+body.lg-dual-on .tab.passing{
+  color:var(--va-sel-ink) !important;
+}
+body.lg-dual-on .tab .tibg{
+  will-change:auto !important;
+  transition:transform .2s cubic-bezier(.22,1,.36,1) !important;
+}
+body.lg-dual-on #tabSlider .tab-lens-refract{
+  box-shadow:inset 0 0 0 1px var(--va-sel-bd),0 4px 12px -4px rgba(36,84,140,.14) !important;
+}
+
+/* 3) 首页搜索框强化显眼度与留白 */
+.dict-bar.dict-hero{
+  margin:14px 0 14px !important;
+  height:52px !important;
+  padding:6px 7px 6px 15px !important;
+  border-radius:16px !important;
+  border:1.5px solid rgba(52,108,176,.22) !important;
+  box-shadow:0 4px 14px -6px rgba(36,84,140,.14),0 1px 2px rgba(15,23,42,.04) !important;
+}
+.dict-bar.dict-hero:focus-within{
+  border-color:var(--va-sel-ink) !important;
+  box-shadow:0 0 0 3px rgba(52,108,176,.14) !important;
+}
+.dict-bar.dict-hero .di{
+  color:var(--va-sel-ink) !important;
+}
+
+/* 4) 首页“继续学习 + 常用一键直达”快捷坞 */
+.va-quick-dock{
+  margin:0 0 18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.va-continue-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:var(--va-r);
+  background:linear-gradient(135deg,#24548C 0%,#356CAE 100%);
+  color:#FFFFFF;
+  border:0;
+  width:100%;
+  text-align:left;
+  font:inherit;
+  cursor:pointer;
+  box-shadow:0 8px 20px -10px rgba(36,84,140,.52);
+  transition:transform .14s ease,opacity .14s ease;
+}
+.va-continue-bar:active{transform:scale(.986);opacity:.95}
+.va-cb-left{min-width:0;flex:1}
+.va-cb-kicker{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:11.5px;font-weight:700;letter-spacing:.01em;
+  padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.18);color:#FFFFFF;
+}
+.va-cb-title{
+  display:block;font-size:16px;font-weight:750;margin-top:6px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.va-cb-sub{
+  display:block;font-size:12.5px;color:rgba(255,255,255,.84);margin-top:2px;
+}
+.va-cb-go{
+  flex:none;height:34px;padding:0 13px;border-radius:999px;
+  background:#FFFFFF;color:#24548C;font-size:13px;font-weight:750;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.va-quick-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.va-qbtn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:11px 6px;border-radius:14px;
+  background:#FFFFFF;border:1px solid var(--va-border);
+  box-shadow:var(--va-shadow);
+  color:var(--ink);font:inherit;cursor:pointer;
+  transition:transform .14s ease,opacity .14s ease;
+}
+.va-qbtn:active{transform:scale(.96)}
+.va-qbtn .va-qic{
+  width:32px;height:32px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--va-sel-bg);color:var(--va-sel-ink);
+  font-size:16px;font-weight:700;
+}
+.va-qbtn.is-warn .va-qic{background:#FEF1F1;color:#C03227}
+.va-qbtn b{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+.va-qbtn span{font-size:11px;color:var(--ink3);line-height:1.2}
+
+/* 5) 统一图文封面卡片系统（固定比例防 CLS + 克制遮罩 + 渐变兜底） */
+.va-has-cover{
+  overflow:hidden !important;
+  padding:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  border-radius:var(--va-r) !important;
+  border:1px solid var(--va-border) !important;
+  box-shadow:var(--va-shadow) !important;
+  background:#FFFFFF !important;
+}
+.va-has-cover .va-card-body{
+  padding:13px 14px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+}
+.va-has-cover.va-compact .va-card-body{
+  padding:11px 12px 12px;
+}
+.va-cover{
+  position:relative;
+  width:100%;
+  aspect-ratio:16 / 9;
+  overflow:hidden;
+  background:var(--va-fb-bg,linear-gradient(135deg,#DCE8F7 0%,#C4D8F0 100%));
+  flex:none;
+}
+.va-cover.va-ratio-43{
+  aspect-ratio:4 / 3;
+}
+.va-cover img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:block;
+  opacity:0;
+  transition:opacity .26s ease;
+}
+.va-cover img.is-loaded{
+  opacity:1;
+}
+.va-cover.is-fallback img{
+  display:none !important;
+}
+.va-cover .va-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,
+    rgba(15,23,42,.06) 0%,
+    rgba(15,23,42,.14) 48%,
+    rgba(15,23,42,.64) 100%);
+}
+.va-cover.is-fallback .va-scrim{
+  background:linear-gradient(180deg,
+    rgba(15,23,42,.02) 0%,
+    rgba(15,23,42,.18) 100%);
+}
+.va-cover .va-fb-glyph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:28px;opacity:.55;pointer-events:none;
+}
+.va-cover img.is-loaded ~ .va-fb-glyph{
+  opacity:0;
+}
+.va-cover .va-tag{
+  position:absolute;left:10px;top:10px;z-index:2;
+  display:inline-flex;align-items:center;height:22px;padding:0 8px;
+  border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;
+  background:rgba(255,255,255,.92);color:#1E3A5F;
+  box-shadow:0 2px 6px rgba(15,23,42,.12);
+}
+.va-cover .va-cap{
+  position:absolute;left:10px;right:10px;bottom:9px;z-index:2;
+  color:#FFFFFF;font-size:13.5px;font-weight:750;line-height:1.25;
+  text-shadow:0 1px 4px rgba(15,23,42,.42);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* 横向词书滚动卡统一图文尺寸与留白 */
+.gscroll{
+  gap:12px !important;
+  padding:8px 4px 16px !important;
+}
+.gcard.va-has-cover{
+  flex:0 0 162px !important;
+  min-height:178px !important;
+}
+.gcard.va-has-cover .va-cover{
+  aspect-ratio:4 / 3;
+}
+
+/* 分组间距加大，提升呼吸感 */
+.sect-h{
+  margin:24px 0 10px 2px !important;
+  font-size:13.5px !important;
+  font-weight:700 !important;
+  color:var(--ink2) !important;
+}
+.ui-list-card,.hcard,.lesson-card,.lib-ccard{
+  margin-top:12px !important;
+}
+.today-card{
+  margin-top:12px !important;
+  padding:16px 18px !important;
+}
+@media (prefers-reduced-motion:reduce){
+  .va-cover img,.va-continue-bar,.va-qbtn{transition:none !important}
+}
+</style>
 </head>
 <body>
 
@@ -9764,6 +10025,301 @@ if ('serviceWorker' in navigator) {
     const cur = bar.querySelector('.tab.on');
     syncTab(cur ? cur.dataset.v : 'home', true);
   });
+})();
+</script>
+
+<script id="viet-a1-media-upgrade-js">
+(function(){
+  'use strict';
+  if(window.__VA_MEDIA_UPGRADED__) return;
+  window.__VA_MEDIA_UPGRADED__ = true;
+
+  /* 越南生活/美食/市场/旅行/交通/日常学习免版税 Unsplash 直链库（带尺寸压缩参数与纯色渐变兜底） */
+  var IMG_BASE = function(id, w, q){
+    return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=' + q;
+  };
+  var MEDIA_THEMES = {
+    hanoi:   { id:'1555921015-5532091f6026', tag:'越南生活', glyph:'🏮', fb:'linear-gradient(135deg,#D8E6F5 0%,#B4CCE8 100%)' },
+    food:    { id:'1582878826629-29b7ad1cdc43', tag:'越南美食', glyph:'🍜', fb:'linear-gradient(135deg,#F3E6D8 0%,#E2C9AE 100%)' },
+    coffee:  { id:'1509042239860-f550ce710b93', tag:'咖啡日常', glyph:'☕', fb:'linear-gradient(135deg,#EDE2D8 0%,#D5BFA9 100%)' },
+    market:  { id:'1528127269322-539801943592', tag:'集市购物', glyph:'🧺', fb:'linear-gradient(135deg,#E2EFE6 0%,#C2DEC9 100%)' },
+    travel:  { id:'1504457047772-27faf1c00561', tag:'越南旅行', glyph:'⛵', fb:'linear-gradient(135deg,#D9ECF2 0%,#B5D9E6 100%)' },
+    traffic: { id:'1583417319070-4a69db38a482', tag:'街头交通', glyph:'🛵', fb:'linear-gradient(135deg,#E4E8F2 0%,#C8D2E8 100%)' },
+    study:   { id:'1456513080510-7bf3a84b82f8', tag:'日常学习', glyph:'📖', fb:'linear-gradient(135deg,#E6ECF8 0%,#CBD9F0 100%)' },
+    listen:  { id:'1511671782779-c97d3d27a1d4', tag:'听力跟读', glyph:'🎧', fb:'linear-gradient(135deg,#E5E8F5 0%,#C7CFE8 100%)' },
+    number:  { id:'1554224155-6726b3ff858f', tag:'数字消费', glyph:'🔢', fb:'linear-gradient(135deg,#E6F0EC 0%,#C6DFD5 100%)' },
+    culture: { id:'1559592413-7cec4d0cae2b', tag:'汉越文化', glyph:'🏛️', fb:'linear-gradient(135deg,#F0E8DC 0%,#DDD0BC 100%)' },
+    health:  { id:'1505751172876-fa1923c5c528', tag:'生活健康', glyph:'🌿', fb:'linear-gradient(135deg,#E2F0E8 0%,#C0DEC9 100%)' },
+    city:    { id:'1557750255-c76072a7aad1', tag:'河内街景', glyph:'🌇', fb:'linear-gradient(135deg,#EAE6F2 0%,#D1C8E4 100%)' }
+  };
+
+  var THEME_KEYS = Object.keys(MEDIA_THEMES);
+
+  function pickMediaByText(text, fallbackIdx){
+    var t = String(text || '').toLowerCase();
+    if(/河粉|美食|餐|吃|饭|点菜|水果|蔬菜|食|phở|bún|food/.test(t)) return MEDIA_THEMES.food;
+    if(/咖啡|茶|饮|cà phê|coffee/.test(t)) return MEDIA_THEMES.coffee;
+    if(/市场|购物|买|价格|砍价|超市|商店|chợ|shop/.test(t)) return MEDIA_THEMES.market;
+    if(/旅行|旅游|下龙|酒店|机场|风景|度假|景点|du lịch/.test(t)) return MEDIA_THEMES.travel;
+    if(/交通|问路|出行|摩托|公交|打车|地铁|方向|xe|đường/.test(t)) return MEDIA_THEMES.traffic;
+    if(/听|盲听|跟读|发音|语音|朗读/.test(t)) return MEDIA_THEMES.listen;
+    if(/数字|时间|日期|电话|钱|盾/.test(t)) return MEDIA_THEMES.number;
+    if(/汉越|文化|历史|城市|河内|国家/.test(t)) return MEDIA_THEMES.culture;
+    if(/看病|健康|身体|医院|天气|季节/.test(t)) return MEDIA_THEMES.health;
+    if(/ai 课|场景|对话|初次|见面|问候|介绍|家庭/.test(t)) return MEDIA_THEMES.hanoi;
+    if(/词|默写|阅读|语法|随练|练习|课|bài|资料库|词书|字母/.test(t)) return MEDIA_THEMES.study;
+    return MEDIA_THEMES[THEME_KEYS[(fallbackIdx || 0) % THEME_KEYS.length]];
+  }
+
+  /* 懒加载观察器：非首屏图片仅进入视口附近 120px 才写入 src/srcset，不预加载 */
+  var imgObserver = null;
+  function loadImgEl(img){
+    if(!img || img.dataset.vaStarted) return;
+    img.dataset.vaStarted = '1';
+    var src = img.getAttribute('data-src');
+    var srcset = img.getAttribute('data-srcset');
+    if(srcset) img.setAttribute('srcset', srcset);
+    if(src) img.setAttribute('src', src);
+  }
+  if('IntersectionObserver' in window){
+    imgObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          loadImgEl(entry.target);
+          imgObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '120px 0px', threshold: 0.01 });
+  }
+
+  function createCoverEl(media, opts){
+    opts = opts || {};
+    var box = document.createElement('div');
+    box.className = 'va-cover' + (opts.ratio === '43' ? ' va-ratio-43' : '');
+    box.style.setProperty('--va-fb-bg', media.fb);
+
+    var img = document.createElement('img');
+    img.alt = opts.alt || media.tag || '越南语学习场景';
+    img.setAttribute('loading', opts.eager ? 'eager' : 'lazy');
+    img.setAttribute('decoding', 'async');
+    img.setAttribute('sizes', opts.ratio === '43' ? '(max-width: 600px) 46vw, 240px' : '(max-width: 600px) 92vw, 380px');
+    img.setAttribute('data-src', IMG_BASE(media.id, 640, 70));
+    img.setAttribute('data-srcset', IMG_BASE(media.id, 400, 68) + ' 400w, ' + IMG_BASE(media.id, 800, 72) + ' 800w');
+
+    img.addEventListener('load', function(){
+      img.classList.add('is-loaded');
+    });
+    img.addEventListener('error', function(){
+      box.classList.add('is-fallback');
+    });
+
+    var glyph = document.createElement('span');
+    glyph.className = 'va-fb-glyph';
+    glyph.setAttribute('aria-hidden', 'true');
+    glyph.textContent = media.glyph || '🇻🇳';
+
+    var scrim = document.createElement('div');
+    scrim.className = 'va-scrim';
+    scrim.setAttribute('aria-hidden', 'true');
+
+    var tag = document.createElement('span');
+    tag.className = 'va-tag';
+    tag.textContent = opts.tag || media.tag;
+
+    box.appendChild(img);
+    box.appendChild(glyph);
+    box.appendChild(scrim);
+    box.appendChild(tag);
+
+    if(opts.caption){
+      var cap = document.createElement('span');
+      cap.className = 'va-cap';
+      cap.textContent = opts.caption;
+      box.appendChild(cap);
+    }
+
+    if(opts.eager || !imgObserver){
+      loadImgEl(img);
+    }else{
+      imgObserver.observe(img);
+    }
+    return box;
+  }
+
+  function enhanceCardWithCover(card, ratio, idx, eager){
+    if(!card || card.dataset.vaMedia === '1') return;
+    if(card.closest('.lib-wrap.is-practicing')) return;
+    var text = (card.textContent || '').trim();
+    if(!text) return;
+
+    card.dataset.vaMedia = '1';
+    var media = pickMediaByText(text, idx);
+    var titleEl = card.querySelector('.ui-ltitle, .ui-gtitle, .htitle, .feat-title, .lib-ctitle, .lib-stitle, b');
+    var capText = titleEl ? titleEl.textContent.trim() : '';
+
+    var body = document.createElement('div');
+    body.className = 'va-card-body';
+    while(card.firstChild){
+      body.appendChild(card.firstChild);
+    }
+
+    var cover = createCoverEl(media, {
+      ratio: ratio,
+      eager: !!eager,
+      alt: capText || media.tag,
+      caption: ratio === '43' ? '' : ''
+    });
+
+    card.classList.add('va-has-cover');
+    if(ratio === '43') card.classList.add('va-compact');
+    card.appendChild(cover);
+    card.appendChild(body);
+  }
+
+  /* 首页“继续学习 + 常用一键直达”操作坞（严格复用现有全局路由与函数） */
+  function injectHomeQuickDock(stage){
+    if(!stage) return;
+    if(typeof view !== 'undefined' && view !== 'home') return;
+    if(stage.querySelector('.va-quick-dock')) return;
+
+    var hasSess = (typeof savedSession !== 'undefined' && savedSession && Array.isArray(savedSession.order) && savedSession.order.length);
+    var dueCount = 0;
+    try{
+      if(typeof getSrsStats === 'function'){
+        dueCount = (getSrsStats().due || []).length;
+      }
+    }catch(e){}
+
+    var dock = document.createElement('section');
+    dock.className = 'va-quick-dock';
+    dock.setAttribute('aria-label', '继续学习与快捷入口');
+
+    var contTitle = hasSess
+      ? ('继续 · ' + (savedSession.label || '上次进度'))
+      : '开始今日 5 句随练';
+    var contSub = hasSess
+      ? ('进度 第 ' + ((savedSession.idx || 0) + 1) + '/' + savedSession.order.length + ' 题 · 点击一键回到刚才位置')
+      : '优先巩固错题与未练新句，2 分钟快速保持语感';
+
+    dock.innerHTML =
+      '<button type="button" class="va-continue-bar" id="vaContinueBtn">' +
+        '<span class="va-cb-left">' +
+          '<span class="va-cb-kicker">' + (hasSess ? '继续学习' : '每日推荐') + '</span>' +
+          '<span class="va-cb-title">' + contTitle.replace(/</g,'<') + '</span>' +
+          '<span class="va-cb-sub">' + contSub.replace(/</g,'<') + '</span>' +
+        '</span>' +
+        '<span class="va-cb-go">' + (hasSess ? '继续 ›' : '开练 ›') + '</span>' +
+      '</button>' +
+      '<div class="va-quick-grid">' +
+        '<button type="button" class="va-qbtn" data-va-go="listen">' +
+          '<span class="va-qic">🎧</span><b>盲听</b><span>磨耳朵</span>' +
+        '</button>' +
+        '<button type="button" class="va-qbtn" data-va-go="dictation">' +
+          '<span class="va-qic">✏️</span><b>默写</b><span>挖空/整句</span>' +
+        '</button>' +
+        '<button type="button" class="va-qbtn" data-va-go="aicourse">' +
+          '<span class="va-qic">💬</span><b>AI 场景</b><span>12 课对话</span>' +
+        '</button>' +
+        '<button type="button" class="va-qbtn ' + (dueCount ? 'is-warn' : '') + '" data-va-go="wrong">' +
+          '<span class="va-qic">' + (dueCount ? '🔥' : '📘') + '</span><b>' + (dueCount ? ('错题 ' + dueCount) : '资料库') + '</b><span>' + (dueCount ? '1/3/7天复习' : '词库与场景') + '</span>' +
+        '</button>' +
+      '</div>';
+
+    var heroSearch = stage.querySelector('.dict-bar.dict-hero, .dict-bar');
+    if(heroSearch && heroSearch.parentNode){
+      heroSearch.parentNode.insertBefore(dock, heroSearch.nextSibling);
+    }else{
+      stage.insertBefore(dock, stage.firstChild);
+    }
+
+    var cBtn = dock.querySelector('#vaContinueBtn');
+    if(cBtn){
+      cBtn.onclick = function(){
+        if(hasSess && typeof resumeSavedSession === 'function'){
+          resumeSavedSession();
+        }else if(typeof startDailyFive === 'function'){
+          startDailyFive();
+        }else if(typeof nav === 'function'){
+          nav('drill', { mode: 'sentence' });
+        }
+      };
+    }
+
+    dock.querySelectorAll('[data-va-go]').forEach(function(btn){
+      btn.onclick = function(){
+        var act = btn.getAttribute('data-va-go');
+        if(act === 'listen' && typeof nav === 'function'){
+          nav('drill', { mode: 'listen' });
+        }else if(act === 'dictation' && typeof nav === 'function'){
+          nav('drill', { mode: 'dictation' });
+        }else if(act === 'aicourse' && typeof nav === 'function'){
+          nav('aicourse');
+        }else if(act === 'wrong'){
+          if(dueCount && typeof startWrongDrill === 'function'){
+            startWrongDrill(false);
+          }else if(typeof nav === 'function'){
+            nav('lib');
+          }
+        }
+      };
+    });
+  }
+
+  function applyMediaUpgrade(){
+    var stage = document.getElementById('stage');
+    if(!stage) return;
+    var curView = (typeof view !== 'undefined') ? view : '';
+
+    if(curView === 'home'){
+      injectHomeQuickDock(stage);
+      /* 首页场景/词书/课程卡片配图（首屏前 2 张 eager，其余一律懒加载） */
+      var homeGridCards = stage.querySelectorAll('.ui-grid-card, .feat-card, .gcard');
+      homeGridCards.forEach(function(el, i){
+        enhanceCardWithCover(el, '43', i, i < 2);
+      });
+      var homeListCards = stage.querySelectorAll('.ui-list-card, .hcard');
+      homeListCards.forEach(function(el, i){
+        enhanceCardWithCover(el, '169', i + 4, false);
+      });
+    }else if(curView === 'book' || curView === 'hv'){
+      var bookCards = stage.querySelectorAll('.gcard, .ui-grid-card');
+      bookCards.forEach(function(el, i){
+        enhanceCardWithCover(el, '43', i, i < 2);
+      });
+    }else if(curView === 'aicourse'){
+      var lessonCards = stage.querySelectorAll('.lesson-card');
+      lessonCards.forEach(function(el, i){
+        enhanceCardWithCover(el, '169', i, i < 1);
+      });
+    }else if(curView === 'lib'){
+      var libCards = stage.querySelectorAll('.lib-scard');
+      libCards.forEach(function(el, i){
+        enhanceCardWithCover(el, '43', i, i < 2);
+      });
+      var libCourses = stage.querySelectorAll('.lib-ccard');
+      libCourses.forEach(function(el, i){
+        enhanceCardWithCover(el, '169', i + 3, i < 1);
+      });
+    }
+  }
+
+  /* 轻量化防抖监听 #stage，视图切换后自动升级新渲染的卡片 */
+  var rafId = 0;
+  function scheduleUpgrade(){
+    if(rafId) return;
+    rafId = requestAnimationFrame(function(){
+      rafId = 0;
+      applyMediaUpgrade();
+    });
+  }
+
+  var stageEl = document.getElementById('stage');
+  if(stageEl && 'MutationObserver' in window){
+    var mo = new MutationObserver(scheduleUpgrade);
+    mo.observe(stageEl, { childList: true, subtree: true });
+  }
+  window.addEventListener('DOMContentLoaded', scheduleUpgrade);
+  setTimeout(scheduleUpgrade, 80);
 })();
 </script>
 </body>
