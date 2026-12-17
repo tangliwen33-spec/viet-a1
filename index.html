@@ -956,15 +956,271 @@
 
 /* 毛玻璃性能策略见下方 lggc-liquid-glass 样式（精准关闭滚动区实时模糊） */
 
-/* 资料库单独板块（与现有课程分离） */
-.lib-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.lib-tabs button{flex:none;border:0.5px solid rgba(0,0,0,.08);background:rgba(255,255,255,.9);color:var(--ink2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
-.lib-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.lib-search{display:flex;gap:8px;margin:2px 0 10px}.lib-search input{flex:1;min-width:0;border:0.5px solid rgba(0,0,0,.08);border-radius:14px;padding:11px 13px;font-size:15px;background:#fff;color:var(--ink)}
-.lib-card{background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(252,252,254,.86));border:0.5px solid rgba(0,0,0,.065);border-radius:16px;padding:13px 14px;margin:8px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 4px 12px -4px rgba(0,0,0,.065)}
-.lib-vi{font-size:17px;font-weight:750;color:var(--ink)} .lib-zh{color:var(--ink2);margin-top:2px}
-.lib-tag{display:inline-block;background:rgba(0,122,255,.1);color:var(--accent);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px;vertical-align:2px}
-.lib-ex{margin-top:7px;font-size:13.5px;color:var(--ink2);line-height:1.55}.lib-more{width:100%;margin:12px 0 24px}
+/* 资料库单独板块（越学风格 · 浅灰蓝选中 · 零模糊轻量化，仅作用域 .lib-wrap） */
+.lib-wrap{
+  --lx-sel-bg:#E7EFFA;
+  --lx-sel-bd:rgba(52,108,176,.26);
+  --lx-sel-ink:#24548C;
+  --lx-card:#FFFFFF;
+  --lx-soft:#F4F6FA;
+  --lx-bd:rgba(15,23,42,.068);
+  --lx-sh:0 2px 10px -4px rgba(15,23,42,.06);
+  margin-top:12px;
+  contain:layout style;
+}
+.lib-nav{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:4px;border-radius:16px;background:var(--lx-card);
+  border:0.5px solid var(--lx-bd);box-shadow:var(--lx-sh);
+}
+.lib-nav button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:1px solid transparent;border-radius:12px;background:transparent;
+  padding:8px 4px;font:inherit;font-size:12px;font-weight:600;color:var(--ink2);
+  cursor:pointer;transition:background-color .14s ease,color .14s ease,transform .12s ease;
+}
+.lib-nav button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+.lib-nav button:active{transform:scale(.96)}
+.lib-nav button.on{
+  background:var(--lx-sel-bg);color:var(--lx-sel-ink);
+  border-color:var(--lx-sel-bd);font-weight:700;
+}
+.lib-search{
+  display:flex;align-items:center;gap:8px;margin:10px 0 10px;padding:0 8px 0 12px;height:44px;
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:14px;box-shadow:var(--lx-sh);
+}
+.lib-search:focus-within{border-color:var(--lx-sel-bd);box-shadow:0 0 0 3px rgba(52,108,176,.10)}
+.lib-search .lib-si{display:grid;place-items:center;color:var(--ink3);flex:none}
+.lib-search .lib-si svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lib-search input{
+  flex:1;min-width:0;border:0;outline:none;background:transparent;
+  font:inherit;font-size:15px;color:var(--ink);height:100%;
+}
+.lib-search input::placeholder{color:var(--ink3)}
+.lib-clr{
+  flex:none;border:0;border-radius:999px;background:var(--lx-soft);color:var(--ink2);
+  height:28px;padding:0 10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.lib-clr:active{transform:scale(.95)}
+.lib-clr[hidden]{display:none}
+.lib-filters{
+  display:flex;gap:7px;overflow-x:auto;padding:2px 1px 8px;scrollbar-width:none;
+}
+.lib-filters::-webkit-scrollbar{display:none}
+.lib-pill{
+  flex:none;border:1px solid var(--lx-bd);background:var(--lx-card);color:var(--ink2);
+  border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:background-color .13s ease,color .13s ease,transform .12s ease;
+}
+.lib-pill:active{transform:scale(.96)}
+.lib-pill.on{
+  background:var(--lx-sel-bg);color:var(--lx-sel-ink);
+  border-color:var(--lx-sel-bd);font-weight:700;
+}
+.lib-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;color:var(--ink3);margin:2px 2px 10px;
+}
+.lib-meta b{color:var(--ink2);font-weight:650}
+.lib-card{
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:16px;
+  padding:14px 15px;margin:0 0 9px;box-shadow:var(--lx-sh);
+  content-visibility:auto;contain-intrinsic-size:auto 92px;
+}
+.lib-wtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.lib-whead{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;flex:1}
+.lib-vi{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
+.lib-lvl{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;
+  font-size:11px;font-weight:700;letter-spacing:.01em;
+  background:var(--lx-sel-bg);color:var(--lx-sel-ink);
+}
+.lib-lvl.l-a2{background:#E8F4F1;color:#1E6A5A}
+.lib-lvl.l-b1{background:#EEF0FA;color:#454F96}
+.lib-lvl.l-b2{background:#F3EEF7;color:#6A4588}
+.lib-lvl.l-book{background:#F6F1E7;color:#7D5A22}
+.lib-pos{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;
+  font-size:11px;font-weight:600;background:var(--lx-soft);color:var(--ink2);
+}
+.lib-acts{display:flex;align-items:center;gap:5px;flex:none}
+.lib-say{
+  display:inline-flex;align-items:center;justify-content:center;gap:3px;
+  height:30px;min-width:32px;padding:0 9px;border:1px solid var(--lx-bd);border-radius:999px;
+  background:var(--lx-soft);color:var(--lx-sel-ink);font:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:transform .12s ease,background-color .12s ease;
+}
+.lib-say:active{transform:scale(.93);background:var(--lx-sel-bg)}
+.lib-say.playing{background:var(--lx-sel-bg);border-color:var(--lx-sel-bd)}
+.lib-wmean{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px;margin-top:6px}
+.lib-zh{font-size:15px;color:var(--ink);line-height:1.45;font-weight:500}
+.lib-pron{
+  font-size:12px;color:var(--ink2);background:var(--lx-soft);
+  border-radius:6px;padding:1px 7px;
+}
+.lib-wex{
+  margin-top:10px;padding:9px 11px;border-radius:11px;background:#F6F8FC;
+  border-left:2.5px solid #B7CEE8;
+}
+.lib-wex-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lib-wex-vi{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;flex:1;min-width:0}
+.lib-wex-zh{font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.48}
+/* 课程目录卡片与单元详情 */
+.lib-ccard{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:16px;
+  padding:14px;margin:0 0 9px;box-shadow:var(--lx-sh);cursor:pointer;font:inherit;
+  transition:transform .12s ease,background-color .12s ease;
+  content-visibility:auto;contain-intrinsic-size:auto 86px;
+}
+.lib-ccard:active{transform:scale(.985);background:#FAFBFD}
+.lib-cnum{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--lx-sel-bg);color:var(--lx-sel-ink);font-size:14px;font-weight:750;
+  font-variant-numeric:tabular-nums;
+}
+.lib-cbody{flex:1;min-width:0}
+.lib-ctitle{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.lib-cdesc{
+  font-size:13px;color:var(--ink2);margin-top:3px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.lib-cmeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px}
+.lib-chip{
+  display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:6px;
+  font-size:11.5px;font-weight:600;background:var(--lx-soft);color:var(--ink2);
+}
+.lib-arr{flex:none;color:var(--ink3);font-size:18px;font-weight:500}
+.lib-subbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px;
+}
+.lib-back{
+  display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 13px;
+  border:1px solid var(--lx-sel-bd);border-radius:999px;background:var(--lx-sel-bg);
+  color:var(--lx-sel-ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer;
+}
+.lib-back:active{transform:scale(.96)}
+.lib-hero{
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:16px;
+  padding:15px 16px;margin:0 0 10px;box-shadow:var(--lx-sh);
+}
+.lib-hero h3{margin:0;font-size:17.5px;font-weight:750;color:var(--ink);line-height:1.35}
+.lib-hero p{margin:5px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.52}
+.lib-lcard{
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:16px;
+  margin:0 0 9px;box-shadow:var(--lx-sh);overflow:hidden;
+}
+.lib-lhd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  border:0;background:transparent;padding:13px 15px;text-align:left;font:inherit;cursor:pointer;
+}
+.lib-lhd.on{background:var(--lx-sel-bg)}
+.lib-lhd-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.lib-lidx{
+  font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;flex:none;
+  background:var(--lx-soft);color:var(--ink2);
+}
+.lib-lhd.on .lib-lidx{background:#FFFFFF;color:var(--lx-sel-ink)}
+.lib-ltitle{font-size:14.5px;font-weight:650;color:var(--ink);line-height:1.35}
+.lib-lhd.on .lib-ltitle{color:var(--lx-sel-ink)}
+.lib-lcnt{font-size:12px;color:var(--ink3);white-space:nowrap;flex:none}
+.lib-lbody{padding:4px 15px 14px;border-top:0.5px solid var(--lx-bd)}
+.lib-qitem{padding:10px 0;border-bottom:0.5px solid var(--lx-bd)}
+.lib-qitem:last-child{border-bottom:0;padding-bottom:2px}
+.lib-qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.lib-qtxt{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.5;flex:1;min-width:0}
+.lib-qopts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.lib-qopt{font-size:12.5px;padding:4px 9px;border-radius:8px;background:var(--lx-soft);color:var(--ink2)}
+.lib-qans{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:7px;padding:6px 10px;border-radius:9px;background:#F3F7FC;
+  font-size:13px;color:var(--lx-sel-ink);font-weight:600;
+}
+/* 场景手册 2 列入口卡片 + 短语行 */
+.lib-sgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.lib-scard{
+  display:flex;flex-direction:column;justify-content:space-between;text-align:left;
+  min-height:118px;padding:13px;border-radius:16px;background:var(--lx-card);
+  border:0.5px solid var(--lx-bd);box-shadow:var(--lx-sh);cursor:pointer;font:inherit;
+  transition:transform .12s ease,background-color .12s ease;
+  content-visibility:auto;contain-intrinsic-size:auto 120px;
+}
+.lib-scard:active{transform:scale(.97);background:#FAFBFD}
+.lib-stop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lib-scat{
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;
+  background:var(--lx-sel-bg);color:var(--lx-sel-ink);
+  max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.lib-scnt{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.lib-stitle{font-size:15px;font-weight:700;color:var(--ink);margin-top:8px;line-height:1.35}
+.lib-slead{
+  font-size:12.5px;color:var(--ink2);margin-top:4px;line-height:1.42;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.lib-pitem{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:14px;
+  padding:12px 14px;margin:0 0 8px;box-shadow:var(--lx-sh);
+  content-visibility:auto;contain-intrinsic-size:auto 70px;
+}
+.lib-pbody{flex:1;min-width:0}
+.lib-pvi{font-size:16px;font-weight:700;color:var(--ink);line-height:1.45}
+.lib-pzh{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.48}
+/* 字母学习精讲卡 + 交互网格 + 拼读指南 */
+.lib-ahero{
+  display:flex;align-items:center;gap:14px;background:var(--lx-card);
+  border:0.5px solid var(--lx-bd);border-radius:16px;padding:14px 15px;margin:0 0 10px;box-shadow:var(--lx-sh);
+}
+.lib-abig{
+  width:66px;height:66px;border-radius:16px;flex:none;display:grid;place-items:center;
+  background:var(--lx-sel-bg);border:1px solid var(--lx-sel-bd);
+  color:var(--lx-sel-ink);font-size:32px;font-weight:800;line-height:1;
+}
+.lib-ainfo{flex:1;min-width:0}
+.lib-ainfo b{display:block;font-size:16px;color:var(--ink)}
+.lib-ainfo p{margin:3px 0 8px;font-size:13px;color:var(--ink2);line-height:1.45}
+.lib-agrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 12px}
+@media (max-width:360px){.lib-agrid{grid-template-columns:repeat(4,1fr)}}
+.lib-acell{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;
+  padding:6px 4px;border-radius:13px;background:var(--lx-card);border:1px solid var(--lx-bd);
+  color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.04);
+  transition:transform .12s ease,background-color .12s ease,border-color .12s ease;
+}
+.lib-acell:active{transform:scale(.94)}
+.lib-acell b{font-size:19px;font-weight:750;line-height:1.2}
+.lib-acell small{font-size:10.5px;color:var(--ink3);margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lib-acell.on{
+  background:var(--lx-sel-bg);border-color:var(--lx-sel-bd);color:var(--lx-sel-ink);
+}
+.lib-acell.on small{color:var(--lx-sel-ink);opacity:.85}
+.lib-guide{
+  background:var(--lx-card);border:0.5px solid var(--lx-bd);border-radius:16px;
+  margin:0 0 9px;box-shadow:var(--lx-sh);overflow:hidden;
+}
+.lib-ghd{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+  border:0;background:transparent;padding:13px 15px;text-align:left;font:inherit;
+  font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;
+}
+.lib-ghd.on{background:var(--lx-sel-bg);color:var(--lx-sel-ink)}
+.lib-gbody{padding:10px 15px 14px;border-top:0.5px solid var(--lx-bd);font-size:13.8px;color:var(--ink2);line-height:1.68}
+.lib-gbody h4{margin:10px 0 4px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.lib-gbody h4:first-child{margin-top:0}
+.lib-gbody p{margin:4px 0}
+.lib-gbody ul{margin:4px 0 6px;padding-left:18px}
+.lib-gbody li{margin:3px 0}
+.lib-empty{
+  text-align:center;padding:28px 16px;border-radius:16px;background:var(--lx-card);
+  border:0.5px solid var(--lx-bd);color:var(--ink2);font-size:14px;line-height:1.6;
+}
+.lib-more{
+  display:block;width:100%;height:44px;margin:10px 0 24px;
+  border:1px solid var(--lx-sel-bd);border-radius:14px;background:var(--lx-sel-bg);
+  color:var(--lx-sel-ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer;
+}
+.lib-more:active{transform:scale(.98)}
 </style>
 <style id="lggc-liquid-glass">
 /* ============================================================
@@ -6653,76 +6909,422 @@ function renderShadowView(){
   $('stage').querySelectorAll('.spk2[data-s]').forEach(b=>b.onclick=()=>speakVi(b.dataset.s,b,ttsSlowRate));
 }
 
-/* ===== 资料库单独板块：数据在 data/lib-*.json，按需加载，与现有课程去重 ===== */
+/* ===== 资料库单独板块：越学学习 App 风格 · data/lib-*.json 按需加载 · 浅灰蓝选中 ===== */
 let libTab='words', libLevel='all', libQuery='', libLimit=60;
+let libCourseLevel='all', libUnitIdx=null, libOpenLesson=0;
+let libSceneCat='all', libSceneIdx=null, libSceneLimit=40;
+let libAlphaIdx=0, libOpenGuides=new Set([0]);
+let _libReqId=0;
 const _libCache={};
+const _libNormCache=new WeakMap();
+
 async function libLoad(name){
   if(_libCache[name]) return _libCache[name];
   const r=await fetch('data/'+name+'.json');
   if(!r.ok) throw new Error(name+' '+r.status);
-  _libCache[name]=await r.json();
-  return _libCache[name];
+  const data=await r.json();
+  _libCache[name]=data;
+  return data;
 }
-function libNorm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+function libNorm(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+}
+function libItemText(o, mode){
+  if(!o || typeof o!=='object') return '';
+  let cached=_libNormCache.get(o);
+  if(cached!==undefined) return cached;
+  let raw='';
+  if(mode==='word'){
+    raw=[o.vi,o.zh,o.pron,o.pos,o.level,o.ex,o.exZh].filter(Boolean).join(' ');
+  }else if(mode==='course'){
+    const ls=Array.isArray(o.lessons)?o.lessons:[];
+    raw=[o.title,o.desc,o.level,ls.map(l=>[l.title,(Array.isArray(l.exercises)?l.exercises:[]).map(e=>e&&e.content?(e.content.question||'')+' '+(e.content.correct_answer||''):'').join(' ')].join(' ')).join(' ')].filter(Boolean).join(' ');
+  }else if(mode==='scene'){
+    const its=Array.isArray(o.items)?o.items:[];
+    raw=[o.title,o.cat,o.lead,its.map(it=>(it.vi||'')+' '+(it.zh||'')).join(' ')].filter(Boolean).join(' ');
+  }else{
+    raw=JSON.stringify(o);
+  }
+  cached=libNorm(raw);
+  _libNormCache.set(o, cached);
+  return cached;
+}
+function libLvlClass(lv){
+  const k=String(lv||'').toLowerCase();
+  if(k.includes('a2')) return 'l-a2';
+  if(k.includes('b1')) return 'l-b1';
+  if(k.includes('b2')) return 'l-b2';
+  if(k.includes('book')||k.includes('词书')) return 'l-book';
+  return 'l-a1';
+}
+function libRenderMd(md){
+  const lines=String(md||'').replace(/\r/g,'').split('\n');
+  let html='', inUl=false;
+  const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<span class="lib-pron">$1</span>');
+  const closeUl=()=>{if(inUl){html+='</ul>';inUl=false;}};
+  for(let i=0;i<lines.length;i++){
+    const ln=lines[i].trim();
+    if(!ln){closeUl();continue;}
+    if(/^#{1,4}\s+/.test(ln)){
+      closeUl();
+      html+='<h4>'+fmt(ln.replace(/^#{1,4}\s+/,''))+'</h4>';
+    }else if(/^[-*•]\s+/.test(ln)){
+      if(!inUl){html+='<ul>';inUl=true;}
+      html+='<li>'+fmt(ln.replace(/^[-*•]\s+/,''))+'</li>';
+    }else if(/^>\s*/.test(ln)){
+      closeUl();
+      html+='<p><b>'+fmt(ln.replace(/^>\s*/,''))+'</b></p>';
+    }else{
+      closeUl();
+      html+='<p>'+fmt(ln)+'</p>';
+    }
+  }
+  closeUl();
+  return html||'<p>暂无内容</p>';
+}
+function libTabPlaceholder(t){
+  if(t==='courses') return '搜索单元、课时或练习题';
+  if(t==='book') return '搜索场景或实用短句（越/中）';
+  if(t==='alpha') return '搜索字母或发音规则';
+  return '搜索词库：越南语、中文或词性（可不带声调）';
+}
 async function renderLibView(){
-  $('lessonName').textContent='资料库';
-  $('kicker').textContent='单独板块 · 与现有课程去重';
-  $('prompt').textContent='扩展资料库';
+  $('lessonName').textContent='扩展资料库';
+  $('kicker').textContent='独立资料库 · 按需加载';
+  $('prompt').textContent='越学资料库';
   $('promptSpk').innerHTML='';
-  $('sub').textContent='全部等级 · 按需加载，不拖慢首页';
+  $('sub').textContent='词库分级 · 课程目录 · 实用场景 · 字母发音';
   $('chips').innerHTML='';
-  const tabs=[['words','词库'],['courses','课程目录'],['book','场景手册'],['alpha','字母']];
-  $('stage').innerHTML=`<div class="lib-tabs">${tabs.map(t=>`<button type="button" data-lt="${t[0]}" class="${libTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
-  <div class="lib-search"><input id="libQ" placeholder="搜索越南语 / 中文" value="${esc(libQuery)}" autocomplete="off"><button type="button" class="spk" id="libClear">清空</button></div>
-  <div id="libBody"><div class="lib-card">加载中…</div></div>`;
-  $('stage').querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{libTab=b.dataset.lt;libLimit=60;renderLibView();});
-  const inp=$('libQ'); let tm=null;
-  inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{libQuery=inp.value;libLimit=60;drawLibBody();},180);};
-  $('libClear').onclick=()=>{libQuery='';inp.value='';drawLibBody();};
+  const tabs=[
+    ['words','词库','<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>'],
+    ['courses','课程目录','<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>'],
+    ['book','场景手册','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5.2-5.2 2.2 2.2-5.2z"/></svg>'],
+    ['alpha','字母','<svg viewBox="0 0 24 24"><path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 12h4v6h-4z"/></svg>']
+  ];
+  $('stage').innerHTML=`<div class="lib-wrap">
+    <div class="lib-nav" role="tablist">${tabs.map(t=>`<button type="button" role="tab" aria-selected="${libTab===t[0]}" data-lt="${t[0]}" class="${libTab===t[0]?'on':''}">${t[2]}<span>${t[1]}</span></button>`).join('')}</div>
+    <div class="lib-search">
+      <span class="lib-si" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <input id="libQ" placeholder="${esc(libTabPlaceholder(libTab))}" value="${esc(libQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" class="lib-clr" id="libClear" ${libQuery?'':'hidden'}>清空</button>
+    </div>
+    <div id="libBody"><div class="lib-empty">资料加载中…</div></div>
+  </div>`;
+
+  $('stage').querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{
+    const next=b.dataset.lt;
+    if(next===libTab){
+      if(next==='courses' && libUnitIdx!==null){ libUnitIdx=null; drawLibBody(); }
+      else if(next==='book' && libSceneIdx!==null){ libSceneIdx=null; drawLibBody(); }
+      return;
+    }
+    libTab=next; libLimit=60; libSceneLimit=40;
+    libUnitIdx=null; libSceneIdx=null;
+    renderLibView();
+  });
+  const inp=$('libQ'), clr=$('libClear');
+  let tm=null;
+  inp.oninput=()=>{
+    if(clr) clr.hidden=!inp.value;
+    clearTimeout(tm);
+    tm=setTimeout(()=>{
+      libQuery=inp.value; libLimit=60; libSceneLimit=40;
+      drawLibBody();
+    },160);
+  };
+  if(clr) clr.onclick=()=>{
+    libQuery=''; inp.value=''; clr.hidden=true; libLimit=60; libSceneLimit=40;
+    drawLibBody();
+  };
+  wireLibBodyEvents();
   drawLibBody();
 }
+
+function wireLibBodyEvents(){
+  const box=$('libBody');
+  if(!box || box.dataset.wired) return;
+  box.dataset.wired='1';
+  box.onclick=e=>{
+    const say=e.target.closest('[data-lib-say]');
+    if(say){ e.stopPropagation(); speakVi(say.dataset.libSay, say); return; }
+    const slow=e.target.closest('[data-lib-slow]');
+    if(slow){ e.stopPropagation(); speakVi(slow.dataset.libSlow, slow, ttsSlowRate); return; }
+    const ll=e.target.closest('[data-ll]');
+    if(ll){ libLevel=ll.dataset.ll; libLimit=60; drawLibBody(); return; }
+    const cl=e.target.closest('[data-clv]');
+    if(cl){ libCourseLevel=cl.dataset.clv; libLimit=60; drawLibBody(); return; }
+    const unit=e.target.closest('[data-unit]');
+    if(unit){ libUnitIdx=+unit.dataset.unit; libOpenLesson=0; drawLibBody(); window.scrollTo(0,0); return; }
+    if(e.target.closest('[data-back-courses]')){ libUnitIdx=null; drawLibBody(); return; }
+    const lhd=e.target.closest('[data-lidx]');
+    if(lhd){
+      const i=+lhd.dataset.lidx;
+      libOpenLesson=(libOpenLesson===i)?-1:i;
+      drawLibBody(); return;
+    }
+    const sc=e.target.closest('[data-scat]');
+    if(sc){ libSceneCat=sc.dataset.scat; libSceneIdx=null; libLimit=60; drawLibBody(); return; }
+    const scene=e.target.closest('[data-scene]');
+    if(scene){ libSceneIdx=+scene.dataset.scene; libSceneLimit=40; drawLibBody(); window.scrollTo(0,0); return; }
+    if(e.target.closest('[data-back-book]')){ libSceneIdx=null; drawLibBody(); return; }
+    const ac=e.target.closest('[data-aidx]');
+    if(ac){
+      libAlphaIdx=+ac.dataset.aidx;
+      const txt=ac.dataset.atxt||'';
+      if(txt) speakVi(txt, ac);
+      drawLibBody(); return;
+    }
+    const gh=e.target.closest('[data-gidx]');
+    if(gh){
+      const gi=+gh.dataset.gidx;
+      if(libOpenGuides.has(gi)) libOpenGuides.delete(gi);
+      else libOpenGuides.add(gi);
+      drawLibBody(); return;
+    }
+    if(e.target.closest('#libMore')){ libLimit+=60; drawLibBody(); return; }
+    if(e.target.closest('#libSceneMore')){ libSceneLimit+=40; drawLibBody(); return; }
+  };
+}
+
 async function drawLibBody(){
   const box=$('libBody'); if(!box) return;
+  const reqId=++_libReqId;
   const q=libNorm(libQuery.trim());
-  const match=o=>!q||libNorm(JSON.stringify(o)).includes(q);
   try{
     if(libTab==='words'){
-      const levels=[['all','全部'],['a1','A1'],['a2','A2'],['b1','B1'],['b2','B2'],['book','词书']];
-      let items=[];
+      const levels=[['all','全部'],['a1','A1 入门'],['a2','A2 基础'],['b1','B1 进阶'],['b2','B2 中高'],['book','词书精选']];
       const load=libLevel==='all'?['a1','a2','b1','b2','book']:[libLevel];
-      for(const l of load) items=items.concat(await libLoad('lib-words-'+l));
-      const filtered=items.filter(match);
-      box.innerHTML=`<div class="lib-tabs">${levels.map(l=>`<button type="button" data-ll="${l[0]}" class="${libLevel===l[0]?'on':''}">${l[1]}</button>`).join('')}</div>
-      <p class="hnote">共 ${filtered.length} 条（已去掉与现有生词/汉越词重复的）</p>`
-      +filtered.slice(0,libLimit).map(w=>`<div class="lib-card"><span class="lib-vi" lang="vi">${esc(w.vi)}</span><span class="lib-tag">${esc(w.level)}</span>
-        <button type="button" class="spk2" data-lib-say="${esc(w.vi)}" style="float:right">🔊</button>
-        <div class="lib-zh">${esc(w.zh)}${w.pron?' · '+esc(w.pron):''}${w.pos?' · '+esc(w.pos):''}</div>
-        ${w.ex?`<div class="lib-ex" lang="vi">${esc(w.ex)}<br>${esc(w.exZh||'')}</div>`:''}</div>`).join('')
-      +(filtered.length>libLimit?`<button type="button" class="btn-soft lib-more" id="libMore">再看 60 条（${libLimit}/${filtered.length}）</button>`:'');
-      box.querySelectorAll('[data-ll]').forEach(b=>b.onclick=()=>{libLevel=b.dataset.ll;libLimit=60;drawLibBody();});
+      const chunks=await Promise.all(load.map(l=>libLoad('lib-words-'+l).then(arr=>{const list=Array.isArray(arr)?arr:[];const defLv=l==='book'?'词书':l.toUpperCase();for(let k=0;k<list.length;k++){if(list[k]&&!list[k].level) list[k].level=defLv;}return list;})));
+      if(reqId!==_libReqId) return;
+      let items=[];
+      for(let i=0;i<chunks.length;i++) items=items.concat(chunks[i]);
+      const filtered=q?items.filter(w=>libItemText(w,'word').includes(q)):items;
+      const shown=filtered.slice(0,libLimit);
+      box.innerHTML=`<div class="lib-filters">${levels.map(l=>`<button type="button" class="lib-pill ${libLevel===l[0]?'on':''}" data-ll="${l[0]}">${l[1]}</button>`).join('')}</div>
+      <div class="lib-meta"><span>共 <b>${filtered.length}</b> 条词目（已与主课去重）</span><span>${libLevel==='all'?'全等级':levels.find(x=>x[0]===libLevel)[1]}</span></div>`
+      +(shown.length?shown.map(w=>`<div class="lib-card">
+        <div class="lib-wtop">
+          <div class="lib-whead">
+            <span class="lib-vi" lang="vi">${esc(w.vi)}</span>
+            ${w.level?`<span class="lib-lvl ${libLvlClass(w.level)}">${esc(w.level)}</span>`:''}
+            ${w.pos?`<span class="lib-pos">${esc(w.pos)}</span>`:''}
+          </div>
+          <div class="lib-acts">
+            <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">🔊</button>
+            <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" title="慢速跟读">🐢</button>
+          </div>
+        </div>
+        <div class="lib-wmean">
+          <span class="lib-zh">${esc(w.zh||'')}</span>
+          ${w.pron?`<span class="lib-pron">${esc(w.pron)}</span>`:''}
+        </div>
+        ${w.ex?`<div class="lib-wex">
+          <div class="lib-wex-top">
+            <div class="lib-wex-vi" lang="vi">${esc(w.ex)}</div>
+            <button type="button" class="lib-say" data-lib-say="${esc(w.ex)}" style="height:26px;min-width:28px;padding:0 7px;font-size:11.5px">🔊</button>
+          </div>
+          ${w.exZh?`<div class="lib-wex-zh">${esc(w.exZh)}</div>`:''}
+        </div>`:''}
+      </div>`).join(''):`<div class="lib-empty">没有找到匹配的词条，试试换个关键词或切换等级</div>`)
+      +(filtered.length>libLimit?`<button type="button" class="lib-more" id="libMore">加载更多（已显示 ${libLimit} / ${filtered.length}）</button>`:'');
     }else if(libTab==='courses'){
-      const data=await libLoad('lib-courses');
-      const filtered=data.filter(match);
-      box.innerHTML=`<p class="hnote">${filtered.length} 个单元 · 点开看课时与练习</p>`+filtered.slice(0,libLimit).map((u,i)=>`<div class="lib-card"><b>${esc(u.title)}</b><div class="lib-zh">${esc(u.desc||'')} · ${u.lessons.length} 课</div>
-        ${u.lessons.map(l=>`<div class="lib-ex"><b>${esc(l.title)}</b> · ${l.exercises.length} 题${l.exercises.slice(0,3).map(e=>`<br>${esc(e.type)}：${esc(e.content.question||e.content.correct_answer||'')}`).join('')}</div>`).join('')}</div>`).join('')
-      +(filtered.length>libLimit?`<button type="button" class="btn-soft lib-more" id="libMore">再看更多</button>`:'');
+      const raw=await libLoad('lib-courses');
+      if(reqId!==_libReqId) return;
+      const data=Array.isArray(raw)?raw:[];
+      if(libUnitIdx!==null && data[libUnitIdx]){
+        const u=data[libUnitIdx];
+        const lessons=Array.isArray(u.lessons)?u.lessons:[];
+        const totalEx=lessons.reduce((s,l)=>s+(Array.isArray(l.exercises)?l.exercises.length:0),0);
+        const filteredLessons=q?lessons.filter(l=>libNorm((l.title||'')+' '+JSON.stringify(l.exercises||'')).includes(q)):lessons;
+        box.innerHTML=`<div class="lib-subbar">
+            <button type="button" class="lib-back" data-back-courses="1">‹ 返回课程目录</button>
+            <span class="lib-chip">单元 ${String(libUnitIdx+1).padStart(2,'0')}</span>
+          </div>
+          <div class="lib-hero">
+            <h3>${esc(u.title||'未命名单元')}</h3>
+            ${u.desc?`<p>${esc(u.desc)}</p>`:''}
+            <div class="lib-cmeta">
+              ${u.level?`<span class="lib-lvl ${libLvlClass(u.level)}">${esc(u.level)}</span>`:''}
+              <span class="lib-chip">${lessons.length} 节课时</span>
+              <span class="lib-chip">${totalEx} 道练习</span>
+            </div>
+          </div>`
+        +(filteredLessons.length?filteredLessons.map((l,li)=>{
+          const exs=Array.isArray(l.exercises)?l.exercises:[];
+          const isOpen=q?true:(libOpenLesson===li);
+          return `<div class="lib-lcard">
+            <button type="button" class="lib-lhd ${isOpen?'on':''}" data-lidx="${li}">
+              <span class="lib-lhd-l"><span class="lib-lidx">课 ${li+1}</span><span class="lib-ltitle">${esc(l.title||'课时 '+(li+1))}</span></span>
+              <span class="lib-lcnt">${exs.length} 题 ${isOpen?'▴':'▾'}</span>
+            </button>
+            ${isOpen?`<div class="lib-lbody">${exs.length?exs.map((ex,ei)=>{
+              const ct=ex&&ex.content?ex.content:{};
+              const qTxt=ct.question||ct.prompt||ct.sentence||'';
+              const ansTxt=ct.correct_answer||ct.answer||'';
+              const opts=Array.isArray(ct.options)?ct.options:[];
+              const sayTarget=ansTxt||qTxt;
+              return `<div class="lib-qitem">
+                <div class="lib-qtop">
+                  <div class="lib-qtxt"><span class="lib-pos" style="margin-right:6px">${esc(ex.type||'练习')}</span>${esc(qTxt||('第 '+(ei+1)+' 题'))}</div>
+                  ${sayTarget?`<button type="button" class="lib-say" data-lib-say="${esc(sayTarget)}" style="height:26px;min-width:28px;padding:0 7px">🔊</button>`:''}
+                </div>
+                ${opts.length?`<div class="lib-qopts">${opts.map((o,oi)=>`<span class="lib-qopt">${String.fromCharCode(65+oi)}. ${esc(typeof o==='string'?o:(o.text||o.label||''))}</span>`).join('')}</div>`:''}
+                ${ansTxt?`<div class="lib-qans"><span>参考答案：${esc(ansTxt)}</span></div>`:''}
+              </div>`;
+            }).join(''):'<div class="lib-cdesc" style="padding:8px 0">本节暂无练习题</div>'}</div>`:''}
+          </div>`;
+        }).join(''):`<div class="lib-empty">该单元下没有匹配“${esc(libQuery)}”的课时</div>`);
+      }else{
+        const lvSet=[];
+        data.forEach(u=>{ if(u.level && !lvSet.includes(u.level)) lvSet.push(u.level); });
+        const byLv=libCourseLevel==='all'?data:data.filter(u=>u.level===libCourseLevel);
+        const filtered=q?byLv.filter(u=>libItemText(u,'course').includes(q)):byLv;
+        const totalLessons=filtered.reduce((s,u)=>s+(Array.isArray(u.lessons)?u.lessons.length:0),0);
+        const shown=filtered.slice(0,libLimit);
+        box.innerHTML=(lvSet.length>1?`<div class="lib-filters"><button type="button" class="lib-pill ${libCourseLevel==='all'?'on':''}" data-clv="all">全部等级</button>${lvSet.map(lv=>`<button type="button" class="lib-pill ${libCourseLevel===lv?'on':''}" data-clv="${esc(lv)}">${esc(lv)}</button>`).join('')}</div>`:'')
+        +`<div class="lib-meta"><span>共 <b>${filtered.length}</b> 个单元 · <b>${totalLessons}</b> 节课时</span><span>点击单元看课时</span></div>`
+        +(shown.length?shown.map(u=>{
+          const origIdx=data.indexOf(u);
+          const ls=Array.isArray(u.lessons)?u.lessons:[];
+          const exCnt=ls.reduce((s,l)=>s+(Array.isArray(l.exercises)?l.exercises.length:0),0);
+          return `<button type="button" class="lib-ccard" data-unit="${origIdx}">
+            <span class="lib-cnum">${String(origIdx+1).padStart(2,'0')}</span>
+            <span class="lib-cbody">
+              <span class="lib-ctitle">${esc(u.title||'未命名单元')}</span>
+              ${u.desc?`<span class="lib-cdesc">${esc(u.desc)}</span>`:''}
+              <span class="lib-cmeta">
+                ${u.level?`<span class="lib-lvl ${libLvlClass(u.level)}">${esc(u.level)}</span>`:''}
+                <span class="lib-chip">${ls.length} 课时</span>
+                <span class="lib-chip">${exCnt} 练习</span>
+              </span>
+            </span>
+            <span class="lib-arr">›</span>
+          </button>`;
+        }).join(''):`<div class="lib-empty">没有找到匹配的课程单元</div>`)
+        +(filtered.length>libLimit?`<button type="button" class="lib-more" id="libMore">加载更多单元（${libLimit} / ${filtered.length}）</button>`:'');
+      }
     }else if(libTab==='book'){
-      const data=await libLoad('lib-book');
-      const filtered=data.filter(match);
-      box.innerHTML=`<p class="hnote">${filtered.length} 个场景</p>`+filtered.slice(0,libLimit).map(c=>`<div class="lib-card"><b>${esc(c.title)}</b><span class="lib-tag">${esc(c.cat||'')}</span>
-        <div class="lib-zh">${esc(c.lead||'')}</div>
-        ${c.items.slice(0,12).map(it=>`<div class="lib-ex"><span lang="vi"><b>${esc(it.vi)}</b></span> · ${esc(it.zh)} <button type="button" class="spk2" data-lib-say="${esc(it.vi)}">🔊</button></div>`).join('')}
-        ${c.items.length>12?`<div class="lib-ex">…共 ${c.items.length} 条，搜索可定位</div>`:''}</div>`).join('');
+      const raw=await libLoad('lib-book');
+      if(reqId!==_libReqId) return;
+      const data=Array.isArray(raw)?raw:[];
+      if(libSceneIdx!==null && data[libSceneIdx]){
+        const c=data[libSceneIdx];
+        const its=Array.isArray(c.items)?c.items:[];
+        const filteredIts=q?its.filter(it=>libNorm((it.vi||'')+' '+(it.zh||'')+' '+(it.pron||'')).includes(q)):its;
+        const shownIts=filteredIts.slice(0,libSceneLimit);
+        box.innerHTML=`<div class="lib-subbar">
+            <button type="button" class="lib-back" data-back-book="1">‹ 返回场景手册</button>
+            ${c.cat?`<span class="lib-lvl">${esc(c.cat)}</span>`:''}
+          </div>
+          <div class="lib-hero">
+            <h3>${esc(c.title||'实用场景')}</h3>
+            ${c.lead?`<p>${esc(c.lead)}</p>`:''}
+            <div class="lib-cmeta"><span class="lib-chip">共 ${filteredIts.length} 条表达</span></div>
+          </div>`
+        +(shownIts.length?shownIts.map((it,ii)=>`<div class="lib-pitem">
+            <div class="lib-pbody">
+              <div class="lib-pvi" lang="vi"><span style="color:var(--ink3);font-size:12px;margin-right:6px">${String(ii+1).padStart(2,'0')}</span>${esc(it.vi||'')}</div>
+              <div class="lib-pzh">${esc(it.zh||'')}${it.pron?' · <span class="lib-pron">'+esc(it.pron)+'</span>':''}</div>
+            </div>
+            <div class="lib-acts">
+              <button type="button" class="lib-say" data-lib-say="${esc(it.vi||'')}" title="朗读">🔊</button>
+              <button type="button" class="lib-say" data-lib-slow="${esc(it.vi||'')}" title="慢读">🐢</button>
+            </div>
+          </div>`).join(''):`<div class="lib-empty">该场景下未搜到相关短句</div>`)
+        +(filteredIts.length>libSceneLimit?`<button type="button" class="lib-more" id="libSceneMore">加载更多表达（${libSceneLimit} / ${filteredIts.length}）</button>`:'');
+      }else{
+        const cats=[];
+        data.forEach(c=>{ if(c.cat && !cats.includes(c.cat)) cats.push(c.cat); });
+        const byCat=libSceneCat==='all'?data:data.filter(c=>c.cat===libSceneCat);
+        const filtered=q?byCat.filter(c=>libItemText(c,'scene').includes(q)):byCat;
+        const totalPhrases=filtered.reduce((s,c)=>s+(Array.isArray(c.items)?c.items.length:0),0);
+        const shown=filtered.slice(0,libLimit);
+        const catBar=cats.length?`<div class="lib-filters"><button type="button" class="lib-pill ${libSceneCat==='all'?'on':''}" data-scat="all">全部场景</button>${cats.map(ct=>`<button type="button" class="lib-pill ${libSceneCat===ct?'on':''}" data-scat="${esc(ct)}">${esc(ct)}</button>`).join('')}</div>`:'';
+        if(q){
+          box.innerHTML=catBar+`<div class="lib-meta"><span>匹配 <b>${filtered.length}</b> 个场景</span><span>点标题看全集</span></div>`
+          +(shown.length?shown.map(c=>{
+            const origIdx=data.indexOf(c);
+            const its=Array.isArray(c.items)?c.items:[];
+            const hits=its.filter(it=>libNorm((it.vi||'')+' '+(it.zh||'')).includes(q));
+            const preview=(hits.length?hits:its).slice(0,5);
+            return `<div class="lib-card">
+              <div class="lib-wtop" style="cursor:pointer" data-scene="${origIdx}">
+                <div class="lib-whead"><span class="lib-ctitle">${esc(c.title||'')}</span>${c.cat?`<span class="lib-lvl">${esc(c.cat)}</span>`:''}</div>
+                <span class="lib-arr">›</span>
+              </div>
+              ${preview.map(it=>`<div class="lib-wex" style="margin-top:8px">
+                <div class="lib-wex-top">
+                  <div class="lib-wex-vi" lang="vi">${esc(it.vi||'')}</div>
+                  <button type="button" class="lib-say" data-lib-say="${esc(it.vi||'')}" style="height:26px;min-width:28px;padding:0 7px">🔊</button>
+                </div>
+                <div class="lib-wex-zh">${esc(it.zh||'')}</div>
+              </div>`).join('')}
+            </div>`;
+          }).join(''):`<div class="lib-empty">没有搜到相关场景或短句</div>`);
+        }else{
+          box.innerHTML=catBar+`<div class="lib-meta"><span>共 <b>${filtered.length}</b> 个场景 · <b>${totalPhrases}</b> 条短句</span><span>点卡片进入</span></div>`
+          +(shown.length?`<div class="lib-sgrid">${shown.map(c=>{
+            const origIdx=data.indexOf(c);
+            const cnt=Array.isArray(c.items)?c.items.length:0;
+            return `<button type="button" class="lib-scard" data-scene="${origIdx}">
+              <div>
+                <div class="lib-stop">
+                  <span class="lib-scat">${esc(c.cat||'场景')}</span>
+                  <span class="lib-scnt">${cnt} 句</span>
+                </div>
+                <div class="lib-stitle">${esc(c.title||'')}</div>
+                ${c.lead?`<div class="lib-slead">${esc(c.lead)}</div>`:''}
+              </div>
+              <div style="margin-top:10px;font-size:12px;color:var(--lx-sel-ink);font-weight:600">进入学习 ›</div>
+            </button>`;
+          }).join('')}</div>`:`<div class="lib-empty">当前分类下暂无场景</div>`)
+          +(filtered.length>libLimit?`<button type="button" class="lib-more" id="libMore">加载更多场景（${libLimit} / ${filtered.length}）</button>`:'');
+        }
+      }
     }else{
-      const data=await libLoad('lib-alphabet');
-      const pages=await libLoad('lib-pages');
-      box.innerHTML=`<div class="lib-card"><b>字母卡 ${data.items.length}</b><div class="lib-ex" style="font-size:20px;line-height:1.9">${data.items.map(i=>esc(i.text)).join(' · ')}</div></div>`
-      +pages.map(pg=>`<div class="lib-card"><b>${esc(pg.title)}</b><div class="lib-ex">${esc(pg.md.replace(/[#>*`\-]/g,'').slice(0,1200))}</div></div>`).join('');
+      const [alphaRes, pagesRes]=await Promise.all([
+        libLoad('lib-alphabet'),
+        libLoad('lib-pages').catch(()=>[])
+      ]);
+      if(reqId!==_libReqId) return;
+      const items=Array.isArray(alphaRes)?alphaRes:(Array.isArray(alphaRes&&alphaRes.items)?alphaRes.items:[]);
+      const pages=Array.isArray(pagesRes)?pagesRes:[];
+      const fItems=q?items.filter(i=>libNorm((i.text||'')+' '+(i.name||'')+' '+(i.pron||'')+' '+(i.desc||'')).includes(q)):items;
+      const fPages=q?pages.filter(p=>libNorm((p.title||'')+' '+(p.md||'')).includes(q)):pages;
+      if(libAlphaIdx>=fItems.length) libAlphaIdx=0;
+      const cur=fItems[libAlphaIdx]||null;
+      const curDesc=cur?[cur.ipa||cur.pron, cur.desc||cur.note, cur.example?(cur.example+(cur.zh?' · '+cur.zh:'')):''].filter(Boolean).join(' · '):'';
+      box.innerHTML=(cur?`<div class="lib-ahero">
+          <div class="lib-abig" lang="vi">${esc(cur.text||'')}</div>
+          <div class="lib-ainfo">
+            <b>${esc(cur.name||('字母 '+cur.text))}</b>
+            <p>${esc(curDesc||'点击下方任意字母即可发声跟读，配合指南掌握越南语声调与拼读。')}</p>
+            <div class="lib-acts">
+              <button type="button" class="lib-say" data-lib-say="${esc(cur.text||'')}" style="padding:0 12px">🔊 朗读</button>
+              <button type="button" class="lib-say" data-lib-slow="${esc(cur.text||'')}" style="padding:0 12px">🐢 慢读</button>
+            </div>
+          </div>
+        </div>`:'')
+      +`<div class="lib-meta"><span>越南语字母表 · 共 <b>${fItems.length}</b> 张字母卡</span><span>点按即读</span></div>`
+      +(fItems.length?`<div class="lib-agrid">${fItems.map((it,ai)=>`<button type="button" class="lib-acell ${ai===libAlphaIdx?'on':''}" data-aidx="${ai}" data-atxt="${esc(it.text||'')}">
+          <b lang="vi">${esc(it.text||'')}</b>
+          ${(it.pron||it.ipa)?`<small>${esc(it.pron||it.ipa)}</small>`:''}
+        </button>`).join('')}</div>`:`<div class="lib-empty" style="margin-bottom:10px">未匹配到相关字母</div>`)
+      +(fPages.length?`<div class="lib-meta" style="margin-top:6px"><span>发音与声调学习指南 · <b>${fPages.length}</b> 篇</span><span>点标题展开</span></div>`
+        +fPages.map((pg,gi)=>{
+          const isOpen=q?true:libOpenGuides.has(gi);
+          return `<div class="lib-guide">
+            <button type="button" class="lib-ghd ${isOpen?'on':''}" data-gidx="${gi}">
+              <span>${esc(pg.title||'学习指南')}</span>
+              <span class="lib-lcnt">${isOpen?'收起 ▴':'展开 ▾'}</span>
+            </button>
+            ${isOpen?`<div class="lib-gbody">${libRenderMd(pg.md||'')}</div>`:''}
+          </div>`;
+        }).join(''):'');
     }
-    const more=$('libMore'); if(more) more.onclick=()=>{libLimit+=60;drawLibBody();};
-    box.querySelectorAll('[data-lib-say]').forEach(b=>b.onclick=()=>speakVi(b.dataset.libSay,b));
   }catch(e){
-    box.innerHTML=`<div class="lib-card">资料加载失败（${esc(e.message)}）。本地直接打开文件时浏览器可能拦 data/ 读取，上线后正常。</div>`;
+    if(reqId!==_libReqId) return;
+    box.innerHTML=`<div class="lib-empty">资料加载失败（${esc(e.message)}）。<br>本地直接打开 HTML 时浏览器可能拦截 data/ 读取，部署到网站后正常。</div>`;
   }
 }
 function backFromAux(){
