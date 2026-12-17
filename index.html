@@ -7,6 +7,26 @@
 <meta name="apple-mobile-web-app-title" content="越南语 A1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#F2F2F7">
+<!-- VA_THEME_INIT_START -->
+<script>
+(function(){
+  var KEY='vn_a1_theme_mode';
+  var mode='system';
+  try{
+    var saved=localStorage.getItem(KEY);
+    if(saved==='light'||saved==='dark'||saved==='system') mode=saved;
+  }catch(e){}
+  var mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+  var eff=mode==='system'?(mq&&mq.matches?'dark':'light'):mode;
+  var root=document.documentElement;
+  root.dataset.themeMode=mode;
+  root.dataset.theme=eff;
+  root.style.colorScheme=eff;
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content',eff==='dark'?'#000000':'#F2F2F7');
+})();
+</script>
+<!-- VA_THEME_INIT_END -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1340,7 +1360,7 @@
 }
 .lib-sum-cell b{display:block;font-size:21px;font-weight:800;color:var(--lx-sel-ink);font-variant-numeric:tabular-nums}
 .lib-sum-cell span{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px}
-.em,.emoji,[class*="emoji"]{display:none!important}@media (prefers-color-scheme:dark){body{background:#0f1115!important;color:#e8eaf0!important}.card,[class*=card]{background:#1a1d24!important;color:#e8eaf0!important;border-color:#2a2e38!important}#tabbar{background:rgba(26,29,36,.92)!important}}</style>
+</style>
 <style id="lggc-liquid-glass">
 /* ============================================================
    LGGC Liquid Glass · iOS Performance & Optical Tuned
@@ -2455,6 +2475,577 @@ body.lg-dual-on #tabSlider .tab-lens-refract{
   .va-cover img,.va-continue-bar,.va-qbtn{transition:none !important}
 }
 </style>
+<!-- VA_THEME_CSS_START -->
+<style id="va-theme-dark-css">
+/* 统一 inline SVG 线条图标基线与间距 */
+.va-ico{
+  display:inline-block;
+  flex:none;
+  vertical-align:-0.16em;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.95;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.pill,.spk,.spk2,.btn-soft,.chip,.lib-say,.lib-pbtn,.lib-qaudio-btn,.tp-act,.dict-seg button,.seg button,.listen-play{
+  gap:5px;
+}
+.pill .va-ico,.spk .va-ico,.spk2 .va-ico,.btn-soft .va-ico,.chip .va-ico,.lib-say .va-ico,.lib-pbtn .va-ico,.lib-qaudio-btn .va-ico,.listen-play .va-ico,.tp-act .va-ico{
+  vertical-align:middle;
+}
+.va-theme-btn{
+  width:32px !important;
+  padding:0 !important;
+  justify-content:center !important;
+}
+.va-vico{
+  width:32px;height:32px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:var(--card-soft,#F4F6FA);
+  color:var(--sel-ink,#24548C);
+}
+.va-prompt-ico{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;margin-right:10px;vertical-align:-8px;
+  background:var(--sel-bg,#E7EFFA);color:var(--sel-ink,#24548C);
+}
+.va-diff-panel{
+  border-color:rgba(190,59,43,.28) !important;
+  background:rgba(255,250,248,.96) !important;
+}
+.va-cover .va-fb-glyph .va-ico{
+  width:32px;height:32px;stroke-width:1.7;
+}
+.va-qbtn .va-qic .va-ico{
+  width:18px;height:18px;
+}
+.listen-veil{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+.lib-qmode,.lib-qretry,.lib-pbox-title,.passage-title{
+  display:inline-flex;align-items:center;gap:5px;
+}
+#mainbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+
+/* 底部导航性能硬保障：定版结构不动，仅允许 transform/opacity 合成动画，清零重型模糊 */
+body.lg-dual-on #tabbar.lggc{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  contain:layout style !important;
+  transform:translate3d(0,0,0) !important;
+  -webkit-transform:translate3d(0,0,0) !important;
+}
+body.lg-dual-on #lg-regular-pill,
+body.lg-dual-on #tabSlider{
+  transition:transform .26s cubic-bezier(.22,1,.36,1),opacity .14s ease !important;
+  will-change:transform !important;
+}
+body.lg-dual-on #lg-regular-pill.no-tr,
+body.lg-dual-on #tabSlider.no-tr{
+  transition:none !important;
+}
+body.lg-dual-on #tabSlider .tab-lens-refract{
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+}
+
+/* =====================================================================
+   全站夜间版（html[data-theme="dark"]）
+   顶栏 / 搜索框 / 搜索下拉 / 弹窗 / 浮层：纯黑或近黑（#000000 / #08090C）
+   卡片与控件：深炭分层（#111318 / #171B24），高对比度文字，零白色漏出
+   ===================================================================== */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#000000;
+  --card:#111318;
+  --ink:#F3F5F8;
+  --ink2:#A6B0BF;
+  --ink3:#768194;
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.09);
+
+  --accent:#60A5FA;
+  --accent-soft:rgba(96,165,250,.18);
+  --ok:#4ADE80;
+  --ok-soft:rgba(74,222,128,.16);
+  --bad:#F87171;
+  --bad-soft:rgba(248,113,113,.16);
+  --warn:#FBBF24;
+  --warn-soft:rgba(251,191,36,.16);
+
+  --sel-bg:rgba(59,130,246,.22);
+  --sel-bd:rgba(96,165,250,.44);
+  --sel-ink:#93C5FD;
+  --va-sel-bg:rgba(59,130,246,.22);
+  --va-sel-bd:rgba(96,165,250,.44);
+  --va-sel-ink:#93C5FD;
+  --va-border:rgba(255,255,255,.11);
+  --va-shadow:0 4px 16px -6px rgba(0,0,0,.72);
+
+  --card-bg:#111318;
+  --card-soft:#181C24;
+  --card-bd:rgba(255,255,255,.11);
+  --card-sh:0 4px 16px -6px rgba(0,0,0,.72);
+
+  --lg-surface:#111318;
+  --lg-surface-strong:#161A22;
+  --lg-surface-soft:#0D1016;
+  --lg-btn-bg:#161A22;
+  --lg-btn-bg-active:#1F2531;
+  --lg-search-bg:#08090C;
+  --lg-tint-blue:linear-gradient(180deg,#2563EB 0%,#1D4ED8 100%);
+  --lg-dark:linear-gradient(180deg,#1F2430 0%,#12151C 100%);
+  --lg-accent-glass:rgba(59,130,246,.20);
+  --lg-bad-glass:rgba(248,113,113,.16);
+  --lg-border:rgba(255,255,255,.12);
+  --lg-border-soft:rgba(255,255,255,.09);
+  --lg-rim:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 0.5px rgba(255,255,255,.10);
+  --lg-btn-rim:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 0.5px rgba(255,255,255,.11);
+  --lg-rim-tint:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 0.5px rgba(96,165,250,.35);
+  --sh-xs:0 1px 3px rgba(0,0,0,.45);
+  --sh-sm:0 4px 14px -4px rgba(0,0,0,.62);
+  --sh-md:0 10px 26px -8px rgba(0,0,0,.75);
+  --lg-sh:0 14px 36px -8px rgba(0,0,0,.85);
+}
+
+/* 页面画布与滚动条 */
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+html[data-theme="dark"] #stage-wrap,
+html[data-theme="dark"] .tab-pane,
+html[data-theme="dark"] .vsearch-bar{
+  background:#000000 !important;
+  color:var(--ink) !important;
+}
+html[data-theme="dark"] ::-webkit-scrollbar{width:7px;height:7px}
+html[data-theme="dark"] ::-webkit-scrollbar-track{background:#050608}
+html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#272D3A;border-radius:999px}
+html[data-theme="dark"] *{scrollbar-color:#272D3A #050608}
+
+/* 顶栏（全黑）与刷题底栏（全黑） */
+html[data-theme="dark"] .top{
+  background:#000000 !important;
+  border-bottom:0.5px solid rgba(255,255,255,.12) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .bar{
+  background:rgba(255,255,255,.12) !important;
+}
+html[data-theme="dark"] .avatar{
+  background:#1A1F2B !important;
+  color:#F3F5F8 !important;
+  border:1px solid rgba(255,255,255,.14) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .action{
+  background:#000000 !important;
+  border-top:0.5px solid rgba(255,255,255,.12) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .action button.lggc,
+html[data-theme="dark"] .action button{
+  background:linear-gradient(180deg,#2563EB 0%,#1D4ED8 100%) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(96,165,250,.36) !important;
+  box-shadow:0 8px 20px -6px rgba(37,99,235,.48) !important;
+}
+html[data-theme="dark"] .action button:disabled,
+html[data-theme="dark"] .action button.lggc:disabled{
+  background:#161A22 !important;
+  color:#647084 !important;
+  border-color:rgba(255,255,255,.08) !important;
+  box-shadow:none !important;
+}
+
+/* 搜索框（首页/词典/生词表/资料库）：全黑/近黑 + 聚焦高对比 */
+html[data-theme="dark"] .dict-bar,
+html[data-theme="dark"] .dict-bar.dict-hero,
+html[data-theme="dark"] #vsearch,
+html[data-theme="dark"] .lib-search{
+  background:#08090C !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  color:#F3F5F8 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .dict-bar:focus-within,
+html[data-theme="dark"] .dict-bar.dict-hero:focus-within,
+html[data-theme="dark"] #vsearch:focus,
+html[data-theme="dark"] .lib-search:focus-within{
+  background:#0C0E14 !important;
+  border-color:#60A5FA !important;
+  box-shadow:0 0 0 3px rgba(96,165,250,.22) !important;
+}
+html[data-theme="dark"] .dict-bar input,
+html[data-theme="dark"] #vsearch,
+html[data-theme="dark"] .lib-search input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] input[data-key-in],
+html[data-theme="dark"] #voiceSelect,
+html[data-theme="dark"] .cloze-in{
+  color:#F3F5F8 !important;
+  caret-color:#60A5FA;
+}
+html[data-theme="dark"] .dict-bar input::placeholder,
+html[data-theme="dark"] #vsearch::placeholder,
+html[data-theme="dark"] .lib-search input::placeholder,
+html[data-theme="dark"] textarea::placeholder,
+html[data-theme="dark"] input::placeholder{
+  color:#7A8599 !important;
+}
+html[data-theme="dark"] .dict-bar .di,
+html[data-theme="dark"] .lib-search .lib-si{
+  color:#93C5FD !important;
+}
+
+/* 搜索下拉 / 全部弹窗 / 顶部浮层菜单 / Toast（全黑/近黑） */
+html[data-theme="dark"] .dict-drop{
+  background:#090A0E !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  box-shadow:0 18px 40px rgba(0,0,0,.88) !important;
+}
+html[data-theme="dark"] .dict-item{
+  border-bottom-color:rgba(255,255,255,.08) !important;
+}
+html[data-theme="dark"] .dict-item:active,
+html[data-theme="dark"] .dict-item:hover{
+  background:rgba(96,165,250,.14) !important;
+}
+html[data-theme="dark"] .dict-more{
+  background:#0E1117 !important;
+  color:#93C5FD !important;
+  border-top-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .modal-bg{
+  background:rgba(0,0,0,.76) !important;
+}
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .modal-card.lggc{
+  background:#090A0E !important;
+  color:#F3F5F8 !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  box-shadow:0 24px 56px rgba(0,0,0,.92) !important;
+}
+html[data-theme="dark"] .top-pop{
+  background:#090A0E !important;
+  color:#F3F5F8 !important;
+  border:1px solid rgba(255,255,255,.15) !important;
+  box-shadow:0 20px 44px rgba(0,0,0,.9) !important;
+}
+html[data-theme="dark"] .tp-opt,
+html[data-theme="dark"] .tp-stat-cell{
+  background:#141821 !important;
+  color:#CBD5E1 !important;
+  border-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .tp-opt.on{
+  background:var(--sel-bg) !important;
+  color:var(--sel-ink) !important;
+  border-color:var(--sel-bd) !important;
+}
+html[data-theme="dark"] .tp-act{
+  background:#12151E !important;
+  color:#F3F5F8 !important;
+  border-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .tp-act:active{
+  background:#1B202E !important;
+}
+html[data-theme="dark"] .tp-act.pri{
+  background:var(--sel-bg) !important;
+  color:var(--sel-ink) !important;
+  border-color:var(--sel-bd) !important;
+}
+html[data-theme="dark"] .toast{
+  background:#0D0F15 !important;
+  color:#F3F5F8 !important;
+  border:1px solid rgba(255,255,255,.18) !important;
+  box-shadow:0 14px 36px rgba(0,0,0,.88) !important;
+}
+
+/* 底部导航栏与防透字垫层（结构不动，暗黑近黑实体） */
+html[data-theme="dark"] #bottomVeil{
+  background:linear-gradient(to top,#000000 56%,rgba(0,0,0,.95) 78%,rgba(0,0,0,0) 100%) !important;
+}
+html[data-theme="dark"] body.lg-dual-on #tabbar.lggc,
+html[data-theme="dark"] #tabbar{
+  background:#0B0D12 !important;
+  background-color:#0B0D12 !important;
+  border:0.5px solid rgba(255,255,255,.14) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.86),inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html[data-theme="dark"] body.lg-dual-on #lg-regular-pill{
+  background:rgba(59,130,246,.22) !important;
+  box-shadow:inset 0 0 0 1px rgba(96,165,250,.40) !important;
+}
+html[data-theme="dark"] body.lg-dual-on #tabSlider .tab-lens-refract{
+  background:radial-gradient(120% 80% at 50% 8%,rgba(147,197,253,.26) 0%,rgba(59,130,246,.14) 55%,rgba(15,23,42,.36) 100%) !important;
+  border-color:rgba(147,197,253,.42) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.6) !important;
+}
+html[data-theme="dark"] .tab{
+  color:#94A3B8 !important;
+}
+html[data-theme="dark"] body.lg-dual-on .tab.on,
+html[data-theme="dark"] body.lg-dual-on .tab.passing,
+html[data-theme="dark"] .tab.on{
+  color:#93C5FD !important;
+}
+
+/* 全站卡片、面板、输入框、按钮、选项 */
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .today-card,
+html[data-theme="dark"] .feat-card,
+html[data-theme="dark"] .gcard,
+html[data-theme="dark"] .hcard,
+html[data-theme="dark"] .hmini,
+html[data-theme="dark"] .lesson-card,
+html[data-theme="dark"] .statbox,
+html[data-theme="dark"] .wd-hero,
+html[data-theme="dark"] .passage-box,
+html[data-theme="dark"] .dlg,
+html[data-theme="dark"] .cloze-box,
+html[data-theme="dark"] .kb,
+html[data-theme="dark"] .vgroup-hd,
+html[data-theme="dark"] .hitem,
+html[data-theme="dark"] .ui-card,
+html[data-theme="dark"] .ui-grid-card,
+html[data-theme="dark"] .ui-list-card,
+html[data-theme="dark"] .va-has-cover,
+html[data-theme="dark"] .va-qbtn,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .listen-veil{
+  background:#111318 !important;
+  background-image:none !important;
+  border-color:rgba(255,255,255,.11) !important;
+  color:var(--ink) !important;
+  box-shadow:var(--card-sh) !important;
+}
+html[data-theme="dark"] .ui-list-card.is-featured{
+  background:linear-gradient(180deg,#121621 0%,#0E131E 100%) !important;
+  border-color:rgba(96,165,250,.34) !important;
+}
+html[data-theme="dark"] .ui-list-card:active,
+html[data-theme="dark"] .ui-grid-card:active,
+html[data-theme="dark"] .va-qbtn:active,
+html[data-theme="dark"] .hitem:active,
+html[data-theme="dark"] .vgroup-hd:active{
+  background:#181D29 !important;
+}
+html[data-theme="dark"] .va-diff-panel{
+  background:#1C1214 !important;
+  border-color:rgba(248,113,113,.38) !important;
+}
+html[data-theme="dark"] .today-kpi,
+html[data-theme="dark"] .passage-line,
+html[data-theme="dark"] .wd-split-row,
+html[data-theme="dark"] .gram-qa,
+html[data-theme="dark"] .gram-row-q,
+html[data-theme="dark"] .va-vico{
+  background:#181C25 !important;
+  box-shadow:none !important;
+  border-color:rgba(255,255,255,.08) !important;
+}
+html[data-theme="dark"] .gram-row-a{
+  background:rgba(59,130,246,.12) !important;
+  border-top-color:rgba(255,255,255,.09) !important;
+}
+html[data-theme="dark"] .va-continue-bar{
+  background:linear-gradient(135deg,#1A3D6E 0%,#1E4E8C 100%) !important;
+  border:1px solid rgba(96,165,250,.32) !important;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.7) !important;
+}
+html[data-theme="dark"] .va-cb-go{
+  background:rgba(255,255,255,.16) !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.22);
+}
+html[data-theme="dark"] .va-qbtn .va-qic,
+html[data-theme="dark"] .ui-ic,
+html[data-theme="dark"] .ui-gic,
+html[data-theme="dark"] .feat-ic,
+html[data-theme="dark"] .hicon,
+html[data-theme="dark"] .hmini .ic,
+html[data-theme="dark"] .va-prompt-ico{
+  background:rgba(59,130,246,.20) !important;
+  color:#93C5FD !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .va-qbtn.is-warn .va-qic,
+html[data-theme="dark"] .ui-ic.is-warn{
+  background:rgba(248,113,113,.18) !important;
+  color:#FCA5A5 !important;
+}
+html[data-theme="dark"] .va-cover .va-tag{
+  background:rgba(8,10,15,.86) !important;
+  color:#E2E8F0 !important;
+  border:0.5px solid rgba(255,255,255,.16);
+}
+html[data-theme="dark"] .va-cover .va-fb-glyph{
+  color:#CBD5E1;
+}
+
+/* 表单输入、键盘、选择题、按钮、分段器 */
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] input[data-key-in],
+html[data-theme="dark"] #voiceSelect,
+html[data-theme="dark"] .cloze-in{
+  background:#090B10 !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] textarea:focus,
+html[data-theme="dark"] .cloze-in:focus{
+  background:#0E1118 !important;
+  border-color:#60A5FA !important;
+  box-shadow:0 0 0 3px rgba(96,165,250,.22) !important;
+}
+html[data-theme="dark"] .cloze-in.ok{background:rgba(74,222,128,.16) !important;border-bottom-color:#4ADE80 !important;color:#4ADE80 !important}
+html[data-theme="dark"] .cloze-in.warn{background:rgba(251,191,36,.16) !important;border-bottom-color:#FBBF24 !important;color:#FBBF24 !important}
+html[data-theme="dark"] .cloze-in.bad{background:rgba(248,113,113,.16) !important;border-bottom-color:#F87171 !important;color:#F87171 !important}
+
+html[data-theme="dark"] .opt{
+  background:#12151D !important;
+  border:1px solid rgba(255,255,255,.11) !important;
+  color:var(--ink) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .opt:active{background:#1A1F2C !important}
+html[data-theme="dark"] .opt.ok{background:rgba(34,197,94,.18) !important;border-color:rgba(74,222,128,.45) !important;color:#DCFCE7 !important}
+html[data-theme="dark"] .opt.bad{background:rgba(239,68,68,.18) !important;border-color:rgba(248,113,113,.45) !important;color:#FEE2E2 !important}
+
+html[data-theme="dark"] .pill,
+html[data-theme="dark"] .btn-soft,
+html[data-theme="dark"] .spk,
+html[data-theme="dark"] .spk2,
+html[data-theme="dark"] #backbtn,
+html[data-theme="dark"] .chips-more,
+html[data-theme="dark"] .to-top,
+html[data-theme="dark"] .kb button,
+html[data-theme="dark"] main .chip,
+html[data-theme="dark"] .chips-wrap.open .chip{
+  background:#161A23 !important;
+  color:#E5EAF2 !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .pill.is-on,
+html[data-theme="dark"] .btn-soft.btn-ok,
+html[data-theme="dark"] .spk.playing,
+html[data-theme="dark"] .spk2,
+html[data-theme="dark"] .kb button.sel,
+html[data-theme="dark"] .kb button.spec,
+html[data-theme="dark"] main .chip.on,
+html[data-theme="dark"] .chips-wrap.open .chip.on{
+  background:var(--sel-bg) !important;
+  color:var(--sel-ink) !important;
+  border-color:var(--sel-bd) !important;
+}
+html[data-theme="dark"] .btn-soft.btn-accent{
+  background:rgba(248,113,113,.16) !important;
+  color:#FCA5A5 !important;
+  border-color:rgba(248,113,113,.34) !important;
+}
+html[data-theme="dark"] #homeResumeBtn.btn-soft,
+html[data-theme="dark"] .today-acts .act-pri.btn-soft,
+html[data-theme="dark"] button[data-key-save],
+html[data-theme="dark"] .listen-play{
+  background:#1D4ED8 !important;
+  color:#FFFFFF !important;
+  border-color:rgba(96,165,250,.4) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .chips,
+html[data-theme="dark"] .seg,
+html[data-theme="dark"] .dict-seg,
+html[data-theme="dark"] .subseg{
+  background:#0D1016 !important;
+  border:1px solid rgba(255,255,255,.11) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .chip-slider,
+html[data-theme="dark"] .seg button.on,
+html[data-theme="dark"] .dict-seg button.on,
+html[data-theme="dark"] .subseg button.on{
+  background:var(--sel-bg) !important;
+  color:var(--sel-ink) !important;
+  border-color:var(--sel-bd) !important;
+  box-shadow:inset 0 0 0 1px var(--sel-bd) !important;
+}
+html[data-theme="dark"] .pdot,
+html[data-theme="dark"] .ui-gtag.is-due{
+  background:rgba(248,113,113,.22) !important;
+  color:#FCA5A5 !important;
+}
+html[data-theme="dark"] .pill.is-on .pdot{
+  background:rgba(255,255,255,.16) !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"] .hz,
+html[data-theme="dark"] .ltag.c,
+html[data-theme="dark"] .ui-gtag,
+html[data-theme="dark"] .gram-badge-q{
+  background:rgba(255,255,255,.09) !important;
+  color:#CBD5E1 !important;
+}
+html[data-theme="dark"] .hv-chk{
+  background:#161A23 !important;
+  border-color:rgba(255,255,255,.24) !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .hv-row.learned .hv-chk{
+  background:#16A34A !important;
+  border-color:#16A34A !important;
+  color:#FFFFFF !important;
+}
+html[data-theme="dark"] .gbar,
+html[data-theme="dark"] .ui-gbar{
+  background:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .sect>i{
+  background:rgba(255,255,255,.12) !important;
+}
+
+/* 扩展资料库（.lib-wrap）全暗黑覆盖 */
+html[data-theme="dark"] .lib-wrap{
+  --lx-sel-bg:rgba(59,130,246,.22);
+  --lx-sel-bd:rgba(96,165,250,.44);
+  --lx-sel-ink:#93C5FD;
+  --lx-card:#111318;
+  --lx-soft:#181C24;
+  --lx-bd:rgba(255,255,255,.11);
+  --lx-sh:0 4px 14px -4px rgba(0,0,0,.65);
+}
+html[data-theme="dark"] .lib-wex,
+html[data-theme="dark"] .lib-qstage,
+html[data-theme="dark"] .lib-qfb,
+html[data-theme="dark"] .lib-sum-cell,
+html[data-theme="dark"] .lib-qans{
+  background:#161B24 !important;
+  border-color:rgba(255,255,255,.10) !important;
+}
+html[data-theme="dark"] .lib-wex{border-left-color:#60A5FA !important}
+html[data-theme="dark"] .lib-ccard:active,
+html[data-theme="dark"] .lib-scard:active{background:#181E2B !important}
+html[data-theme="dark"] .lib-lhd.on .lib-lidx{background:#0D1016 !important;color:#93C5FD !important}
+html[data-theme="dark"] .lib-lvl.l-a2{background:rgba(45,212,191,.18);color:#5EEAD4}
+html[data-theme="dark"] .lib-lvl.l-b1{background:rgba(129,140,248,.20);color:#A5B4FC}
+html[data-theme="dark"] .lib-lvl.l-b2{background:rgba(192,132,252,.20);color:#D8B4FE}
+html[data-theme="dark"] .lib-lvl.l-book{background:rgba(251,191,36,.18);color:#FCD34D}
+html[data-theme="dark"] .lib-pbtn.warn{background:rgba(248,113,113,.16);color:#FCA5A5;border-color:rgba(248,113,113,.34)}
+html[data-theme="dark"] .lib-stbadge.ok{background:rgba(74,222,128,.16);color:#4ADE80}
+html[data-theme="dark"] .lib-stbadge.bad{background:rgba(248,113,113,.16);color:#FCA5A5}
+html[data-theme="dark"] .lib-qretry{background:rgba(251,191,36,.16);color:#FCD34D;border-color:rgba(251,191,36,.34)}
+html[data-theme="dark"] .lib-qchoice.is-ok,
+html[data-theme="dark"] .lib-qfb.ok{background:rgba(34,197,94,.16) !important;border-color:rgba(74,222,128,.40) !important;color:#DCFCE7 !important}
+html[data-theme="dark"] .lib-qchoice.is-bad,
+html[data-theme="dark"] .lib-qfb.bad{background:rgba(239,68,68,.16) !important;border-color:rgba(248,113,113,.40) !important;color:#FEE2E2 !important}
+html[data-theme="dark"] .lib-qfb.ok .lib-qfb-hd{color:#4ADE80 !important}
+html[data-theme="dark"] .lib-qfb.bad .lib-qfb-hd{color:#FCA5A5 !important}
+</style>
+<!-- VA_THEME_CSS_END -->
 </head>
 <body>
 
@@ -2526,6 +3117,135 @@ body.lg-dual-on #tabSlider .tab-lens-refract{
 <div class="toast" id="toast"></div>
 
 <script>
+/* VA_ICON_THEME_START */
+const VA_SVG_PATHS={
+  volume:'<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  turtle:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  play:'<polygon points="6 4 20 12 6 20 6 4"/>',
+  repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff:'<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+  fileText:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
+  shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+  zap:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+  bookOpen:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+  leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  headphones:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  message:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/>',
+  hash:'<line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/>',
+  utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  coffee:'<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>',
+  bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  bike:'<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-3 11.5V14l-3-3 4-3 2 3h2"/>',
+  landmark:'<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+  box:'<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+  briefcase:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  mapPin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.4-3.6 4.2-5.4 8-5.4s6.6 1.8 8 5.4"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10.5" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="15.5" cy="10.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/>',
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>',
+  sparkles:'<path d="M12 3 13.8 8.2 19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/>',
+  tag:'<path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l6.59-6.59a1 1 0 0 0 0-1.41Z"/><circle cx="7" cy="7" r="1"/>',
+  activity:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+  cloudSun:'<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/><path d="m19.07 4.93-1.41 1.41"/><path d="M15.95 10.5A4 4 0 0 0 8.5 9.2"/><path d="M13 22H7a5 5 0 0 1-.5-9.97A4.5 4.5 0 0 1 15 11h1a3.5 3.5 0 0 1 0 7h-3"/>',
+  navigation:'<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+  heartPulse:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-2 2 4 1.5-2h5.27"/>',
+  paw:'<circle cx="11" cy="5" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="8" r="2"/><path d="M12 11c-3.2 0-6 2.5-6 5.2 0 1.6 1.2 2.8 3 2.8 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.8 0 3-1.2 3-2.8C18 13.5 15.2 11 12 11Z"/>',
+  layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
+};
+const VA_THEME_ICON_MAP={
+  core:'sparkles',fruit:'leaf',veg:'leaf',transport:'bike',object:'box',
+  job:'briefcase',country:'globe',place:'mapPin',animal:'paw',body:'user',
+  color:'palette',time:'turtle',position:'compass',room:'home',adj:'sparkles',
+  number:'hash',family:'users',shop:'bag',activity:'activity',weather:'cloudSun',
+  direction:'navigation',health:'heartPulse'
+};
+function vaIcon(name, size, label){
+  const s=size||16;
+  const p=VA_SVG_PATHS[name]||VA_SVG_PATHS.sparkles;
+  const lbl=String(label||name||'图标').replace(/"/g,'"');
+  return '<svg class="va-ico" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" role="img" aria-label="'+lbl+'">'+p+'</svg>';
+}
+function vaVocabIcon(th, size){
+  const ic=VA_THEME_ICON_MAP[th]||'book';
+  const lbl=(typeof THEMES!=='undefined'&&THEMES[th])?THEMES[th]:'词汇';
+  return vaIcon(ic, size||20, lbl);
+}
+window.vaIcon=vaIcon;
+window.vaVocabIcon=vaVocabIcon;
+
+/* 主题切换控制器（跟随系统 + 手动覆盖 + localStorage + meta theme-color 同步） */
+const VA_THEME=(function(){
+  const KEY='vn_a1_theme_mode';
+  const mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+  let mode='system';
+  try{
+    const s=localStorage.getItem(KEY);
+    if(s==='light'||s==='dark'||s==='system') mode=s;
+  }catch(e){}
+  function resolve(m){
+    const cur=m||mode;
+    if(cur==='light'||cur==='dark') return cur;
+    return (mq&&mq.matches)?'dark':'light';
+  }
+  function apply(m, persist){
+    if(m==='light'||m==='dark'||m==='system') mode=m;
+    if(persist){
+      try{ localStorage.setItem(KEY, mode); }catch(e){}
+    }
+    const eff=resolve(mode);
+    const root=document.documentElement;
+    root.dataset.themeMode=mode;
+    root.dataset.theme=eff;
+    root.style.colorScheme=eff;
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute('content', eff==='dark'?'#000000':'#F2F2F7');
+    if(typeof updateTopPills==='function') updateTopPills(true);
+    if(typeof topPopOpen!=='undefined'&&topPopOpen==='more'&&typeof renderTopPopover==='function') renderTopPopover();
+    if(typeof view!=='undefined'&&view==='mine'&&typeof renderMine==='function') renderMine();
+  }
+  function onSysChange(){
+    if(mode==='system') apply('system', false);
+  }
+  if(mq){
+    if(typeof mq.addEventListener==='function') mq.addEventListener('change', onSysChange);
+    else if(typeof mq.addListener==='function') mq.addListener(onSysChange);
+  }
+  return {
+    getMode:()=>mode,
+    getResolved:()=>resolve(mode),
+    setMode:(m)=>{
+      apply(m, true);
+      if(typeof showToast==='function'){
+        const txt=m==='system'?'主题已设为跟随系统':(m==='dark'?'已切换为夜间模式':'已切换为浅色模式');
+        showToast(txt);
+      }
+    },
+    toggle:()=>{
+      const next=resolve(mode)==='dark'?'light':'dark';
+      apply(next, true);
+      if(typeof showToast==='function'){
+        showToast(next==='dark'?'已切换为夜间模式':'已切换为浅色模式');
+      }
+    }
+  };
+})();
+window.VA_THEME=VA_THEME;
+/* VA_ICON_THEME_END */
 /* ---------- 注音词典（河内北部近似音，已与 VOCAB 全面统一） ---------- */
 const DICT={
  'chào':['照','你好；再见'],'cảm ơn':['甘 恩','谢谢'],'ông':['翁','爷爷；您'],'bà':['巴','奶奶；您'],
@@ -3149,568 +3869,568 @@ const GRAMMAR=[ {l:1,pat:'Chào + 称谓语',zh:'向某人问好（chào 也可�
 const THEMES={core:'核心高频',fruit:'水果',veg:'蔬菜',transport:'交通',object:'生活物品',job:'职业',country:'国家',place:'地点',animal:'动物',body:'身体',color:'颜色',time:'时间',position:'方位',room:'房间',adj:'形容词',number:'数字',family:'亲属',shop:'购物价格',activity:'休闲频率',weather:'季节天气',direction:'问路出行',health:'身体医疗'};
 const VOCAB=[
  /* 核心高频（来自第1-9课句型） */
- {th:'core',vi:'người',zh:'人',em:'🧑',py:'俄',note:'người Việt Nam 越南人'},
- {th:'core',vi:'nước',zh:'国家；水',em:'🌏',py:'呢克',note:'người nước nào 哪国人'},
- {th:'core',vi:'tuổi',zh:'岁',em:'🎂',py:'多伊',note:'mấy tuổi 几岁；bao nhiêu tuổi 多大年纪'},
- {th:'core',vi:'làm việc',zh:'工作',em:'💼',py:'兰 维克',note:'làm việc ở đâu 在哪儿工作'},
- {th:'core',vi:'gia đình',zh:'家庭',em:'👨‍👩‍👧‍👦',py:'扎 丁',note:'có gia đình 成家'},
- {th:'core',vi:'thích',zh:'喜欢',em:'❤️',py:'提克',note:'thích xem phim 喜欢看电影'},
- {th:'core',vi:'đẹp trai',zh:'帅',em:'😎',py:'德普 柴',note:'形容男性帅气'},
- {th:'core',vi:'dễ thương',zh:'可爱',em:'🥰',py:'耶 汤',note:'dễ = 容易，thương = 疼爱'},
- {th:'core',vi:'vui tính',zh:'开朗、风趣',em:'😄',py:'维 丁',note:'反义：khó tính 严厉 / trầm tính 内向'},
- {th:'core',vi:'khỏe',zh:'健康、好',em:'💪',py:'快',note:'có khỏe không 身体好吗'},
- {th:'core',vi:'bình thường',zh:'一般、还好',em:'👌',py:'平 汤',note:'回答近况常用'},
- {th:'core',vi:'dạo này',zh:'最近',em:'🗓️',py:'造 奈',note:'dạo này thế nào 最近怎么样'},
- {th:'core',vi:'làm quen',zh:'结识、认识',em:'🤝',py:'兰 关',note:'làm quen với + 人'},
- {th:'core',vi:'tốt nghiệp',zh:'毕业',em:'🎓',py:'多特 聂普',note:'sau khi tốt nghiệp 毕业后'},
- {th:'core',vi:'du lịch',zh:'旅行、旅游',em:'🧳',py:'祖 利',note:'đi du lịch 去旅游'},
- {th:'core',vi:'nấu ăn',zh:'做饭',em:'🍳',py:'闹 安',note:'nấu = 煮，ăn = 吃'},
- {th:'core',vi:'xem phim',zh:'看电影',em:'🎬',py:'先 分',note:'bộ phim 电影'},
- {th:'core',vi:'hơn',zh:'更（比较级）',em:'📈',py:'亨',note:'A + 形容词 + hơn + B'},
- {th:'core',vi:'nhất',zh:'最（最高级）',em:'🏆',py:'涅特',note:'形容词 + nhất'},
- {th:'core',vi:'giống nhau',zh:'一样、相似',em:'👯',py:'仲 雅乌',note:'giống = 像'},
+ {th:'core',vi:'người',zh:'人',em:'',py:'俄',note:'người Việt Nam 越南人'},
+ {th:'core',vi:'nước',zh:'国家；水',em:'',py:'呢克',note:'người nước nào 哪国人'},
+ {th:'core',vi:'tuổi',zh:'岁',em:'',py:'多伊',note:'mấy tuổi 几岁；bao nhiêu tuổi 多大年纪'},
+ {th:'core',vi:'làm việc',zh:'工作',em:'',py:'兰 维克',note:'làm việc ở đâu 在哪儿工作'},
+ {th:'core',vi:'gia đình',zh:'家庭',em:'',py:'扎 丁',note:'có gia đình 成家'},
+ {th:'core',vi:'thích',zh:'喜欢',em:'',py:'提克',note:'thích xem phim 喜欢看电影'},
+ {th:'core',vi:'đẹp trai',zh:'帅',em:'',py:'德普 柴',note:'形容男性帅气'},
+ {th:'core',vi:'dễ thương',zh:'可爱',em:'',py:'耶 汤',note:'dễ = 容易，thương = 疼爱'},
+ {th:'core',vi:'vui tính',zh:'开朗、风趣',em:'',py:'维 丁',note:'反义：khó tính 严厉 / trầm tính 内向'},
+ {th:'core',vi:'khỏe',zh:'健康、好',em:'',py:'快',note:'có khỏe không 身体好吗'},
+ {th:'core',vi:'bình thường',zh:'一般、还好',em:'',py:'平 汤',note:'回答近况常用'},
+ {th:'core',vi:'dạo này',zh:'最近',em:'',py:'造 奈',note:'dạo này thế nào 最近怎么样'},
+ {th:'core',vi:'làm quen',zh:'结识、认识',em:'',py:'兰 关',note:'làm quen với + 人'},
+ {th:'core',vi:'tốt nghiệp',zh:'毕业',em:'',py:'多特 聂普',note:'sau khi tốt nghiệp 毕业后'},
+ {th:'core',vi:'du lịch',zh:'旅行、旅游',em:'',py:'祖 利',note:'đi du lịch 去旅游'},
+ {th:'core',vi:'nấu ăn',zh:'做饭',em:'',py:'闹 安',note:'nấu = 煮，ăn = 吃'},
+ {th:'core',vi:'xem phim',zh:'看电影',em:'',py:'先 分',note:'bộ phim 电影'},
+ {th:'core',vi:'hơn',zh:'更（比较级）',em:'',py:'亨',note:'A + 形容词 + hơn + B'},
+ {th:'core',vi:'nhất',zh:'最（最高级）',em:'',py:'涅特',note:'形容词 + nhất'},
+ {th:'core',vi:'giống nhau',zh:'一样、相似',em:'',py:'仲 雅乌',note:'giống = 像'},
  /* 水果 */
- {th:'fruit',vi:'táo',zh:'苹果',em:'🍎',py:'打奥',note:'量词 quả：quả táo'},
- {th:'fruit',vi:'chuối',zh:'香蕉',em:'🍌',py:'醋伊',note:'量词 quả：quả chuối'},
- {th:'fruit',vi:'cam',zh:'橙子',em:'🍊',py:'甘',note:'量词 quả：quả cam'},
- {th:'fruit',vi:'xoài',zh:'芒果',em:'🥭',py:'帅',note:'量词 quả：quả xoài'},
- {th:'fruit',vi:'dưa hấu',zh:'西瓜',em:'🍉',py:'滋阿 豪',note:'hấu 锐声（sắc），别读成重声 hậu'},
- {th:'fruit',vi:'dứa',zh:'菠萝',em:'🍍',py:'滋阿',note:'南方也说 thơm',alt:['thơm']},
- {th:'fruit',vi:'nho',zh:'葡萄',em:'🍇',py:'纽',note:'nh 读近“尼”'},
- {th:'fruit',vi:'dâu tây',zh:'草莓',em:'🍓',py:'油 泰',note:'tây 也指“西方”'},
- {th:'fruit',vi:'dừa',zh:'椰子',em:'🥥',py:'滋阿',note:'dừa 与 dứa 只差声调'},
- {th:'fruit',vi:'chanh',zh:'柠檬',em:'🍋',py:'占',note:'quả chanh'},
- {th:'fruit',vi:'đu đủ',zh:'木瓜',em:'🫒',py:'都 都',note:'đ 读“d”浊音'},
- {th:'fruit',vi:'thanh long',zh:'火龙果',em:'🐉',py:'汤 龙',note:'字面“青龙”'},
+ {th:'fruit',vi:'táo',zh:'苹果',em:'',py:'打奥',note:'量词 quả：quả táo'},
+ {th:'fruit',vi:'chuối',zh:'香蕉',em:'',py:'醋伊',note:'量词 quả：quả chuối'},
+ {th:'fruit',vi:'cam',zh:'橙子',em:'',py:'甘',note:'量词 quả：quả cam'},
+ {th:'fruit',vi:'xoài',zh:'芒果',em:'',py:'帅',note:'量词 quả：quả xoài'},
+ {th:'fruit',vi:'dưa hấu',zh:'西瓜',em:'',py:'滋阿 豪',note:'hấu 锐声（sắc），别读成重声 hậu'},
+ {th:'fruit',vi:'dứa',zh:'菠萝',em:'',py:'滋阿',note:'南方也说 thơm',alt:['thơm']},
+ {th:'fruit',vi:'nho',zh:'葡萄',em:'',py:'纽',note:'nh 读近“尼”'},
+ {th:'fruit',vi:'dâu tây',zh:'草莓',em:'',py:'油 泰',note:'tây 也指“西方”'},
+ {th:'fruit',vi:'dừa',zh:'椰子',em:'',py:'滋阿',note:'dừa 与 dứa 只差声调'},
+ {th:'fruit',vi:'chanh',zh:'柠檬',em:'',py:'占',note:'quả chanh'},
+ {th:'fruit',vi:'đu đủ',zh:'木瓜',em:'',py:'都 都',note:'đ 读“d”浊音'},
+ {th:'fruit',vi:'thanh long',zh:'火龙果',em:'',py:'汤 龙',note:'字面“青龙”'},
  /* 蔬菜 */
- {th:'veg',vi:'cà chua',zh:'番茄',em:'🍅',py:'嘎 卓',note:'ch 读近“z”'},
- {th:'veg',vi:'dưa chuột',zh:'黄瓜',em:'🥒',py:'耶 卓特',note:'dưa chuột 字面“瓜鼠”，chuột 本义老鼠、此处只作构词成分'},
- {th:'veg',vi:'hành tây',zh:'洋葱',em:'🧅',py:'航 泰',note:'hành = 葱类'},
- {th:'veg',vi:'tỏi',zh:'大蒜',em:'🧄',py:'多伊',note:'问声，短促上挑'},
- {th:'veg',vi:'cà rốt',zh:'胡萝卜',em:'🥕',py:'嘎 罗特',note:'借自法语 carotte'},
- {th:'veg',vi:'khoai tây',zh:'土豆',em:'🥔',py:'快 泰',note:'khoai 泛指薯类'},
- {th:'veg',vi:'nấm',zh:'蘑菇',em:'🍄',py:'能',note:'锐声 + 短促'},
- {th:'veg',vi:'bắp cải',zh:'卷心菜',em:'🥬',py:'巴普 盖',note:'北方 bắp cải，南方 cải bắp',alt:['cải bắp']},
- {th:'veg',vi:'ngô',zh:'玉米',em:'🌽',py:'俄',note:'北方多 ngô，南方多 bắp',alt:['bắp']},
- {th:'veg',vi:'ớt',zh:'辣椒',em:'🌶️',py:'呃特',note:'锐声，短'},
- {th:'veg',vi:'cà tím',zh:'茄子',em:'🍆',py:'嘎 丁',note:'tím = 紫色'},
- {th:'veg',vi:'đậu',zh:'豆子',em:'🫘',py:'豆',note:'重声；常指豆类（đậu xanh 绿豆）'},
+ {th:'veg',vi:'cà chua',zh:'番茄',em:'',py:'嘎 卓',note:'ch 读近“z”'},
+ {th:'veg',vi:'dưa chuột',zh:'黄瓜',em:'',py:'耶 卓特',note:'dưa chuột 字面“瓜鼠”，chuột 本义老鼠、此处只作构词成分'},
+ {th:'veg',vi:'hành tây',zh:'洋葱',em:'',py:'航 泰',note:'hành = 葱类'},
+ {th:'veg',vi:'tỏi',zh:'大蒜',em:'',py:'多伊',note:'问声，短促上挑'},
+ {th:'veg',vi:'cà rốt',zh:'胡萝卜',em:'',py:'嘎 罗特',note:'借自法语 carotte'},
+ {th:'veg',vi:'khoai tây',zh:'土豆',em:'',py:'快 泰',note:'khoai 泛指薯类'},
+ {th:'veg',vi:'nấm',zh:'蘑菇',em:'',py:'能',note:'锐声 + 短促'},
+ {th:'veg',vi:'bắp cải',zh:'卷心菜',em:'',py:'巴普 盖',note:'北方 bắp cải，南方 cải bắp',alt:['cải bắp']},
+ {th:'veg',vi:'ngô',zh:'玉米',em:'',py:'俄',note:'北方多 ngô，南方多 bắp',alt:['bắp']},
+ {th:'veg',vi:'ớt',zh:'辣椒',em:'',py:'呃特',note:'锐声，短'},
+ {th:'veg',vi:'cà tím',zh:'茄子',em:'',py:'嘎 丁',note:'tím = 紫色'},
+ {th:'veg',vi:'đậu',zh:'豆子',em:'',py:'豆',note:'重声；常指豆类（đậu xanh 绿豆）'},
  /* 交通 */
- {th:'transport',vi:'ô tô',zh:'汽车',em:'🚗',py:'哦 多',note:'南方多说 xe hơi',alt:['xe hơi']},
- {th:'transport',vi:'xe máy',zh:'摩托车',em:'🏍️',py:'谢 买',note:'越南最主要的交通工具'},
- {th:'transport',vi:'xe đạp',zh:'自行车',em:'🚲',py:'谢 达普',note:'đạp = 踩'},
- {th:'transport',vi:'xe buýt',zh:'公交车',em:'🚌',py:'谢 布伊特',note:'借自法语 bus'},
- {th:'transport',vi:'tàu hỏa',zh:'火车',em:'🚆',py:'道 瓦',note:'南方说 xe lửa',alt:['xe lửa']},
- {th:'transport',vi:'máy bay',zh:'飞机',em:'✈️',py:'买 拜',note:'máy = 机器'},
- {th:'transport',vi:'thuyền',zh:'船',em:'⛵',py:'退恩',note:'th 不送气，uyên 尾音轻收'},
- {th:'transport',vi:'xích lô',zh:'三轮车',em:'🛺',py:'西 罗',note:'游客常坐'},
- {th:'transport',vi:'xe tải',zh:'卡车',em:'🚚',py:'谢 带',note:'tải = 载'},
- {th:'transport',vi:'taxi',zh:'出租车',em:'🚕',py:'打西',note:'也说 xe taxi',alt:['xe taxi']},
+ {th:'transport',vi:'ô tô',zh:'汽车',em:'',py:'哦 多',note:'南方多说 xe hơi',alt:['xe hơi']},
+ {th:'transport',vi:'xe máy',zh:'摩托车',em:'',py:'谢 买',note:'越南最主要的交通工具'},
+ {th:'transport',vi:'xe đạp',zh:'自行车',em:'',py:'谢 达普',note:'đạp = 踩'},
+ {th:'transport',vi:'xe buýt',zh:'公交车',em:'',py:'谢 布伊特',note:'借自法语 bus'},
+ {th:'transport',vi:'tàu hỏa',zh:'火车',em:'',py:'道 瓦',note:'南方说 xe lửa',alt:['xe lửa']},
+ {th:'transport',vi:'máy bay',zh:'飞机',em:'',py:'买 拜',note:'máy = 机器'},
+ {th:'transport',vi:'thuyền',zh:'船',em:'',py:'退恩',note:'th 不送气，uyên 尾音轻收'},
+ {th:'transport',vi:'xích lô',zh:'三轮车',em:'',py:'西 罗',note:'游客常坐'},
+ {th:'transport',vi:'xe tải',zh:'卡车',em:'',py:'谢 带',note:'tải = 载'},
+ {th:'transport',vi:'taxi',zh:'出租车',em:'',py:'打西',note:'也说 xe taxi',alt:['xe taxi']},
  /* 物品 */
- {th:'object',vi:'điện thoại',zh:'手机',em:'📱',py:'电 泰',note:'điện、thoại 都是重声（nặng）'},
- {th:'object',vi:'máy tính',zh:'电脑',em:'💻',py:'买 丁',note:'tính = 计算'},
- {th:'object',vi:'tivi',zh:'电视',em:'📺',py:'迪维',note:'直接借英语'},
- {th:'object',vi:'tủ lạnh',zh:'冰箱',em:'🧊',py:'都 冷',note:'lạnh = 冷'},
- {th:'object',vi:'điều hòa',zh:'空调',em:'❄️',py:'调 瓦',note:'hòa 玄声'},
- {th:'object',vi:'quạt',zh:'电扇',em:'🌀',py:'刮特',note:'qu 读“kw”'},
- {th:'object',vi:'bàn',zh:'桌子',em:'🪑',py:'班',note:'bàn 与 ghế 常配对'},
- {th:'object',vi:'ghế',zh:'椅子',em:'💺',py:'给',note:'锐声（sắc），短促'},
- {th:'object',vi:'giường',zh:'床',em:'🛏️',py:'张',note:'gi 读近“z”'},
- {th:'object',vi:'cửa',zh:'门',em:'🚪',py:'格阿',note:'问声'},
- {th:'object',vi:'sách',zh:'书',em:'📚',py:'萨克',note:'锐声，尾音 -ch 短促收'},
- {th:'object',vi:'bút',zh:'笔',em:'✏️',py:'布特',note:'t 尾音轻收'},
- {th:'object',vi:'chìa khóa',zh:'钥匙',em:'🔑',py:'奇亚 夸',note:'chìa 玄声，khóa 锐声'},
- {th:'object',vi:'ô',zh:'雨伞',em:'☂️',py:'哦',note:'南方说 dù',alt:['dù']},
- {th:'object',vi:'kính',zh:'眼镜',em:'👓',py:'金',note:'inh 读“ing”'},
- {th:'object',vi:'cốc',zh:'杯子',em:'☕',py:'国克',note:'南方说 ly',alt:['ly']},
- {th:'object',vi:'bát',zh:'碗',em:'🥣',py:'巴特',note:'锐声 + t'},
- {th:'object',vi:'đũa',zh:'筷子',em:'🥢',py:'朵',note:'跌声 ~'},
- {th:'object',vi:'bức ảnh',zh:'照片（幅）',em:'🖼️',py:'布克 英',note:'量词 bức：bức ảnh'},
- {th:'object',vi:'tờ báo',zh:'报纸（张）',em:'📰',py:'多 包',note:'量词 tờ：tờ báo'},
- {th:'object',vi:'tấm bản đồ',zh:'地图（张）',em:'🗺️',py:'丹 班多',note:'量词 tấm：tấm bản đồ'},
- {th:'object',vi:'cây cam',zh:'橙子树（棵）',em:'🍊',py:'盖 甘',note:'量词 cây：cây cam'},
+ {th:'object',vi:'điện thoại',zh:'手机',em:'',py:'电 泰',note:'điện、thoại 都是重声（nặng）'},
+ {th:'object',vi:'máy tính',zh:'电脑',em:'',py:'买 丁',note:'tính = 计算'},
+ {th:'object',vi:'tivi',zh:'电视',em:'',py:'迪维',note:'直接借英语'},
+ {th:'object',vi:'tủ lạnh',zh:'冰箱',em:'',py:'都 冷',note:'lạnh = 冷'},
+ {th:'object',vi:'điều hòa',zh:'空调',em:'',py:'调 瓦',note:'hòa 玄声'},
+ {th:'object',vi:'quạt',zh:'电扇',em:'',py:'刮特',note:'qu 读“kw”'},
+ {th:'object',vi:'bàn',zh:'桌子',em:'',py:'班',note:'bàn 与 ghế 常配对'},
+ {th:'object',vi:'ghế',zh:'椅子',em:'',py:'给',note:'锐声（sắc），短促'},
+ {th:'object',vi:'giường',zh:'床',em:'',py:'张',note:'gi 读近“z”'},
+ {th:'object',vi:'cửa',zh:'门',em:'',py:'格阿',note:'问声'},
+ {th:'object',vi:'sách',zh:'书',em:'',py:'萨克',note:'锐声，尾音 -ch 短促收'},
+ {th:'object',vi:'bút',zh:'笔',em:'',py:'布特',note:'t 尾音轻收'},
+ {th:'object',vi:'chìa khóa',zh:'钥匙',em:'',py:'奇亚 夸',note:'chìa 玄声，khóa 锐声'},
+ {th:'object',vi:'ô',zh:'雨伞',em:'',py:'哦',note:'南方说 dù',alt:['dù']},
+ {th:'object',vi:'kính',zh:'眼镜',em:'',py:'金',note:'inh 读“ing”'},
+ {th:'object',vi:'cốc',zh:'杯子',em:'',py:'国克',note:'南方说 ly',alt:['ly']},
+ {th:'object',vi:'bát',zh:'碗',em:'',py:'巴特',note:'锐声 + t'},
+ {th:'object',vi:'đũa',zh:'筷子',em:'',py:'朵',note:'跌声 ~'},
+ {th:'object',vi:'bức ảnh',zh:'照片（幅）',em:'',py:'布克 英',note:'量词 bức：bức ảnh'},
+ {th:'object',vi:'tờ báo',zh:'报纸（张）',em:'',py:'多 包',note:'量词 tờ：tờ báo'},
+ {th:'object',vi:'tấm bản đồ',zh:'地图（张）',em:'',py:'丹 班多',note:'量词 tấm：tấm bản đồ'},
+ {th:'object',vi:'cây cam',zh:'橙子树（棵）',em:'',py:'盖 甘',note:'量词 cây：cây cam'},
  /* 动物 */
- {th:'animal',vi:'chó',zh:'狗',em:'🐕',py:'脚',note:'锐声'},
- {th:'animal',vi:'mèo',zh:'猫',em:'🐈',py:'喵',note:'玄声'},
- {th:'animal',vi:'gà',zh:'鸡',em:'🐓',py:'嘎',note:'玄声'},
- {th:'animal',vi:'lợn',zh:'猪',em:'🐖',py:'冷',note:'南方说 heo',alt:['heo']},
- {th:'animal',vi:'bò',zh:'牛',em:'🐄',py:'波',note:'玄声'},
- {th:'animal',vi:'ngựa',zh:'马',em:'🐎',py:'俄阿',note:'重声'},
- {th:'animal',vi:'cá',zh:'鱼',em:'🐟',py:'嘎',note:'锐声'},
- {th:'animal',vi:'chim',zh:'鸟',em:'🐦',py:'金',note:'im 读“im”'},
- {th:'animal',vi:'hổ',zh:'老虎',em:'🐅',py:'霍',note:'问声'},
- {th:'animal',vi:'voi',zh:'大象',em:'🐘',py:'沃伊',note:'声调 ngang'},
- {th:'animal',vi:'chuột',zh:'老鼠',em:'🐁',py:'卓特',note:'重声 + t'},
- {th:'animal',vi:'vịt',zh:'鸭子',em:'🦆',py:'维特',note:'重声 + t'},
+ {th:'animal',vi:'chó',zh:'狗',em:'',py:'脚',note:'锐声'},
+ {th:'animal',vi:'mèo',zh:'猫',em:'',py:'喵',note:'玄声'},
+ {th:'animal',vi:'gà',zh:'鸡',em:'',py:'嘎',note:'玄声'},
+ {th:'animal',vi:'lợn',zh:'猪',em:'',py:'冷',note:'南方说 heo',alt:['heo']},
+ {th:'animal',vi:'bò',zh:'牛',em:'',py:'波',note:'玄声'},
+ {th:'animal',vi:'ngựa',zh:'马',em:'',py:'俄阿',note:'重声'},
+ {th:'animal',vi:'cá',zh:'鱼',em:'',py:'嘎',note:'锐声'},
+ {th:'animal',vi:'chim',zh:'鸟',em:'',py:'金',note:'im 读“im”'},
+ {th:'animal',vi:'hổ',zh:'老虎',em:'',py:'霍',note:'问声'},
+ {th:'animal',vi:'voi',zh:'大象',em:'',py:'沃伊',note:'声调 ngang'},
+ {th:'animal',vi:'chuột',zh:'老鼠',em:'',py:'卓特',note:'重声 + t'},
+ {th:'animal',vi:'vịt',zh:'鸭子',em:'',py:'维特',note:'重声 + t'},
  /* 身体 */
- {th:'body',vi:'đầu',zh:'头',em:'🙂',py:'豆',note:'玄声'},
- {th:'body',vi:'mắt',zh:'眼睛',em:'👁️',py:'马特',note:'锐声 + t'},
- {th:'body',vi:'mũi',zh:'鼻子',em:'👃',py:'穆伊',note:'跌声 ~'},
- {th:'body',vi:'miệng',zh:'嘴',em:'👄',py:'明',note:'iê + ng'},
- {th:'body',vi:'tai',zh:'耳朵',em:'👂',py:'台',note:'与 tay（手）音近：tai 的 a 长、tay 的 a 短，声调都是平声 ngang'},
- {th:'body',vi:'tay',zh:'手',em:'✋',py:'台',note:'声调 ngang'},
- {th:'body',vi:'chân',zh:'脚',em:'🦶',py:'真',note:'ân 读“恩”'},
- {th:'body',vi:'tóc',zh:'头发',em:'💇',py:'多克',note:'锐声，尾音 -c 短促'},
- {th:'body',vi:'trán',zh:'额头',em:'😌',py:'赞',note:'trán = 额头'},
- {th:'body',vi:'mặt',zh:'脸',em:'🙂',py:'马特',note:'mặt = 脸'},
- {th:'body',vi:'cổ',zh:'脖子',em:'🧣',py:'果',note:'cổ = 脖子'},
- {th:'body',vi:'cánh tay',zh:'手臂',em:'💪',py:'甘 台',note:'cánh tay = 手臂'},
- {th:'body',vi:'bàn tay',zh:'手掌',em:'🖐️',py:'班 台',note:'bàn tay = 手掌'},
- {th:'body',vi:'ngón tay',zh:'手指',em:'☝️',py:'俄恩 台',note:'ngón tay = 手指'},
- {th:'body',vi:'bàn chân',zh:'脚掌',em:'🦶',py:'班 真',note:'bàn chân = 脚掌'},
+ {th:'body',vi:'đầu',zh:'头',em:'',py:'豆',note:'玄声'},
+ {th:'body',vi:'mắt',zh:'眼睛',em:'',py:'马特',note:'锐声 + t'},
+ {th:'body',vi:'mũi',zh:'鼻子',em:'',py:'穆伊',note:'跌声 ~'},
+ {th:'body',vi:'miệng',zh:'嘴',em:'',py:'明',note:'iê + ng'},
+ {th:'body',vi:'tai',zh:'耳朵',em:'',py:'台',note:'与 tay（手）音近：tai 的 a 长、tay 的 a 短，声调都是平声 ngang'},
+ {th:'body',vi:'tay',zh:'手',em:'',py:'台',note:'声调 ngang'},
+ {th:'body',vi:'chân',zh:'脚',em:'',py:'真',note:'ân 读“恩”'},
+ {th:'body',vi:'tóc',zh:'头发',em:'',py:'多克',note:'锐声，尾音 -c 短促'},
+ {th:'body',vi:'trán',zh:'额头',em:'',py:'赞',note:'trán = 额头'},
+ {th:'body',vi:'mặt',zh:'脸',em:'',py:'马特',note:'mặt = 脸'},
+ {th:'body',vi:'cổ',zh:'脖子',em:'',py:'果',note:'cổ = 脖子'},
+ {th:'body',vi:'cánh tay',zh:'手臂',em:'',py:'甘 台',note:'cánh tay = 手臂'},
+ {th:'body',vi:'bàn tay',zh:'手掌',em:'',py:'班 台',note:'bàn tay = 手掌'},
+ {th:'body',vi:'ngón tay',zh:'手指',em:'',py:'俄恩 台',note:'ngón tay = 手指'},
+ {th:'body',vi:'bàn chân',zh:'脚掌',em:'',py:'班 真',note:'bàn chân = 脚掌'},
  /* 颜色 */
- {th:'color',vi:'đỏ',zh:'红色',em:'🔴',py:'朵',note:'问声'},
- {th:'color',vi:'xanh',zh:'蓝色/绿色',em:'🔵',py:'桑',note:'xanh lá 绿，xanh dương 蓝'},
- {th:'color',vi:'vàng',zh:'黄色',em:'🟡',py:'王',note:'玄声'},
- {th:'color',vi:'trắng',zh:'白色',em:'⚪',py:'张',note:'锐声（sắc），tr 卷舌'},
- {th:'color',vi:'đen',zh:'黑色',em:'⚫',py:'登',note:'声调 ngang'},
- {th:'color',vi:'tím',zh:'紫色',em:'🟣',py:'丁',note:'锐声'},
- {th:'color',vi:'hồng',zh:'粉色',em:'🌸',py:'洪',note:'玄声'},
- {th:'color',vi:'nâu',zh:'棕色',em:'🟤',py:'闹',note:'nâu = 棕色'},
- {th:'color',vi:'cam',zh:'橙色',em:'🟠',py:'甘',note:'cam = 橙色（也指橙子）'},
+ {th:'color',vi:'đỏ',zh:'红色',em:'',py:'朵',note:'问声'},
+ {th:'color',vi:'xanh',zh:'蓝色/绿色',em:'',py:'桑',note:'xanh lá 绿，xanh dương 蓝'},
+ {th:'color',vi:'vàng',zh:'黄色',em:'',py:'王',note:'玄声'},
+ {th:'color',vi:'trắng',zh:'白色',em:'',py:'张',note:'锐声（sắc），tr 卷舌'},
+ {th:'color',vi:'đen',zh:'黑色',em:'',py:'登',note:'声调 ngang'},
+ {th:'color',vi:'tím',zh:'紫色',em:'',py:'丁',note:'锐声'},
+ {th:'color',vi:'hồng',zh:'粉色',em:'',py:'洪',note:'玄声'},
+ {th:'color',vi:'nâu',zh:'棕色',em:'',py:'闹',note:'nâu = 棕色'},
+ {th:'color',vi:'cam',zh:'橙色',em:'',py:'甘',note:'cam = 橙色（也指橙子）'},
  /* 时间 */
- {th:'time',vi:'hôm nay',zh:'今天',em:'📅',py:'红 奈',note:'hôm 读“洪”'},
- {th:'time',vi:'ngày mai',zh:'明天',em:'⏭️',py:'艾 迈',note:'ngày 声调 huyền'},
- {th:'time',vi:'hôm qua',zh:'昨天',em:'⏮️',py:'红 夸',note:'qua 声调 ngang'},
- {th:'time',vi:'buổi sáng',zh:'早上',em:'🌅',py:'布伊 桑',note:'sáng = 早上/明亮'},
- {th:'time',vi:'buổi trưa',zh:'中午',em:'🌞',py:'布伊 查',note:'trưa 声调 ngang'},
- {th:'time',vi:'buổi chiều',zh:'下午',em:'🌇',py:'布伊 秋',note:'chiều 玄声'},
- {th:'time',vi:'buổi tối',zh:'晚上',em:'🌙',py:'布伊 多伊',note:'tối 锐声'},
+ {th:'time',vi:'hôm nay',zh:'今天',em:'',py:'红 奈',note:'hôm 读“洪”'},
+ {th:'time',vi:'ngày mai',zh:'明天',em:'',py:'艾 迈',note:'ngày 声调 huyền'},
+ {th:'time',vi:'hôm qua',zh:'昨天',em:'',py:'红 夸',note:'qua 声调 ngang'},
+ {th:'time',vi:'buổi sáng',zh:'早上',em:'',py:'布伊 桑',note:'sáng = 早上/明亮'},
+ {th:'time',vi:'buổi trưa',zh:'中午',em:'',py:'布伊 查',note:'trưa 声调 ngang'},
+ {th:'time',vi:'buổi chiều',zh:'下午',em:'',py:'布伊 秋',note:'chiều 玄声'},
+ {th:'time',vi:'buổi tối',zh:'晚上',em:'',py:'布伊 多伊',note:'tối 锐声'},
  /* 职业 */
- {th:'job',vi:'giáo viên',zh:'老师',em:'👩‍🏫',py:'造 维恩',note:'viên 连读成“维恩”；gi 读近“z”'},
- {th:'job',vi:'bác sĩ',zh:'医生',em:'🩺',py:'巴 西',note:'sĩ 跌声（ngã），带喉塞音上扬，别读成 sì'},
- {th:'job',vi:'y tá',zh:'护士',em:'💉',py:'伊 大',note:'y 单用读“伊”；tá 锐声'},
- {th:'job',vi:'luật sư',zh:'律师',em:'⚖️',py:'律 斯',note:'luật 尾音 -t 短促收'},
- {th:'job',vi:'kĩ sư',zh:'工程师',em:'🛠️',py:'基 斯',note:'kĩ 跌声（ngã）；写 kỹ sư 也对',alt:['kỹ sư']},
- {th:'job',vi:'sinh viên',zh:'大学生',em:'🎓',py:'辛 维恩',note:'học sinh 是中小学生，别混'},
- {th:'job',vi:'học sinh',zh:'学生（中小学）',em:'🎒',py:'霍克 辛',note:'học 尾音 -c 短促'},
- {th:'job',vi:'nhân viên',zh:'职员',em:'🧑‍💼',py:'恩 维恩',note:'nhân 的 â 读“恩”'},
- {th:'job',vi:'nhân viên công ty',zh:'公司职员',em:'💼',py:'恩 维恩 贡 迪',note:'công ty = 公司'},
- {th:'job',vi:'nông dân',zh:'农民',em:'👨‍🌾',py:'农 赞',note:'dân 的 d 读“z”'},
- {th:'job',vi:'công nhân',zh:'工人',em:'🔧',py:'贡 恩',note:'công 尾音 -ng'},
- {th:'job',vi:'họa sĩ',zh:'画家',em:'🎨',py:'哇 西',note:'họa 重声'},
- {th:'job',vi:'ca sĩ',zh:'歌手',em:'🎤',py:'嘎 西',note:'ca 平声'},
- {th:'job',vi:'hướng dẫn viên du lịch',zh:'导游',em:'🧭',py:'亨 赞 维恩 祖 利',note:'hướng dẫn viên du lịch = 导游；单说 hướng dẫn viên 也指向导',alt:['hướng dẫn viên']},
- {th:'job',vi:'lái xe',zh:'司机（开车）',em:'🚕',py:'赖 谢',note:'lái 锐声；字面是“开车”'},
- {th:'job',vi:'đầu bếp',zh:'厨师',em:'🍳',py:'豆 贝普',note:'bếp 锐声，尾音 -p 轻收'},
- {th:'job',vi:'thư ký',zh:'秘书',em:'🗂️',py:'特 基',note:'ký 锐声；也写 thư kí',alt:['thư kí']},
- {th:'job',vi:'phóng viên',zh:'记者',em:'🎥',py:'丰 维恩',note:'phóng 锐声'},
- {th:'job',vi:'cảnh sát',zh:'警察',em:'🚓',py:'甘 萨特',note:'cảnh 问声；sát 锐声 + t'},
- {th:'job',vi:'thương gia',zh:'商人',em:'💰',py:'汤 扎',note:'书上第 52 页原词；doanh nhân 偏“企业家”'},
- {th:'job',vi:'tiếp viên hàng không',zh:'空乘',em:'✈️',py:'贴 维恩 航 空',note:'hàng không = 航空'},
- {th:'job',vi:'phi công',zh:'飞行员',em:'🛩️',py:'飞 贡',note:'phi 平声；công 尾音 -ng'},
- {th:'job',vi:'giám đốc',zh:'总经理',em:'👔',py:'赞 多克',note:'đốc 锐声，尾音 -c 短促'},
- {th:'job',vi:'lễ tân',zh:'前台',em:'🛎️',py:'列 顿',note:'lễ 跌声 ~；tân 平声'},
- {th:'job',vi:'nội trợ',zh:'家庭主妇',em:'🏠',py:'内 抓',note:'nội 重声；trợ 重声'},
- {th:'job',vi:'nhà báo',zh:'记者',em:'📰',py:'雅 包',note:'báo 锐声；跟 phóng viên 同义，书上都出现'},
+ {th:'job',vi:'giáo viên',zh:'老师',em:'',py:'造 维恩',note:'viên 连读成“维恩”；gi 读近“z”'},
+ {th:'job',vi:'bác sĩ',zh:'医生',em:'',py:'巴 西',note:'sĩ 跌声（ngã），带喉塞音上扬，别读成 sì'},
+ {th:'job',vi:'y tá',zh:'护士',em:'',py:'伊 大',note:'y 单用读“伊”；tá 锐声'},
+ {th:'job',vi:'luật sư',zh:'律师',em:'',py:'律 斯',note:'luật 尾音 -t 短促收'},
+ {th:'job',vi:'kĩ sư',zh:'工程师',em:'',py:'基 斯',note:'kĩ 跌声（ngã）；写 kỹ sư 也对',alt:['kỹ sư']},
+ {th:'job',vi:'sinh viên',zh:'大学生',em:'',py:'辛 维恩',note:'học sinh 是中小学生，别混'},
+ {th:'job',vi:'học sinh',zh:'学生（中小学）',em:'',py:'霍克 辛',note:'học 尾音 -c 短促'},
+ {th:'job',vi:'nhân viên',zh:'职员',em:'',py:'恩 维恩',note:'nhân 的 â 读“恩”'},
+ {th:'job',vi:'nhân viên công ty',zh:'公司职员',em:'',py:'恩 维恩 贡 迪',note:'công ty = 公司'},
+ {th:'job',vi:'nông dân',zh:'农民',em:'',py:'农 赞',note:'dân 的 d 读“z”'},
+ {th:'job',vi:'công nhân',zh:'工人',em:'',py:'贡 恩',note:'công 尾音 -ng'},
+ {th:'job',vi:'họa sĩ',zh:'画家',em:'',py:'哇 西',note:'họa 重声'},
+ {th:'job',vi:'ca sĩ',zh:'歌手',em:'',py:'嘎 西',note:'ca 平声'},
+ {th:'job',vi:'hướng dẫn viên du lịch',zh:'导游',em:'',py:'亨 赞 维恩 祖 利',note:'hướng dẫn viên du lịch = 导游；单说 hướng dẫn viên 也指向导',alt:['hướng dẫn viên']},
+ {th:'job',vi:'lái xe',zh:'司机（开车）',em:'',py:'赖 谢',note:'lái 锐声；字面是“开车”'},
+ {th:'job',vi:'đầu bếp',zh:'厨师',em:'',py:'豆 贝普',note:'bếp 锐声，尾音 -p 轻收'},
+ {th:'job',vi:'thư ký',zh:'秘书',em:'',py:'特 基',note:'ký 锐声；也写 thư kí',alt:['thư kí']},
+ {th:'job',vi:'phóng viên',zh:'记者',em:'',py:'丰 维恩',note:'phóng 锐声'},
+ {th:'job',vi:'cảnh sát',zh:'警察',em:'',py:'甘 萨特',note:'cảnh 问声；sát 锐声 + t'},
+ {th:'job',vi:'thương gia',zh:'商人',em:'',py:'汤 扎',note:'书上第 52 页原词；doanh nhân 偏“企业家”'},
+ {th:'job',vi:'tiếp viên hàng không',zh:'空乘',em:'',py:'贴 维恩 航 空',note:'hàng không = 航空'},
+ {th:'job',vi:'phi công',zh:'飞行员',em:'',py:'飞 贡',note:'phi 平声；công 尾音 -ng'},
+ {th:'job',vi:'giám đốc',zh:'总经理',em:'',py:'赞 多克',note:'đốc 锐声，尾音 -c 短促'},
+ {th:'job',vi:'lễ tân',zh:'前台',em:'',py:'列 顿',note:'lễ 跌声 ~；tân 平声'},
+ {th:'job',vi:'nội trợ',zh:'家庭主妇',em:'',py:'内 抓',note:'nội 重声；trợ 重声'},
+ {th:'job',vi:'nhà báo',zh:'记者',em:'',py:'雅 包',note:'báo 锐声；跟 phóng viên 同义，书上都出现'},
  /* 地点 */
- {th:'place',vi:'nhà máy',zh:'工厂',em:'🏭',py:'雅 买',note:'nhà = 房，máy = 机器'},
- {th:'place',vi:'sân bay',zh:'机场',em:'🛫',py:'森 拜',note:'sân = 场，bay = 飞'},
- {th:'place',vi:'ngân hàng',zh:'银行',em:'🏦',py:'恩 航',note:'ngân = 银，hàng = 行'},
- {th:'place',vi:'công ty',zh:'公司',em:'🏢',py:'贡 迪',note:'借自法语 compagnie'},
- {th:'place',vi:'văn phòng',zh:'办公室',em:'🗄️',py:'文 丰',note:'phòng = 房间'},
- {th:'place',vi:'bệnh viện',zh:'医院',em:'🏥',py:'本 维恩',note:'bệnh = 病，viện = 院'},
- {th:'place',vi:'trường học',zh:'学校',em:'🏫',py:'张 霍克',note:'trường = 学校，học = 学',alt:['trường']},
- {th:'place',vi:'cánh đồng',zh:'田野',em:'🌾',py:'甘 东',note:'cánh = 片，đồng = 田'},
- {th:'place',vi:'siêu thị',zh:'超市',em:'🛒',py:'休 提',note:'siêu = 超，thị = 市'},
- {th:'place',vi:'nhà hàng',zh:'餐厅',em:'🍽️',py:'雅 航',note:'nhà hàng = 餐厅'},
- {th:'place',vi:'khách sạn',zh:'酒店',em:'🏨',py:'卡克 散',note:'khách sạn = 酒店'},
- {th:'place',vi:'nhà hát',zh:'剧院',em:'🎭',py:'雅 哈特',note:'nhà hát = 剧院'},
- {th:'place',vi:'công viên',zh:'公园',em:'🌳',py:'贡 维恩',note:'công viên = 公园'},
+ {th:'place',vi:'nhà máy',zh:'工厂',em:'',py:'雅 买',note:'nhà = 房，máy = 机器'},
+ {th:'place',vi:'sân bay',zh:'机场',em:'',py:'森 拜',note:'sân = 场，bay = 飞'},
+ {th:'place',vi:'ngân hàng',zh:'银行',em:'',py:'恩 航',note:'ngân = 银，hàng = 行'},
+ {th:'place',vi:'công ty',zh:'公司',em:'',py:'贡 迪',note:'借自法语 compagnie'},
+ {th:'place',vi:'văn phòng',zh:'办公室',em:'',py:'文 丰',note:'phòng = 房间'},
+ {th:'place',vi:'bệnh viện',zh:'医院',em:'',py:'本 维恩',note:'bệnh = 病，viện = 院'},
+ {th:'place',vi:'trường học',zh:'学校',em:'',py:'张 霍克',note:'trường = 学校，học = 学',alt:['trường']},
+ {th:'place',vi:'cánh đồng',zh:'田野',em:'',py:'甘 东',note:'cánh = 片，đồng = 田'},
+ {th:'place',vi:'siêu thị',zh:'超市',em:'',py:'休 提',note:'siêu = 超，thị = 市'},
+ {th:'place',vi:'nhà hàng',zh:'餐厅',em:'',py:'雅 航',note:'nhà hàng = 餐厅'},
+ {th:'place',vi:'khách sạn',zh:'酒店',em:'',py:'卡克 散',note:'khách sạn = 酒店'},
+ {th:'place',vi:'nhà hát',zh:'剧院',em:'',py:'雅 哈特',note:'nhà hát = 剧院'},
+ {th:'place',vi:'công viên',zh:'公园',em:'',py:'贡 维恩',note:'công viên = 公园'},
  /* 国家 */
- {th:'country',vi:'Việt Nam',zh:'越南',em:'🇻🇳',py:'越 南',note:'người Việt Nam 越南人'},
- {th:'country',vi:'Trung Quốc',zh:'中国',em:'🇨🇳',py:'中 国克',note:'Quốc 尾音 -c 短促'},
- {th:'country',vi:'Mỹ',zh:'美国',em:'🇺🇸',py:'米',note:'Mỹ 跌声（ngã）；书面也说 Hoa Kỳ',alt:['Hoa Kỳ']},
- {th:'country',vi:'Nhật Bản',zh:'日本',em:'🇯🇵',py:'尼 班',note:'口语常省成 Nhật',alt:['Nhật']},
- {th:'country',vi:'Hàn Quốc',zh:'韩国',em:'🇰🇷',py:'韩 国克',note:'Hàn 玄声'},
- {th:'country',vi:'Anh',zh:'英国',em:'🇬🇧',py:'英',note:'Anh 也指“哥哥/你”，看语境'},
- {th:'country',vi:'Pháp',zh:'法国',em:'🇫🇷',py:'法普',note:'Pháp 锐声，尾音 -p 轻收'},
- {th:'country',vi:'Úc',zh:'澳大利亚',em:'🇦🇺',py:'乌克',note:'Úc 锐声，尾音 -c 短促'},
- {th:'country',vi:'Nga',zh:'俄罗斯',em:'🇷🇺',py:'俄',note:'平声，别读成 ngà'},
- {th:'country',vi:'Đức',zh:'德国',em:'🇩🇪',py:'德克',note:'Đ 读“d”浊音，尾音 -c 短促'},
- {th:'country',vi:'Thái Lan',zh:'泰国',em:'🇹🇭',py:'泰 兰',note:'Thái 锐声'},
- {th:'country',vi:'Lào',zh:'老挝',em:'🇱🇦',py:'老',note:'玄声；người Lào 老挝人'},
- {th:'country',vi:'Campuchia',zh:'柬埔寨',em:'🇰🇭',py:'甘 布 佳',note:'ch 读近“z”'},
- {th:'country',vi:'Singapore',zh:'新加坡',em:'🇸🇬',py:'辛 嘎 波',note:'也说 Xing-ga-po'},
- {th:'country',vi:'Ý',zh:'意大利',em:'🇮🇹',py:'伊',note:'单字母词，锐声'},
- {th:'country',vi:'Ấn Độ',zh:'印度',em:'🇮🇳',py:'恩 多',note:'Ấn 锐声 + â'},
- {th:'country',vi:'Canada',zh:'加拿大',em:'🇨🇦',py:'嘎 拿 大',note:'借英语，也可写 Ca-na-đa'},
- {th:'country',vi:'Tây Ban Nha',zh:'西班牙',em:'🇪🇸',py:'泰 班 雅',note:'Tây 也是“西”'},
+ {th:'country',vi:'Việt Nam',zh:'越南',em:'',py:'越 南',note:'người Việt Nam 越南人'},
+ {th:'country',vi:'Trung Quốc',zh:'中国',em:'',py:'中 国克',note:'Quốc 尾音 -c 短促'},
+ {th:'country',vi:'Mỹ',zh:'美国',em:'',py:'米',note:'Mỹ 跌声（ngã）；书面也说 Hoa Kỳ',alt:['Hoa Kỳ']},
+ {th:'country',vi:'Nhật Bản',zh:'日本',em:'',py:'尼 班',note:'口语常省成 Nhật',alt:['Nhật']},
+ {th:'country',vi:'Hàn Quốc',zh:'韩国',em:'',py:'韩 国克',note:'Hàn 玄声'},
+ {th:'country',vi:'Anh',zh:'英国',em:'',py:'英',note:'Anh 也指“哥哥/你”，看语境'},
+ {th:'country',vi:'Pháp',zh:'法国',em:'',py:'法普',note:'Pháp 锐声，尾音 -p 轻收'},
+ {th:'country',vi:'Úc',zh:'澳大利亚',em:'',py:'乌克',note:'Úc 锐声，尾音 -c 短促'},
+ {th:'country',vi:'Nga',zh:'俄罗斯',em:'',py:'俄',note:'平声，别读成 ngà'},
+ {th:'country',vi:'Đức',zh:'德国',em:'',py:'德克',note:'Đ 读“d”浊音，尾音 -c 短促'},
+ {th:'country',vi:'Thái Lan',zh:'泰国',em:'',py:'泰 兰',note:'Thái 锐声'},
+ {th:'country',vi:'Lào',zh:'老挝',em:'',py:'老',note:'玄声；người Lào 老挝人'},
+ {th:'country',vi:'Campuchia',zh:'柬埔寨',em:'',py:'甘 布 佳',note:'ch 读近“z”'},
+ {th:'country',vi:'Singapore',zh:'新加坡',em:'',py:'辛 嘎 波',note:'也说 Xing-ga-po'},
+ {th:'country',vi:'Ý',zh:'意大利',em:'',py:'伊',note:'单字母词，锐声'},
+ {th:'country',vi:'Ấn Độ',zh:'印度',em:'',py:'恩 多',note:'Ấn 锐声 + â'},
+ {th:'country',vi:'Canada',zh:'加拿大',em:'',py:'嘎 拿 大',note:'借英语，也可写 Ca-na-đa'},
+ {th:'country',vi:'Tây Ban Nha',zh:'西班牙',em:'',py:'泰 班 雅',note:'Tây 也是“西”'},
  /* 方位 */
- {th:'position',vi:'trên',zh:'上',em:'⬆️',py:'真',note:'方位介词：在上面'},
- {th:'position',vi:'dưới',zh:'下',em:'⬇️',py:'兹伊',note:'方位介词：在下面'},
- {th:'position',vi:'trong',zh:'里',em:'📥',py:'中',note:'方位介词：在里面'},
- {th:'position',vi:'ngoài',zh:'外',em:'📤',py:'外',note:'方位介词：在外面'},
- {th:'position',vi:'gần',zh:'近',em:'📍',py:'根',note:'gần = 近'},
- {th:'position',vi:'cạnh',zh:'旁边',em:'↔️',py:'甘',note:'cạnh / bên cạnh = 旁边'},
- {th:'position',vi:'giữa',zh:'中间',em:'🎯',py:'兹阿',note:'giữa = 中间'},
- {th:'position',vi:'trước',zh:'前',em:'⏪',py:'卓克',note:'trước = 前'},
- {th:'position',vi:'sau',zh:'后',em:'⏩',py:'扫',note:'sau = 后'},
- {th:'position',vi:'bên phải',zh:'右边',em:'👉',py:'本 派',note:'bên phải = 右边'},
- {th:'position',vi:'bên trái',zh:'左边',em:'👈',py:'本 窄',note:'bên trái = 左边'},
- {th:'position',vi:'đối diện',zh:'对面',em:'↕️',py:'多伊 赞',note:'đối diện = 对面'},
+ {th:'position',vi:'trên',zh:'上',em:'',py:'真',note:'方位介词：在上面'},
+ {th:'position',vi:'dưới',zh:'下',em:'',py:'兹伊',note:'方位介词：在下面'},
+ {th:'position',vi:'trong',zh:'里',em:'',py:'中',note:'方位介词：在里面'},
+ {th:'position',vi:'ngoài',zh:'外',em:'',py:'外',note:'方位介词：在外面'},
+ {th:'position',vi:'gần',zh:'近',em:'',py:'根',note:'gần = 近'},
+ {th:'position',vi:'cạnh',zh:'旁边',em:'',py:'甘',note:'cạnh / bên cạnh = 旁边'},
+ {th:'position',vi:'giữa',zh:'中间',em:'',py:'兹阿',note:'giữa = 中间'},
+ {th:'position',vi:'trước',zh:'前',em:'',py:'卓克',note:'trước = 前'},
+ {th:'position',vi:'sau',zh:'后',em:'',py:'扫',note:'sau = 后'},
+ {th:'position',vi:'bên phải',zh:'右边',em:'',py:'本 派',note:'bên phải = 右边'},
+ {th:'position',vi:'bên trái',zh:'左边',em:'',py:'本 窄',note:'bên trái = 左边'},
+ {th:'position',vi:'đối diện',zh:'对面',em:'',py:'多伊 赞',note:'đối diện = 对面'},
  /* 房间 */
- {th:'room',vi:'phòng khách',zh:'客厅',em:'🛋️',py:'丰 卡克',note:'phòng = 房间，khách = 客人'},
- {th:'room',vi:'phòng ngủ',zh:'卧室',em:'🛏️',py:'丰 俄',note:'ngủ = 睡觉'},
- {th:'room',vi:'phòng ăn',zh:'餐厅',em:'🍽️',py:'丰 安',note:'ăn = 吃'},
- {th:'room',vi:'phòng bếp',zh:'厨房',em:'🍳',py:'丰 贝普',note:'bếp = 灶'},
- {th:'room',vi:'phòng tắm',zh:'浴室',em:'🛁',py:'丰 丹',note:'tắm = 洗澡'},
- {th:'room',vi:'phòng làm việc',zh:'书房/办公室',em:'💼',py:'丰 兰 维克',note:'làm việc = 工作'},
- {th:'room',vi:'lọ hoa',zh:'花瓶',em:'🏺',py:'罗 瓦',note:'lọ = 瓶子，hoa = 花'},
- {th:'room',vi:'gương',zh:'镜子',em:'🪞',py:'滚',note:'gương = 镜子'},
- {th:'room',vi:'bản đồ',zh:'地图',em:'🗺️',py:'班 多',note:'bản đồ = 地图'},
- {th:'room',vi:'ví',zh:'钱包',em:'👛',py:'维',note:'ví = 钱包'},
- {th:'room',vi:'giá sách',zh:'书架',em:'📚',py:'扎 萨克',note:'giá = 架子'},
+ {th:'room',vi:'phòng khách',zh:'客厅',em:'',py:'丰 卡克',note:'phòng = 房间，khách = 客人'},
+ {th:'room',vi:'phòng ngủ',zh:'卧室',em:'',py:'丰 俄',note:'ngủ = 睡觉'},
+ {th:'room',vi:'phòng ăn',zh:'餐厅',em:'',py:'丰 安',note:'ăn = 吃'},
+ {th:'room',vi:'phòng bếp',zh:'厨房',em:'',py:'丰 贝普',note:'bếp = 灶'},
+ {th:'room',vi:'phòng tắm',zh:'浴室',em:'',py:'丰 丹',note:'tắm = 洗澡'},
+ {th:'room',vi:'phòng làm việc',zh:'书房/办公室',em:'',py:'丰 兰 维克',note:'làm việc = 工作'},
+ {th:'room',vi:'lọ hoa',zh:'花瓶',em:'',py:'罗 瓦',note:'lọ = 瓶子，hoa = 花'},
+ {th:'room',vi:'gương',zh:'镜子',em:'',py:'滚',note:'gương = 镜子'},
+ {th:'room',vi:'bản đồ',zh:'地图',em:'',py:'班 多',note:'bản đồ = 地图'},
+ {th:'room',vi:'ví',zh:'钱包',em:'',py:'维',note:'ví = 钱包'},
+ {th:'room',vi:'giá sách',zh:'书架',em:'',py:'扎 萨克',note:'giá = 架子'},
  /* 形容词 */
- {th:'adj',vi:'đắt',zh:'贵',em:'💰',py:'达特',note:'贵；反义 rẻ 便宜'},
- {th:'adj',vi:'rẻ',zh:'便宜',em:'🪙',py:'热',note:'便宜'},
- {th:'adj',vi:'cao',zh:'高',em:'📏',py:'高',note:'高；反义 thấp 矮'},
- {th:'adj',vi:'thấp',zh:'矮/低',em:'📉',py:'特普',note:'矮/低'},
- {th:'adj',vi:'dài',zh:'长',em:'📏',py:'载',note:'长；反义 ngắn 短'},
- {th:'adj',vi:'ngắn',zh:'短',em:'📐',py:'俄安',note:'短'},
- {th:'adj',vi:'cũ',zh:'旧',em:'🗝️',py:'古',note:'旧；反义 mới 新'},
- {th:'adj',vi:'mới',zh:'新',em:'✨',py:'梅',note:'新'},
- {th:'adj',vi:'to',zh:'大',em:'🐘',py:'多',note:'大；反义 nhỏ 小'},
- {th:'adj',vi:'nhỏ',zh:'小',em:'🐜',py:'纽',note:'小'},
- {th:'adj',vi:'khó',zh:'难',em:'🧗',py:'科',note:'难；反义 dễ 容易'},
- {th:'adj',vi:'dễ',zh:'容易',em:'😊',py:'热',note:'容易'},
- {th:'adj',vi:'đẹp',zh:'漂亮',em:'🌸',py:'德普',note:'漂亮；反义 xấu 丑'},
- {th:'adj',vi:'xấu',zh:'丑',em:'😕',py:'扫',note:'丑'},
- {th:'adj',vi:'ngon',zh:'好吃',em:'😋',py:'俄恩',note:'好吃'},
- {th:'adj',vi:'sạch sẽ',zh:'干净',em:'✨',py:'萨克 谢',note:'干净；反义 bẩn 脏'},
- {th:'adj',vi:'đông',zh:'拥挤/人多',em:'👥',py:'东',note:'人多/拥挤'},
- {th:'adj',vi:'hiện đại',zh:'现代',em:'🏙️',py:'贤 载',note:'现代'},
- {th:'adj',vi:'già',zh:'老',em:'👴',py:'扎',note:'老；反义 trẻ 年轻'},
- {th:'adj',vi:'trẻ',zh:'年轻',em:'🧒',py:'热',note:'年轻'},
- {th:'adj',vi:'nhanh',zh:'快',em:'⚡',py:'尼',note:'快；反义 chậm 慢'},
- {th:'adj',vi:'chậm',zh:'慢',em:'🐢',py:'占',note:'慢'},
- {th:'adj',vi:'giàu',zh:'富',em:'💎',py:'柔',note:'富；反义 nghèo 穷'},
- {th:'adj',vi:'nghèo',zh:'穷',em:'🏚️',py:'俄奥',note:'穷'},
- {th:'adj',vi:'thông minh',zh:'聪明',em:'🧠',py:'通 明',note:'聪明'},
- {th:'adj',vi:'ngọt',zh:'甜',em:'🍬',py:'俄特',note:'甜'},
- {th:'adj',vi:'cay',zh:'辣',em:'🌶️',py:'盖',note:'辣'},
- {th:'adj',vi:'rộng',zh:'宽敞',em:'🏟️',py:'容',note:'宽；反义 chật 窄'},
- {th:'adj',vi:'chật',zh:'窄',em:'📦',py:'卓特',note:'窄'},
- {th:'adj',vi:'chăm chỉ',zh:'勤奋',em:'📚',py:'占 记',note:'勤奋；反义 lười 懒'},
- {th:'adj',vi:'lười',zh:'懒',em:'🛌',py:'勒伊',note:'懒'},
- {th:'adj',vi:'thú vị',zh:'有趣',em:'🎉',py:'图 维',note:'有趣'},
+ {th:'adj',vi:'đắt',zh:'贵',em:'',py:'达特',note:'贵；反义 rẻ 便宜'},
+ {th:'adj',vi:'rẻ',zh:'便宜',em:'',py:'热',note:'便宜'},
+ {th:'adj',vi:'cao',zh:'高',em:'',py:'高',note:'高；反义 thấp 矮'},
+ {th:'adj',vi:'thấp',zh:'矮/低',em:'',py:'特普',note:'矮/低'},
+ {th:'adj',vi:'dài',zh:'长',em:'',py:'载',note:'长；反义 ngắn 短'},
+ {th:'adj',vi:'ngắn',zh:'短',em:'',py:'俄安',note:'短'},
+ {th:'adj',vi:'cũ',zh:'旧',em:'',py:'古',note:'旧；反义 mới 新'},
+ {th:'adj',vi:'mới',zh:'新',em:'',py:'梅',note:'新'},
+ {th:'adj',vi:'to',zh:'大',em:'',py:'多',note:'大；反义 nhỏ 小'},
+ {th:'adj',vi:'nhỏ',zh:'小',em:'',py:'纽',note:'小'},
+ {th:'adj',vi:'khó',zh:'难',em:'',py:'科',note:'难；反义 dễ 容易'},
+ {th:'adj',vi:'dễ',zh:'容易',em:'',py:'热',note:'容易'},
+ {th:'adj',vi:'đẹp',zh:'漂亮',em:'',py:'德普',note:'漂亮；反义 xấu 丑'},
+ {th:'adj',vi:'xấu',zh:'丑',em:'',py:'扫',note:'丑'},
+ {th:'adj',vi:'ngon',zh:'好吃',em:'',py:'俄恩',note:'好吃'},
+ {th:'adj',vi:'sạch sẽ',zh:'干净',em:'',py:'萨克 谢',note:'干净；反义 bẩn 脏'},
+ {th:'adj',vi:'đông',zh:'拥挤/人多',em:'',py:'东',note:'人多/拥挤'},
+ {th:'adj',vi:'hiện đại',zh:'现代',em:'',py:'贤 载',note:'现代'},
+ {th:'adj',vi:'già',zh:'老',em:'',py:'扎',note:'老；反义 trẻ 年轻'},
+ {th:'adj',vi:'trẻ',zh:'年轻',em:'',py:'热',note:'年轻'},
+ {th:'adj',vi:'nhanh',zh:'快',em:'',py:'尼',note:'快；反义 chậm 慢'},
+ {th:'adj',vi:'chậm',zh:'慢',em:'',py:'占',note:'慢'},
+ {th:'adj',vi:'giàu',zh:'富',em:'',py:'柔',note:'富；反义 nghèo 穷'},
+ {th:'adj',vi:'nghèo',zh:'穷',em:'',py:'俄奥',note:'穷'},
+ {th:'adj',vi:'thông minh',zh:'聪明',em:'',py:'通 明',note:'聪明'},
+ {th:'adj',vi:'ngọt',zh:'甜',em:'',py:'俄特',note:'甜'},
+ {th:'adj',vi:'cay',zh:'辣',em:'',py:'盖',note:'辣'},
+ {th:'adj',vi:'rộng',zh:'宽敞',em:'',py:'容',note:'宽；反义 chật 窄'},
+ {th:'adj',vi:'chật',zh:'窄',em:'',py:'卓特',note:'窄'},
+ {th:'adj',vi:'chăm chỉ',zh:'勤奋',em:'',py:'占 记',note:'勤奋；反义 lười 懒'},
+ {th:'adj',vi:'lười',zh:'懒',em:'',py:'勒伊',note:'懒'},
+ {th:'adj',vi:'thú vị',zh:'有趣',em:'',py:'图 维',note:'有趣'},
  /* 数字 */
- {th:'number',vi:'không',zh:'零',em:'0️⃣',py:'空',note:'数字 0'},
- {th:'number',vi:'một',zh:'一',em:'1️⃣',py:'莫特',note:'数字 1'},
- {th:'number',vi:'hai',zh:'二',em:'2️⃣',py:'嗨',note:'数字 2'},
- {th:'number',vi:'ba',zh:'三',em:'3️⃣',py:'巴',note:'数字 3'},
- {th:'number',vi:'bốn',zh:'四',em:'4️⃣',py:'本',note:'数字 4'},
- {th:'number',vi:'năm',zh:'五',em:'5️⃣',py:'南',note:'数字 5'},
- {th:'number',vi:'sáu',zh:'六',em:'6️⃣',py:'扫',note:'数字 6'},
- {th:'number',vi:'bảy',zh:'七',em:'7️⃣',py:'拜',note:'数字 7'},
- {th:'number',vi:'tám',zh:'八',em:'8️⃣',py:'丹',note:'数字 8'},
- {th:'number',vi:'chín',zh:'九',em:'9️⃣',py:'金',note:'数字 9'},
- {th:'number',vi:'mười',zh:'十',em:'🔟',py:'梅',note:'数字 10'},
+ {th:'number',vi:'không',zh:'零',em:'',py:'空',note:'数字 0'},
+ {th:'number',vi:'một',zh:'一',em:'',py:'莫特',note:'数字 1'},
+ {th:'number',vi:'hai',zh:'二',em:'',py:'嗨',note:'数字 2'},
+ {th:'number',vi:'ba',zh:'三',em:'',py:'巴',note:'数字 3'},
+ {th:'number',vi:'bốn',zh:'四',em:'',py:'本',note:'数字 4'},
+ {th:'number',vi:'năm',zh:'五',em:'',py:'南',note:'数字 5'},
+ {th:'number',vi:'sáu',zh:'六',em:'',py:'扫',note:'数字 6'},
+ {th:'number',vi:'bảy',zh:'七',em:'',py:'拜',note:'数字 7'},
+ {th:'number',vi:'tám',zh:'八',em:'',py:'丹',note:'数字 8'},
+ {th:'number',vi:'chín',zh:'九',em:'',py:'金',note:'数字 9'},
+ {th:'number',vi:'mười',zh:'十',em:'',py:'梅',note:'数字 10'},
  /* 亲属 */
- {th:'family',vi:'ông nội',zh:'爷爷',em:'👴',py:'翁 内',note:'nội = 父亲一方'},
- {th:'family',vi:'bà nội',zh:'奶奶',em:'👵',py:'巴 内',note:'bà nội = 奶奶'},
- {th:'family',vi:'ông ngoại',zh:'外公',em:'👴',py:'翁 外',note:'ngoại = 母亲一方'},
- {th:'family',vi:'bà ngoại',zh:'外婆',em:'👵',py:'巴 外',note:'bà ngoại = 外婆'},
- {th:'family',vi:'vợ',zh:'妻子',em:'👩',py:'维',note:'vợ = 妻子'},
- {th:'family',vi:'chồng',zh:'丈夫',em:'👨',py:'充',note:'chồng = 丈夫'},
- {th:'family',vi:'con trai',zh:'儿子',em:'👦',py:'贡 窄',note:'con trai = 儿子'},
- {th:'family',vi:'con gái',zh:'女儿',em:'👧',py:'贡 盖',note:'con gái = 女儿'},
- {th:'family',vi:'cậu',zh:'舅舅',em:'🧔',py:'勾',note:'cậu = 舅舅（母亲的兄弟）'},
- {th:'family',vi:'dì',zh:'阿姨',em:'👩',py:'济',note:'dì = 姨（母亲的姐妹）'},
- {th:'family',vi:'chị họ',zh:'表/堂姐',em:'👩',py:'记 霍',note:'họ = 同姓/亲属'},
- {th:'family',vi:'bạn thân',zh:'挚友',em:'🤝',py:'班 汤',note:'thân = 亲密'},
- {th:'shop',vi:'đồng',zh:'盾（越南货币单位）',em:'💵',py:'东',note:'mười nghìn đồng 一万盾'},
- {th:'shop',vi:'nghìn',zh:'千',em:'🔢',py:'嗯因',note:'10 nghìn = 10.000'},
- {th:'shop',vi:'triệu',zh:'百万',em:'💰',py:'兆',note:'1 triệu = 1.000.000'},
- {th:'shop',vi:'cân',zh:'公斤/斤',em:'⚖️',py:'根',note:'một cân cam 一公斤橙子'},
- {th:'shop',vi:'suất',zh:'份（饭菜）',em:'🍱',py:'帅特',note:'một suất bún chả 一份烤肉米线'},
- {th:'shop',vi:'đĩa',zh:'盘',em:'🍽️',py:'迪阿',note:'một đĩa cơm rang 一盘炒饭'},
- {th:'shop',vi:'chai',zh:'瓶',em:'🍾',py:'柴',note:'một chai bia 一瓶啤酒'},
- {th:'shop',vi:'bộ',zh:'套',em:'👕',py:'波',note:'một bộ quần áo 一套衣服'},
- {th:'shop',vi:'tầng',zh:'层（楼层）',em:'🏢',py:'顿',note:'tầng một 一楼'},
- {th:'shop',vi:'cỡ',zh:'尺码、号',em:'📏',py:'格',note:'cỡ 37 37码'},
- {th:'shop',vi:'chợ',zh:'市场',em:'🏪',py:'助',note:'chợ Đồng Xuân 同春市场'},
- {th:'shop',vi:'hàng hóa',zh:'货物、商品',em:'📦',py:'航 哇',note:'nhiều hàng hóa 商品很多'},
- {th:'shop',vi:'giá cả',zh:'价格',em:'🏷️',py:'杂 嘎',note:'giá cả hợp lý 价格合理'},
- {th:'shop',vi:'mặc cả',zh:'讲价、砍价',em:'🗣️',py:'马克 嘎',note:'biết mặc cả 会砍价'},
- {th:'shop',vi:'giảm giá',zh:'降价、打折',em:'🏷️',py:'杂姆 杂',note:'giảm giá 30% 打七折'},
- {th:'shop',vi:'bớt',zh:'减价、少算点',em:'🪙',py:'伯特',note:'bớt một chút 少算一点'},
- {th:'shop',vi:'nói thách',zh:'要高价、漫天要价',em:'💬',py:'诺伊 塔克',note:'không nói thách 不乱要价'},
- {th:'shop',vi:'đúng giá',zh:'一口价、实价',em:'✅',py:'东 杂',note:'bán đúng giá 实价销售'},
- {th:'shop',vi:'khuyến mại',zh:'促销、优惠',em:'🎁',py:'昆 买',note:'chương trình khuyến mại 促销活动'},
- {th:'shop',vi:'bảo hành',zh:'保修',em:'🛠️',py:'保 航',note:'bảo hành 2 năm 保修两年'},
- {th:'shop',vi:'chất lượng',zh:'质量',em:'⭐',py:'卓特 亮',note:'chất lượng tốt 质量好'},
- {th:'shop',vi:'loại',zh:'种类、款式',em:'🔖',py:'莱',note:'loại nào? 哪种？'},
- {th:'shop',vi:'lấy',zh:'拿、要（买下）',em:'🛍️',py:'雷',note:'tôi lấy cái này 我要这个'},
- {th:'shop',vi:'thử',zh:'试',em:'✨',py:'特',note:'mặc thử 试穿；ăn thử 试吃'},
- {th:'shop',vi:'tươi',zh:'新鲜',em:'🥬',py:'兑',note:'hoa quả tươi 新鲜水果'},
- {th:'shop',vi:'héo',zh:'枯萎、不新鲜',em:'🥀',py:'海奥',note:'rau héo 不新鲜的菜'},
- {th:'shop',vi:'khách hàng',zh:'顾客',em:'🧑',py:'卡克 航',note:'khách hàng 顾客'},
- {th:'shop',vi:'người bán hàng',zh:'售货员、卖家',em:'🧑‍💼',py:'俄 班 航',note:'người bán hàng 售货员'},
- {th:'shop',vi:'đồ lưu niệm',zh:'纪念品',em:'🎎',py:'多 留 念',note:'mua đồ lưu niệm 买纪念品'},
- {th:'shop',vi:'áo phông',zh:'T恤衫',em:'👕',py:'奥 丰',note:'áo phông trắng 白色T恤'},
- {th:'shop',vi:'áo sơ mi',zh:'衬衫',em:'👔',py:'奥 斯 米',note:'áo sơ mi 衬衫'},
- {th:'shop',vi:'quần bò',zh:'牛仔裤',em:'👖',py:'滚 波',note:'quần bò cỡ 28 28码牛仔裤'},
- {th:'shop',vi:'váy',zh:'裙子',em:'👗',py:'外',note:'chiếc váy 一条裙子'},
- {th:'shop',vi:'mũ bảo hiểm',zh:'安全头盔',em:'🪖',py:'穆 保 险',note:'đội mũ bảo hiểm 戴头盔'},
- {th:'shop',vi:'kính râm',zh:'太阳镜',em:'🕶️',py:'金 然',note:'kính râm 墨镜'},
- {th:'shop',vi:'gối',zh:'枕头',em:'🛏️',py:'果伊',note:'cái gối 枕头'},
- {th:'shop',vi:'thuốc',zh:'药',em:'💊',py:'托克',note:'uống thuốc 吃药'},
- {th:'shop',vi:'bút bi',zh:'圆珠笔',em:'🖊️',py:'布特 毕',note:'cái bút bi 圆珠笔'},
- {th:'shop',vi:'quạt điện',zh:'电风扇',em:'🌀',py:'刮特 电',note:'quạt điện 电风扇'},
- {th:'shop',vi:'tem',zh:'邮票',em:'✉️',py:'登',note:'mua tem 买邮票'},
- {th:'shop',vi:'máy tính xách tay',zh:'笔记本电脑',em:'💻',py:'买 丁 萨克 台',note:'máy tính xách tay 笔记本电脑'},
- {th:'shop',vi:'máy giặt',zh:'洗衣机',em:'🧺',py:'买 扎特',note:'cái máy giặt 洗衣机'},
- {th:'shop',vi:'bún chả',zh:'烤肉米线',em:'🍜',py:'奔 扎',note:'ăn bún chả 吃烤肉米线'},
- {th:'shop',vi:'cơm rang',zh:'炒饭',em:'🍛',py:'干 然',note:'một đĩa cơm rang 一盘炒饭'},
- {th:'shop',vi:'sinh tố',zh:'冰沙、奶昔',em:'🥤',py:'辛 多',note:'sinh tố xoài 芒果冰沙'},
- {th:'shop',vi:'trà đá',zh:'冰茶',em:'🧊',py:'茶 达',note:'uống trà đá 喝冰茶'},
- {th:'shop',vi:'nước ngọt',zh:'汽水、甜饮料',em:'🥤',py:'呢克 俄特',note:'nước ngọt 甜饮料'},
- {th:'shop',vi:'bánh ngọt',zh:'蛋糕、甜点',em:'🍰',py:'班 俄特',note:'bánh ga-tô 蛋糕'},
- {th:'shop',vi:'bánh mỳ trứng',zh:'鸡蛋面包',em:'🥖',py:'班 米 张',note:'也常写作 bánh mì trứng（鸡蛋法棍）',alt:['bánh mì trứng']},
- {th:'shop',vi:'nem rán',zh:'炸春卷',em:'🥟',py:'念 然',note:'nem rán 越南炸春卷'},
- {th:'shop',vi:'hải sản',zh:'海鲜',em:'🦞',py:'海 散',note:'nhà hàng hải sản 海鲜餐厅'},
- {th:'shop',vi:'tôm',zh:'虾',em:'🦐',py:'东',note:'ăn tôm 吃虾'},
- {th:'shop',vi:'cua',zh:'螃蟹',em:'🦀',py:'瓜',note:'cua biển 海蟹'},
- {th:'shop',vi:'mực',zh:'鱿鱼',em:'🦑',py:'穆克',note:'mực nướng 烤鱿鱼'},
- {th:'place',vi:'nhà thuốc',zh:'药店',em:'💊',py:'雅 托克',note:'mua thuốc ở nhà thuốc 在药店买药'},
- {th:'place',vi:'hiệu sách',zh:'书店',em:'📚',py:'休 萨克',note:'hiệu sách Tràng Tiền 钱场书店'},
- {th:'place',vi:'cửa hàng hoa',zh:'花店',em:'💐',py:'格阿 航 哇',note:'cửa hàng hoa 花店'},
- {th:'place',vi:'cửa hàng hoa quả',zh:'水果店',em:'🍎',py:'格阿 航 哇 瓜',note:'cửa hàng hoa quả 水果店'},
- {th:'place',vi:'cửa hàng điện máy',zh:'电器店',em:'📺',py:'格阿 航 电 买',note:'cửa hàng điện máy 电器店'},
- {th:'place',vi:'văn phòng phẩm',zh:'文具店',em:'📎',py:'文 丰 范',note:'mua giấy ở văn phòng phẩm 在文具店买纸'},
- {th:'place',vi:'cửa hàng quần áo',zh:'服装店',em:'👗',py:'格阿 航 滚 奥',note:'cửa hàng quần áo 服装店'},
- {th:'place',vi:'trung tâm thương mại',zh:'商场、购物中心',em:'🏬',py:'中 丹 汤 买',note:'trung tâm thương mại 购物中心'},
- {th:'place',vi:'bến xe',zh:'车站',em:'🚏',py:'本 谢',note:'bến xe Mỹ Đình 美亭车站'},
- {th:'place',vi:'trạm xăng',zh:'加油站',em:'⛽',py:'占 桑',note:'mua xăng ở trạm xăng 在加油站加油'},
- {th:'place',vi:'bưu điện',zh:'邮局',em:'📮',py:'比乌 电',note:'bưu điện trung tâm 中心邮局'},
- {th:'place',vi:'nhà thờ',zh:'教堂',em:'⛪',py:'雅 特',note:'nhà thờ lớn 大教堂'},
- {th:'place',vi:'rạp chiếu phim',zh:'电影院',em:'🎬',py:'扎普 秋 分',note:'đi xem phim ở rạp 去电影院看电影'},
- {th:'place',vi:'bể bơi',zh:'游泳池',em:'🏊',py:'贝 伯伊',note:'bơi ở bể bơi 在游泳池游泳'},
- {th:'activity',vi:'biết',zh:'会、知道',em:'💡',py:'比埃特',note:'biết bơi 会游泳'},
- {th:'activity',vi:'có thể',zh:'能够、可以',em:'👍',py:'果 台',note:'có thể chơi piano 会弹钢琴'},
- {th:'activity',vi:'luôn luôn',zh:'总是、一直',em:'🔁',py:'论 论',note:'luôn luôn 100% 总是'},
- {th:'activity',vi:'thường xuyên',zh:'经常',em:'📆',py:'汤 宣',note:'thường xuyên 经常'},
- {th:'activity',vi:'thường',zh:'常常',em:'📅',py:'汤',note:'thường đi làm 常常去上班'},
- {th:'activity',vi:'hay',zh:'常（频率）',em:'⏱️',py:'海',note:'hay đọc sách 常看书'},
- {th:'activity',vi:'thỉnh thoảng',zh:'偶尔',em:'🌤️',py:'听 躺',note:'thỉnh thoảng đi chơi 偶尔出去玩'},
- {th:'activity',vi:'đôi khi',zh:'有时',em:'🕰️',py:'多伊 基',note:'đôi khi 有时'},
- {th:'activity',vi:'ít khi',zh:'很少',em:'📉',py:'伊特 基',note:'ít khi đi muộn 很少迟到'},
- {th:'activity',vi:'hiếm khi',zh:'极少、难得',em:'🌱',py:'希恩 基',note:'hiếm khi nấu ăn 极少做饭'},
- {th:'activity',vi:'không bao giờ',zh:'从不',em:'🚫',py:'空 包 兹',note:'không bao giờ hút thuốc 从不抽烟'},
- {th:'activity',vi:'hát karaoke',zh:'唱卡拉OK',em:'🎤',py:'哈特 嘎拉哦给',note:'hát karaoke 唱K'},
- {th:'activity',vi:'hút thuốc',zh:'抽烟',em:'🚬',py:'胡特 托克',note:'hút thuốc lá 抽烟'},
- {th:'activity',vi:'uống rượu',zh:'喝酒',em:'🍷',py:'翁 柳',note:'uống rượu 喝酒'},
- {th:'activity',vi:'chơi bài',zh:'打牌',em:'🃏',py:'车伊 拜',note:'chơi bài 打牌'},
- {th:'activity',vi:'bơi',zh:'游泳',em:'🏊',py:'伯伊',note:'đi bơi 去游泳'},
- {th:'activity',vi:'chơi đàn piano',zh:'弹钢琴',em:'🎹',py:'车伊 蛋 毕阿诺',note:'chơi đàn piano 弹钢琴'},
- {th:'activity',vi:'chơi ghi ta',zh:'弹吉他',em:'🎸',py:'车伊 吉他',note:'chơi ghi ta 弹吉他'},
- {th:'activity',vi:'chơi bóng rổ',zh:'打篮球',em:'🏀',py:'车伊 波翁 柔',note:'chơi bóng rổ 打篮球'},
- {th:'activity',vi:'chơi bóng bàn',zh:'打乒乓球',em:'🏓',py:'车伊 波翁 班',note:'chơi bóng bàn 打乒乓球'},
- {th:'activity',vi:'chơi bóng chuyền',zh:'打排球',em:'🏐',py:'车伊 波翁 转',note:'chơi bóng chuyền 打排球'},
- {th:'activity',vi:'chơi cờ vua',zh:'下国际象棋',em:'♟️',py:'车伊 格 乌阿',note:'chơi cờ vua 下象棋'},
- {th:'activity',vi:'cưỡi ngựa',zh:'骑马',em:'🐎',py:'格伊 俄阿',note:'cưỡi ngựa 骑马'},
- {th:'activity',vi:'thổi sáo',zh:'吹笛子',em:'🎶',py:'托伊 扫',note:'thổi sáo 吹笛子'},
- {th:'activity',vi:'đánh trống',zh:'打鼓',em:'🥁',py:'丹 中',note:'đánh trống 打鼓'},
- {th:'activity',vi:'sửa',zh:'修理',em:'🔧',py:'斯阿',note:'sửa máy tính 修电脑'},
- {th:'activity',vi:'may',zh:'缝制、裁缝',em:'🧵',py:'买',note:'may quần áo 做衣服'},
- {th:'activity',vi:'đánh răng',zh:'刷牙',em:'🪥',py:'丹 然',note:'đánh răng rửa mặt 刷牙洗脸'},
- {th:'activity',vi:'rửa mặt',zh:'洗脸',em:'🧼',py:'日阿 马特',note:'rửa mặt 洗脸'},
- {th:'activity',vi:'tự tắm',zh:'自己洗澡',em:'🚿',py:'自 丹',note:'tự tắm 自己洗澡'},
- {th:'activity',vi:'gội đầu',zh:'洗头',em:'🧴',py:'果伊 豆',note:'gội đầu 洗头'},
- {th:'activity',vi:'rửa bát',zh:'洗碗',em:'🥣',py:'日阿 巴特',note:'rửa bát 洗碗'},
- {th:'activity',vi:'giặt quần áo',zh:'洗衣服',em:'🧺',py:'扎特 滚 奥',note:'giặt quần áo 洗衣服'},
- {th:'activity',vi:'quét nhà',zh:'扫地',em:'🧹',py:'圭特 雅',note:'quét nhà 扫地'},
- {th:'activity',vi:'trượt tuyết',zh:'滑雪',em:'⛷️',py:'卓特 退特',note:'đi trượt tuyết 去滑雪'},
- {th:'activity',vi:'xem múa rối nước',zh:'看水上木偶戏',em:'🎭',py:'先 姆阿 若伊 呢克',note:'múa rối nước 水上木偶戏'},
- {th:'activity',vi:'làm gỏi cuốn',zh:'做春卷',em:'🥗',py:'兰 果伊 滚',note:'gỏi cuốn 越南鲜春卷'},
- {th:'activity',vi:'ăn bánh chưng',zh:'吃粽子',em:'🍙',py:'安 班 张',note:'bánh chưng 越南方形粽子'},
- {th:'activity',vi:'vẽ tranh',zh:'画画',em:'🎨',py:'维 占',note:'vẽ tranh 画画'},
- {th:'activity',vi:'cắt tóc',zh:'剪头发',em:'💇',py:'嘎特 多克',note:'cắt tóc 理发'},
- {th:'activity',vi:'nhảy Hip Hop',zh:'跳街舞',em:'🕺',py:'尼艾 希普霍普',note:'nhảy Hip Hop 跳街舞'},
- {th:'activity',vi:'thức khuya',zh:'熬夜',em:'🌙',py:'特克 奎',note:'không nên thức khuya 不该熬夜'},
- {th:'activity',vi:'ngủ dậy',zh:'起床、睡醒',em:'⏰',py:'俄 宰',note:'ngủ dậy lúc 6 giờ 六点起床'},
- {th:'activity',vi:'nói dối',zh:'说谎',em:'🤥',py:'诺伊 佐伊',note:'không nói dối 不说谎'},
- {th:'activity',vi:'nhật ký',zh:'日记',em:'📓',py:'尼特 基',note:'viết nhật ký 写日记'},
- {th:'activity',vi:'tập thể dục',zh:'做运动、锻炼',em:'🤸',py:'达普 台 祖克',note:'tập thể dục buổi sáng 早晨锻炼'},
- {th:'activity',vi:'đi xem xiếc',zh:'看马戏',em:'🎪',py:'迪 先 西克',note:'đi xem xiếc 看马戏'},
- {th:'activity',vi:'leo núi',zh:'爬山',em:'⛰️',py:'辽 努伊',note:'leo núi 爬山'},
- {th:'activity',vi:'đi biển',zh:'去海边',em:'🏖️',py:'迪 比恩',note:'đi biển 去海边'},
- {th:'activity',vi:'chạy',zh:'跑步',em:'🏃',py:'柴',note:'chạy bộ 跑步'},
- {th:'activity',vi:'chơi golf',zh:'打高尔夫',em:'⛳',py:'车伊 高尔夫',note:'chơi golf 打高尔夫'},
- {th:'activity',vi:'câu cá',zh:'钓鱼',em:'🎣',py:'勾 嘎',note:'đi câu cá 去钓鱼'},
- {th:'activity',vi:'chơi game',zh:'玩游戏',em:'🎮',py:'车伊 盖姆',note:'chơi game 玩游戏'},
- {th:'adj',vi:'an toàn',zh:'安全',em:'🛡️',py:'安 端',note:'rất an toàn 很安全'},
- {th:'adj',vi:'nguy hiểm',zh:'危险',em:'⚠️',py:'危 险',note:'rất nguy hiểm 很危险'},
- {th:'adj',vi:'nổi tiếng',zh:'有名、著名',em:'🌟',py:'诺伊 丁',note:'nổi tiếng lắm 非常有名'},
- {th:'adj',vi:'thoải mái',zh:'舒服、自在',em:'😌',py:'泰 买',note:'cảm thấy thoải mái 感到舒服'},
- {th:'adj',vi:'tự tin',zh:'自信',em:'😎',py:'自 丁',note:'rất tự tin 很自信'},
- {th:'adj',vi:'dễ tính',zh:'好相处、随和',em:'😊',py:'热 丁',note:'rất dễ tính 很好相处'},
- {th:'adj',vi:'dễ gần',zh:'平易近人',em:'🤝',py:'热 根',note:'rất dễ gần 很平易近人'},
- {th:'adj',vi:'tốt bụng',zh:'善良、好心',em:'💛',py:'多特 本',note:'người tốt bụng 善良的人'},
- {th:'adj',vi:'bừa bộn',zh:'杂乱、乱七八糟',em:'🌀',py:'布阿 本',note:'phòng bừa bộn 房间很乱'},
- {th:'time',vi:'giờ',zh:'点、小时',em:'🕐',py:'兹',note:'mấy giờ rồi? 几点了？'},
- {th:'time',vi:'phút',zh:'分钟',em:'⏱️',py:'富特',note:'15 phút 15分钟'},
- {th:'time',vi:'tiếng',zh:'小时（时长）',em:'⏳',py:'丁',note:'mất 2 tiếng 花两小时'},
- {th:'time',vi:'rưỡi',zh:'半',em:'🕧',py:'日伊',note:'7 giờ rưỡi 七点半'},
- {th:'time',vi:'kém',zh:'差（几分）',em:'🕚',py:'甘',note:'7 giờ kém 10 七点差十分'},
- {th:'time',vi:'đúng',zh:'整（点）',em:'🕛',py:'东',note:'8 giờ đúng 八点整'},
- {th:'time',vi:'thứ hai',zh:'星期一',em:'1️⃣',py:'特 嗨',note:'thứ hai 星期一'},
- {th:'time',vi:'thứ ba',zh:'星期二',em:'2️⃣',py:'特 巴',note:'thứ ba 星期二'},
- {th:'time',vi:'thứ tư',zh:'星期三',em:'3️⃣',py:'特 斯',note:'thứ tư 星期三'},
- {th:'time',vi:'thứ năm',zh:'星期四',em:'4️⃣',py:'特 南',note:'thứ năm 星期四'},
- {th:'time',vi:'thứ sáu',zh:'星期五',em:'5️⃣',py:'特 扫',note:'thứ sáu 星期五'},
- {th:'time',vi:'thứ bảy',zh:'星期六',em:'6️⃣',py:'特 拜',note:'thứ bảy 星期六'},
- {th:'time',vi:'chủ nhật',zh:'星期日',em:'☀️',py:'主 尼特',note:'chủ nhật 周日'},
- {th:'time',vi:'tuần',zh:'周、星期',em:'📆',py:'端',note:'tuần này 本周'},
- {th:'time',vi:'tháng',zh:'月',em:'🗓️',py:'汤',note:'tháng một 一月'},
- {th:'time',vi:'ngày',zh:'日、天',em:'📆',py:'艾',note:'ngày mùng 1 一号'},
- {th:'time',vi:'cuối tuần',zh:'周末',em:'🎉',py:'乖 端',note:'cuối tuần 周末'},
- {th:'time',vi:'hàng ngày',zh:'每天',em:'🔁',py:'航 艾',note:'hàng ngày / hằng ngày 每天'},
- {th:'time',vi:'hàng tuần',zh:'每周',em:'🗓️',py:'航 端',note:'hàng tuần 每周'},
- {th:'time',vi:'hôm kia',zh:'前天',em:'⏪',py:'红 基阿',note:'hôm kia 前天'},
- {th:'time',vi:'ngày kia',zh:'后天',em:'⏩',py:'艾 基阿',note:'ngày kia 后天'},
- {th:'time',vi:'năm ngoái',zh:'去年',em:'⏮️',py:'南 怀',note:'năm ngoái 去年'},
- {th:'time',vi:'năm sau',zh:'明年',em:'⏭️',py:'南 扫',note:'năm sau / sang năm 明年'},
- {th:'time',vi:'lúc nãy',zh:'刚才',em:'🕒',py:'卢克 奈',note:'lúc nãy 刚才'},
- {th:'time',vi:'lát nữa',zh:'一会儿后',em:'⏳',py:'拉特 呢阿',note:'lát nữa 一会儿后'},
- {th:'time',vi:'bây giờ',zh:'现在',em:'⌚',py:'贝 兹',note:'bây giờ là mấy giờ? 现在几点？'},
- {th:'time',vi:'bao lâu',zh:'多久',em:'⏱️',py:'包 劳',note:'học bao lâu? 学多久？'},
- {th:'time',vi:'khi nào',zh:'什么时候',em:'❓',py:'基 闹',note:'khi nào về nước? 什么时候回国？'},
- {th:'time',vi:'bao giờ',zh:'什么时候',em:'❓',py:'包 兹',note:'bao giờ đi? 什么时候去？'},
- {th:'weather',vi:'mùa xuân',zh:'春天',em:'🌸',py:'姆阿 宣',note:'mùa xuân ấm áp 春天温暖'},
- {th:'weather',vi:'mùa hè',zh:'夏天',em:'☀️',py:'姆阿 海',note:'mùa hè / mùa hạ 夏天'},
- {th:'weather',vi:'mùa thu',zh:'秋天',em:'🍂',py:'姆阿 图',note:'mùa thu mát mẻ 秋天凉爽'},
- {th:'weather',vi:'mùa đông',zh:'冬天',em:'❄️',py:'姆阿 东',note:'mùa đông lạnh 冬天冷'},
- {th:'weather',vi:'mùa mưa',zh:'雨季',em:'🌧️',py:'姆阿 姆阿',note:'miền Nam có mùa mưa 南部有雨季'},
- {th:'weather',vi:'mùa khô',zh:'旱季',em:'🏜️',py:'姆阿 科',note:'mùa khô 旱季'},
- {th:'weather',vi:'khí hậu',zh:'气候',em:'🌍',py:'科伊 猴',note:'khí hậu nhiệt đới 热带气候'},
- {th:'weather',vi:'nhiệt đới',zh:'热带',em:'🌴',py:'聂特 多伊',note:'khí hậu nhiệt đới 热带气候'},
- {th:'weather',vi:'ôn đới',zh:'温带',em:'🌲',py:'翁 多伊',note:'khí hậu ôn đới 温带气候'},
- {th:'weather',vi:'thời tiết',zh:'天气',em:'🌤️',py:'特伊 贴特',note:'thời tiết hôm nay 今天天气'},
- {th:'weather',vi:'ấm áp',zh:'温暖',em:'🌡️',py:'恩 阿普',note:'thời tiết ấm áp 天气温暖'},
- {th:'weather',vi:'ẩm',zh:'潮湿',em:'💧',py:'恩',note:'trời ẩm 天气潮湿'},
- {th:'weather',vi:'khô ráo',zh:'干燥',em:'☀️',py:'科 绕',note:'thời tiết khô ráo 天气干燥'},
- {th:'weather',vi:'nắng',zh:'晴、晒',em:'☀️',py:'南',note:'trời nắng 天晴'},
- {th:'weather',vi:'mưa',zh:'下雨',em:'🌧️',py:'姆阿',note:'trời mưa 下雨'},
- {th:'weather',vi:'mưa rào',zh:'阵雨',em:'🌦️',py:'姆阿 绕',note:'thường có mưa rào 常有阵雨'},
- {th:'weather',vi:'mưa xuân',zh:'春雨',em:'🌧️',py:'姆阿 宣',note:'mưa xuân 春雨'},
- {th:'weather',vi:'bão',zh:'台风、暴风雨',em:'🌀',py:'保',note:'cuối tháng 8 thường có bão 八月底常有台风'},
- {th:'weather',vi:'gió mùa đông bắc',zh:'东北季风',em:'💨',py:'佐 姆阿 东 巴克',note:'gió mùa đông bắc 东北季风'},
- {th:'weather',vi:'hoa nở',zh:'花开',em:'🌺',py:'哇 呢',note:'hoa nở khắp nơi 到处花开'},
- {th:'weather',vi:'lá vàng rơi',zh:'黄叶飘落',em:'🍁',py:'拉 王 热伊',note:'lá vàng rơi 黄叶飘落'},
- {th:'weather',vi:'mát mẻ',zh:'凉爽',em:'🍃',py:'马特 梅',note:'trời mát mẻ 天气凉爽'},
- {th:'weather',vi:'se lạnh',zh:'微凉',em:'🧣',py:'谢 冷',note:'trời se lạnh 天气微凉'},
- {th:'weather',vi:'lạnh',zh:'冷',em:'🥶',py:'冷',note:'trời lạnh 天冷'},
- {th:'weather',vi:'nóng',zh:'热',em:'🥵',py:'农',note:'hôm nay trời nóng quá 今天太热了'},
- {th:'weather',vi:'nhiều mây',zh:'多云',em:'☁️',py:'纽 妹',note:'trời nhiều mây 多云'},
- {th:'weather',vi:'ít mây',zh:'少云',em:'🌤️',py:'伊特 妹',note:'trời ít mây 少云'},
- {th:'weather',vi:'tuyết',zh:'雪',em:'❄️',py:'退特',note:'tuyết rơi 下雪'},
- {th:'weather',vi:'chớp',zh:'闪电',em:'⚡',py:'哲普',note:'sấm chớp 雷电'},
- {th:'weather',vi:'sấm',zh:'雷',em:'🌩️',py:'桑',note:'có sấm 打雷'},
- {th:'weather',vi:'giông',zh:'雷雨、暴风雨',em:'⛈️',py:'宗',note:'trời có giông 有雷雨'},
- {th:'weather',vi:'âm u',zh:'阴沉',em:'🌫️',py:'恩 乌',note:'trời âm u 天阴沉'},
- {th:'weather',vi:'sương mù',zh:'雾',em:'🌫️',py:'松 姆',note:'nhiều sương mù 多雾'},
- {th:'weather',vi:'mưa đá',zh:'冰雹',em:'🧊',py:'姆阿 达',note:'mưa đá 冰雹'},
- {th:'weather',vi:'mưa nhẹ',zh:'小雨',em:'🌦️',py:'姆阿 涅',note:'mưa nhẹ 小雨'},
- {th:'weather',vi:'gió nhẹ',zh:'微风',em:'🍃',py:'佐 涅',note:'gió nhẹ 微风'},
- {th:'weather',vi:'gió to',zh:'大风',em:'💨',py:'佐 多',note:'gió to 大风'},
- {th:'weather',vi:'nhiệt độ',zh:'温度',em:'🌡️',py:'聂特 多',note:'nhiệt độ trung bình 平均温度'},
- {th:'weather',vi:'độ ẩm',zh:'湿度',em:'💧',py:'多 恩',note:'độ ẩm cao 湿度高'},
- {th:'weather',vi:'dự báo thời tiết',zh:'天气预报',em:'📺',py:'兹 保 特伊 贴特',note:'xem dự báo thời tiết 看天气预报'},
- {th:'weather',vi:'oi bức',zh:'闷热',em:'😓',py:'哦伊 布克',note:'trời oi bức 天气闷热'},
- {th:'weather',vi:'nóng nực',zh:'炎热',em:'🔥',py:'农 努克',note:'mùa hè nóng nực 夏天炎热'},
- {th:'weather',vi:'dễ chịu',zh:'舒适',em:'😌',py:'热 久',note:'rất dễ chịu 很舒适'},
- {th:'weather',vi:'khó chịu',zh:'难受',em:'😣',py:'科 久',note:'rất khó chịu 很难受'},
- {th:'weather',vi:'dã ngoại',zh:'郊游、野餐',em:'🏕️',py:'扎 外',note:'đi dã ngoại 去郊游'},
- {th:'direction',vi:'đi thẳng',zh:'直走',em:'⬆️',py:'迪 坦',note:'đi thẳng 200 mét 直走200米'},
- {th:'direction',vi:'rẽ phải',zh:'右转',em:'➡️',py:'热 派',note:'đến ngã tư rẽ phải 到十字路口右转'},
- {th:'direction',vi:'rẽ trái',zh:'左转',em:'⬅️',py:'热 窄',note:'rẽ trái 左转'},
- {th:'direction',vi:'ngã ba',zh:'三岔路口',em:'🔱',py:'嗯阿 巴',note:'đến ngã ba 到三岔路口'},
- {th:'direction',vi:'ngã tư',zh:'十字路口',em:'➕',py:'嗯阿 斯',note:'qua 2 ngã tư 过两个十字路口'},
- {th:'direction',vi:'quay lại',zh:'掉头、回头',em:'↩️',py:'圭 莱',note:'quay lại 掉头'},
- {th:'direction',vi:'đi qua',zh:'经过、穿过',em:'🚶',py:'迪 夸',note:'đi qua cầu 过桥'},
- {th:'direction',vi:'đèn giao thông',zh:'红绿灯',em:'🚦',py:'灯 扎奥 通',note:'ngã tư có đèn giao thông 有红绿灯的路口'},
- {th:'direction',vi:'sang đường',zh:'过马路',em:'🚶',py:'桑 堂',note:'đi bộ sang đường 步行过马路'},
- {th:'direction',vi:'đi bộ',zh:'步行、走路',em:'🚶',py:'迪 波',note:'đi bộ đến lớp 步行去上课'},
- {th:'direction',vi:'tắc đường',zh:'堵车',em:'🚗',py:'达克 堂',note:'Hà Nội hay tắc đường 河内常堵车'},
- {th:'direction',vi:'khoảng cách',zh:'距离',em:'📏',py:'躺 嘎克',note:'khoảng cách 距离'},
- {th:'direction',vi:'cây số',zh:'公里',em:'🛣️',py:'盖 索',note:'3 cây số / 3 cây 3公里'},
- {th:'direction',vi:'mét',zh:'米',em:'📐',py:'梅特',note:'300 mét 300米'},
- {th:'direction',vi:'góc phố',zh:'街角',em:'🏙️',py:'高克 佛',note:'ở góc phố 在街角'},
- {th:'direction',vi:'tàu thủy',zh:'轮船',em:'🚢',py:'道 推',note:'đi bằng tàu thủy 坐船去'},
- {th:'direction',vi:'xe ôm',zh:'摩的',em:'🛵',py:'谢 翁',note:'đi xe ôm 坐摩的'},
- {th:'direction',vi:'đăng kí',zh:'报名、登记',em:'📝',py:'当 基',note:'đăng kí đi du lịch 报名去旅游'},
- {th:'direction',vi:'tiết kiệm',zh:'节省、节约',em:'⏳',py:'贴特 剑',note:'tiết kiệm thời gian 节省时间'},
- {th:'body',vi:'vai',zh:'肩膀',em:'🤷',py:'外',note:'đau vai 肩膀疼'},
- {th:'body',vi:'lưng',zh:'背',em:'🧍',py:'楞',note:'đau lưng 背疼'},
- {th:'body',vi:'răng',zh:'牙齿',em:'🦷',py:'然',note:'đau răng 牙疼'},
- {th:'body',vi:'bụng',zh:'肚子',em:'🤰',py:'本',note:'đau bụng 肚子疼'},
- {th:'body',vi:'ngực',zh:'胸口',em:'🫁',py:'努克',note:'đau ngực 胸口疼'},
- {th:'body',vi:'họng',zh:'喉咙',em:'🗣️',py:'航',note:'đau họng 喉咙疼'},
- {th:'body',vi:'tim',zh:'心脏',em:'❤️',py:'丁',note:'tim 心脏'},
- {th:'body',vi:'phổi',zh:'肺',em:'🫁',py:'佛伊',note:'viêm phổi 肺炎'},
- {th:'body',vi:'dạ dày',zh:'胃',em:'🩺',py:'扎 载',note:'đau dạ dày 胃疼'},
- {th:'body',vi:'móng tay',zh:'指甲',em:'💅',py:'蒙 台',note:'móng tay 指甲'},
- {th:'body',vi:'ngón chân',zh:'脚趾',em:'🦶',py:'俄恩 真',note:'ngón chân 脚趾'},
- {th:'health',vi:'bị đau',zh:'疼、痛',em:'🤕',py:'毕 达乌',note:'bị đau ở đâu? 哪里疼？'},
- {th:'health',vi:'đau đầu',zh:'头疼',em:'🤕',py:'达乌 豆',note:'bị đau đầu 头疼'},
- {th:'health',vi:'đau răng',zh:'牙疼',em:'🦷',py:'达乌 然',note:'bị đau răng 牙疼'},
- {th:'health',vi:'đau vai',zh:'肩膀疼',em:'😣',py:'达乌 外',note:'đau vai 肩膀疼'},
- {th:'health',vi:'đau tai',zh:'耳疼',em:'👂',py:'达乌 台',note:'đau tai 耳朵疼'},
- {th:'health',vi:'đau tay',zh:'手疼',em:'✋',py:'达乌 台',note:'đau tay 手疼'},
- {th:'health',vi:'đau chân',zh:'脚疼',em:'🦵',py:'达乌 真',note:'đau chân 脚疼'},
- {th:'health',vi:'đau bụng',zh:'肚子疼',em:'🤢',py:'达乌 本',note:'đau bụng 肚子疼'},
- {th:'health',vi:'đau lưng',zh:'背疼',em:'😣',py:'达乌 楞',note:'đau lưng 背疼'},
- {th:'health',vi:'đau mắt',zh:'眼疼',em:'👁️',py:'达乌 马特',note:'đau mắt 眼睛疼'},
- {th:'health',vi:'đau họng',zh:'喉咙疼',em:'😷',py:'达乌 航',note:'đau họng 喉咙疼'},
- {th:'health',vi:'viêm họng',zh:'咽炎、喉咙发炎',em:'🤒',py:'维恩 航',note:'bị viêm họng 得咽炎'},
- {th:'health',vi:'viêm phổi',zh:'肺炎',em:'🏥',py:'维恩 佛伊',note:'bị viêm phổi 得肺炎'},
- {th:'health',vi:'bị ốm',zh:'生病',em:'🤒',py:'毕 翁',note:'bị ốm 生病'},
- {th:'health',vi:'bị sốt',zh:'发烧',em:'🌡️',py:'毕 索特',note:'sốt cao 发高烧'},
- {th:'health',vi:'bị ho',zh:'咳嗽',em:'😷',py:'毕 霍',note:'bị ho 咳嗽'},
- {th:'health',vi:'cặp nhiệt độ',zh:'量体温',em:'🌡️',py:'嘎普 聂特 多',note:'cặp nhiệt độ 量体温'},
- {th:'health',vi:'sâu răng',zh:'蛀牙',em:'🦷',py:'扫 然',note:'bị sâu răng 长蛀牙'},
- {th:'health',vi:'gãy tay',zh:'断手/手骨折',em:'🩹',py:'盖 台',note:'bị gãy tay 手骨折'},
- {th:'health',vi:'gãy chân',zh:'断腿/腿骨折',em:'🩼',py:'盖 真',note:'bị gãy chân 腿骨折'},
- {th:'health',vi:'mất ngủ',zh:'失眠',em:'🥱',py:'马特 俄',note:'bị mất ngủ 失眠'},
- {th:'health',vi:'căng thẳng',zh:'紧张、压力',em:'😰',py:'刚 坦',note:'giảm căng thẳng 减轻压力'},
- {th:'health',vi:'chóng mặt',zh:'头晕',em:'😵',py:'中 马特',note:'đau đầu chóng mặt 头疼头晕'},
- {th:'health',vi:'sức khỏe',zh:'健康',em:'💪',py:'苏克 快',note:'bảo vệ sức khỏe 保护健康'},
- {th:'health',vi:'thư giãn',zh:'放松',em:'🧘',py:'特 然',note:'thư giãn 20 phút 放松20分钟'},
- {th:'health',vi:'khám bệnh',zh:'看病、体检',em:'🩺',py:'卡姆 本',note:'đi khám bệnh 去看病'},
- {th:'health',vi:'đơn thuốc',zh:'药方、处方',em:'📄',py:'顿 托克',note:'viết đơn thuốc 开药方'},
- {th:'health',vi:'uống thuốc',zh:'吃药',em:'💊',py:'翁 托克',note:'uống thuốc đúng giờ 按时吃药'},
- {th:'health',vi:'kiêng',zh:'忌口、戒',em:'🚫',py:'基恩',note:'kiêng rượu và đồ cay 忌酒和辣'},
- {th:'health',vi:'ăn kiêng',zh:'节食',em:'🥗',py:'安 基恩',note:'nên ăn kiêng 应该节食'},
- {th:'health',vi:'bệnh nhân',zh:'病人',em:'🏥',py:'本 尼恩',note:'bệnh nhân 病人'},
- {th:'health',vi:'nên',zh:'应该',em:'👍',py:'年',note:'nên uống nhiều nước 应该多喝水'},
- {th:'health',vi:'cần',zh:'需要',em:'📌',py:'根',note:'cần nghỉ ngơi 需要休息'},
- {th:'health',vi:'phải',zh:'必须',em:'❗',py:'派',note:'phải uống thuốc 必须吃药'},
- {th:'core',vi:'bắt đầu',zh:'开始',em:'▶️',py:'巴特 豆',note:'bắt đầu làm việc 开始工作'},
- {th:'core',vi:'kết thúc',zh:'结束',em:'⏹️',py:'给特 图克',note:'kết thúc công việc 结束工作'},
- {th:'core',vi:'kéo dài',zh:'持续',em:'⏳',py:'改奥 载',note:'kéo dài 5 tháng 持续5个月'},
- {th:'core',vi:'đi công tác',zh:'出差',em:'💼',py:'迪 贡 达克',note:'đi công tác ở Hải Phòng 去海防出差'},
- {th:'core',vi:'đi làm',zh:'上班',em:'🏢',py:'迪 兰',note:'đi làm từ thứ 2 đến thứ 6 周一到周五上班'},
- {th:'core',vi:'đi học',zh:'上学',em:'🎒',py:'迪 霍克',note:'đi học đúng giờ 按时上学'},
- {th:'core',vi:'họp',zh:'开会',em:'👥',py:'霍普',note:'họp ở công ty 在公司开会'},
- {th:'core',vi:'nghỉ trưa',zh:'午休',em:'😴',py:'宜 查',note:'nghỉ trưa 1 tiếng 午休1小时'},
- {th:'core',vi:'đi ngủ',zh:'睡觉',em:'🛌',py:'迪 俄',note:'đi ngủ lúc 11 giờ 十一点睡觉'},
- {th:'core',vi:'về nhà',zh:'回家',em:'🏠',py:'维 雅',note:'về nhà 回家'},
- {th:'core',vi:'về nước',zh:'回国',em:'✈️',py:'维 呢克',note:'về nước 1 tuần 回国一周'},
- {th:'core',vi:'tức giận',zh:'生气',em:'😠',py:'图克 然',note:'tức giận 生气'},
- {th:'core',vi:'mất điện',zh:'停电',em:'🔌',py:'马特 电',note:'bị mất điện 停电'},
- {th:'core',vi:'nghỉ học',zh:'请假、缺课',em:'📝',py:'宜 霍克',note:'nghỉ học 请假'},
- {th:'core',vi:'nghỉ hè',zh:'放暑假',em:'🏖️',py:'宜 海',note:'nghỉ hè 放暑假'},
- {th:'core',vi:'nghỉ Tết',zh:'放春节假',em:'🧧',py:'宜 贴特',note:'nghỉ Tết 春节放假'},
- {th:'core',vi:'chia tay',zh:'告别、饯别',em:'👋',py:'奇阿 台',note:'tiệc chia tay 告别派对'},
- {th:'core',vi:'bữa tiệc',zh:'聚会、派对',em:'🥳',py:'布阿 贴克',note:'bữa tiệc nhỏ 小聚会'},
- {th:'core',vi:'say',zh:'醉',em:'🍺',py:'赛',note:'say rượu 喝醉'},
- {th:'core',vi:'làm biếng',zh:'偷懒',em:'🛌',py:'兰 比恩',note:'làm biếng 偷懒'},
- {th:'core',vi:'để quên',zh:'忘带、遗落',em:'🤦',py:'德 关',note:'để quên điện thoại 忘带手机'},
- {th:'core',vi:'mặc áo mưa',zh:'穿雨衣',em:'🧥',py:'马克 奥 姆阿',note:'mặc áo mưa 穿雨衣'},
- {th:'core',vi:'rẽ nhầm',zh:'拐错弯',em:'↪️',py:'热 念',note:'rẽ nhầm đường 拐错路'},
- {th:'core',vi:'thịt nướng',zh:'烤肉',em:'🍖',py:'提特 嫩',note:'ăn thịt nướng 吃烤肉'}
+ {th:'family',vi:'ông nội',zh:'爷爷',em:'',py:'翁 内',note:'nội = 父亲一方'},
+ {th:'family',vi:'bà nội',zh:'奶奶',em:'',py:'巴 内',note:'bà nội = 奶奶'},
+ {th:'family',vi:'ông ngoại',zh:'外公',em:'',py:'翁 外',note:'ngoại = 母亲一方'},
+ {th:'family',vi:'bà ngoại',zh:'外婆',em:'',py:'巴 外',note:'bà ngoại = 外婆'},
+ {th:'family',vi:'vợ',zh:'妻子',em:'',py:'维',note:'vợ = 妻子'},
+ {th:'family',vi:'chồng',zh:'丈夫',em:'',py:'充',note:'chồng = 丈夫'},
+ {th:'family',vi:'con trai',zh:'儿子',em:'',py:'贡 窄',note:'con trai = 儿子'},
+ {th:'family',vi:'con gái',zh:'女儿',em:'',py:'贡 盖',note:'con gái = 女儿'},
+ {th:'family',vi:'cậu',zh:'舅舅',em:'',py:'勾',note:'cậu = 舅舅（母亲的兄弟）'},
+ {th:'family',vi:'dì',zh:'阿姨',em:'',py:'济',note:'dì = 姨（母亲的姐妹）'},
+ {th:'family',vi:'chị họ',zh:'表/堂姐',em:'',py:'记 霍',note:'họ = 同姓/亲属'},
+ {th:'family',vi:'bạn thân',zh:'挚友',em:'',py:'班 汤',note:'thân = 亲密'},
+ {th:'shop',vi:'đồng',zh:'盾（越南货币单位）',em:'',py:'东',note:'mười nghìn đồng 一万盾'},
+ {th:'shop',vi:'nghìn',zh:'千',em:'',py:'嗯因',note:'10 nghìn = 10.000'},
+ {th:'shop',vi:'triệu',zh:'百万',em:'',py:'兆',note:'1 triệu = 1.000.000'},
+ {th:'shop',vi:'cân',zh:'公斤/斤',em:'',py:'根',note:'một cân cam 一公斤橙子'},
+ {th:'shop',vi:'suất',zh:'份（饭菜）',em:'',py:'帅特',note:'một suất bún chả 一份烤肉米线'},
+ {th:'shop',vi:'đĩa',zh:'盘',em:'',py:'迪阿',note:'một đĩa cơm rang 一盘炒饭'},
+ {th:'shop',vi:'chai',zh:'瓶',em:'',py:'柴',note:'một chai bia 一瓶啤酒'},
+ {th:'shop',vi:'bộ',zh:'套',em:'',py:'波',note:'một bộ quần áo 一套衣服'},
+ {th:'shop',vi:'tầng',zh:'层（楼层）',em:'',py:'顿',note:'tầng một 一楼'},
+ {th:'shop',vi:'cỡ',zh:'尺码、号',em:'',py:'格',note:'cỡ 37 37码'},
+ {th:'shop',vi:'chợ',zh:'市场',em:'',py:'助',note:'chợ Đồng Xuân 同春市场'},
+ {th:'shop',vi:'hàng hóa',zh:'货物、商品',em:'',py:'航 哇',note:'nhiều hàng hóa 商品很多'},
+ {th:'shop',vi:'giá cả',zh:'价格',em:'',py:'杂 嘎',note:'giá cả hợp lý 价格合理'},
+ {th:'shop',vi:'mặc cả',zh:'讲价、砍价',em:'',py:'马克 嘎',note:'biết mặc cả 会砍价'},
+ {th:'shop',vi:'giảm giá',zh:'降价、打折',em:'',py:'杂姆 杂',note:'giảm giá 30% 打七折'},
+ {th:'shop',vi:'bớt',zh:'减价、少算点',em:'',py:'伯特',note:'bớt một chút 少算一点'},
+ {th:'shop',vi:'nói thách',zh:'要高价、漫天要价',em:'',py:'诺伊 塔克',note:'không nói thách 不乱要价'},
+ {th:'shop',vi:'đúng giá',zh:'一口价、实价',em:'',py:'东 杂',note:'bán đúng giá 实价销售'},
+ {th:'shop',vi:'khuyến mại',zh:'促销、优惠',em:'',py:'昆 买',note:'chương trình khuyến mại 促销活动'},
+ {th:'shop',vi:'bảo hành',zh:'保修',em:'',py:'保 航',note:'bảo hành 2 năm 保修两年'},
+ {th:'shop',vi:'chất lượng',zh:'质量',em:'',py:'卓特 亮',note:'chất lượng tốt 质量好'},
+ {th:'shop',vi:'loại',zh:'种类、款式',em:'',py:'莱',note:'loại nào? 哪种？'},
+ {th:'shop',vi:'lấy',zh:'拿、要（买下）',em:'',py:'雷',note:'tôi lấy cái này 我要这个'},
+ {th:'shop',vi:'thử',zh:'试',em:'',py:'特',note:'mặc thử 试穿；ăn thử 试吃'},
+ {th:'shop',vi:'tươi',zh:'新鲜',em:'',py:'兑',note:'hoa quả tươi 新鲜水果'},
+ {th:'shop',vi:'héo',zh:'枯萎、不新鲜',em:'',py:'海奥',note:'rau héo 不新鲜的菜'},
+ {th:'shop',vi:'khách hàng',zh:'顾客',em:'',py:'卡克 航',note:'khách hàng 顾客'},
+ {th:'shop',vi:'người bán hàng',zh:'售货员、卖家',em:'',py:'俄 班 航',note:'người bán hàng 售货员'},
+ {th:'shop',vi:'đồ lưu niệm',zh:'纪念品',em:'',py:'多 留 念',note:'mua đồ lưu niệm 买纪念品'},
+ {th:'shop',vi:'áo phông',zh:'T恤衫',em:'',py:'奥 丰',note:'áo phông trắng 白色T恤'},
+ {th:'shop',vi:'áo sơ mi',zh:'衬衫',em:'',py:'奥 斯 米',note:'áo sơ mi 衬衫'},
+ {th:'shop',vi:'quần bò',zh:'牛仔裤',em:'',py:'滚 波',note:'quần bò cỡ 28 28码牛仔裤'},
+ {th:'shop',vi:'váy',zh:'裙子',em:'',py:'外',note:'chiếc váy 一条裙子'},
+ {th:'shop',vi:'mũ bảo hiểm',zh:'安全头盔',em:'',py:'穆 保 险',note:'đội mũ bảo hiểm 戴头盔'},
+ {th:'shop',vi:'kính râm',zh:'太阳镜',em:'',py:'金 然',note:'kính râm 墨镜'},
+ {th:'shop',vi:'gối',zh:'枕头',em:'',py:'果伊',note:'cái gối 枕头'},
+ {th:'shop',vi:'thuốc',zh:'药',em:'',py:'托克',note:'uống thuốc 吃药'},
+ {th:'shop',vi:'bút bi',zh:'圆珠笔',em:'',py:'布特 毕',note:'cái bút bi 圆珠笔'},
+ {th:'shop',vi:'quạt điện',zh:'电风扇',em:'',py:'刮特 电',note:'quạt điện 电风扇'},
+ {th:'shop',vi:'tem',zh:'邮票',em:'',py:'登',note:'mua tem 买邮票'},
+ {th:'shop',vi:'máy tính xách tay',zh:'笔记本电脑',em:'',py:'买 丁 萨克 台',note:'máy tính xách tay 笔记本电脑'},
+ {th:'shop',vi:'máy giặt',zh:'洗衣机',em:'',py:'买 扎特',note:'cái máy giặt 洗衣机'},
+ {th:'shop',vi:'bún chả',zh:'烤肉米线',em:'',py:'奔 扎',note:'ăn bún chả 吃烤肉米线'},
+ {th:'shop',vi:'cơm rang',zh:'炒饭',em:'',py:'干 然',note:'một đĩa cơm rang 一盘炒饭'},
+ {th:'shop',vi:'sinh tố',zh:'冰沙、奶昔',em:'',py:'辛 多',note:'sinh tố xoài 芒果冰沙'},
+ {th:'shop',vi:'trà đá',zh:'冰茶',em:'',py:'茶 达',note:'uống trà đá 喝冰茶'},
+ {th:'shop',vi:'nước ngọt',zh:'汽水、甜饮料',em:'',py:'呢克 俄特',note:'nước ngọt 甜饮料'},
+ {th:'shop',vi:'bánh ngọt',zh:'蛋糕、甜点',em:'',py:'班 俄特',note:'bánh ga-tô 蛋糕'},
+ {th:'shop',vi:'bánh mỳ trứng',zh:'鸡蛋面包',em:'',py:'班 米 张',note:'也常写作 bánh mì trứng（鸡蛋法棍）',alt:['bánh mì trứng']},
+ {th:'shop',vi:'nem rán',zh:'炸春卷',em:'',py:'念 然',note:'nem rán 越南炸春卷'},
+ {th:'shop',vi:'hải sản',zh:'海鲜',em:'',py:'海 散',note:'nhà hàng hải sản 海鲜餐厅'},
+ {th:'shop',vi:'tôm',zh:'虾',em:'',py:'东',note:'ăn tôm 吃虾'},
+ {th:'shop',vi:'cua',zh:'螃蟹',em:'',py:'瓜',note:'cua biển 海蟹'},
+ {th:'shop',vi:'mực',zh:'鱿鱼',em:'',py:'穆克',note:'mực nướng 烤鱿鱼'},
+ {th:'place',vi:'nhà thuốc',zh:'药店',em:'',py:'雅 托克',note:'mua thuốc ở nhà thuốc 在药店买药'},
+ {th:'place',vi:'hiệu sách',zh:'书店',em:'',py:'休 萨克',note:'hiệu sách Tràng Tiền 钱场书店'},
+ {th:'place',vi:'cửa hàng hoa',zh:'花店',em:'',py:'格阿 航 哇',note:'cửa hàng hoa 花店'},
+ {th:'place',vi:'cửa hàng hoa quả',zh:'水果店',em:'',py:'格阿 航 哇 瓜',note:'cửa hàng hoa quả 水果店'},
+ {th:'place',vi:'cửa hàng điện máy',zh:'电器店',em:'',py:'格阿 航 电 买',note:'cửa hàng điện máy 电器店'},
+ {th:'place',vi:'văn phòng phẩm',zh:'文具店',em:'',py:'文 丰 范',note:'mua giấy ở văn phòng phẩm 在文具店买纸'},
+ {th:'place',vi:'cửa hàng quần áo',zh:'服装店',em:'',py:'格阿 航 滚 奥',note:'cửa hàng quần áo 服装店'},
+ {th:'place',vi:'trung tâm thương mại',zh:'商场、购物中心',em:'',py:'中 丹 汤 买',note:'trung tâm thương mại 购物中心'},
+ {th:'place',vi:'bến xe',zh:'车站',em:'',py:'本 谢',note:'bến xe Mỹ Đình 美亭车站'},
+ {th:'place',vi:'trạm xăng',zh:'加油站',em:'',py:'占 桑',note:'mua xăng ở trạm xăng 在加油站加油'},
+ {th:'place',vi:'bưu điện',zh:'邮局',em:'',py:'比乌 电',note:'bưu điện trung tâm 中心邮局'},
+ {th:'place',vi:'nhà thờ',zh:'教堂',em:'',py:'雅 特',note:'nhà thờ lớn 大教堂'},
+ {th:'place',vi:'rạp chiếu phim',zh:'电影院',em:'',py:'扎普 秋 分',note:'đi xem phim ở rạp 去电影院看电影'},
+ {th:'place',vi:'bể bơi',zh:'游泳池',em:'',py:'贝 伯伊',note:'bơi ở bể bơi 在游泳池游泳'},
+ {th:'activity',vi:'biết',zh:'会、知道',em:'',py:'比埃特',note:'biết bơi 会游泳'},
+ {th:'activity',vi:'có thể',zh:'能够、可以',em:'',py:'果 台',note:'có thể chơi piano 会弹钢琴'},
+ {th:'activity',vi:'luôn luôn',zh:'总是、一直',em:'',py:'论 论',note:'luôn luôn 100% 总是'},
+ {th:'activity',vi:'thường xuyên',zh:'经常',em:'',py:'汤 宣',note:'thường xuyên 经常'},
+ {th:'activity',vi:'thường',zh:'常常',em:'',py:'汤',note:'thường đi làm 常常去上班'},
+ {th:'activity',vi:'hay',zh:'常（频率）',em:'',py:'海',note:'hay đọc sách 常看书'},
+ {th:'activity',vi:'thỉnh thoảng',zh:'偶尔',em:'',py:'听 躺',note:'thỉnh thoảng đi chơi 偶尔出去玩'},
+ {th:'activity',vi:'đôi khi',zh:'有时',em:'',py:'多伊 基',note:'đôi khi 有时'},
+ {th:'activity',vi:'ít khi',zh:'很少',em:'',py:'伊特 基',note:'ít khi đi muộn 很少迟到'},
+ {th:'activity',vi:'hiếm khi',zh:'极少、难得',em:'',py:'希恩 基',note:'hiếm khi nấu ăn 极少做饭'},
+ {th:'activity',vi:'không bao giờ',zh:'从不',em:'',py:'空 包 兹',note:'không bao giờ hút thuốc 从不抽烟'},
+ {th:'activity',vi:'hát karaoke',zh:'唱卡拉OK',em:'',py:'哈特 嘎拉哦给',note:'hát karaoke 唱K'},
+ {th:'activity',vi:'hút thuốc',zh:'抽烟',em:'',py:'胡特 托克',note:'hút thuốc lá 抽烟'},
+ {th:'activity',vi:'uống rượu',zh:'喝酒',em:'',py:'翁 柳',note:'uống rượu 喝酒'},
+ {th:'activity',vi:'chơi bài',zh:'打牌',em:'',py:'车伊 拜',note:'chơi bài 打牌'},
+ {th:'activity',vi:'bơi',zh:'游泳',em:'',py:'伯伊',note:'đi bơi 去游泳'},
+ {th:'activity',vi:'chơi đàn piano',zh:'弹钢琴',em:'',py:'车伊 蛋 毕阿诺',note:'chơi đàn piano 弹钢琴'},
+ {th:'activity',vi:'chơi ghi ta',zh:'弹吉他',em:'',py:'车伊 吉他',note:'chơi ghi ta 弹吉他'},
+ {th:'activity',vi:'chơi bóng rổ',zh:'打篮球',em:'',py:'车伊 波翁 柔',note:'chơi bóng rổ 打篮球'},
+ {th:'activity',vi:'chơi bóng bàn',zh:'打乒乓球',em:'',py:'车伊 波翁 班',note:'chơi bóng bàn 打乒乓球'},
+ {th:'activity',vi:'chơi bóng chuyền',zh:'打排球',em:'',py:'车伊 波翁 转',note:'chơi bóng chuyền 打排球'},
+ {th:'activity',vi:'chơi cờ vua',zh:'下国际象棋',em:'',py:'车伊 格 乌阿',note:'chơi cờ vua 下象棋'},
+ {th:'activity',vi:'cưỡi ngựa',zh:'骑马',em:'',py:'格伊 俄阿',note:'cưỡi ngựa 骑马'},
+ {th:'activity',vi:'thổi sáo',zh:'吹笛子',em:'',py:'托伊 扫',note:'thổi sáo 吹笛子'},
+ {th:'activity',vi:'đánh trống',zh:'打鼓',em:'',py:'丹 中',note:'đánh trống 打鼓'},
+ {th:'activity',vi:'sửa',zh:'修理',em:'',py:'斯阿',note:'sửa máy tính 修电脑'},
+ {th:'activity',vi:'may',zh:'缝制、裁缝',em:'',py:'买',note:'may quần áo 做衣服'},
+ {th:'activity',vi:'đánh răng',zh:'刷牙',em:'',py:'丹 然',note:'đánh răng rửa mặt 刷牙洗脸'},
+ {th:'activity',vi:'rửa mặt',zh:'洗脸',em:'',py:'日阿 马特',note:'rửa mặt 洗脸'},
+ {th:'activity',vi:'tự tắm',zh:'自己洗澡',em:'',py:'自 丹',note:'tự tắm 自己洗澡'},
+ {th:'activity',vi:'gội đầu',zh:'洗头',em:'',py:'果伊 豆',note:'gội đầu 洗头'},
+ {th:'activity',vi:'rửa bát',zh:'洗碗',em:'',py:'日阿 巴特',note:'rửa bát 洗碗'},
+ {th:'activity',vi:'giặt quần áo',zh:'洗衣服',em:'',py:'扎特 滚 奥',note:'giặt quần áo 洗衣服'},
+ {th:'activity',vi:'quét nhà',zh:'扫地',em:'',py:'圭特 雅',note:'quét nhà 扫地'},
+ {th:'activity',vi:'trượt tuyết',zh:'滑雪',em:'',py:'卓特 退特',note:'đi trượt tuyết 去滑雪'},
+ {th:'activity',vi:'xem múa rối nước',zh:'看水上木偶戏',em:'',py:'先 姆阿 若伊 呢克',note:'múa rối nước 水上木偶戏'},
+ {th:'activity',vi:'làm gỏi cuốn',zh:'做春卷',em:'',py:'兰 果伊 滚',note:'gỏi cuốn 越南鲜春卷'},
+ {th:'activity',vi:'ăn bánh chưng',zh:'吃粽子',em:'',py:'安 班 张',note:'bánh chưng 越南方形粽子'},
+ {th:'activity',vi:'vẽ tranh',zh:'画画',em:'',py:'维 占',note:'vẽ tranh 画画'},
+ {th:'activity',vi:'cắt tóc',zh:'剪头发',em:'',py:'嘎特 多克',note:'cắt tóc 理发'},
+ {th:'activity',vi:'nhảy Hip Hop',zh:'跳街舞',em:'',py:'尼艾 希普霍普',note:'nhảy Hip Hop 跳街舞'},
+ {th:'activity',vi:'thức khuya',zh:'熬夜',em:'',py:'特克 奎',note:'không nên thức khuya 不该熬夜'},
+ {th:'activity',vi:'ngủ dậy',zh:'起床、睡醒',em:'',py:'俄 宰',note:'ngủ dậy lúc 6 giờ 六点起床'},
+ {th:'activity',vi:'nói dối',zh:'说谎',em:'',py:'诺伊 佐伊',note:'không nói dối 不说谎'},
+ {th:'activity',vi:'nhật ký',zh:'日记',em:'',py:'尼特 基',note:'viết nhật ký 写日记'},
+ {th:'activity',vi:'tập thể dục',zh:'做运动、锻炼',em:'',py:'达普 台 祖克',note:'tập thể dục buổi sáng 早晨锻炼'},
+ {th:'activity',vi:'đi xem xiếc',zh:'看马戏',em:'',py:'迪 先 西克',note:'đi xem xiếc 看马戏'},
+ {th:'activity',vi:'leo núi',zh:'爬山',em:'',py:'辽 努伊',note:'leo núi 爬山'},
+ {th:'activity',vi:'đi biển',zh:'去海边',em:'',py:'迪 比恩',note:'đi biển 去海边'},
+ {th:'activity',vi:'chạy',zh:'跑步',em:'',py:'柴',note:'chạy bộ 跑步'},
+ {th:'activity',vi:'chơi golf',zh:'打高尔夫',em:'',py:'车伊 高尔夫',note:'chơi golf 打高尔夫'},
+ {th:'activity',vi:'câu cá',zh:'钓鱼',em:'',py:'勾 嘎',note:'đi câu cá 去钓鱼'},
+ {th:'activity',vi:'chơi game',zh:'玩游戏',em:'',py:'车伊 盖姆',note:'chơi game 玩游戏'},
+ {th:'adj',vi:'an toàn',zh:'安全',em:'',py:'安 端',note:'rất an toàn 很安全'},
+ {th:'adj',vi:'nguy hiểm',zh:'危险',em:'',py:'危 险',note:'rất nguy hiểm 很危险'},
+ {th:'adj',vi:'nổi tiếng',zh:'有名、著名',em:'',py:'诺伊 丁',note:'nổi tiếng lắm 非常有名'},
+ {th:'adj',vi:'thoải mái',zh:'舒服、自在',em:'',py:'泰 买',note:'cảm thấy thoải mái 感到舒服'},
+ {th:'adj',vi:'tự tin',zh:'自信',em:'',py:'自 丁',note:'rất tự tin 很自信'},
+ {th:'adj',vi:'dễ tính',zh:'好相处、随和',em:'',py:'热 丁',note:'rất dễ tính 很好相处'},
+ {th:'adj',vi:'dễ gần',zh:'平易近人',em:'',py:'热 根',note:'rất dễ gần 很平易近人'},
+ {th:'adj',vi:'tốt bụng',zh:'善良、好心',em:'',py:'多特 本',note:'người tốt bụng 善良的人'},
+ {th:'adj',vi:'bừa bộn',zh:'杂乱、乱七八糟',em:'',py:'布阿 本',note:'phòng bừa bộn 房间很乱'},
+ {th:'time',vi:'giờ',zh:'点、小时',em:'',py:'兹',note:'mấy giờ rồi? 几点了？'},
+ {th:'time',vi:'phút',zh:'分钟',em:'',py:'富特',note:'15 phút 15分钟'},
+ {th:'time',vi:'tiếng',zh:'小时（时长）',em:'',py:'丁',note:'mất 2 tiếng 花两小时'},
+ {th:'time',vi:'rưỡi',zh:'半',em:'',py:'日伊',note:'7 giờ rưỡi 七点半'},
+ {th:'time',vi:'kém',zh:'差（几分）',em:'',py:'甘',note:'7 giờ kém 10 七点差十分'},
+ {th:'time',vi:'đúng',zh:'整（点）',em:'',py:'东',note:'8 giờ đúng 八点整'},
+ {th:'time',vi:'thứ hai',zh:'星期一',em:'',py:'特 嗨',note:'thứ hai 星期一'},
+ {th:'time',vi:'thứ ba',zh:'星期二',em:'',py:'特 巴',note:'thứ ba 星期二'},
+ {th:'time',vi:'thứ tư',zh:'星期三',em:'',py:'特 斯',note:'thứ tư 星期三'},
+ {th:'time',vi:'thứ năm',zh:'星期四',em:'',py:'特 南',note:'thứ năm 星期四'},
+ {th:'time',vi:'thứ sáu',zh:'星期五',em:'',py:'特 扫',note:'thứ sáu 星期五'},
+ {th:'time',vi:'thứ bảy',zh:'星期六',em:'',py:'特 拜',note:'thứ bảy 星期六'},
+ {th:'time',vi:'chủ nhật',zh:'星期日',em:'',py:'主 尼特',note:'chủ nhật 周日'},
+ {th:'time',vi:'tuần',zh:'周、星期',em:'',py:'端',note:'tuần này 本周'},
+ {th:'time',vi:'tháng',zh:'月',em:'',py:'汤',note:'tháng một 一月'},
+ {th:'time',vi:'ngày',zh:'日、天',em:'',py:'艾',note:'ngày mùng 1 一号'},
+ {th:'time',vi:'cuối tuần',zh:'周末',em:'',py:'乖 端',note:'cuối tuần 周末'},
+ {th:'time',vi:'hàng ngày',zh:'每天',em:'',py:'航 艾',note:'hàng ngày / hằng ngày 每天'},
+ {th:'time',vi:'hàng tuần',zh:'每周',em:'',py:'航 端',note:'hàng tuần 每周'},
+ {th:'time',vi:'hôm kia',zh:'前天',em:'',py:'红 基阿',note:'hôm kia 前天'},
+ {th:'time',vi:'ngày kia',zh:'后天',em:'',py:'艾 基阿',note:'ngày kia 后天'},
+ {th:'time',vi:'năm ngoái',zh:'去年',em:'',py:'南 怀',note:'năm ngoái 去年'},
+ {th:'time',vi:'năm sau',zh:'明年',em:'',py:'南 扫',note:'năm sau / sang năm 明年'},
+ {th:'time',vi:'lúc nãy',zh:'刚才',em:'',py:'卢克 奈',note:'lúc nãy 刚才'},
+ {th:'time',vi:'lát nữa',zh:'一会儿后',em:'',py:'拉特 呢阿',note:'lát nữa 一会儿后'},
+ {th:'time',vi:'bây giờ',zh:'现在',em:'',py:'贝 兹',note:'bây giờ là mấy giờ? 现在几点？'},
+ {th:'time',vi:'bao lâu',zh:'多久',em:'',py:'包 劳',note:'học bao lâu? 学多久？'},
+ {th:'time',vi:'khi nào',zh:'什么时候',em:'',py:'基 闹',note:'khi nào về nước? 什么时候回国？'},
+ {th:'time',vi:'bao giờ',zh:'什么时候',em:'',py:'包 兹',note:'bao giờ đi? 什么时候去？'},
+ {th:'weather',vi:'mùa xuân',zh:'春天',em:'',py:'姆阿 宣',note:'mùa xuân ấm áp 春天温暖'},
+ {th:'weather',vi:'mùa hè',zh:'夏天',em:'',py:'姆阿 海',note:'mùa hè / mùa hạ 夏天'},
+ {th:'weather',vi:'mùa thu',zh:'秋天',em:'',py:'姆阿 图',note:'mùa thu mát mẻ 秋天凉爽'},
+ {th:'weather',vi:'mùa đông',zh:'冬天',em:'',py:'姆阿 东',note:'mùa đông lạnh 冬天冷'},
+ {th:'weather',vi:'mùa mưa',zh:'雨季',em:'',py:'姆阿 姆阿',note:'miền Nam có mùa mưa 南部有雨季'},
+ {th:'weather',vi:'mùa khô',zh:'旱季',em:'',py:'姆阿 科',note:'mùa khô 旱季'},
+ {th:'weather',vi:'khí hậu',zh:'气候',em:'',py:'科伊 猴',note:'khí hậu nhiệt đới 热带气候'},
+ {th:'weather',vi:'nhiệt đới',zh:'热带',em:'',py:'聂特 多伊',note:'khí hậu nhiệt đới 热带气候'},
+ {th:'weather',vi:'ôn đới',zh:'温带',em:'',py:'翁 多伊',note:'khí hậu ôn đới 温带气候'},
+ {th:'weather',vi:'thời tiết',zh:'天气',em:'',py:'特伊 贴特',note:'thời tiết hôm nay 今天天气'},
+ {th:'weather',vi:'ấm áp',zh:'温暖',em:'',py:'恩 阿普',note:'thời tiết ấm áp 天气温暖'},
+ {th:'weather',vi:'ẩm',zh:'潮湿',em:'',py:'恩',note:'trời ẩm 天气潮湿'},
+ {th:'weather',vi:'khô ráo',zh:'干燥',em:'',py:'科 绕',note:'thời tiết khô ráo 天气干燥'},
+ {th:'weather',vi:'nắng',zh:'晴、晒',em:'',py:'南',note:'trời nắng 天晴'},
+ {th:'weather',vi:'mưa',zh:'下雨',em:'',py:'姆阿',note:'trời mưa 下雨'},
+ {th:'weather',vi:'mưa rào',zh:'阵雨',em:'',py:'姆阿 绕',note:'thường có mưa rào 常有阵雨'},
+ {th:'weather',vi:'mưa xuân',zh:'春雨',em:'',py:'姆阿 宣',note:'mưa xuân 春雨'},
+ {th:'weather',vi:'bão',zh:'台风、暴风雨',em:'',py:'保',note:'cuối tháng 8 thường có bão 八月底常有台风'},
+ {th:'weather',vi:'gió mùa đông bắc',zh:'东北季风',em:'',py:'佐 姆阿 东 巴克',note:'gió mùa đông bắc 东北季风'},
+ {th:'weather',vi:'hoa nở',zh:'花开',em:'',py:'哇 呢',note:'hoa nở khắp nơi 到处花开'},
+ {th:'weather',vi:'lá vàng rơi',zh:'黄叶飘落',em:'',py:'拉 王 热伊',note:'lá vàng rơi 黄叶飘落'},
+ {th:'weather',vi:'mát mẻ',zh:'凉爽',em:'',py:'马特 梅',note:'trời mát mẻ 天气凉爽'},
+ {th:'weather',vi:'se lạnh',zh:'微凉',em:'',py:'谢 冷',note:'trời se lạnh 天气微凉'},
+ {th:'weather',vi:'lạnh',zh:'冷',em:'',py:'冷',note:'trời lạnh 天冷'},
+ {th:'weather',vi:'nóng',zh:'热',em:'',py:'农',note:'hôm nay trời nóng quá 今天太热了'},
+ {th:'weather',vi:'nhiều mây',zh:'多云',em:'',py:'纽 妹',note:'trời nhiều mây 多云'},
+ {th:'weather',vi:'ít mây',zh:'少云',em:'',py:'伊特 妹',note:'trời ít mây 少云'},
+ {th:'weather',vi:'tuyết',zh:'雪',em:'',py:'退特',note:'tuyết rơi 下雪'},
+ {th:'weather',vi:'chớp',zh:'闪电',em:'',py:'哲普',note:'sấm chớp 雷电'},
+ {th:'weather',vi:'sấm',zh:'雷',em:'',py:'桑',note:'có sấm 打雷'},
+ {th:'weather',vi:'giông',zh:'雷雨、暴风雨',em:'',py:'宗',note:'trời có giông 有雷雨'},
+ {th:'weather',vi:'âm u',zh:'阴沉',em:'',py:'恩 乌',note:'trời âm u 天阴沉'},
+ {th:'weather',vi:'sương mù',zh:'雾',em:'',py:'松 姆',note:'nhiều sương mù 多雾'},
+ {th:'weather',vi:'mưa đá',zh:'冰雹',em:'',py:'姆阿 达',note:'mưa đá 冰雹'},
+ {th:'weather',vi:'mưa nhẹ',zh:'小雨',em:'',py:'姆阿 涅',note:'mưa nhẹ 小雨'},
+ {th:'weather',vi:'gió nhẹ',zh:'微风',em:'',py:'佐 涅',note:'gió nhẹ 微风'},
+ {th:'weather',vi:'gió to',zh:'大风',em:'',py:'佐 多',note:'gió to 大风'},
+ {th:'weather',vi:'nhiệt độ',zh:'温度',em:'',py:'聂特 多',note:'nhiệt độ trung bình 平均温度'},
+ {th:'weather',vi:'độ ẩm',zh:'湿度',em:'',py:'多 恩',note:'độ ẩm cao 湿度高'},
+ {th:'weather',vi:'dự báo thời tiết',zh:'天气预报',em:'',py:'兹 保 特伊 贴特',note:'xem dự báo thời tiết 看天气预报'},
+ {th:'weather',vi:'oi bức',zh:'闷热',em:'',py:'哦伊 布克',note:'trời oi bức 天气闷热'},
+ {th:'weather',vi:'nóng nực',zh:'炎热',em:'',py:'农 努克',note:'mùa hè nóng nực 夏天炎热'},
+ {th:'weather',vi:'dễ chịu',zh:'舒适',em:'',py:'热 久',note:'rất dễ chịu 很舒适'},
+ {th:'weather',vi:'khó chịu',zh:'难受',em:'',py:'科 久',note:'rất khó chịu 很难受'},
+ {th:'weather',vi:'dã ngoại',zh:'郊游、野餐',em:'',py:'扎 外',note:'đi dã ngoại 去郊游'},
+ {th:'direction',vi:'đi thẳng',zh:'直走',em:'',py:'迪 坦',note:'đi thẳng 200 mét 直走200米'},
+ {th:'direction',vi:'rẽ phải',zh:'右转',em:'',py:'热 派',note:'đến ngã tư rẽ phải 到十字路口右转'},
+ {th:'direction',vi:'rẽ trái',zh:'左转',em:'',py:'热 窄',note:'rẽ trái 左转'},
+ {th:'direction',vi:'ngã ba',zh:'三岔路口',em:'',py:'嗯阿 巴',note:'đến ngã ba 到三岔路口'},
+ {th:'direction',vi:'ngã tư',zh:'十字路口',em:'',py:'嗯阿 斯',note:'qua 2 ngã tư 过两个十字路口'},
+ {th:'direction',vi:'quay lại',zh:'掉头、回头',em:'',py:'圭 莱',note:'quay lại 掉头'},
+ {th:'direction',vi:'đi qua',zh:'经过、穿过',em:'',py:'迪 夸',note:'đi qua cầu 过桥'},
+ {th:'direction',vi:'đèn giao thông',zh:'红绿灯',em:'',py:'灯 扎奥 通',note:'ngã tư có đèn giao thông 有红绿灯的路口'},
+ {th:'direction',vi:'sang đường',zh:'过马路',em:'',py:'桑 堂',note:'đi bộ sang đường 步行过马路'},
+ {th:'direction',vi:'đi bộ',zh:'步行、走路',em:'',py:'迪 波',note:'đi bộ đến lớp 步行去上课'},
+ {th:'direction',vi:'tắc đường',zh:'堵车',em:'',py:'达克 堂',note:'Hà Nội hay tắc đường 河内常堵车'},
+ {th:'direction',vi:'khoảng cách',zh:'距离',em:'',py:'躺 嘎克',note:'khoảng cách 距离'},
+ {th:'direction',vi:'cây số',zh:'公里',em:'',py:'盖 索',note:'3 cây số / 3 cây 3公里'},
+ {th:'direction',vi:'mét',zh:'米',em:'',py:'梅特',note:'300 mét 300米'},
+ {th:'direction',vi:'góc phố',zh:'街角',em:'',py:'高克 佛',note:'ở góc phố 在街角'},
+ {th:'direction',vi:'tàu thủy',zh:'轮船',em:'',py:'道 推',note:'đi bằng tàu thủy 坐船去'},
+ {th:'direction',vi:'xe ôm',zh:'摩的',em:'',py:'谢 翁',note:'đi xe ôm 坐摩的'},
+ {th:'direction',vi:'đăng kí',zh:'报名、登记',em:'',py:'当 基',note:'đăng kí đi du lịch 报名去旅游'},
+ {th:'direction',vi:'tiết kiệm',zh:'节省、节约',em:'',py:'贴特 剑',note:'tiết kiệm thời gian 节省时间'},
+ {th:'body',vi:'vai',zh:'肩膀',em:'',py:'外',note:'đau vai 肩膀疼'},
+ {th:'body',vi:'lưng',zh:'背',em:'',py:'楞',note:'đau lưng 背疼'},
+ {th:'body',vi:'răng',zh:'牙齿',em:'',py:'然',note:'đau răng 牙疼'},
+ {th:'body',vi:'bụng',zh:'肚子',em:'',py:'本',note:'đau bụng 肚子疼'},
+ {th:'body',vi:'ngực',zh:'胸口',em:'',py:'努克',note:'đau ngực 胸口疼'},
+ {th:'body',vi:'họng',zh:'喉咙',em:'',py:'航',note:'đau họng 喉咙疼'},
+ {th:'body',vi:'tim',zh:'心脏',em:'',py:'丁',note:'tim 心脏'},
+ {th:'body',vi:'phổi',zh:'肺',em:'',py:'佛伊',note:'viêm phổi 肺炎'},
+ {th:'body',vi:'dạ dày',zh:'胃',em:'',py:'扎 载',note:'đau dạ dày 胃疼'},
+ {th:'body',vi:'móng tay',zh:'指甲',em:'',py:'蒙 台',note:'móng tay 指甲'},
+ {th:'body',vi:'ngón chân',zh:'脚趾',em:'',py:'俄恩 真',note:'ngón chân 脚趾'},
+ {th:'health',vi:'bị đau',zh:'疼、痛',em:'',py:'毕 达乌',note:'bị đau ở đâu? 哪里疼？'},
+ {th:'health',vi:'đau đầu',zh:'头疼',em:'',py:'达乌 豆',note:'bị đau đầu 头疼'},
+ {th:'health',vi:'đau răng',zh:'牙疼',em:'',py:'达乌 然',note:'bị đau răng 牙疼'},
+ {th:'health',vi:'đau vai',zh:'肩膀疼',em:'',py:'达乌 外',note:'đau vai 肩膀疼'},
+ {th:'health',vi:'đau tai',zh:'耳疼',em:'',py:'达乌 台',note:'đau tai 耳朵疼'},
+ {th:'health',vi:'đau tay',zh:'手疼',em:'',py:'达乌 台',note:'đau tay 手疼'},
+ {th:'health',vi:'đau chân',zh:'脚疼',em:'',py:'达乌 真',note:'đau chân 脚疼'},
+ {th:'health',vi:'đau bụng',zh:'肚子疼',em:'',py:'达乌 本',note:'đau bụng 肚子疼'},
+ {th:'health',vi:'đau lưng',zh:'背疼',em:'',py:'达乌 楞',note:'đau lưng 背疼'},
+ {th:'health',vi:'đau mắt',zh:'眼疼',em:'',py:'达乌 马特',note:'đau mắt 眼睛疼'},
+ {th:'health',vi:'đau họng',zh:'喉咙疼',em:'',py:'达乌 航',note:'đau họng 喉咙疼'},
+ {th:'health',vi:'viêm họng',zh:'咽炎、喉咙发炎',em:'',py:'维恩 航',note:'bị viêm họng 得咽炎'},
+ {th:'health',vi:'viêm phổi',zh:'肺炎',em:'',py:'维恩 佛伊',note:'bị viêm phổi 得肺炎'},
+ {th:'health',vi:'bị ốm',zh:'生病',em:'',py:'毕 翁',note:'bị ốm 生病'},
+ {th:'health',vi:'bị sốt',zh:'发烧',em:'',py:'毕 索特',note:'sốt cao 发高烧'},
+ {th:'health',vi:'bị ho',zh:'咳嗽',em:'',py:'毕 霍',note:'bị ho 咳嗽'},
+ {th:'health',vi:'cặp nhiệt độ',zh:'量体温',em:'',py:'嘎普 聂特 多',note:'cặp nhiệt độ 量体温'},
+ {th:'health',vi:'sâu răng',zh:'蛀牙',em:'',py:'扫 然',note:'bị sâu răng 长蛀牙'},
+ {th:'health',vi:'gãy tay',zh:'断手/手骨折',em:'',py:'盖 台',note:'bị gãy tay 手骨折'},
+ {th:'health',vi:'gãy chân',zh:'断腿/腿骨折',em:'',py:'盖 真',note:'bị gãy chân 腿骨折'},
+ {th:'health',vi:'mất ngủ',zh:'失眠',em:'',py:'马特 俄',note:'bị mất ngủ 失眠'},
+ {th:'health',vi:'căng thẳng',zh:'紧张、压力',em:'',py:'刚 坦',note:'giảm căng thẳng 减轻压力'},
+ {th:'health',vi:'chóng mặt',zh:'头晕',em:'',py:'中 马特',note:'đau đầu chóng mặt 头疼头晕'},
+ {th:'health',vi:'sức khỏe',zh:'健康',em:'',py:'苏克 快',note:'bảo vệ sức khỏe 保护健康'},
+ {th:'health',vi:'thư giãn',zh:'放松',em:'',py:'特 然',note:'thư giãn 20 phút 放松20分钟'},
+ {th:'health',vi:'khám bệnh',zh:'看病、体检',em:'',py:'卡姆 本',note:'đi khám bệnh 去看病'},
+ {th:'health',vi:'đơn thuốc',zh:'药方、处方',em:'',py:'顿 托克',note:'viết đơn thuốc 开药方'},
+ {th:'health',vi:'uống thuốc',zh:'吃药',em:'',py:'翁 托克',note:'uống thuốc đúng giờ 按时吃药'},
+ {th:'health',vi:'kiêng',zh:'忌口、戒',em:'',py:'基恩',note:'kiêng rượu và đồ cay 忌酒和辣'},
+ {th:'health',vi:'ăn kiêng',zh:'节食',em:'',py:'安 基恩',note:'nên ăn kiêng 应该节食'},
+ {th:'health',vi:'bệnh nhân',zh:'病人',em:'',py:'本 尼恩',note:'bệnh nhân 病人'},
+ {th:'health',vi:'nên',zh:'应该',em:'',py:'年',note:'nên uống nhiều nước 应该多喝水'},
+ {th:'health',vi:'cần',zh:'需要',em:'',py:'根',note:'cần nghỉ ngơi 需要休息'},
+ {th:'health',vi:'phải',zh:'必须',em:'',py:'派',note:'phải uống thuốc 必须吃药'},
+ {th:'core',vi:'bắt đầu',zh:'开始',em:'',py:'巴特 豆',note:'bắt đầu làm việc 开始工作'},
+ {th:'core',vi:'kết thúc',zh:'结束',em:'',py:'给特 图克',note:'kết thúc công việc 结束工作'},
+ {th:'core',vi:'kéo dài',zh:'持续',em:'',py:'改奥 载',note:'kéo dài 5 tháng 持续5个月'},
+ {th:'core',vi:'đi công tác',zh:'出差',em:'',py:'迪 贡 达克',note:'đi công tác ở Hải Phòng 去海防出差'},
+ {th:'core',vi:'đi làm',zh:'上班',em:'',py:'迪 兰',note:'đi làm từ thứ 2 đến thứ 6 周一到周五上班'},
+ {th:'core',vi:'đi học',zh:'上学',em:'',py:'迪 霍克',note:'đi học đúng giờ 按时上学'},
+ {th:'core',vi:'họp',zh:'开会',em:'',py:'霍普',note:'họp ở công ty 在公司开会'},
+ {th:'core',vi:'nghỉ trưa',zh:'午休',em:'',py:'宜 查',note:'nghỉ trưa 1 tiếng 午休1小时'},
+ {th:'core',vi:'đi ngủ',zh:'睡觉',em:'',py:'迪 俄',note:'đi ngủ lúc 11 giờ 十一点睡觉'},
+ {th:'core',vi:'về nhà',zh:'回家',em:'',py:'维 雅',note:'về nhà 回家'},
+ {th:'core',vi:'về nước',zh:'回国',em:'',py:'维 呢克',note:'về nước 1 tuần 回国一周'},
+ {th:'core',vi:'tức giận',zh:'生气',em:'',py:'图克 然',note:'tức giận 生气'},
+ {th:'core',vi:'mất điện',zh:'停电',em:'',py:'马特 电',note:'bị mất điện 停电'},
+ {th:'core',vi:'nghỉ học',zh:'请假、缺课',em:'',py:'宜 霍克',note:'nghỉ học 请假'},
+ {th:'core',vi:'nghỉ hè',zh:'放暑假',em:'',py:'宜 海',note:'nghỉ hè 放暑假'},
+ {th:'core',vi:'nghỉ Tết',zh:'放春节假',em:'',py:'宜 贴特',note:'nghỉ Tết 春节放假'},
+ {th:'core',vi:'chia tay',zh:'告别、饯别',em:'',py:'奇阿 台',note:'tiệc chia tay 告别派对'},
+ {th:'core',vi:'bữa tiệc',zh:'聚会、派对',em:'',py:'布阿 贴克',note:'bữa tiệc nhỏ 小聚会'},
+ {th:'core',vi:'say',zh:'醉',em:'',py:'赛',note:'say rượu 喝醉'},
+ {th:'core',vi:'làm biếng',zh:'偷懒',em:'',py:'兰 比恩',note:'làm biếng 偷懒'},
+ {th:'core',vi:'để quên',zh:'忘带、遗落',em:'',py:'德 关',note:'để quên điện thoại 忘带手机'},
+ {th:'core',vi:'mặc áo mưa',zh:'穿雨衣',em:'',py:'马克 奥 姆阿',note:'mặc áo mưa 穿雨衣'},
+ {th:'core',vi:'rẽ nhầm',zh:'拐错弯',em:'',py:'热 念',note:'rẽ nhầm đường 拐错路'},
+ {th:'core',vi:'thịt nướng',zh:'烤肉',em:'',py:'提特 嫩',note:'ăn thịt nướng 吃烤肉'}
 ];
 
 const VOWELS=['a','ă','â','e','ê','i','o','ô','ơ','u','ư','y'];
@@ -3814,7 +4534,7 @@ function safeSetItem(k, v){
     const now=Date.now();
     if(now-lastStorageWarn>5000){
       lastStorageWarn=now;
-      setTimeout(()=>showToast('⚠️ 本地存储失败（空间不足或无痕模式），进度可能无法保存'), 0);
+      setTimeout(()=>showToast('本地存储失败（空间不足或无痕模式），进度可能无法保存'), 0);
     }
     return false;
   }
@@ -4130,7 +4850,7 @@ function extractViSpeech(primary, fallback){
 }
 
 function spkBtn(text, label){
-  return `<button type="button" class="spk" data-spk="${esc(text)}">🔊${label?' '+esc(label):''}</button>`;
+  return `<button type="button" class="spk" data-spk="${esc(text)}">${vaIcon('volume',14,'朗读')}${label?'<span>'+esc(label)+'</span>':''}</button>`;
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.spk');
@@ -4185,16 +4905,16 @@ function makeListenOptions(item){
 function buildListenQuestions(){
   return shuffle(LISTEN_POOL).slice(0,10).map(item=>Object.assign({},item,{opts:makeListenOptions(item)}));
 }
-const LISTEN_VEIL_TEXT='🎧 只用耳朵听。听不清可以重播或慢播。';
+const LISTEN_VEIL_TEXT='只用耳朵听。听不清可以重播或慢播。';
 function renderListenBar(blind){
   return `<div class="listen-bar">
-      <button type="button" class="listen-play" id="lsPlay">▶ 播放</button>
-      <button type="button" class="spk" id="lsReplay">🔁 重播</button>
-      <button type="button" class="spk" id="lsSlow">🐢 慢播 ${ttsSlowRate}x</button>
+      <button type="button" class="listen-play" id="lsPlay">${vaIcon('play',15,'播放')}<span>播放</span></button>
+      <button type="button" class="spk" id="lsReplay">${vaIcon('repeat',14,'重播')}<span>重播</span></button>
+      <button type="button" class="spk" id="lsSlow">${vaIcon('turtle',14,'慢播')}<span>慢播 ${ttsSlowRate}x</span></button>
       <button type="button" class="spk" id="lsSlowSw" title="切换慢速档位（会记住）">⇄ ${ttsSlowRate===0.6?'0.75':'0.6'}x</button>
-      ${blind?'<button type="button" class="spk" id="lsReveal">👁 显示原文</button>':''}
+      ${blind?'<button type="button" class="spk" id="lsReveal">'+vaIcon('eye',14,'显示原文')+'<span>显示原文</span></button>':''}
     </div>
-    ${blind?'<div class="listen-veil" id="lsVeil">'+LISTEN_VEIL_TEXT+'</div>':''}`;
+    ${blind?'<div class="listen-veil" id="lsVeil">'+vaIcon('headphones',16,'听力')+'<span>'+LISTEN_VEIL_TEXT+'</span></div>':''}`;
 }
 function wireListenBar(q){
   const p=$('lsPlay'), r=$('lsReplay'), sl=$('lsSlow'), sw=$('lsSlowSw'), rv=$('lsReveal'), veil=$('lsVeil');
@@ -4203,14 +4923,14 @@ function wireListenBar(q){
   if(sl) sl.onclick=()=>speakVi(q.vi,sl,ttsSlowRate);
   if(sw) sw.onclick=()=>{
     setTtsSlowRate(ttsSlowRate===0.6?0.75:0.6);
-    if(sl) sl.textContent='🐢 慢播 '+ttsSlowRate+'x';
+    if(sl) sl.innerHTML=vaIcon('turtle',14,'慢播')+'<span>慢播 '+ttsSlowRate+'x</span>';
     sw.textContent='⇄ '+(ttsSlowRate===0.6?'0.75':'0.6')+'x';
   };
   if(rv && veil) rv.onclick=()=>{
     if(veil.dataset.on){
-      veil.dataset.on=''; veil.textContent=LISTEN_VEIL_TEXT; rv.textContent='👁 显示原文';
+      veil.dataset.on=''; veil.innerHTML=vaIcon('headphones',16,'听力')+'<span>'+LISTEN_VEIL_TEXT+'</span>'; rv.innerHTML=vaIcon('eye',14,'显示原文')+'<span>显示原文</span>';
     }else{
-      veil.dataset.on='1'; veil.innerHTML=renderWordTap(q.vi); rv.textContent='🙈 收起原文';
+      veil.dataset.on='1'; veil.innerHTML=renderWordTap(q.vi); rv.innerHTML=vaIcon('eyeOff',14,'收起原文')+'<span>收起原文</span>';
     }
   };
 }
@@ -4892,10 +5612,10 @@ function buildDictationOrder(){
 function renderDictModeBar(){
   return `<div class="dict-bar">
     <div class="dict-seg" role="tablist" aria-label="默写模式">
-      <button type="button" class="${dictMode==='cloze'?'on':''}" data-dm="cloze">✏️ 挖空填空</button>
-      <button type="button" class="${dictMode==='full'?'on':''}" data-dm="full">📝 整句默写</button>
+      <button type="button" class="${dictMode==='cloze'?'on':''}" data-dm="cloze">${vaIcon('edit',14,'挖空填空')}<span>挖空填空</span></button>
+      <button type="button" class="${dictMode==='full'?'on':''}" data-dm="full">${vaIcon('fileText',14,'整句默写')}<span>整句默写</span></button>
     </div>
-    <button type="button" class="spk" id="dictReshuffle">🎲 换一批</button>
+    <button type="button" class="spk" id="dictReshuffle">${vaIcon('shuffle',14,'换一批')}<span>换一批</span></button>
   </div>`;
 }
 
@@ -4978,7 +5698,7 @@ function buildOrder(){
     order=shuffle(getWrongPool(false));
     if(!order.length){
       const st=getSrsStats();
-      showToast(st.upcoming?`🎉 今日到期错题已清空（还有 ${st.upcoming} 题在 1/3/7 天计划中）`:'🎉 错题已全部消灭！');
+      showToast(st.upcoming?`今日到期错题已清空（还有 ${st.upcoming} 题在 1/3/7 天计划中）`:'错题已全部消灭！');
       saveProgress(true);
       nav('drill',{mode:'history'});
       return;
@@ -5204,8 +5924,8 @@ function drawCourseBuilder(){
   if(isAI && courseCount===0) courseCount=10;
 
   $('cb-source').innerHTML=[
-    {k:'ai', label:'⚡ AI 随机出题'},
-    {k:'local', label:'📚 离线题库'}
+    {k:'ai', label:vaIcon('zap',14,'AI 随机出题')+'<span>AI 随机出题</span>'},
+    {k:'local', label:vaIcon('book',14,'离线题库')+'<span>离线题库</span>'}
   ].map(s=>`<button type="button" class="chip ${courseSource===s.k?'on':''}" data-src="${s.k}">${s.label}</button>`).join('');
   $('cb-source').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
     courseSource=b.dataset.src;
@@ -5267,7 +5987,7 @@ function drawCourseBuilder(){
       ? `将由 <b style="color:var(--ink)">${esc(AI_PROVIDERS[aiProvider].name)}</b> 根据所选 <b>${picked.length} 课</b>的语法与词汇，每次随机新出 <b>${courseCount}</b> 道（${activeTypes.map(k=>typeNames[k]).join(' + ')}），自动避开近期刷过的原句。`
       : `<span style="color:var(--accent)">请至少选择 1 课和 1 种题型。</span>`;
     mb.disabled=!ready;
-    mb.textContent=ready?`⚡ AI 随机出题（${courseCount} 题）`:'请先选择课程与题型';
+    mb.innerHTML=ready?(vaIcon('zap',16,'AI 出题')+'<span>AI 随机出题（'+courseCount+' 题）</span>'):'请先选择课程与题型';
     mb.onclick=generateCourseAI;
   }else{
     const strats=[{k:'smart',label:'优先错题与未练'},{k:'random',label:'完全随机'}];
@@ -5285,7 +6005,7 @@ function drawCourseBuilder(){
       ? `离线可用题池：<b style="color:var(--ok)">${pool.all.length} 道</b>（${parts.join(' · ')}），本次将抽取 <b>${actual}</b> 道`
       : `<span style="color:var(--accent)">当前选择下没有可用题目，请勾选课次和题型。</span>`;
     mb.disabled=!pool.all.length;
-    mb.textContent=pool.all.length?`🎯 开始刷题（${actual} 题）`:'请先选择课程与题型';
+    mb.innerHTML=pool.all.length?(vaIcon('target',16,'开始刷题')+'<span>开始刷题（'+actual+' 题）</span>'):'请先选择课程与题型';
     mb.onclick=()=>{
       order=buildCourseQuestions();
       if(!order.length){ showToast('没有匹配到题目'); return; }
@@ -5346,7 +6066,7 @@ function buildStrictSyllabusPrompt(picked, count, activeTypes){
     forbiddenText+
     `【核心铁律】1. 严禁超纲！每道题必须 100% 落在第 ${maxL} 课及以前已学词汇和句型内，宁可简短地道，绝不出现任何未学词汇、未学时态或未学句式；2. 通过替换人名（Nam, Lan, Hà, Minh, Hải, Mai, Hoa, David, Noriko 等）、称谓（anh/chị/em/ông/bà/bạn/thầy/cô）和本课词表内词语来保证随机性；3. 越南语声调保留 NFC；4. zh2vi 和 vocab 题请在 acc 数组里给 1-3 个同课次可接受写法。`+
     (recentAvoid?`尽量避开这些刚做过的原句：${recentAvoid}。`:'')+
-    `请严格返回 JSON 对象：{"questions":[{"type":"zh2vi"|"vi2zh"|"vocab","zh":"中文","vi":"越南语","acc":["可选说法"],"py":"仅vocab题填河内近似读音","em":"仅vocab题填1个emoji","note":"中文一句话语法或词汇提示"}]}`;
+    `请严格返回 JSON 对象：{"questions":[{"type":"zh2vi"|"vi2zh"|"vocab","zh":"中文","vi":"越南语","acc":["可选说法"],"py":"仅vocab题填河内近似读音","em":"","note":"中文一句话语法或词汇提示"}]}`;
 }
 
 async function generateCourseAI(){
@@ -5369,7 +6089,7 @@ async function generateCourseAI(){
   }
 
   const b=$('mainbtn');
-  const prevTxt=b?b.textContent:'';
+  const prevTxt=b?b.innerHTML:'';
   if(b){ b.disabled=true; b.textContent='AI 随机出题中…'; }
   setStatus(`正在联系 ${esc(cfg.name)} 按所选 ${picked.length} 课（严格不超纲）生成 ${courseCount} 道新题…`);
 
@@ -5377,7 +6097,7 @@ async function generateCourseAI(){
   const prompt=buildStrictSyllabusPrompt(picked, courseCount, activeTypes);
   const {parsed, lastErr}=await callAIWithPrompt(prompt, 0.5);
   if(reqId!==aiReqId) return;
-  if(b){ b.disabled=false; b.textContent=prevTxt||`⚡ AI 随机出题（${courseCount} 题）`; }
+  if(b){ b.disabled=false; b.innerHTML=prevTxt||(vaIcon('zap',16,'AI 出题')+'<span>AI 随机出题（'+courseCount+' 题）</span>'); }
   if(!parsed){
     setStatus('<span style="color:var(--accent)">'+esc(lastErr?lastErr.message:'生成失败，请检查网络或 Key 后重试')+'</span>');
     return;
@@ -5391,7 +6111,7 @@ async function generateCourseAI(){
     if(t==='vocab'){
       return {
         l:'course-ai', t:'vocab', zh:q.zh, std:q.vi,
-        py:q.py||'—', em:q.em||'📝', th:'', acc, note:q.note||'AI 按课随机生成'
+        py:q.py||'—', em:'', th:'', acc, note:q.note||'AI 按课随机生成'
       };
     }
     return {
@@ -5513,7 +6233,7 @@ function renderAI(){
     </div>`;
   drawAIChips();
   $('mainbtn').style.display='block';
-  const b=$('mainbtn'); b.disabled=false; b.textContent='⚡ 生成题目'; b.onclick=generateAI;
+  const b=$('mainbtn'); b.disabled=false; b.innerHTML=vaIcon('zap',16,'生成题目')+'<span>生成题目</span>'; b.onclick=generateAI;
   chrome();
 }
 
@@ -5541,7 +6261,7 @@ async function generateAI(){
   const prompt = buildStrictSyllabusPrompt([aiLesson], aiCount, activeTypes);
   const {parsed, lastErr}=await callAIWithPrompt(prompt, 0.5);
   if(reqId!==aiReqId) return;
-  b.disabled=false; b.textContent='⚡ 生成题目';
+  b.disabled=false; b.innerHTML=vaIcon('zap',16,'生成题目')+'<span>生成题目</span>';
   if(!parsed){ $('ai-status').innerHTML='<span style="color:var(--accent)">'+esc(lastErr?lastErr.message:'生成失败，请检查网络或 Key 后重试')+'</span>'; return; }
   aiQuestions=(parsed.questions||[]).filter(q=>q&&q.zh&&q.vi).map(q=>({
     l:'ai', t:q.type==='vi2zh'?'vi2zh':'zh2vi',
@@ -5593,7 +6313,7 @@ function renderTopPopover(){
         </div>
       </div>
       <div class="tp-sec">
-        <div class="tp-lb"><span>🐢 慢速跟读</span><span>${ttsSlow?'已开启':'已关闭'}</span></div>
+        <div class="tp-lb"><span>${vaIcon('turtle',14,'慢速跟读')} 慢速跟读</span><span>${ttsSlow?'已开启':'已关闭'}</span></div>
         <div class="tp-row">
           <button type="button" class="tp-opt ${!ttsSlow?'on':''}" data-tp-slow="off">关闭慢速</button>
           <button type="button" class="tp-opt ${ttsSlow&&ttsSlowRate===0.75?'on':''}" data-tp-sr="0.75">0.75x 慢</button>
@@ -5601,7 +6321,7 @@ function renderTopPopover(){
         </div>
       </div>
       <div class="tp-list">
-        <button type="button" class="tp-act pri" data-tp-act="test"><span>🔊 试听河内音</span><span class="arr">›</span></button>
+        <button type="button" class="tp-act pri" data-tp-act="test"><span>${vaIcon('volume',15,'试听河内音')} 试听河内音</span><span class="arr">›</span></button>
         <button type="button" class="tp-act" data-tp-act="mine"><span>更多发音与语音包设置</span><span class="arr">›</span></button>
       </div>`;
     pop.querySelectorAll('[data-tp-r]').forEach(b=>b.onclick=()=>{ setTtsRate(+b.dataset.tpR); renderTopPopover(); });
@@ -5620,7 +6340,15 @@ function renderTopPopover(){
       <div class="tp-stat">
         <div class="tp-stat-cell"><b>${today.total}</b><span>今日已练</span></div>
         <div class="tp-stat-cell"><b>${hist.length?okPct+'%':'—'}</b><span>总正确率</span></div>
-        <div class="tp-stat-cell"><b style="color:${srsSt.due.length?'#C03227':'var(--ink)'}">${srsSt.due.length}</b><span>到期错题</span></div>
+        <div class="tp-stat-cell"><b style="color:${srsSt.due.length?'var(--bad)':'var(--ink)'}">${srsSt.due.length}</b><span>到期错题</span></div>
+      </div>
+      <div class="tp-sec">
+        <div class="tp-lb"><span>外观主题</span><span>${VA_THEME.getMode()==='system'?'跟随系统':(VA_THEME.getResolved()==='dark'?'夜间':'浅色')}</span></div>
+        <div class="tp-row">
+          <button type="button" class="tp-opt ${VA_THEME.getMode()==='system'?'on':''}" data-tp-theme="system">${vaIcon('monitor',13,'跟随系统')} 系统</button>
+          <button type="button" class="tp-opt ${VA_THEME.getMode()==='light'?'on':''}" data-tp-theme="light">${vaIcon('sun',13,'浅色')} 浅色</button>
+          <button type="button" class="tp-opt ${VA_THEME.getMode()==='dark'?'on':''}" data-tp-theme="dark">${vaIcon('moon',13,'夜间')} 夜间</button>
+        </div>
       </div>
       <div class="tp-list">
         <button type="button" class="tp-act ${srsSt.due.length?'pri':''}" data-tp-go="wrong"><span>${srsSt.due.length?'复习到期错题（'+srsSt.due.length+'）':'查看回看与错题本'}</span><span class="arr">›</span></button>
@@ -5632,6 +6360,7 @@ function renderTopPopover(){
     pop.querySelector('[data-tp-go="lib"]').onclick=()=>{ closeTopPopover(); nav('lib'); };
     pop.querySelector('[data-tp-go="export"]').onclick=()=>{ closeTopPopover(); exportBackup(); };
     pop.querySelector('[data-tp-go="mine"]').onclick=()=>{ closeTopPopover(); nav('mine'); };
+    pop.querySelectorAll('[data-tp-theme]').forEach(b=>b.onclick=()=>{ VA_THEME.setMode(b.dataset.tpTheme); renderTopPopover(); });
   }
   pop.hidden=false;
 }
@@ -5683,16 +6412,19 @@ function updateTopPills(force){
     okPct = _statOkPct;
     wrongCnt = _statWrongCnt;
   }
-  const sig = `${quiz?1:0}|${curRate}|${ttsSlow?1:0}|${ttsSlowRate}|${okPct}|${wrongCnt}|${topPopOpen}`;
+  const curTheme=VA_THEME.getResolved(), curThemeMode=VA_THEME.getMode();
+  const sig = `${quiz?1:0}|${curRate}|${ttsSlow?1:0}|${ttsSlowRate}|${okPct}|${wrongCnt}|${topPopOpen}|${curTheme}|${curThemeMode}`;
   if(!force && sig === _lastPillsSig) return;
   _lastPillsSig = sig;
 
   const audioOn = ttsSlow || topPopOpen==='audio';
-  const audioBtn=`<button type="button" class="pill ${audioOn?'is-on':''}" id="rateMenuBtn" title="语速与慢速跟读设置">${ttsSlow?'🐢':'🔊'} ${curRate}x ▾</button>`;
+  const themeBtn=`<button type="button" class="pill va-theme-btn" id="themeToggleBtn" title="${curTheme==='dark'?'切换浅色模式':'切换夜间模式'}" aria-label="${curTheme==='dark'?'切换浅色模式':'切换夜间模式'}">${vaIcon(curTheme==='dark'?'sun':'moon',15,curTheme==='dark'?'浅色模式':'夜间模式')}</button>`;
+  const audioBtn=`<button type="button" class="pill ${audioOn?'is-on':''}" id="rateMenuBtn" title="语速与慢速跟读设置">${ttsSlow?vaIcon('turtle',14,'慢速'):vaIcon('volume',14,'语速')}<span>${curRate}x ▾</span></button>`;
   const moreBtn=!quiz
     ? `<button type="button" class="pill ${topPopOpen==='more'?'is-on':''}" id="moreMenuBtn" title="学习进度与快捷操作">${wrongCnt?`错 <span class="pdot">${wrongCnt}</span>`:'进度 ▾'}</button>`
     : '';
-  $('topPills').innerHTML = audioBtn + moreBtn;
+  $('topPills').innerHTML = themeBtn + audioBtn + moreBtn;
+  const tb=$('themeToggleBtn'); if(tb) tb.onclick=e=>{ e.stopPropagation(); VA_THEME.toggle(); };
   const rb=$('rateMenuBtn');
   if(rb) rb.onclick=e=>{
     e.stopPropagation();
@@ -6530,7 +7262,7 @@ function renderHome(){
     <div id="homeVoiceRow" style="margin-top:6px"></div>
     <div class="today-meta">${stopLine}</div>
     <div class="today-kpis">
-      <div class="today-kpi"><b style="color:${wrongDueCnt?'#C03227':'var(--ink)'}">${wrongDueCnt}</b><span>到期错题</span></div>
+      <div class="today-kpi"><b style="color:${wrongDueCnt?'var(--bad)':'var(--ink)'}">${wrongDueCnt}</b><span>到期错题</span></div>
       <div class="today-kpi"><b>${hvLearnt}/${HV_WORDS.length}</b><span>汉越词已学</span></div>
       <div class="today-kpi"><b>${aiDone}/${AI_LESSONS.length}</b><span>AI 课已测</span></div>
     </div>
@@ -6603,13 +7335,21 @@ function renderMine(){
       <div class="statbox"><b>${VOCAB.length}</b><span>生词总量</span></div>
     </div>
     <div class="panel" style="margin-top:13px">
+      <p class="lb"><span>外观主题</span><span style="font-size:12px;color:var(--ink3)">当前：${VA_THEME.getMode()==='system'?'跟随系统（'+(VA_THEME.getResolved()==='dark'?'夜间':'浅色')+'）':(VA_THEME.getResolved()==='dark'?'手动夜间':'手动浅色')}</span></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="mineThemeChips">
+        <button type="button" class="chip ${VA_THEME.getMode()==='system'?'on':''}" data-tm="system">${vaIcon('monitor',14,'跟随系统')}<span>跟随系统</span></button>
+        <button type="button" class="chip ${VA_THEME.getMode()==='light'?'on':''}" data-tm="light">${vaIcon('sun',14,'浅色模式')}<span>浅色模式</span></button>
+        <button type="button" class="chip ${VA_THEME.getMode()==='dark'?'on':''}" data-tm="dark">${vaIcon('moon',14,'夜间模式')}<span>夜间模式</span></button>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:13px">
       <p class="lb">朗读语速与河内发音设置</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="mineRates">
         <button type="button" class="chip ${!ttsSlow&&ttsRate<0.92?'on':''}" data-r="0.88">0.88x 跟读（默认）</button>
         <button type="button" class="chip ${!ttsSlow&&ttsRate>=0.92&&ttsRate<=1.05?'on':''}" data-r="1.0">1.0x 正常</button>
         <button type="button" class="chip ${!ttsSlow&&ttsRate>1.05?'on':''}" data-r="1.15">1.15x 流畅</button>
-        <button type="button" class="chip ${ttsSlow&&ttsSlowRate===0.75?'on':''}" data-sr="0.75">🐢 慢速 0.75x</button>
-        <button type="button" class="chip ${ttsSlow&&ttsSlowRate===0.6?'on':''}" data-sr="0.6">🐢 慢速 0.6x</button>
+        <button type="button" class="chip ${ttsSlow&&ttsSlowRate===0.75?'on':''}" data-sr="0.75">${vaIcon('turtle',14,'慢速')}<span>慢速 0.75x</span></button>
+        <button type="button" class="chip ${ttsSlow&&ttsSlowRate===0.6?'on':''}" data-sr="0.6">${vaIcon('turtle',14,'慢速')}<span>慢速 0.6x</span></button>
       </div>
       <div style="margin:0;font-size:12.5px;color:var(--ink2);line-height:1.6" id="ttsVoiceInfo"></div>
     </div>
@@ -6618,8 +7358,8 @@ function renderMine(){
       <p style="margin:0;font-size:13.5px;color:var(--ink2);line-height:1.65">「AI 出题」Key 状态：${hasKey?'已保存 '+esc(savedProvs.join(' / ')):'还没填'}，仅存在这台设备上。</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
         ${wrongCnt?`<button type="button" id="retryWrongMine" class="btn-soft btn-ok">重练错题（${wrongCnt}）</button>`:''}
-        <button type="button" id="exportBtn" class="btn-soft">📤 导出记录</button>
-        <button type="button" id="importBtn" class="btn-soft">📥 导入恢复</button>
+        <button type="button" id="exportBtn" class="btn-soft">${vaIcon('upload',15,'导出')}<span>导出记录</span></button>
+        <button type="button" id="importBtn" class="btn-soft">${vaIcon('download',15,'导入')}<span>导入恢复</span></button>
         <input type="file" id="importFile" accept=".json,application/json" style="display:none">
         ${hasKey?`<button type="button" id="clearKeyBtn" class="btn-soft">清除全部 AI Key</button>`:''}
         <button type="button" id="clearbtn" class="btn-soft btn-accent">清空回看记录</button>
@@ -6653,6 +7393,7 @@ function renderMine(){
       infoEl.innerHTML='当前浏览器未检测到独立越南语语音包（已自动使用系统 vi-VN 默认引擎）；iPhone 可在「设置 → 辅助功能 → 朗读内容 → 语音 → 越南语」下载 <b>Linh（增强版）</b>。';
     }
   }
+  const mt=$('mineThemeChips'); if(mt) mt.querySelectorAll('.chip[data-tm]').forEach(c=>c.onclick=()=>{ VA_THEME.setMode(c.dataset.tm); });
   const mr=$('mineRates');
   if(mr) mr.querySelectorAll('.chip[data-r]').forEach(c=>c.onclick=()=>{ setTtsRate(+c.dataset.r); renderMine(); });
   if(mr) mr.querySelectorAll('.chip[data-sr]').forEach(c=>c.onclick=()=>{ setTtsSlowRate(+c.dataset.sr); renderMine(); });
@@ -6800,7 +7541,7 @@ function renderPassageCard(q, showZh){
   ).join('');
   return `<div class="passage-box">
     <div class="passage-head">
-      <span class="passage-title">📖 ${esc(q.passageTitle||'短文')}</span>
+      <span class="passage-title">${vaIcon('bookOpen',16,'短文')}<span>${esc(q.passageTitle||'短文')}</span></span>
       ${spkBtn(fullText,'全文朗读')}
     </div>
     <div class="passage-lines">${linesHtml}</div>
@@ -6818,7 +7559,7 @@ function render(){
     : mode==='dictation' ? ('单词默写 · '+(dictMode==='cloze'?'挖空填空':'整句默写'))
     : mode==='reading' ? ('短文阅读 · '+(readLesson===0?'全部 9 课':'Bài '+readLesson))
     : mode==='course' ? formatCourseTitle()
-    : mode==='daily5' ? '🌱 今天只练 5 句'
+    : mode==='daily5' ? '今天只练 5 句'
     : mode==='wrong' ? '错题间隔复习'
     : mode==='listen' ? '听力 · 盲听选意思'
     : mode==='number' ? '数字专项'
@@ -6838,8 +7579,8 @@ function render(){
     $('prompt').textContent=q.zh;
     $('promptSpk').innerHTML=spkBtn(q.std||q.vi,'听整句');
     $('sub').textContent=isCloze
-      ? '根据中文意思（可点 🔊 听整句），补全句子中空缺的越南语单词（Enter 切空/提交）'
-      : '根据中文意思（可点 🔊 听整句），把整句越南语默写出来（Enter 提交）';
+      ? '根据中文意思（可点朗读听整句），补全句子中空缺的越南语单词（Enter 切空/提交）'
+      : '根据中文意思（可点朗读听整句），把整句越南语默写出来（Enter 提交）';
     const modeBar=mode==='dictation'?renderDictModeBar():'';
     const bodyHtml=isCloze
       ? `<div class="cloze-box" id="clozeBox">${renderClozeSentenceHtml(q,false)}</div>`
@@ -6875,7 +7616,7 @@ function render(){
     $('promptSpk').innerHTML='';
     if(q.t==='vocab'){
       $('kicker').textContent='生词默写 · '+(THEMES[q.th]||'生词');
-      $('prompt').innerHTML=`<span style="font-size:40px;vertical-align:-6px;margin-right:6px">${q.em}</span>${esc(q.zh)}`;
+      $('prompt').innerHTML=`<span class="va-prompt-ico">${vaVocabIcon(q.th,26)}</span>${esc(q.zh)}`;
       $('sub').textContent='看中文写出越南语（量词可省略，Enter 提交）';
     }else if(q.t==='num_type'){
       $('kicker').textContent='数字专项 · '+NUM_CAT_ZH[q.th]+' · 看中文写越语';
@@ -6897,9 +7638,9 @@ function render(){
   }else if(isListenQ(q)){
     const num=q.t==='num_listen';
     $('kicker').textContent=num?('数字专项 · '+NUM_CAT_ZH[q.th]+' · 听音选择'):'听力 · 盲听选意思';
-    $('prompt').innerHTML=num?('🔊 听一听：这是哪个'+NUM_CAT_ZH[q.th]+'？'):'🔊 听句子，选出它的中文意思';
+    $('prompt').innerHTML=vaIcon('volume',22,'听力')+' '+(num?('听一听：这是哪个'+NUM_CAT_ZH[q.th]+'？'):'听句子，选出它的中文意思');
     $('promptSpk').innerHTML='';
-    $('sub').textContent=num?'点 ▶ 播放，听清后从 4 个选项里选（可重播、慢播；可按 1-4 选择）':'不看文字，先听再选（可重播、慢播；可按 1-4 选择）';
+    $('sub').textContent=num?'点播放按钮，听清后从 4 个选项里选（可重播、慢播；可按 1-4 选择）':'不看文字，先听再选（可重播、慢播；可按 1-4 选择）';
     currentOpts=(Array.isArray(q.opts)&&q.opts.length===4)?q.opts.slice():(q.t==='listen'?makeListenOptions(q):[q.std]);
     $('stage').innerHTML=renderListenBar(true)+`<div class="opts">${currentOpts.map((o,i)=>
       `<button type="button" class="opt" data-i="${i}"><span class="in"><span class="kk">${'ABCD'[i]}</span><span class="tt">${esc(o)}</span><span class="mk"></span></span></button>`).join('')}</div>`;
@@ -7434,8 +8175,8 @@ function renderDictView(){
   $('kicker').textContent='中越词典 · '+VZ_DICT.length+' 个常用词条';
   $('prompt').textContent='输入中文或越南语';
   $('promptSpk').innerHTML='';
-  $('sub').textContent='越南语可以不带声调；点词条进详情，点 🔊 朗读';
-  $('stage').innerHTML=`<div class="dict-bar" style="margin-top:4px"><span class="di">🔍</span>
+  $('sub').textContent='越南语可以不带声调；点词条进详情，点朗读按钮听发音';
+  $('stage').innerHTML=`<div class="dict-bar" style="margin-top:4px"><span class="di">${vaIcon('search',18,'搜索')}</span>
       <input id="dictQ" placeholder="查字典：如 谢谢 / cam on / cảm ơn" value="${esc(dictQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <button type="button" class="spk" id="dictClear">清空</button></div>
     <div id="dictResults"></div>
@@ -7595,17 +8336,17 @@ function renderHvView(){
   $('kicker').textContent=`${g} · ${words.length} 词 · 已学 ${learned}/${words.length}`+(sc?` · 上次练习 ${sc.r}/${sc.t}`:'');
   $('prompt').textContent=hvTab==='learn'?'先学一遍，再练一遍':'点词听发音，记汉字和意思';
   $('sub').textContent='汉字 → 越南语是汉越词的捷径；点蓝色越南语单词可逐词点读';
-  const seg=`<div class="seg"><button type="button" data-ht="learn" class="${hvTab==='learn'?'on':''}">📘 学习</button><button type="button" data-ht="practice" class="${hvTab==='practice'?'on':''}">✍️ 练习</button></div>`;
+  const seg=`<div class="seg"><button type="button" data-ht="learn" class="${hvTab==='learn'?'on':''}">${vaIcon('book',14,'学习')}<span>学习</span></button><button type="button" data-ht="practice" class="${hvTab==='practice'?'on':''}">${vaIcon('edit',14,'练习')}<span>练习</span></button></div>`;
   let body='';
   if(hvTab==='learn'){
     const qn=norm(hvQuery), qnt=stripDiacritics(qn);
     let arr=words.filter(w=>!qn||norm(w[1]).includes(qn)||norm(w[2]).includes(qn)||vzNoTone(w[2]).includes(qn.replace(/\s+/g,''))||norm(w[3]).includes(qn));
-    body=`<div class="dict-bar"><span class="di">🔍</span><input id="hvQ" placeholder="搜汉字或越南语，如 学 / hoc" value="${esc(hvQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    body=`<div class="dict-bar"><span class="di">${vaIcon('search',18,'搜索')}</span><input id="hvQ" placeholder="搜汉字或越南语，如 学 / hoc" value="${esc(hvQuery)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div id="hvList">${arr.length?renderHvGroupedHtml(arr):`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">本组没有「${esc(hvQuery)}」</p></div>`}</div>
       <div class="rowbtns">
         <button type="button" id="hvAllBtn" class="btn-soft">✓ 全部标为已学</button>
-        <button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">✍️ 练习本组（${Math.min(20,words.length*2)} 题）</button>
-        <button type="button" id="hvSpeakAll" class="btn-soft">🔊 连读本组</button>
+        <button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">${vaIcon('edit',15,'练习本组')}<span>练习本组（${Math.min(20,words.length*2)} 题）</span></button>
+        <button type="button" id="hvSpeakAll" class="btn-soft">${vaIcon('volume',15,'连读本组')}<span>连读本组</span></button>
       </div>
       <p class="hnote">按 Bài 1–16 与常用分组排序，同课内按越南语字母顺序。点左边圆圈标记已学；答错自动进错题本和 1/3/7 天复习。</p>`;
   }else{
@@ -7613,7 +8354,7 @@ function renderHvView(){
     const revList=revWords.length?revWords:words;
     body=`<div class="panel" style="margin-top:12px"><p class="lb">本组练习与复习</p>
         <p style="margin:0;font-size:14px;color:var(--ink2);line-height:1.65">随机 ${Math.min(20,words.length*2)} 题四选一：一半看汉字选越南语，一半看越南语选意思。${sc?`上次 <b>${sc.r}/${sc.t}</b>。`:''}答错进错题本和 SRS。</p></div>
-      <div class="rowbtns"><button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">✍️ 开始练习</button></div>
+      <div class="rowbtns"><button type="button" id="hvPracticeBtn" class="btn-soft btn-ok">${vaIcon('edit',15,'开始练习')}<span>开始练习</span></button></div>
       <div class="sect-h"><span>${revWords.length?`已学生词复习列表 · ${revWords.length} 词`:`本组生词复习列表 · ${words.length} 词`}</span><i></i></div>
       <div id="hvList">${renderHvGroupedHtml(revList)}</div>
       <p class="hnote">已学 ${learned}/${words.length} 词。以上按 Bài 1–16 与常用分组排好，方便按课次复习巩固。</p>`;
@@ -7712,14 +8453,14 @@ function renderAiCourseView(){
   $('lessonName').textContent='AI 课 · '+l[1];
   $('kicker').textContent=`第 ${l[0]} 课 · ${l[2]} · ${l[3].length} 句对话 · ${l[4].length} 个生词`;
   $('prompt').textContent=l[1]+' · '+l[2];
-  $('sub').textContent='逐句点读：点句子里的词读单词，点 🔊 读整句，🐢 慢速';
-  $('stage').innerHTML=`<div class="seg"><button type="button" id="lsToggleZh" class="${aiShowZh?'on':''}">${aiShowZh?'🙈 收起中文':'👁 显示中文'}</button><button type="button" id="lsSpeakAll" class="">🔊 朗读全篇</button></div>
+  $('sub').textContent='逐句点读：点句子里的词读单词，点朗读听整句，点慢读跟读';
+  $('stage').innerHTML=`<div class="seg"><button type="button" id="lsToggleZh" class="${aiShowZh?'on':''}">${aiShowZh?vaIcon('eyeOff',14,'收起中文')+'<span>收起中文</span>':vaIcon('eye',14,'显示中文')+'<span>显示中文</span>'}</button><button type="button" id="lsSpeakAll" class="">${vaIcon('volume',14,'朗读全篇')}<span>朗读全篇</span></button></div>
     <div class="dlg">${l[3].map((x,i)=>`<div class="dlg-line"><span class="who">${esc(x[0])}</span><span class="vi" lang="vi">${renderWordTap(x[1])}</span>
         ${aiShowZh?`<div class="zh">${esc(x[2])}</div>`:''}
-        <div class="ops">${spkBtn(x[1],'读整句')}<button type="button" class="spk2" data-slow="${esc(x[1])}">🐢 慢读</button></div></div>`).join('')}</div>
+        <div class="ops">${spkBtn(x[1],'读整句')}<button type="button" class="spk2" data-slow="${esc(x[1])}">${vaIcon('turtle',14,'慢读')}<span>慢读</span></button></div></div>`).join('')}</div>
     <div class="sect-h"><span>生词表 · ${l[4].length}</span><i></i></div>
     <div id="aiVocabList">${groupItemsByLesson(l[4], v=>v[0]).map(g=>`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`+g.items.map(v=>`<div class="hv-row" data-avi="${esc(v[0])}" data-azh="${esc(v[1])}" style="cursor:pointer"><span class="hz2" style="font-size:12px;font-weight:600;color:var(--ink3)">${esc(VZ_HZ[norm(v[0])]||'·')}</span><span class="mid"><span class="vi" lang="vi">${renderWordTap(v[0])}${lessonBadgeHtml(v[0])}</span><span class="mn">${esc(v[1])}</span></span>${spkBtn(v[0])}</div>`).join('')).join('')}</div>
-    <div class="rowbtns"><button type="button" id="lsQuizBtn" class="btn-soft btn-ok">📝 课后小测（${buildLessonQuestions(l[0]).length} 题）</button>${sc?`<span style="align-self:center;font-size:13px;color:var(--ok);font-weight:700">上次 ${sc.r}/${sc.t}</span>`:''}</div>
+    <div class="rowbtns"><button type="button" id="lsQuizBtn" class="btn-soft btn-ok">${vaIcon('fileText',15,'课后小测')}<span>课后小测（${buildLessonQuestions(l[0]).length} 题）</span></button>${sc?`<span style="align-self:center;font-size:13px;color:var(--ok);font-weight:700">上次 ${sc.r}/${sc.t}</span>`:''}</div>
     <p class="hnote">小测四选一：对话句看越南语选中文，生词看中文选越南语。答错的进错题本和 1/3/7 天复习。</p>`;
   $('lsToggleZh').onclick=()=>{ aiShowZh=!aiShowZh; renderAiCourseView(); };
   $('lsSpeakAll').onclick=()=>{ l[3].forEach((x,i)=>setTimeout(()=>speakVi(x[1]),i*2600)); showToast('按顺序朗读全篇'); };
@@ -7758,14 +8499,14 @@ function renderShadowView(){
   $('lessonName').textContent='口语 · 逐词跟读';
   $('kicker').textContent=useLesson?`Bài ${lesson} 生词 · ${list.length} 词`:`汉越词 · ${shadowHvGrp} · ${list.length} 词`;
   $('prompt').textContent='先听，再跟着读';
-  $('sub').textContent='点蓝色单词读单词，🔊 正常速，🐢 慢速。读的时候注意声调';
+  $('sub').textContent='点蓝色单词读单词，右侧可切换正常速与慢速，注意声调';
   $('stage').innerHTML=`<div class="seg">
-      <button type="button" data-ss="lesson" class="${useLesson?'on':''}">📖 Bài ${lesson} 生词</button>
+      <button type="button" data-ss="lesson" class="${useLesson?'on':''}">${vaIcon('bookOpen',14,'生词')}<span>Bài ${lesson} 生词</span></button>
       <button type="button" data-ss="hv" class="${useLesson?'':'on'}">汉字词 · ${esc(shadowHvGrp)}</button>
       <button type="button" id="ssPrev">‹</button><button type="button" id="ssNext">›</button></div>
     ${list.length?groupItemsByLesson(list, x=>x.vi).map(g=>`<div class="sect"><span>${esc(g.label)} · ${g.items.length} 词</span><i></i></div>`+g.items.map(x=>`<div class="shadow-row"><span class="vi" lang="vi">${renderWordTap(x.vi)}${lessonBadgeHtml(x.vi)}</span>
         <span style="flex:none;text-align:right;max-width:42%"><span class="zh" style="display:block">${esc(x.zh||'')}</span></span>
-        <button type="button" class="spk2" data-n="${esc(x.vi)}">🔊</button><button type="button" class="spk2" data-s="${esc(x.vi)}">🐢</button></div>`).join('')).join('')
+        <button type="button" class="spk2" data-n="${esc(x.vi)}" aria-label="正常速朗读">${vaIcon('volume',14,'正常速')}</button><button type="button" class="spk2" data-s="${esc(x.vi)}" aria-label="慢速朗读">${vaIcon('turtle',14,'慢速')}</button></div>`).join('')).join('')
       :`<div class="panel" style="margin-top:12px"><p style="margin:0;font-size:14px;color:var(--ink2)">Bài ${lesson} 暂无核心生词，换个分组试试。</p></div>`}`;
   $('stage').querySelectorAll('[data-ss]').forEach(b=>b.onclick=()=>{ shadowSrc=b.dataset.ss; renderShadowView(); });
   const pv=$('ssPrev'), nx=$('ssNext');
@@ -8193,7 +8934,7 @@ function drawLibPractice(){
       <div class="lib-filters">${scopePills}</div>
       <div class="lib-qcard">
         <div class="lib-pbox-top">
-          <div class="lib-pbox-title">🎯 本轮专项练习完成</div>
+          <div class="lib-pbox-title">${vaIcon('target',16,'完成')}<span>本轮专项练习完成</span></div>
           <span class="lib-lvl">${esc(scopeName)}</span>
         </div>
         <div class="lib-sum-grid">
@@ -8203,7 +8944,7 @@ function drawLibPractice(){
         </div>
         <div class="lib-pbox-desc">所有掌握记录与错词本已自动保存到本地。</div>
         <div class="lib-pacts">
-          <button type="button" class="lib-pbtn pri" data-lp-again="1">▶ 再来一组</button>
+          <button type="button" class="lib-pbtn pri" data-lp-again="1">${vaIcon('play',14,'再来一组')}<span>再来一组</span></button>
           ${totalWrongAll?`<button type="button" class="lib-pbtn warn" data-lp-scope="wrong">攻克错词本 (${totalWrongAll})</button>`:''}
           <button type="button" class="lib-pbtn" data-lp-exit="1">返回词库</button>
         </div>
@@ -8217,8 +8958,8 @@ function drawLibPractice(){
               ${w.pos?`<span class="lib-pos">${esc(w.pos)}</span>`:''}
             </div>
             <div class="lib-acts">
-              <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">🔊</button>
-              <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" title="慢速跟读">🐢</button>
+              <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">${vaIcon('volume',14,'朗读')}</button>
+              <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" title="慢速跟读">${vaIcon('turtle',14,'慢读')}</button>
             </div>
           </div>
           <div class="lib-wmean"><span class="lib-zh">${esc(w.zh||'')}</span>${w.pron?`<span class="lib-pron">${esc(w.pron)}</span>`:''}</div>
@@ -8237,16 +8978,16 @@ function drawLibPractice(){
   const nextLabel=(libPrac.pos+1>=libPrac.queue.length)?'查看本轮结果 →':'下一题 →';
 
   const stageHtml=isAudio
-    ? `<button type="button" class="lib-qaudio-btn" data-lib-say="${esc(w.vi)}">🔊 播放读音</button>
+    ? `<button type="button" class="lib-qaudio-btn" data-lib-say="${esc(w.vi)}">${vaIcon('volume',16,'播放读音')}<span>播放读音</span></button>
        <div class="lib-qaudio-sub">
-         <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="padding:0 12px">🐢 慢速 ${ttsSlowRate}x</button>
-         ${(!libPrac.answered && !libPrac.showHint)?`<button type="button" class="lib-say" data-lp-hint="1" style="padding:0 12px">👁 看词提示</button>`:''}
+         <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="padding:0 12px">${vaIcon('turtle',14,'慢速')}<span>慢速 ${ttsSlowRate}x</span></button>
+         ${(!libPrac.answered && !libPrac.showHint)?`<button type="button" class="lib-say" data-lp-hint="1" style="padding:0 12px">${vaIcon('eye',14,'看词提示')}<span>看词提示</span></button>`:''}
        </div>
        ${(libPrac.showHint || libPrac.answered)?`<div class="lib-qhint" lang="vi">${esc(w.vi)}</div>`:`<div class="lib-qtip">听越南语发音，选出对应中文释义</div>`}`
     : `<div class="lib-qword" lang="vi">${esc(w.vi)}</div>
        <div class="lib-qaudio-sub">
-         <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" style="padding:0 12px">🔊 朗读</button>
-         <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="padding:0 12px">🐢 慢速 ${ttsSlowRate}x</button>
+         <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" style="padding:0 12px">${vaIcon('volume',14,'朗读')}<span>朗读</span></button>
+         <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="padding:0 12px">${vaIcon('turtle',14,'慢速')}<span>慢速 ${ttsSlowRate}x</span></button>
        </div>
        <div class="lib-qtip">看越南语词卡，选出对应中文释义</div>`;
 
@@ -8278,14 +9019,14 @@ function drawLibPractice(){
             <span style="margin-left:6px;color:var(--ink2)">${esc(w.zh||'')}</span>
           </div>
           <div class="lib-acts">
-            <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" style="height:26px;min-width:28px;padding:0 8px">🔊</button>
-            <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="height:26px;min-width:28px;padding:0 8px">🐢</button>
+            <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" style="height:26px;min-width:28px;padding:0 8px">${vaIcon('volume',14,'朗读')}</button>
+            <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" style="height:26px;min-width:28px;padding:0 8px">${vaIcon('turtle',14,'慢读')}</button>
           </div>
         </div>
         ${w.ex?`<div class="lib-wex" style="margin-top:8px">
           <div class="lib-wex-top">
             <div class="lib-wex-vi" lang="vi">${esc(w.ex)}</div>
-            <button type="button" class="lib-say" data-lib-say="${esc(w.ex)}" style="height:25px;min-width:26px;padding:0 7px;font-size:11.5px">🔊</button>
+            <button type="button" class="lib-say" data-lib-say="${esc(w.ex)}" style="height:25px;min-width:26px;padding:0 7px;font-size:11.5px">${vaIcon('volume',14,'朗读')}</button>
           </div>
           ${w.exZh?`<div class="lib-wex-zh">${esc(w.exZh)}</div>`:''}
         </div>`:''}
@@ -8301,8 +9042,8 @@ function drawLibPractice(){
     <div class="lib-qcard">
       <div class="lib-qhead">
         <div class="lib-qtags">
-          <span class="lib-qmode">${isAudio?'🎧 听音选义':'📖 看词选义'}</span>
-          ${cur.isRetry?`<span class="lib-qretry">🔁 错词复现${cur.failCount>1?' ×'+cur.failCount:''}</span>`:''}
+          <span class="lib-qmode">${isAudio?vaIcon('headphones',13,'听音选义')+'<span>听音选义</span>':vaIcon('bookOpen',13,'看词选义')+'<span>看词选义</span>'}</span>
+          ${cur.isRetry?`<span class="lib-qretry">${vaIcon('repeat',13,'错词复现')}<span>错词复现</span>${cur.failCount>1?' ×'+cur.failCount:''}</span>`:''}
         </div>
         <div class="lib-qtags">
           ${w.level?`<span class="lib-lvl ${libLvlClass(w.level)}">${esc(w.level)}</span>`:''}
@@ -8559,7 +9300,7 @@ async function drawLibBody(){
           ${hasAnyProgress?`<button type="button" class="lib-pbtn ghost" data-lp-reset="1" style="height:27px">重置进度</button>`:''}
         </div>
         <div class="lib-pacts">
-          <button type="button" class="lib-pbtn pri" data-lp-start="${esc(libLevel)}" ${lvValid?'':'disabled'}>${lvMastered>0?'▶ 继续专项练习':'▶ 开始专项练习'}</button>
+          <button type="button" class="lib-pbtn pri" data-lp-start="${esc(libLevel)}" ${lvValid?'':'disabled'}>${vaIcon('play',14,'开始练习')+'<span>'+(lvMastered>0?'继续专项练习':'开始专项练习')+'</span>'}</button>
           ${wrongBtnHtml}
         </div>
       </div>`;
@@ -8589,8 +9330,8 @@ async function drawLibBody(){
             ${wRec?`<span class="lib-stbadge bad">错 ×${wRec.c||1}</span>`:''}
           </div>
           <div class="lib-acts">
-            <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">🔊</button>
-            <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" title="慢速跟读">🐢</button>
+            <button type="button" class="lib-say" data-lib-say="${esc(w.vi)}" title="朗读">${vaIcon('volume',14,'朗读')}</button>
+            <button type="button" class="lib-say" data-lib-slow="${esc(w.vi)}" title="慢速跟读">${vaIcon('turtle',14,'慢读')}</button>
           </div>
         </div>
         <div class="lib-wmean">
@@ -8600,7 +9341,7 @@ async function drawLibBody(){
         ${w.ex?`<div class="lib-wex">
           <div class="lib-wex-top">
             <div class="lib-wex-vi" lang="vi">${esc(w.ex)}</div>
-            <button type="button" class="lib-say" data-lib-say="${esc(w.ex)}" style="height:26px;min-width:28px;padding:0 7px;font-size:11.5px">🔊</button>
+            <button type="button" class="lib-say" data-lib-say="${esc(w.ex)}" style="height:26px;min-width:28px;padding:0 7px;font-size:11.5px">${vaIcon('volume',14,'朗读')}</button>
           </div>
           ${w.exZh?`<div class="lib-wex-zh">${esc(w.exZh)}</div>`:''}
         </div>`:''}
@@ -8646,7 +9387,7 @@ async function drawLibBody(){
               return `<div class="lib-qitem">
                 <div class="lib-qtop">
                   <div class="lib-qtxt"><span class="lib-pos" style="margin-right:6px">${esc(ex.type||'练习')}</span>${esc(qTxt||('第 '+(ei+1)+' 题'))}</div>
-                  ${sayTarget?`<button type="button" class="lib-say" data-lib-say="${esc(sayTarget)}" style="height:26px;min-width:28px;padding:0 7px">🔊</button>`:''}
+                  ${sayTarget?`<button type="button" class="lib-say" data-lib-say="${esc(sayTarget)}" style="height:26px;min-width:28px;padding:0 7px">${vaIcon('volume',14,'朗读')}</button>`:''}
                 </div>
                 ${opts.length?`<div class="lib-qopts">${opts.map((o,oi)=>`<span class="lib-qopt">${String.fromCharCode(65+oi)}. ${esc(typeof o==='string'?o:(o.text||o.label||''))}</span>`).join('')}</div>`:''}
                 ${ansTxt?`<div class="lib-qans"><span>参考答案：${esc(ansTxt)}</span></div>`:''}
@@ -8707,8 +9448,8 @@ async function drawLibBody(){
               <div class="lib-pzh">${esc(it.zh||'')}${it.pron?' · <span class="lib-pron">'+esc(it.pron)+'</span>':''}</div>
             </div>
             <div class="lib-acts">
-              <button type="button" class="lib-say" data-lib-say="${esc(it.vi||'')}" title="朗读">🔊</button>
-              <button type="button" class="lib-say" data-lib-slow="${esc(it.vi||'')}" title="慢读">🐢</button>
+              <button type="button" class="lib-say" data-lib-say="${esc(it.vi||'')}" title="朗读">${vaIcon('volume',14,'朗读')}</button>
+              <button type="button" class="lib-say" data-lib-slow="${esc(it.vi||'')}" title="慢读">${vaIcon('turtle',14,'慢读')}</button>
             </div>
           </div>`).join(''):`<div class="lib-empty">该场景下未搜到相关短句</div>`)
         +(filteredIts.length>libSceneLimit?`<button type="button" class="lib-more" id="libSceneMore">加载更多表达（${libSceneLimit} / ${filteredIts.length}）</button>`:'');
@@ -8735,7 +9476,7 @@ async function drawLibBody(){
               ${preview.map(it=>`<div class="lib-wex" style="margin-top:8px">
                 <div class="lib-wex-top">
                   <div class="lib-wex-vi" lang="vi">${esc(it.vi||'')}</div>
-                  <button type="button" class="lib-say" data-lib-say="${esc(it.vi||'')}" style="height:26px;min-width:28px;padding:0 7px">🔊</button>
+                  <button type="button" class="lib-say" data-lib-say="${esc(it.vi||'')}" style="height:26px;min-width:28px;padding:0 7px">${vaIcon('volume',14,'朗读')}</button>
                 </div>
                 <div class="lib-wex-zh">${esc(it.zh||'')}</div>
               </div>`).join('')}
@@ -8780,8 +9521,8 @@ async function drawLibBody(){
             <b>${esc(cur.name||('字母 '+cur.text))}</b>
             <p>${esc(curDesc||'点击下方任意字母即可发声跟读，配合指南掌握越南语声调与拼读。')}</p>
             <div class="lib-acts">
-              <button type="button" class="lib-say" data-lib-say="${esc(cur.text||'')}" style="padding:0 12px">🔊 朗读</button>
-              <button type="button" class="lib-say" data-lib-slow="${esc(cur.text||'')}" style="padding:0 12px">🐢 慢读</button>
+              <button type="button" class="lib-say" data-lib-say="${esc(cur.text||'')}" style="padding:0 12px">${vaIcon('volume',14,'朗读')}<span>朗读</span></button>
+              <button type="button" class="lib-say" data-lib-slow="${esc(cur.text||'')}" style="padding:0 12px">${vaIcon('turtle',14,'慢读')}<span>慢读</span></button>
             </div>
           </div>
         </div>`:'')
@@ -9131,7 +9872,7 @@ function renderWordDetailView(){
     </div>
     <div class="wd-acts">
       ${spkBtn(d.vi,'正常朗读')}
-      <button type="button" class="spk2" id="wdSlowBtn">🐢 慢读 ${ttsSlowRate}x</button>
+      <button type="button" class="spk2" id="wdSlowBtn">${vaIcon('turtle',14,'慢读')}<span>慢读 ${ttsSlowRate}x</span></button>
     </div>
   </div>`;
 
@@ -9177,7 +9918,7 @@ function renderWordDetailView(){
         <div class="wd-ex-zh">${esc(ex.zh)}</div>
         <div class="wd-ex-ops">
           ${spkBtn(ex.vi,'读整句')}
-          <button type="button" class="spk2" data-exslow="${esc(ex.vi)}">🐢 慢读</button>
+          <button type="button" class="spk2" data-exslow="${esc(ex.vi)}">${vaIcon('turtle',14,'慢读')}<span>慢读</span></button>
           <span class="wd-ex-src">${esc(ex.src)}</span>
         </div>
       </div>`).join('')}</div>
@@ -9274,7 +10015,7 @@ function histDetail(h){
       <b style="color:${h.ok?'var(--ok)':'var(--accent)'}">${esc(h.val)||'—'}</b></p>
     <div class="panel" style="margin-top:10px">
       <p class="lb"><span>${lab}</span>${spkBtn(vi,'朗读')}</p>
-      <p class="sent">${h.t==='vocab'?(h.em||'')+' ':''}${renderWordTap(h.std)}</p>
+      <p class="sent">${h.t==='vocab'?vaVocabIcon(h.th,18)+' ':''}${renderWordTap(h.std)}</p>
     </div>
     ${words?`<div class="panel"><p class="lb">逐词释义</p><ul class="words">${words}</ul></div>`:''}
     ${h.note?`<div class="note"><b>${h.t==='vocab'?'提示':'语法点'}　</b>${esc(h.note)}</div>`:''}
@@ -9336,7 +10077,7 @@ function renderGrammar(){
     $('kicker').textContent='语法 · 课本一问一答';
     const list=gLesson===0?GRAMMAR:GRAMMAR.filter(g=>g.l===gLesson);
     $('prompt').textContent=(gLesson===0?'全部 18 课':'Bài '+gLesson)+' · '+list.length+' 条';
-    $('sub').textContent='上问句、下答句对照，问句和答句各自可点 🔊 朗读';
+    $('sub').textContent='上问句、下答句对照，问句和答句各自可点朗读听发音';
     let html=segHtml, last=null, n=0;
     list.forEach(g=>{
       if(g.l!==last){
@@ -9477,10 +10218,10 @@ function renderVocabList(){
   }else{
     $('kicker').textContent='生词表 · 看图记词';
     $('prompt').textContent=(listTheme==='all'?'全部':THEMES[listTheme])+' '+VOCAB.filter(v=>listTheme==='all'||v.th===listTheme).length+' 词';
-    $('sub').textContent='点上方主题筛选，或搜索中文 / 越南语，点 🔊 听发音';
+    $('sub').textContent='点上方主题筛选，或搜索中文 / 越南语，点朗读按钮听发音';
     $('stage').innerHTML=segHtml+`<div class="vsearch-bar" style="display:flex;gap:8px;align-items:center">
         <input id="vsearch" placeholder="搜中文或越南语，如 苹果 / táo" autocomplete="off" autocapitalize="off" spellcheck="false"
-          style="flex:1;min-width:0;border:1px solid var(--card-bd);border-radius:14px;padding:10px 14px;font:inherit;font-size:15.5px;background:#FFFFFF;color:var(--ink);outline:none">
+          style="flex:1;min-width:0;border:1px solid var(--card-bd);border-radius:14px;padding:10px 14px;font:inherit;font-size:15.5px;color:var(--ink);outline:none">
         <button type="button" id="vToggleAll" class="btn-soft" style="height:42px;padding:0 12px;white-space:nowrap;display:${listTheme==='all'?'inline-flex':'none'}">全部展开</button>
       </div>
       <div id="vlist"></div>`;
@@ -9543,7 +10284,7 @@ function drawVList(){
     if(true){
       g.items.forEach(v=>{
         html+=`<div style="display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line-soft)">
-          <div style="font-size:22px;width:28px;text-align:center;line-height:1.25">${v.em||'·'}</div>
+          <div class="va-vico">${vaVocabIcon(v.th,18)}</div>
           <div style="flex:1;min-width:0">
             <div style="display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">
               <b style="font-size:17px;letter-spacing:-.01em">${esc(v.vi)}</b>
@@ -9585,7 +10326,7 @@ function renderHistory(){
   }
   $('stage').innerHTML=histView.map((h,i)=>{
     const tag=h.t==='dict_cloze'?'[填空] ':h.t==='dict_full'?'[默写] ':h.t==='listen'?'[听力] ':h.t==='num_listen'?'[数字·听] ':h.t==='num_type'?'[数字·写] ':isPickQ(h)?(h.t.indexOf('hv')===0?'[汉越词] ':'[AI 课] '):'';
-    const title=(h.t==='vi2zh'||h.t==='reading'||isListenQ(h)||isPickQ(h))?h.vi:(tag+(h.em?h.em+' '+h.zh:h.zh));
+    const title=(h.t==='vi2zh'||h.t==='reading'||isListenQ(h)||isPickQ(h))?h.vi:(tag+h.zh);
     return `<div class="hitem" data-i="${i}" style="border:1px solid var(--line-soft);background:var(--card);border-radius:16px;padding:13px 15px;margin-top:10px;box-shadow:var(--sh-sm)">
       <div class="hhead" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">
         <span style="font-size:14px;font-weight:800;color:${h.ok?'var(--ok)':'var(--accent)'}">${h.ok?'✓':'✕'}</span>
@@ -9618,7 +10359,7 @@ function renderDiffPanel(val, q){
   const chips=diff.items.map(it=>
     `<span class="dtok ${it.status}"><span>${esc(it.tok)}</span><small>${esc(it.tip)}</small></span>`
   ).join('');
-  return `<div class="panel" style="border-color:rgba(190,59,43,.28);background:rgba(255,253,249,.82)">
+  return `<div class="panel va-diff-panel">
     <p class="lb"><span>逐词拼写与声调检查</span><span style="font-weight:600;color:${labelColor}">${label}</span></p>
     <div class="diff-tokens">${chips}</div>
   </div>`;
@@ -9665,7 +10406,7 @@ function feedback(ok,q,val,toneWarn,blankResults){
       ${q.note?`<div class="note"><b>语法点　</b>${esc(q.note)}</div>`:''}`;
   }else if(q.t==='vocab'){
     body=`${yourAns}<div class="panel"><p class="lb"><span>正确答案</span>${spkBtn(q.std,'朗读')}</p>
-        <p class="sent">${esc(q.em)} ${renderWordTap(q.std)}</p></div>
+        <p class="sent">${vaVocabIcon(q.th,18)} ${renderWordTap(q.std)}</p></div>
       <div class="note"><b>提示　</b>${esc(q.note)}</div>`;
   }else if(q.t==='zh2vi'){
     body=`${yourAns}<div class="panel"><p class="lb"><span>标准答案</span>${spkBtn(q.std,'朗读')}</p><p class="sent">${renderWordTap(q.std)}</p></div>
@@ -9704,7 +10445,7 @@ function finish(){
   $('stats').style.display='none';
   updateTopPills();
   const isCourseAI = mode==='course' && courseSource==='ai';
-  const primaryTxt = isCourseAI ? '⚡ AI 再随机出新一轮' : '再来一轮';
+  const primaryTxt = isCourseAI ? 'AI 再随机出新一轮' : '再来一轮';
   const extraBtn = mode==='ai'
     ? `<button type="button" id="reAi" class="btn-soft" style="height:48px;padding:0 22px;border-radius:14px">重新出题</button>`
     : isCourseAI
@@ -9812,15 +10553,27 @@ if ('serviceWorker' in navigator) {
     clearLensHit();
   }
 
+  let cachedMetrics = null;
+  function invalidateMetrics(){ cachedMetrics = null; }
   function measureTarget(v){
-    if(bar.style.display === 'none' || !bar.offsetWidth) return null;
-    const tabs = getTabs();
-    if(!tabs.length) return null;
-    const target = tabs.find(t => t.dataset.v === v) || tabs.find(t => t.classList.contains('on')) || tabs[0];
-    const w = target.offsetWidth;
-    const x = target.offsetLeft;
-    if(!w) return null;
-    return { target, x, w, tabs };
+    if(bar.style.display === 'none') return null;
+    if(!cachedMetrics){
+      if(!bar.offsetWidth) return null;
+      const tabs = getTabs();
+      if(!tabs.length) return null;
+      const map = {};
+      for(let i = 0; i < tabs.length; i++){
+        const t = tabs[i];
+        const w = t.offsetWidth;
+        if(!w) return null;
+        map[t.dataset.v] = { target: t, x: t.offsetLeft, w: w };
+      }
+      cachedMetrics = { tabs, map };
+    }
+    const tabs = cachedMetrics.tabs;
+    const entry = cachedMetrics.map[v] || cachedMetrics.map[(tabs.find(t => t.classList.contains('on')) || tabs[0]).dataset.v];
+    if(!entry) return null;
+    return { target: entry.target, x: entry.x, w: entry.w, tabs };
   }
 
   function placeImmediate(x, w){
@@ -10013,11 +10766,12 @@ if ('serviceWorker' in navigator) {
   bar.addEventListener('pointerup', finishPointer);
   bar.addEventListener('pointercancel', finishPointer);
   window.addEventListener('blur', resetGestureClasses, {passive: true});
+  window.addEventListener('orientationchange', () => { invalidateMetrics(); setTimeout(() => syncTab(activeView, true), 120); }, {passive: true});
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => syncTab(activeView, true), 80);
+    resizeTimer = setTimeout(() => { invalidateMetrics(); syncTab(activeView, true); }, 80);
   }, {passive: true});
 
   // 首次对齐当前激活 Tab
@@ -10039,18 +10793,18 @@ if ('serviceWorker' in navigator) {
     return 'https://images.unsplash.com/photo-' + id + '?auto=format&fit=crop&w=' + w + '&q=' + q;
   };
   var MEDIA_THEMES = {
-    hanoi:   { id:'1555921015-5532091f6026', tag:'越南生活', glyph:'🏮', fb:'linear-gradient(135deg,#D8E6F5 0%,#B4CCE8 100%)' },
-    food:    { id:'1582878826629-29b7ad1cdc43', tag:'越南美食', glyph:'🍜', fb:'linear-gradient(135deg,#F3E6D8 0%,#E2C9AE 100%)' },
-    coffee:  { id:'1509042239860-f550ce710b93', tag:'咖啡日常', glyph:'☕', fb:'linear-gradient(135deg,#EDE2D8 0%,#D5BFA9 100%)' },
-    market:  { id:'1528127269322-539801943592', tag:'集市购物', glyph:'🧺', fb:'linear-gradient(135deg,#E2EFE6 0%,#C2DEC9 100%)' },
-    travel:  { id:'1504457047772-27faf1c00561', tag:'越南旅行', glyph:'⛵', fb:'linear-gradient(135deg,#D9ECF2 0%,#B5D9E6 100%)' },
-    traffic: { id:'1583417319070-4a69db38a482', tag:'街头交通', glyph:'🛵', fb:'linear-gradient(135deg,#E4E8F2 0%,#C8D2E8 100%)' },
-    study:   { id:'1456513080510-7bf3a84b82f8', tag:'日常学习', glyph:'📖', fb:'linear-gradient(135deg,#E6ECF8 0%,#CBD9F0 100%)' },
-    listen:  { id:'1511671782779-c97d3d27a1d4', tag:'听力跟读', glyph:'🎧', fb:'linear-gradient(135deg,#E5E8F5 0%,#C7CFE8 100%)' },
-    number:  { id:'1554224155-6726b3ff858f', tag:'数字消费', glyph:'🔢', fb:'linear-gradient(135deg,#E6F0EC 0%,#C6DFD5 100%)' },
-    culture: { id:'1559592413-7cec4d0cae2b', tag:'汉越文化', glyph:'🏛️', fb:'linear-gradient(135deg,#F0E8DC 0%,#DDD0BC 100%)' },
-    health:  { id:'1505751172876-fa1923c5c528', tag:'生活健康', glyph:'🌿', fb:'linear-gradient(135deg,#E2F0E8 0%,#C0DEC9 100%)' },
-    city:    { id:'1557750255-c76072a7aad1', tag:'河内街景', glyph:'🌇', fb:'linear-gradient(135deg,#EAE6F2 0%,#D1C8E4 100%)' }
+    hanoi:   { id:'1555921015-5532091f6026', tag:'越南生活', icon:'home', fb:'linear-gradient(135deg,#D8E6F5 0%,#B4CCE8 100%)' },
+    food:    { id:'1582878826629-29b7ad1cdc43', tag:'越南美食', icon:'utensils', fb:'linear-gradient(135deg,#F3E6D8 0%,#E2C9AE 100%)' },
+    coffee:  { id:'1509042239860-f550ce710b93', tag:'咖啡日常', icon:'coffee', fb:'linear-gradient(135deg,#EDE2D8 0%,#D5BFA9 100%)' },
+    market:  { id:'1528127269322-539801943592', tag:'集市购物', icon:'bag', fb:'linear-gradient(135deg,#E2EFE6 0%,#C2DEC9 100%)' },
+    travel:  { id:'1504457047772-27faf1c00561', tag:'越南旅行', icon:'compass', fb:'linear-gradient(135deg,#D9ECF2 0%,#B5D9E6 100%)' },
+    traffic: { id:'1583417319070-4a69db38a482', tag:'街头交通', icon:'bike', fb:'linear-gradient(135deg,#E4E8F2 0%,#C8D2E8 100%)' },
+    study:   { id:'1456513080510-7bf3a84b82f8', tag:'日常学习', icon:'bookOpen', fb:'linear-gradient(135deg,#E6ECF8 0%,#CBD9F0 100%)' },
+    listen:  { id:'1511671782779-c97d3d27a1d4', tag:'听力跟读', icon:'headphones', fb:'linear-gradient(135deg,#E5E8F5 0%,#C7CFE8 100%)' },
+    number:  { id:'1554224155-6726b3ff858f', tag:'数字消费', icon:'hash', fb:'linear-gradient(135deg,#E6F0EC 0%,#C6DFD5 100%)' },
+    culture: { id:'1559592413-7cec4d0cae2b', tag:'汉越文化', icon:'landmark', fb:'linear-gradient(135deg,#F0E8DC 0%,#DDD0BC 100%)' },
+    health:  { id:'1505751172876-fa1923c5c528', tag:'生活健康', icon:'leaf', fb:'linear-gradient(135deg,#E2F0E8 0%,#C0DEC9 100%)' },
+    city:    { id:'1557750255-c76072a7aad1', tag:'河内街景', icon:'building', fb:'linear-gradient(135deg,#EAE6F2 0%,#D1C8E4 100%)' }
   };
 
   var THEME_KEYS = Object.keys(MEDIA_THEMES);
@@ -10116,7 +10870,7 @@ if ('serviceWorker' in navigator) {
     var glyph = document.createElement('span');
     glyph.className = 'va-fb-glyph';
     glyph.setAttribute('aria-hidden', 'true');
-    glyph.textContent = media.glyph || '🇻🇳';
+    glyph.innerHTML = (typeof window.vaIcon==='function') ? window.vaIcon(media.icon || 'globe', 30, media.tag || '封面') : '';
 
     var scrim = document.createElement('div');
     scrim.className = 'va-scrim';
@@ -10212,16 +10966,16 @@ if ('serviceWorker' in navigator) {
       '</button>' +
       '<div class="va-quick-grid">' +
         '<button type="button" class="va-qbtn" data-va-go="listen">' +
-          '<span class="va-qic">🎧</span><b>盲听</b><span>磨耳朵</span>' +
+          '<span class="va-qic">' + (window.vaIcon ? window.vaIcon('headphones',17,'盲听') : '') + '</span><b>盲听</b><span>磨耳朵</span>' +
         '</button>' +
         '<button type="button" class="va-qbtn" data-va-go="dictation">' +
-          '<span class="va-qic">✏️</span><b>默写</b><span>挖空/整句</span>' +
+          '<span class="va-qic">' + (window.vaIcon ? window.vaIcon('edit',17,'默写') : '') + '</span><b>默写</b><span>挖空/整句</span>' +
         '</button>' +
         '<button type="button" class="va-qbtn" data-va-go="aicourse">' +
-          '<span class="va-qic">💬</span><b>AI 场景</b><span>12 课对话</span>' +
+          '<span class="va-qic">' + (window.vaIcon ? window.vaIcon('message',17,'AI 场景') : '') + '</span><b>AI 场景</b><span>12 课对话</span>' +
         '</button>' +
         '<button type="button" class="va-qbtn ' + (dueCount ? 'is-warn' : '') + '" data-va-go="wrong">' +
-          '<span class="va-qic">' + (dueCount ? '🔥' : '📘') + '</span><b>' + (dueCount ? ('错题 ' + dueCount) : '资料库') + '</b><span>' + (dueCount ? '1/3/7天复习' : '词库与场景') + '</span>' +
+          '<span class="va-qic">' + (window.vaIcon ? window.vaIcon(dueCount ? 'flame' : 'book',17,dueCount ? '错题' : '资料库') : '') + '</span><b>' + (dueCount ? ('错题 ' + dueCount) : '资料库') + '</b><span>' + (dueCount ? '1/3/7天复习' : '词库与场景') + '</span>' +
         '</button>' +
       '</div>';
 
