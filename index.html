@@ -1762,6 +1762,57 @@ body::before,body::after{display:none !important;content:none !important}
   #backbar,#tabSlider,.tab-lens-refract,#lg-regular-pill{animation:none !important;transition:none !important}
   body.lg-dual-on #tabbar.is-dragging #lg-regular-pill{opacity:1 !important}
 }
+
+/* 19) 真机 iOS 滚动裁切 / 横向词书切顶 / 底部导航透字专项修复（定版导航不动、零模糊不卡） */
+html,body{
+  overflow-x:hidden;
+  overflow-x:clip;
+}
+main{
+  position:relative;
+  z-index:1;
+}
+/* 解除超长主容器的 GPU 图块强裁切，保留常驻池显隐隔离 */
+#stage-wrap{
+  contain:none !important;
+  overflow:visible !important;
+}
+.tab-pane{
+  backface-visibility:visible !important;
+  -webkit-backface-visibility:visible !important;
+  overflow:visible !important;
+}
+/* 横向词书滚动条：显式锁定 overflow-y:hidden + 顶部留足呼吸空间，防标题与阴影被裁顶 */
+.gscroll{
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  align-items:stretch;
+  padding:8px 4px 14px !important;
+  margin:2px -4px 0 !important;
+}
+.gcard{
+  flex:0 0 144px;
+  min-height:86px;
+  overflow:visible !important;
+}
+.gcard b{
+  line-height:1.38;
+}
+/* 触屏设备滚动时不启用卡片指针追光伪元素，避免滑过卡片时频繁触发层重绘 */
+@media (hover:none) and (pointer:coarse){
+  .lg-spec-host::after{display:none !important}
+}
+/* 顶栏与底栏层级与遮挡：底栏改为视觉一致的实色银白渐变（零 blur 开销、彻底杜绝透字） */
+.top{
+  z-index:32 !important;
+  background:linear-gradient(to bottom,#F2F2F7 0%,rgba(242,242,247,.97) 84%,rgba(242,242,247,0) 100%) !important;
+}
+body.lg-dual-on #tabbar.lggc{
+  z-index:40 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F4F5FA 100%) !important;
+}
 </style>
 
 </head>
