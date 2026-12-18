@@ -11108,27 +11108,27 @@ html body.lg-dual-on #tabbar.lggc {
   isolation: isolate !important;
   contain: layout style !important;
   z-index: 40 !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(244, 247, 252, 0.50) 100%) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 247, 252, 0.80) 100%) !important;
   background-color: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border: 1px solid rgba(15, 23, 42, 0.11) !important;
   -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
   backdrop-filter: blur(18px) saturate(165%) !important;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.15) !important;
   transform: translate3d(0, 0, 0) !important;
   -webkit-transform: translate3d(0, 0, 0) !important;
 }
 
 html[data-theme="dark"] body #tabbar,
 html[data-theme="dark"] body.lg-dual-on #tabbar.lggc {
-  background: linear-gradient(180deg, rgba(30, 34, 44, 0.68) 0%, rgba(16, 18, 24, 0.54) 100%) !important;
+  background: linear-gradient(180deg, rgba(26, 30, 40, 0.82) 0%, rgba(14, 16, 22, 0.76) 100%) !important;
   background-color: transparent !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
   backdrop-filter: blur(18px) saturate(165%) !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56) !important;
 }
 
-/* 3) 单例玻璃药丸指示器（复用现有 JS 驱动的 #tabSlider 位移/缩放，不嵌套模糊、不加第二层阴影） */
+/* 3) 单例深蓝高对比药丸指示器（复用现有 JS 驱动的 #tabSlider 位移/缩放；日间深蓝强对比，一眼可辨） */
 html body #tabbar #tabSlider.tab-slider,
 html body.lg-dual-on #tabbar #tabSlider {
   display: block !important;
@@ -11145,9 +11145,9 @@ html body.lg-dual-on #tabbar #tabSlider {
   pointer-events: none !important;
   overflow: hidden !important;
   opacity: 1 !important;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(235, 243, 255, 0.58) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.90) !important;
-  box-shadow: none !important;
+  background: linear-gradient(180deg, #1E56C5 0%, #123D99 100%) !important;
+  border: 1px solid rgba(10, 42, 114, 0.48) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 12px -2px rgba(18, 61, 153, 0.36) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   transform-origin: 50% 50% !important;
@@ -11160,12 +11160,12 @@ html body.lg-dual-on #tabbar #tabSlider {
 
 html[data-theme="dark"] body #tabbar #tabSlider.tab-slider,
 html[data-theme="dark"] body.lg-dual-on #tabbar #tabSlider {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(147, 197, 253, 0.14) 100%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: none !important;
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.40) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px -2px rgba(29, 78, 216, 0.48) !important;
 }
 
-/* 4) 导航项与选中态：透明无独立底块，文字与图标置于玻璃药丸上方（z-index: 2） */
+/* 4) 导航项与选中态：未选中保持清晰但弱于选中项；选中项纯白文字与图标压在深蓝药丸上方（z-index: 2） */
 html body #tabbar .tab[data-v],
 html body.lg-dual-on #tabbar .tab[data-v] {
   position: relative !important;
@@ -11176,8 +11176,8 @@ html body.lg-dual-on #tabbar .tab[data-v] {
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  color: rgba(28, 28, 30, 0.66) !important;
-  font-weight: 600 !important;
+  color: rgba(30, 41, 59, 0.62) !important;
+  font-weight: 550 !important;
   transform: none !important;
   will-change: auto !important;
   transition: color .18s ease, opacity .18s ease !important;
@@ -11191,13 +11191,35 @@ html body.lg-dual-on #tabbar .tab[data-v].passing,
 html body.lg-dual-on #tabbar .tab[data-v].lens-hit {
   background: transparent !important;
   box-shadow: none !important;
-  color: var(--va-sel-ink, #24548C) !important;
-  font-weight: 600 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+html body #tabbar .tab[data-v].on svg,
+html body #tabbar .tab[data-v].passing svg,
+html body #tabbar .tab[data-v].lens-hit svg,
+html body.lg-dual-on #tabbar .tab[data-v].on svg,
+html body.lg-dual-on #tabbar .tab[data-v].passing svg,
+html body.lg-dual-on #tabbar .tab[data-v].lens-hit svg {
+  stroke: #FFFFFF !important;
+  stroke-width: 2.15 !important;
+}
+
+/* 拖拽滑块离开原选中项时，原项暂退为未选中色，避免白字悬浮在浅色底栏上 */
+html body #tabbar.is-dragging .tab[data-v].on:not(.lens-hit),
+html body.lg-dual-on #tabbar.is-dragging .tab[data-v].on:not(.lens-hit) {
+  color: rgba(30, 41, 59, 0.62) !important;
+  font-weight: 550 !important;
+}
+html body #tabbar.is-dragging .tab[data-v].on:not(.lens-hit) svg,
+html body.lg-dual-on #tabbar.is-dragging .tab[data-v].on:not(.lens-hit) svg {
+  stroke: currentColor !important;
+  stroke-width: 1.95 !important;
 }
 
 html[data-theme="dark"] body #tabbar .tab[data-v],
 html[data-theme="dark"] body.lg-dual-on #tabbar .tab[data-v] {
-  color: rgba(226, 232, 240, 0.66) !important;
+  color: rgba(203, 213, 225, 0.64) !important;
 }
 
 html[data-theme="dark"] body #tabbar .tab[data-v].on,
@@ -11208,7 +11230,14 @@ html[data-theme="dark"] body.lg-dual-on #tabbar .tab[data-v].passing,
 html[data-theme="dark"] body.lg-dual-on #tabbar .tab[data-v].lens-hit {
   background: transparent !important;
   box-shadow: none !important;
-  color: #93C5FD !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="dark"] body #tabbar.is-dragging .tab[data-v].on:not(.lens-hit),
+html[data-theme="dark"] body.lg-dual-on #tabbar.is-dragging .tab[data-v].on:not(.lens-hit) {
+  color: rgba(203, 213, 225, 0.64) !important;
+  font-weight: 550 !important;
 }
 
 html body #tabbar .tab[data-v] .tibg,
@@ -11680,6 +11709,169 @@ html[data-theme="dark"] .va-az-btn.on{
 }
 .lib-wrap.is-practicing .va-sticky-search{
   display:none !important;
+}
+/* 扩展资料库 · 分级内主题/课次默认折叠分类手风琴（仅作用域 .lib-wrap） */
+.lib-wrap .va-lib-cat-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding-bottom:calc(104px + env(safe-area-inset-bottom));
+}
+.lib-wrap .va-lib-cat{
+  background:var(--lx-card, var(--card-bg, #FFFFFF));
+  border:1px solid var(--lx-bd, var(--card-bd, rgba(15,23,42,.08)));
+  border-radius:var(--lx-r, 16px);
+  box-shadow:var(--lx-sh, var(--card-sh, 0 2px 10px -4px rgba(15,23,42,.06)));
+  overflow:hidden;
+}
+.lib-wrap .va-lib-cat-hd{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-height:54px;
+  padding:13px 15px;
+  border:0;
+  background:transparent;
+  color:var(--ink);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:background-color .14s ease, color .14s ease;
+}
+.lib-wrap .va-lib-cat-hd:active{
+  background:var(--lx-soft, #F4F6FA);
+}
+.lib-wrap .va-lib-cat.is-open > .va-lib-cat-hd{
+  background:var(--lx-sel-bg, #E7EFFA);
+  color:var(--lx-sel-ink, #24548C);
+  border-bottom:1px solid var(--lx-sel-bd, rgba(52,108,176,.22));
+}
+.lib-wrap .va-lib-cat-left{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex:1;
+}
+.lib-wrap .va-lib-cat-title{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+  color:inherit;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.lib-wrap .va-lib-cat-right{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  flex:none;
+}
+.lib-wrap .va-lib-cat-cnt{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:23px;
+  padding:0 9px;
+  border-radius:999px;
+  background:var(--lx-soft, #F4F6FA);
+  color:var(--ink2);
+  font-size:12px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+}
+.lib-wrap .va-lib-cat.is-open > .va-lib-cat-hd .va-lib-cat-cnt{
+  background:var(--lx-card, #FFFFFF);
+  color:var(--lx-sel-ink, #24548C);
+}
+.lib-wrap .va-lib-cat-hint{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink3);
+}
+.lib-wrap .va-lib-cat.is-open > .va-lib-cat-hd .va-lib-cat-hint{
+  color:var(--lx-sel-ink, #24548C);
+}
+.lib-wrap .va-lib-cat-chev{
+  width:16px;
+  height:16px;
+  flex:none;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2.1;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  color:var(--ink3);
+  transition:transform .18s ease, color .14s ease;
+}
+.lib-wrap .va-lib-cat.is-open > .va-lib-cat-hd .va-lib-cat-chev{
+  transform:rotate(180deg);
+  color:var(--lx-sel-ink, #24548C);
+}
+.lib-wrap .va-lib-cat-body{
+  padding:10px 10px 6px;
+  background:var(--lx-soft, #F4F6FA);
+}
+.lib-wrap .va-lib-cat-body[hidden]{
+  display:none !important;
+}
+.lib-wrap .va-lib-cat-body .lib-card,
+.lib-wrap .va-lib-cat-body .lib-ccard{
+  margin:0 0 8px !important;
+  box-shadow:none;
+}
+.lib-wrap .va-lib-cat-body .lib-card:last-child,
+.lib-wrap .va-lib-cat-body .lib-ccard:last-child{
+  margin-bottom:4px !important;
+}
+.lib-wrap .va-lib-cat-more{
+  display:block;
+  width:100%;
+  height:38px;
+  margin:4px 0 6px;
+  border-radius:11px;
+  border:1px solid var(--lx-sel-bd, rgba(52,108,176,.28));
+  background:var(--lx-sel-bg, #E7EFFA);
+  color:var(--lx-sel-ink, #24548C);
+  font:inherit;
+  font-size:13px;
+  font-weight:650;
+  cursor:pointer;
+}
+.lib-wrap .va-lib-cat-more:active{
+  transform:scale(.98);
+}
+.lib-wrap .va-lib-bar-acts{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex:none;
+}
+html[data-theme="dark"] .lib-wrap .va-lib-cat{
+  background:#111318;
+  border-color:rgba(255,255,255,.11);
+}
+html[data-theme="dark"] .lib-wrap .va-lib-cat-hd:active{
+  background:#181C24;
+}
+html[data-theme="dark"] .lib-wrap .va-lib-cat.is-open > .va-lib-cat-hd{
+  background:rgba(59,130,246,.20);
+  color:#93C5FD;
+  border-bottom-color:rgba(96,165,250,.32);
+}
+html[data-theme="dark"] .lib-wrap .va-lib-cat-cnt{
+  background:#1A1F2B;
+  color:#CBD5E1;
+}
+html[data-theme="dark"] .lib-wrap .va-lib-cat.is-open > .va-lib-cat-hd .va-lib-cat-cnt{
+  background:#0E1422;
+  color:#93C5FD;
+}
+html[data-theme="dark"] .lib-wrap .va-lib-cat-body{
+  background:#090B10;
 }
 </style>
 
@@ -12718,23 +12910,384 @@ html[data-theme="dark"] .va-az-btn.on{
     }
 
     /* =====================================================================
-       A. 扩展资料库 · 词库（renderLibView / drawLibBody）增强
+       A. 扩展资料库 · 分级内主题/课次分类与默认折叠（覆盖词库与课程目录各等级）
        ===================================================================== */
-    let libSubCat = 'all';
     let libAllWordsCache = null;
+    let libOpenCats = new Set();
+    let libOpenCourseCats = new Set();
+    let libLastLevel = '';
+    let libLastCourseLevel = '';
+    let libLastWordQuery = '';
+    let libLastWordStatus = '';
+    let libLastCourseQuery = '';
+    const LIB_CAT_PAGE_SIZE = 120;
 
-    function detectLibCategoryField(words){
-      const candidates = ['topic', 'theme', 'category', 'cat', 'group', 'tag', 'pos'];
-      for(let c = 0; c < candidates.length; c++){
-        const field = candidates[c];
+    /* 1) 优先识别资料条目中已有的课次/单元/主题字段（排除词性 pos） */
+    const LIB_EXPLICIT_CAT_FIELDS = [
+      'lesson', 'lessonTitle', 'lesson_title', 'unit', 'unitTitle', 'unit_title',
+      'chapter', 'topic', 'theme', 'category', 'cat', 'group', 'module', 'section', 'stage', 'tag'
+    ];
+
+    function formatExplicitCatVal(field, raw){
+      if(raw === null || raw === undefined) return '';
+      const s = String(raw).trim();
+      if(!s) return '';
+      if(/^\d+$/.test(s)){
+        if(/lesson/i.test(field)) return '第 ' + s + ' 课';
+        if(/unit/i.test(field)) return '单元 ' + s;
+        if(/chapter/i.test(field)) return '第 ' + s + ' 章';
+      }
+      return s;
+    }
+
+    function detectExplicitCategoryField(items){
+      if(!Array.isArray(items) || !items.length) return '';
+      const minFilled = Math.max(1, Math.ceil(items.length * 0.5));
+      for(let c = 0; c < LIB_EXPLICIT_CAT_FIELDS.length; c++){
+        const field = LIB_EXPLICIT_CAT_FIELDS[c];
+        let filled = 0;
         const vals = new Set();
-        for(let i = 0; i < words.length; i++){
-          const raw = words[i] && words[i][field];
-          if(typeof raw === 'string' && raw.trim()) vals.add(raw.trim());
-          if(vals.size >= 2) return field;
+        for(let i = 0; i < items.length; i++){
+          const raw = items[i] && items[i][field];
+          const val = formatExplicitCatVal(field, raw);
+          if(val){
+            filled++;
+            vals.add(val);
+          }
         }
+        if(filled >= minFilled && vals.size >= 2) return field;
       }
       return '';
+    }
+
+    function compareCategoryLabels(a, b, isNumericField){
+      if(a === '其他 / 综合补充') return 1;
+      if(b === '其他 / 综合补充') return -1;
+      const ma = String(a).match(/(\d+)/);
+      const mb = String(b).match(/(\d+)/);
+      if((isNumericField || (ma && mb && /^(?:第|Bài|Bai|Unit|Lesson|单元|课)/i.test(a) && /^(?:第|Bài|Bai|Unit|Lesson|单元|课)/i.test(b))) && ma && mb){
+        const na = parseInt(ma[1], 10), nb = parseInt(mb[1], 10);
+        if(na !== nb) return na - nb;
+      }
+      return String(a).localeCompare(String(b), 'zh-CN');
+    }
+
+    /* 2) 当资料缺少显式主题/课次字段时，按内容主题归类（确定性、零丢失、零重复） */
+    const LIB_TOPIC_RULES = [
+      ['问候与日常交际',
+        /你好|再见|谢谢|多谢|感谢|对不起|抱歉|不好意思|没关系|请问|劳驾|欢迎|打扰|拜托|祝贺|祝福|加油|早安|晚安|早上好|中午好|下午好|晚上好|回头见|认识|结识|告别|打招呼|客气|邀请|约会|聚会|派对|道歉|原谅|干杯|新年快乐|生日快乐|称呼|称谓|问候|自我介绍|失陪|请进|请坐|保重|一路顺风|恭喜|应答|回话|礼貌|寒暄|拜访|是的|好的/,
+        /\b(xin chào|chào|cảm ơn|xin lỗi|không có gì|tạm biệt|hẹn gặp lại|làm quen|chúc mừng|vui lòng|làm ơn|dạ|vâng)\b/i],
+      ['人物、家庭与社交',
+        /男人|女人|男孩|女孩|小孩|孩子|儿童|婴儿|青年|少年|年轻人|老人|长辈|大人|朋友|好友|挚友|同学|同事|邻居|客人|主人|陌生人|男朋友|女朋友|恋人|爱人|情侣|丈夫|妻子|老公|老婆|夫妻|结婚|离婚|单身|恋爱|婚礼|出嫁|家庭|家人|父母|爸爸|父亲|妈妈|母亲|爷爷|奶奶|外公|外婆|哥哥|姐姐|弟弟|妹妹|兄弟|姐妹|儿子|女儿|孙子|孙女|叔叔|伯伯|大伯|大娘|阿姨|姑姑|舅舅|婶婶|表哥|表姐|堂哥|堂姐|嫂子|姐夫|妹夫|亲戚|家族|人口|民族|国籍|公民|居民|市民|群众|女士|先生|小姐|伙伴|队友|对象|姓氏|名字|名叫|人类|人物|外国人|彼此|别人|他人|大家|人们|成员|亲人|老乡|熟人|外人/,
+        /\b(gia đình|bố mẹ|bố|mẹ|ông nội|bà nội|ông ngoại|bà ngoại|anh trai|chị gái|em trai|em gái|bạn trai|bạn gái|bạn thân|người yêu|vợ|chồng|kết hôn|ly hôn|đồng nghiệp|hàng xóm|trẻ em|phụ nữ|đàn ông|thanh niên)\b/i],
+      ['数字、时间与日期',
+        /数字|数量|第[一二三四五六七八九十\d]|半小时|小时|分钟|秒钟|点钟|几点|星期|周[一二三四五六日末]|礼拜|月份|[一二三四五六七八九十\d]+月|日期|日历|今天|昨天|明天|前天|后天|今年|去年|明年|每天|每周|每月|每年|早上|早晨|上午|中午|下午|晚上|夜晚|半夜|凌晨|现在|刚才|一会儿|马上|立刻|以前|以后|之前|之后|曾经|已经|将要|快要|总是|经常|常常|偶尔|有时|很少|从不|一直|多久|何时|什么时候|时间|时刻|年代|世纪|年龄|几岁|多大|生日|假期|放假|春节|节日|国庆|端午|中秋|圣诞|准时|按时|迟到|提前|平时|周末|平日|未来|过去|目前|近期|最近|初[一二三四五六七八九十]|号码|编号|顺序|次数|频率|季度|白天|黑夜|整点|半点|钟头|瞬间|片刻|永久|永远|暂时|临时|长久|短暂|傍晚|黄昏|黎明|午夜|次日|昨日|明日|今日|本月|上月|下月|年度|期限/,
+        /\b(bây giờ|hôm nay|hôm qua|ngày mai|hôm kia|ngày kia|năm nay|năm ngoái|năm sau|tuần|thứ hai|thứ ba|thứ tư|thứ năm|thứ sáu|thứ bảy|chủ nhật|buổi sáng|buổi trưa|buổi chiều|buổi tối|hàng ngày|hằng ngày|thường xuyên|thỉnh thoảng|đôi khi|ít khi|hiếm khi|không bao giờ|mấy giờ|bao lâu|khi nào|bao giờ|giờ|phút|giây|ngày|tháng|năm)\b/i],
+      ['饮食、蔬果与餐饮',
+        /吃饭|喝水|喝茶|喝酒|喝咖啡|米饭|炒饭|面条|河粉|米线|面包|馒头|包子|饺子|稀饭|菜肴|做菜|点菜|点餐|菜单|猪肉|牛肉|鸡肉|鸭肉|羊肉|肉类|鱼肉|鲜鱼|海鲜|螃蟹|鱿鱼|鸡蛋|鸭蛋|豆腐|酱油|食盐|白糖|辣椒|大蒜|生姜|洋葱|大葱|番茄|西红柿|黄瓜|土豆|胡萝卜|白菜|卷心菜|青菜|蔬菜|蘑菇|玉米|豆子|绿豆|红豆|茄子|南瓜|冬瓜|水果|苹果|香蕉|橙子|橘子|芒果|西瓜|菠萝|葡萄|草莓|椰子|柠檬|木瓜|火龙果|鸭梨|桃子|榴莲|荔枝|龙眼|柚子|樱桃|咖啡|牛奶|豆浆|果汁|冰茶|汽水|饮料|啤酒|红酒|白酒|蛋糕|甜点|饼干|零食|巧克力|冰淇淋|早餐|早饭|午餐|午饭|晚餐|晚饭|夜宵|餐厅|饭店|饭馆|食堂|咖啡馆|做饭|煮饭|炒菜|油炸|烧烤|清蒸|美味|好吃|好喝|酸甜|甜味|口渴|吃饱|筷子|饭碗|盘子|勺子|叉子|杯子|酒杯|茶杯|水杯|瓶子|水壶|粽子|春卷|烤肉|火锅|小吃|食材|调味|品尝|主食|饮品|水果店|糖果|花生|核桃|芝麻|饮食|食品|食物|粮食|口味|味道|咸|酸|苦|辣|淡|饿|渴|茶馆/,
+        /\b(ăn|uống|cơm|phở|bún|bánh|thịt|tôm|cua|mực|trứng|rau|trái cây|táo|chuối|xoài|dưa|nho|dâu|chanh|trà|cà phê|sữa|bia|rượu|nước ngọt|nấu|rán|nướng|luộc|xào|ngon|ngọt|cay|mặn|chua|đắng|đói|no|khát|nhà hàng|quán ăn|thực đơn|bát|đũa|đĩa|cốc|chai|nem)\b/i],
+      ['购物、服饰与金融',
+        /购物|逛街|商店|超市|市场|商场|商城|百货|店铺|小店|小馆|网购|订单|快递|货物|商品|产品|品牌|质量|款式|型号|尺码|价格|价钱|多少钱|打折|降价|优惠|促销|砍价|讲价|还价|实价|一口价|收据|发票|保修|退货|换货|试穿|试用|结账|付款|支付|刷卡|扫码|转账|现金|零钱|找零|货币|越南盾|人民币|美元|银行|账户|存款|取款|贷款|利息|汇率|预算|费用|花钱|消费|省钱|节约|浪费|经济|金融|股票|保险|税收|税款|富裕|贫穷|衣服|上衣|衬衫|T恤|外套|大衣|毛衣|夹克|西装|羽绒服|雨衣|裤子|牛仔裤|短裤|裙子|连衣裙|奥黛|鞋子|皮鞋|运动鞋|拖鞋|袜子|帽子|头盔|围巾|手套|眼镜|墨镜|太阳镜|手表|书包|手提包|钱包|行李箱|首饰|项链|戒指|耳环|化妆品|香水|纪念品|穿衣|脱衣|买卖|购买|出售|销售|零售|批发|贵重|便宜|昂贵|数钱|付钱|花销|成本|资产|财产|财富|收入|支出|开销|账单|欠款|借款|退款|押金|租金|小费|时尚|服装|饰品|面料|布料/,
+        /\b(mua|bán|chợ|siêu thị|cửa hàng|trung tâm thương mại|tiền|đồng|giá|đắt|rẻ|giảm giá|mặc cả|bớt|khuyến mại|bảo hành|hàng hóa|khách hàng|thanh toán|ngân hàng|tài khoản|kinh tế|áo|quần|váy|giày|dép|mũ|nón|kính|túi|ví|cỡ|chất lượng|đồ lưu niệm)\b/i],
+      ['职业、工作与商务',
+        /工作|上班|下班|加班|出差|职业|岗位|行业|公司|企业|工厂|车间|办公室|部门|团队|员工|职员|工人|农民|老板|经理|总经理|总监|主管|主任|领导|上司|下属|秘书|助理|会计|出纳|律师|法官|警察|军人|士兵|消防|司机|厨师|服务员|售货员|导游|翻译|记者|编辑|作家|画家|歌手|演员|导演|明星|主持人|摄影师|设计师|工程师|程序员|技术员|科学家|专家|教授|教练|运动员|空乘|飞行员|船长|裁缝|建筑工|理发师|保姆|主妇|志愿者|实习|求职|面试|简历|招聘|录用|辞职|解雇|退休|升职|工资|薪水|奖金|报酬|任务|项目|计划|方案|报告|总结|会议|开会|讨论|谈判|合作|合同|协议|客户|业务|商务|贸易|出口|进口|生产|制造|经营|管理|创业|投资|利润|效率|机关|职务|事业|营业|开业|签字|签约|办公|职场|雇主|雇员|业绩|商业|工业|农业|服务业|厂家|商铺|代理|经销|物流|仓储|外贸|工程|施工/,
+        /\b(làm việc|nghề|công ty|văn phòng|nhà máy|nhân viên|công nhân|nông dân|giám đốc|kĩ sư|kỹ sư|luật sư|kế toán|thư ký|phóng viên|cảnh sát|bộ đội|đầu bếp|lái xe|ca sĩ|họa sĩ|diễn viên|hướng dẫn viên|phi công|tiếp viên|hợp đồng|kinh doanh|quản lý|dự án|phỏng vấn|thương gia|doanh nhân|công tác|họp)\b/i],
+      ['出行、交通与地点方位',
+        /出发|到达|离开|经过|穿过|转弯|左转|右转|直走|掉头|过马路|步行|散步|走路|骑车|开车|坐车|乘车|打车|交通|红绿灯|路口|十字路口|三岔路口|马路|街道|大道|巷子|胡同|桥梁|隧道|高速|堵车|停车|停车场|加油站|汽车|摩托车|自行车|电动车|公交车|巴士|出租车|摩的|三轮车|卡车|火车|地铁|高铁|飞机|航班|轮船|帆船|机场|车站|火车站|港口|码头|车票|机票|护照|签证|海关|行李|旅游|旅行|景点|风景|海边|沙滩|海岛|名胜|古迹|地图|指南针|问路|指路|距离|多远|公里|方向|东边|南边|西边|北边|东南|东北|西南|西北|上面|下面|里面|外面|前面|后面|左边|右边|旁边|附近|对面|中间|角落|哪里|哪儿|这里|那里|到处|地方|地点|位置|地址|城市|首都|省份|农村|乡下|市区|市中心|广场|公园|邮局|教堂|寺庙|博物馆|电影院|剧院|酒店|宾馆|旅馆|国家|越南|中国|美国|日本|韩国|英国|法国|德国|俄罗斯|泰国|老挝|柬埔寨|新加坡|澳大利亚|印度|加拿大|西班牙|意大利|河内|胡志明|顺化|岘港|下龙湾|出行|路线|行程|导航|街角|出国|回国|外地|本地|郊区|地区|区域|场所|场地|边界|边境|方位|周围|四周|内外|上下|前后|左右|驾驶|乘坐|搭乘|换乘|检票|登机|起飞|降落/,
+        /\b(đi thẳng|rẽ phải|rẽ trái|ngã ba|ngã tư|quay lại|đi qua|sang đường|đi bộ|tắc đường|đèn giao thông|xe máy|xe đạp|xe buýt|ô tô|tàu hỏa|tàu thủy|máy bay|xích lô|xe ôm|sân bay|bến xe|trạm xăng|bưu điện|nhà thờ|khách sạn|công viên|du lịch|khoảng cách|cây số|bên phải|bên trái|đối diện|đâu|ở đâu)\b/i],
+      ['居家、物品与日常起居',
+        /房子|房屋|公寓|别墅|楼层|房间|客厅|卧室|厨房|浴室|卫生间|厕所|阳台|院子|花园|车库|大门|窗户|墙壁|屋顶|地板|楼梯|电梯|家具|桌子|椅子|沙发|床铺|柜子|衣柜|书架|镜子|花瓶|台灯|电灯|窗帘|地毯|枕头|被子|床单|毛巾|牙刷|牙膏|肥皂|洗发水|纸巾|卫生纸|家电|电视|冰箱|空调|电扇|风扇|洗衣机|微波炉|电饭锅|热水器|吹风机|插头|开关|水电|停电|煤气|钥匙|雨伞|剪刀|小刀|针线|绳子|盒子|箱子|袋子|水桶|垃圾|垃圾桶|工具|东西|物品|物件|起居|起床|睡觉|午休|刷牙|洗脸|洗澡|洗头|洗衣服|洗碗|扫地|拖地|打扫|整理|收拾|搬家|租房|房租|房东|居住|同居|住所|宿舍|干净|整洁|杂乱|安静|明亮|宽敞|红色|蓝色|绿色|黄色|白色|黑色|紫色|粉色|棕色|灰色|橙色|颜色|色彩|形状|圆形|方形|理发|建筑|楼房|住宅|小区|日用品|器具|用品|器材|材料|塑料|金属|木头|玻璃|装修|居家|生活|日常|家务/,
+        /\b(phòng khách|phòng ngủ|phòng ăn|phòng bếp|phòng tắm|tủ lạnh|điều hòa|quạt|máy giặt|chìa khóa|lọ hoa|giá sách|đánh răng|rửa mặt|tự tắm|gội đầu|rửa bát|giặt quần áo|quét nhà|thuê nhà|mất điện|màu|sạch sẽ|bừa bộn|nhà)\b/i],
+      ['学习、校园与语言文化',
+        /学习|上学|上课|下课|放学|请假|旷课|自习|复习|预习|背诵|背熟|默写|朗读|跟读|听写|练习|作业|功课|考试|测验|成绩|分数|及格|不及格|毕业|入学|留学|奖学金|学校|小学|中学|高中|大学|学院|专业|班级|教室|图书馆|实验室|操场|黑板|课桌|老师|教师|校长|学生|大学生|小学生|中学生|校友|课本|教材|词典|字典|笔记本|本子|纸张|钢笔|圆珠笔|铅笔|橡皮|尺子|课程|科目|语文|数学|英语|越南语|中文|汉语|外语|语言|词汇|生词|单词|句子|语法|声调|发音|拼音|音标|字母|汉字|汉越词|短文|文章|故事|日记|作文|书信|阅读|写作|听力|口语|翻译|意思|含义|解释|问题|答案|题目|知识|文化|历史|地理|艺术|文学|诗歌|传统|习俗|宗教|教育|培养|研究|学术|明白|理解|记住|忘记|指导|书店|文具|教学|讲课|听课|授课|学员|学位|学历|文凭|硕士|博士|本科|专科|校园|年级|学期|学分|笔记|错题|题库|朗诵|叙述|描写|论述/,
+        /\b(trường|đại học|học sinh|sinh viên|giáo viên|thầy|cô giáo|từ điển|tiếng việt|tiếng anh|tiếng trung|ngữ pháp|từ vựng|tốt nghiệp|nhật ký|hiệu sách|văn phòng phẩm|nghỉ học|nghỉ hè|bút|sách|học)\b/i],
+      ['身体、健康与医疗运动',
+        /身体|健康|生命|头发|额头|脸颊|眼睛|眉毛|耳朵|鼻子|嘴巴|嘴唇|牙齿|舌头|脖子|肩膀|手臂|胳膊|手掌|手指|指甲|胸口|胸部|脊背|腰部|肚子|腹部|大腿|小腿|膝盖|脚掌|脚趾|皮肤|骨头|血液|心脏|肺部|胃部|肝脏|肾脏|大脑|喉咙|嗓子|生病|病人|医院|诊所|药店|医生|护士|大夫|看病|体检|诊断|治疗|手术|打针|输液|吃药|服药|药方|处方|药片|体温|量体温|头疼|牙疼|肚子疼|胃疼|背疼|喉咙疼|眼疼|手疼|脚疼|发烧|感冒|咳嗽|发炎|咽炎|肺炎|蛀牙|骨折|受伤|流血|头晕|恶心|呕吐|腹泻|过敏|失眠|疲倦|疲劳|紧张|压力|休息|放松|康复|恢复|痊愈|忌口|节食|减肥|营养|锻炼|健身|运动|体育|跑步|游泳|踢球|足球|篮球|乒乓球|排球|羽毛球|网球|高尔夫|滑雪|爬山|骑马|瑜伽|武术|运动会|游泳池|体育馆|抽烟|戒烟|喝醉|醉酒|出生|死亡|去世|呼吸|心跳|脉搏|血压|血糖|症状|病毒|细菌|感染|传染|疫苗|急救|病房|挂号|门诊|住院|出院|药房|保健|养生|体格|体力|强壮|虚弱|疼痛|酸痛|肿胀|发痒/,
+        /\b(sức khỏe|bệnh viện|nhà thuốc|bác sĩ|y tá|khám bệnh|uống thuốc|đơn thuốc|cặp nhiệt độ|đau|viêm|sâu răng|bị ốm|bị sốt|bị ho|chóng mặt|mất ngủ|căng thẳng|nghỉ ngơi|thư giãn|tập thể dục|thể thao|bơi|bóng đá|bóng rổ|bóng bàn|bóng chuyền|bể bơi|leo núi|trượt tuyết|hút thuốc|khỏe)\b/i],
+      ['自然、天气与动植物',
+        /天气|气候|气象|天气预报|温度|气温|湿度|热带|温带|寒带|春天|夏天|秋天|冬天|季节|雨季|旱季|晴天|太阳|阳光|多云|少云|阴天|下雨|小雨|大雨|阵雨|春雨|打雷|闪电|雷雨|暴风雨|台风|风暴|微风|大风|季风|下雪|冰雹|大雾|雾气|露水|彩虹|炎热|闷热|温暖|暖和|凉爽|微凉|寒冷|干燥|潮湿|大自然|环境|生态|污染|环保|地球|世界|天空|月亮|星星|山峰|丘陵|河流|湖泊|海洋|瀑布|森林|树林|草原|沙漠|田野|土地|泥土|石头|沙子|空气|植物|树木|花朵|花开|叶子|落叶|种子|动物|宠物|小狗|小猫|公鸡|母鸡|鸭子|小猪|黄牛|水牛|绵羊|骏马|小鸟|老虎|狮子|大象|猴子|兔子|黑熊|熊猫|狐狸|青蛙|乌龟|蝴蝶|蜜蜂|蚂蚁|蚊子|苍蝇|老鼠|郊游|野餐|钓鱼|自然|宇宙|太空|灾害|地震|洪水|干旱|火灾|风雪|江河|溪流|湖水|海水|海岸|岛屿|山谷|平原|高原|农田|果园|花草|昆虫|飞鸟|猛兽|家畜|家禽|野生/,
+        /\b(thời tiết|khí hậu|mùa|mặt trời|mặt trăng|nhiệt độ|độ ẩm|mưa|gió|bão|sương mù|sấm|chớp|tuyết|mát mẻ|ấm áp|se lạnh|oi bức|nóng|lạnh|dã ngoại|câu cá|môi trường|động vật|thiên nhiên)\b/i],
+      ['社会、科技与文娱',
+        /社会|政府|政治|法律|法规|制度|政策|权利|义务|安全|危险|和平|战争|新闻|报纸|杂志|广播|媒体|广告|宣传|网络|互联网|上网|电脑|笔记本|手机|电话|短信|邮件|微信|软件|程序|系统|数据|信息|科技|技术|科学|电子|机器|设备|发明|创新|发展|进步|现代|娱乐|休闲|兴趣|爱好|电影|电视剧|音乐|歌曲|唱歌|卡拉OK|跳舞|舞蹈|画画|绘画|书法|摄影|拍照|照片|乐器|钢琴|吉他|笛子|打鼓|象棋|打牌|游戏|玩具|马戏|木偶|表演|演出|音乐会|展览|俱乐部|比赛|冠军|成功|失败|著名|有名|热门|流行|现象|原因|结果|影响|变化|趋势|关系|竞争|交流|沟通|联系|支持|保护|解决|决定|选择|建议|意见|看法|观点|思想|态度|目标|目的|意义|价值|条件|机会|事件|活动|组织|公共|社区|公益|国际|外交|军事|民主|自由|平等|道德|伦理|风俗|仪式|庆典|网站|账号|密码|下载|上传|搜索|链接|屏幕|键盘|鼠标|电池|充电|信号|视频|音频|直播|评论|点赞|转发/,
+        /\b(xã hội|chính phủ|pháp luật|an toàn|nguy hiểm|tin tức|máy tính|điện thoại|công nghệ|kỹ thuật|khoa học|thông tin|phát triển|hiện đại|phim|nhạc|hát|karaoke|nhảy|piano|ghi ta|cờ vua|game|múa rối|bức ảnh|tờ báo|nổi tiếng|bảo vệ)\b/i],
+      ['情感、性格与性状评价',
+        /喜欢|喜爱|讨厌|憎恨|害怕|担心|焦虑|着急|开心|高兴|快乐|愉快|幸福|满意|满足|兴奋|激动|惊喜|感动|伤心|难过|悲伤|痛苦|失望|沮丧|生气|愤怒|郁闷|无聊|孤独|寂寞|害羞|尴尬|骄傲|自豪|自信|勇敢|坚强|温柔|善良|好心|友好|热情|开朗|幽默|风趣|内向|严厉|严格|认真|仔细|细心|马虎|粗心|聪明|愚蠢|勤奋|努力|用功|懒惰|偷懒|诚实|老实|说谎|谦虚|大方|小气|自私|耐心|急躁|可爱|帅气|漂亮|美丽|好看|丑陋|难看|高大|矮小|肥胖|瘦弱|厚实|单薄|宽阔|狭窄|深刻|沉重|轻松|迅速|缓慢|新鲜|陈旧|年轻|年老|优秀|出色|糟糕|正确|错误|真实|虚假|困难|容易|简单|复杂|方便|麻烦|舒服|舒适|难受|有趣|有意思|精彩|特别|特殊|普通|一般|正常|相同|一样|相似|不同|清楚|模糊|熟悉|陌生|充足|丰富|重要|主要|关键|美好|完美|遗憾|后悔|感激|佩服|羡慕|嫉妒|信任|怀疑|平静|冷静|感情|情绪|心情|心态|性格|脾气|品质|素质|特点|特征|优点|缺点|长处|短处|程度|水平|状态|状况|情况|优雅|体面|破旧|结实|牢固|柔软|坚硬|光滑|粗糙|锋利|迟钝|响亮|轻柔|浓厚|稀薄|紧密|松散/,
+        /\b(thích|vui|khó tính|dễ tính|trầm tính|dễ gần|tốt bụng|dễ thương|đẹp|xấu|thông minh|chăm chỉ|tự tin|thoải mái|dễ chịu|khó chịu|thú vị|hạnh phúc|buồn|tức giận|bình thường|giống nhau|tươi|tốt|hay|khó|dễ)\b/i],
+      ['语法虚词与常用表达',
+        /语气词|助词|介词|连词|代词|量词|副词|叹词|疑问|祈使|为什么|怎么|怎么样|怎样|多少|什么|哪个|哪位|我们|咱们|你们|他们|她们|这个|那个|这些|那些|不是|没有|是否|还是|或者|但是|可是|不过|然而|虽然|尽管|因为|由于|所以|因此|如果|要是|假如|只要|只有|除非|不仅|而且|不但|并且|一边|非常|十分|极其|更加|不如|有点|稍微|几乎|大概|大约|可能|也许|一定|必须|应该|应当|需要|可以|能够|想要|愿意|关于|对于|按照|根据|通过|为了|而已|所有|全部|任何|其他|另外|不要|从来|正在|已经|还没|刚刚|仍然|依然|一直|一起|一共|互相|其实|原来|果然|竟然|居然|顺便|比如|例如|总之|甚至|难道|究竟|到底|反正|至少|最多|无论|不管|即使|哪怕|与其|宁可|既然|况且|何况|否则|不然|于是|从而|进而|因而|只是|就是|正是|简直|幸亏|幸好|偏偏|刚好|恰好|正好|左右|以上|以下|以内|以外|之间|之中|之外|至于|依照|凭借|趁着|随着|沿着|顺着|朝着|向着|对着|以便|以免|免得/,
+        /\b(tôi|mình|chúng tôi|chúng ta|chúng em|các bạn|họ|vì sao|tại sao|thế nào|bao nhiêu|phải không|không phải|có phải|bởi vì|nhưng|mặc dù|nếu|thì|chỉ|thôi|rất|lắm|quá|hơn|nhất|đang|đã|sẽ|sắp|chưa|rồi|vẫn|cũng|đều|nên|cần|phải|có thể|được|bị|của|nhé|nha|ạ)\b/i],
+      ['常用动作与行为',
+        /看见|看到|观看|观察|注视|听说|听到|倾听|说话|讲话|谈话|聊天|交谈|提问|询问|回答|答复|叫喊|通知|告知|告诉|解释|说明|介绍|书写|拿起|拿走|带来|携带|放置|摆放|悬挂|赠送|借给|归还|收到|接受|拒绝|寻找|查找|发现|丢失|遗失|遗忘|忘记|忘带|记得|想起|思考|考虑|认为|觉得|相信|希望|盼望|等待|等候|开始|结束|继续|停止|完成|做到|实现|发生|出现|存在|成为|变成|改变|变化|增加|减少|提高|降低|扩大|缩小|打开|关闭|拉开|推开|按下|触摸|抓住|拥抱|举起|提起|搬运|抬起|扔掉|掉落|打破|破坏|修理|维修|修建|建造|种植|养殖|站立|坐下|躺下|蹲下|奔跑|跳跃|飞翔|摔倒|微笑|大笑|哭泣|使用|利用|尝试|试图|准备|安排|参加|加入|进入|返回|遇到|碰见|帮忙|帮助|照顾|关心|提醒|注意|检查|比较|区分|联系|保持|坚持|放弃|允许|禁止|要求|命令|请求|答应|同意|反对|表现|表达|表示|证明|保证|承担|负责|处理|解决|控制|掌握|发挥|改善|克服|面对|面临|经历|适应|习惯|适合|符合|满足|缺乏|动作|行为|操作|实施|执行|进行|开展|推动|促进|加强|巩固|维护|保障|防止|避免|消除|延长|缩短|加快|减慢|产生|形成|建立|设立|创办|成立|组成|构成|包含|包括|具有|拥有|取得|获得|赢得|失去|遭受|受到|碰到|达到|中止|取消|推迟|宣布|公布|发表|发布|发出|提出|提交|提供|供给|供应|分配|策划|筹备|实行|采用|采取|运用|应用|借助|依靠|依赖|遵循|遵守|违反|违背|损害|伤害|打击|击败|战胜|应对|应付|对待|看待|评价|评估|判断|分析|调查|探索|探讨|商量|商议|协商|交往|配合|协作|协助|援助|支援|资助|赞助|捐献|奉献|贡献|回报|报答|谅解|体会|体验|感受|感觉|感到|以为|猜测|估计|预测|预料|期望|期待|愿望|渴望|梦想|追求|争取|奋斗|拼搏|持续|维持|保留|保存|保管|爱护|珍惜|重视|注重|关注|照料|抚养|训练|打算|规划|设计|创造|揭露|展示|显示|展现|体现|反映|澄清|证实|确认|确定|挑选|选取|录取|收下|推辞|回避|逃避|躲避|抵达|退出|回归|回来|回去|上来|上去|下来|下去|进来|进去|出来|出去|过来|过去|起来/,
+        /\b(làm|xem|nhìn|thấy|nghe|nói|hỏi|trả lời|gọi|kể|cầm|lấy|mang|đặt|cho|tặng|mượn|trả|nhận|tìm|mất|quên|nhớ|nghĩ|tin|hy vọng|đợi|chờ|bắt đầu|kết thúc|tiếp tục|dừng|mở|đóng|kéo|đẩy|sửa|xây|đứng|ngồi|nằm|chạy|nhảy|cười|khóc|dùng|thử|chuẩn bị|tham gia|gặp|giúp|chú ý|kiểm tra|giữ)\b/i]
+    ];
+
+    const LIB_SHORT_TOKEN_RULES = [
+      ['人物、家庭与社交', new Set(['人','男','女','父','母','爸','妈','爷','奶','哥','姐','弟','妹','儿','孙','叔','伯','婶','姑','姨','舅','夫','妻','友','客','主','伴','谁'])],
+      ['数字、时间与日期', new Set(['零','一','二','三','四','五','六','七','八','九','十','百','千','万','亿','两','半','年','月','日','天','周','岁','号','点','分','秒','早','晚','久','时','刻','初','次','回','遍'])],
+      ['饮食、蔬果与餐饮', new Set(['吃','喝','饭','菜','肉','鱼','虾','蟹','蛋','茶','酒','粥','汤','盐','糖','油','醋','碗','盘','杯','瓶','壶','葱','姜','蒜','梨','桃','枣','瓜','豆','甜','咸','酸','苦','辣','淡','饿','饱','渴','煮','炒','炸','烤','蒸','炖','香','鲜'])],
+      ['购物、服饰与金融', new Set(['买','卖','钱','贵','贱','穷','富','盾','鞋','袜','帽','裙','裤','衣','衫','穿','戴','脱','价','货','店','市','商','税','费','账','款','币','元','角'])],
+      ['出行、交通与地点方位', new Set(['路','桥','车','船','站','票','街','道','省','市','村','乡','城','镇','港','湾','岛','东','南','西','北','上','下','里','外','前','后','左','右','旁','边','角','远','近','去','来','走','到','回','过','转','拐','骑','开','飞','游'])],
+      ['居家、物品与日常起居', new Set(['家','房','屋','门','窗','墙','床','桌','椅','柜','灯','锁','伞','刀','剪','针','线','绳','盒','箱','袋','桶','盆','缸','锅','炉','灶','镜','枕','被','席','巾','刷','皂','电','气','红','蓝','绿','黄','白','黑','紫','粉','棕','灰','橙','青','圆','方','住','睡','醒','洗','扫','擦','拖','脏','净','亮','暗'])],
+      ['学习、校园与语言文化', new Set(['学','教','书','笔','纸','墨','字','词','句','篇','章','课','班','校','院','系','考','题','读','写','念','背','听','译','懂','会','记','忘','文','史','哲','诗','歌','画','戏'])],
+      ['身体、健康与医疗运动', new Set(['头','发','脸','面','眼','目','耳','鼻','嘴','口','唇','牙','齿','舌','颈','脖','肩','臂','手','指','掌','胸','背','腰','腹','肚','腿','膝','脚','足','皮','肤','骨','血','心','肺','胃','肝','肾','脑','喉','嗓','病','痛','疼','痒','肿','伤','烧','咳','吐','泻','晕','累','乏','医','药','针','治','诊','救','健','康','壮','弱','生','死','命','跑','跳','爬','踢','打','练','赛','球','烟','醉'])],
+      ['自然、天气与动植物', new Set(['春','夏','秋','冬','风','雨','雪','霜','露','雾','云','雷','雹','虹','晴','阴','晒','冷','热','暖','凉','温','干','湿','闷','空','星','光','影','山','峰','岭','谷','坡','崖','河','江','溪','湖','海','洋','泉','井','池','塘','水','火','土','地','泥','沙','石','岩','矿','林','森','树','木','枝','叶','花','草','苗','芽','根','茎','果','实','种','稻','麦','谷','竹','松','梅','兰','菊','荷','狗','犬','猫','鸡','鸭','鹅','猪','牛','羊','马','驴','骡','龟','蛙','蛇','鸟','鹰','燕','鸽','雀','虎','狮','豹','狼','熊','象','猴','兔','鼠','鹿','狐','虫','蜂','蚁','蝶','蚊','蝇','蚕','龙','凤','养'])],
+      ['情感、性格与性状评价', new Set(['好','坏','美','丑','高','矮','胖','瘦','肥','大','小','长','短','厚','薄','宽','窄','深','浅','重','轻','快','慢','新','旧','老','幼','嫩','熟','难','易','真','假','对','错','正','反','满','空','多','少','全','缺','强','弱','硬','软','粗','细','松','紧','密','稀','直','弯','平','斜','尖','钝','清','浊','浓','淡','明','响','静','吵','忙','闲','急','缓','稳','险','顺','逆','善','恶','贤','愚','聪','笨','勤','懒','勇','怯','诚','诈','爱','恨','喜','怒','哀','乐','悲','欢','忧','愁','怕','惊','奇','怪','妙','棒','差','帅','酷','萌','惨','苦','爽','烦','慌','羞','傲'])],
+      ['语法虚词与常用表达', new Set(['我','你','您','他','她','它','咱','哪','这','那','此','彼','某','每','各','另','别','自','己','是','非','有','无','没','不','未','勿','在','于','的','地','得','了','着','吗','呢','吧','啊','呀','哦','嘛','呗','喽','哇','哎','喂','嗯','哼','哈','和','与','跟','同','及','或','而','但','却','虽','因','故','若','如','则','就','才','又','再','还','也','都','共','只','仅','单','很','太','极','最','更','越','挺','蛮','颇','甚','略','稍','渐','将','正','已','曾','常','总','永','刚','忽','竟','倒','偏','被','把','给','向','朝','往','从','由','至','离','距','比','像','按','照','依','据','凭','趁','随','沿','顺','为','个','只','条','张','本','件','双','套','份','斤','块','片','颗','粒','朵','棵','座','栋','辆','架','艘','首','段','行','页','步','声','阵','场','趟','番','顿','些'])],
+      ['常用动作与行为', new Set(['做','干','弄','搞','办','看','见','望','瞧','盯','闻','嗅','尝','摸','碰','触','说','讲','谈','聊','问','答','叫','喊','呼','唤','唱','刻','印','抄','想','思','考','虑','猜','估','算','计','测','量','称','数','拿','取','抓','握','拎','提','扛','背','抱','捧','端','托','举','抬','搬','运','送','寄','递','传','交','赠','借','收','接','迎','辞','拒','推','拉','拖','拽','拔','抽','插','按','压','挤','揉','搓','拍','敲','击','撞','踩','踏','跨','迈','奔','追','赶','逃','躲','藏','找','寻','查','探','访','遇','逢','等','待','候','留','停','止','休','起','立','站','坐','蹲','跪','趴','躺','卧','靠','扶','撑','攀','登','升','降','落','掉','跌','摔','倒','翻','滚','旋','摇','晃','摆','抖','震','跃','蹦','飘','浮','沉','滑','溜','流','滴','漏','渗','洒','泼','浇','灌','泡','浸','刷','擦','抹','清','理','整','修','补','改','换','变','化','成','发','闭','启','封','解','拆','装','建','造','筑','挖','掘','埋','填','栽','割','摘','采','捡','拾','扔','丢','抛','投','射','放','置','设','挂','吊','系','绑','捆','扎','缠','绕','编','织','缝','裁','切','砍','劈','锯','削','刮','磨','折','弯','叠','卷','展','铺','盖','遮','挡','拦','阻','防','护','守','保','助','帮','带','领','导','引','指','训','习','研','究','试','验','用','使','耗','存','储','配','合','并','聚','集','散','断','绝','连','续','继','延','伸','缩','扩','增','加','减','乘','除','赢','胜','败','输','争','抢','夺','占','让','赔','偿','罚','奖','赏','赞','夸','批','评','骂','责','怪','怨','怜','疼','宠','哄','骗','瞒','露','显','示','表','演','扮','笑','哭','泣','叹','喘','吹','喷','吐','咽','吞','咬','嚼','舔','吻','亲'])]
+    ];
+
+    const LIB_TOPIC_ORDER = LIB_TOPIC_RULES.map(r => r[0]).concat(['综合与拓展词汇']);
+
+    function classifyLibWordByTopic(w){
+      const zh = String((w && (w.zh || w.title || w.desc)) || '').trim();
+      const vi = String((w && (w.vi || w.word || '')) || '').trim().toLowerCase();
+      const pos = String((w && w.pos) || '').trim().toLowerCase();
+
+      if(zh){
+        for(let i = 0; i < LIB_TOPIC_RULES.length; i++){
+          if(LIB_TOPIC_RULES[i][1].test(zh)) return LIB_TOPIC_RULES[i][0];
+        }
+        const toks = zh.split(/[；;，,、/（）()\s·…—\-]+/).filter(Boolean);
+        for(let i = 0; i < LIB_SHORT_TOKEN_RULES.length; i++){
+          const set = LIB_SHORT_TOKEN_RULES[i][1];
+          for(let j = 0; j < toks.length; j++){
+            if(set.has(toks[j])) return LIB_SHORT_TOKEN_RULES[i][0];
+          }
+        }
+      }
+      if(vi){
+        for(let i = 0; i < LIB_TOPIC_RULES.length; i++){
+          if(LIB_TOPIC_RULES[i][2].test(vi)) return LIB_TOPIC_RULES[i][0];
+        }
+      }
+      if(pos){
+        if(/adj|形容|性状/.test(pos)) return '情感、性格与性状评价';
+        if(/verb|^v\.?$|动词/.test(pos)) return '常用动作与行为';
+        if(/pron|prep|conj|adv|part|num|clf|代词|介词|连词|副词|助词|语气|量词|数词|叹词/.test(pos)) return '语法虚词与常用表达';
+      }
+      return '综合与拓展词汇';
+    }
+
+    function groupLibItems(items, explicitBaseItems){
+      const sourceForDetect = (Array.isArray(explicitBaseItems) && explicitBaseItems.length) ? explicitBaseItems : items;
+      const explicitField = detectExplicitCategoryField(sourceForDetect);
+      const bucketMap = new Map();
+
+      for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        let cat = '';
+        if(explicitField){
+          cat = formatExplicitCatVal(explicitField, item && item[explicitField]) || '其他 / 综合补充';
+        }else{
+          cat = classifyLibWordByTopic(item);
+        }
+        if(!bucketMap.has(cat)) bucketMap.set(cat, []);
+        bucketMap.get(cat).push(item);
+      }
+
+      const groups = [];
+      bucketMap.forEach((list, name) => {
+        groups.push({ key: (explicitField ? 'f:' : 't:') + name, name, items: list });
+      });
+
+      if(explicitField){
+        const isNumField = /lesson|unit|chapter/i.test(explicitField);
+        groups.sort((a, b) => compareCategoryLabels(a.name, b.name, isNumField));
+      }else{
+        groups.sort((a, b) => {
+          const ia = LIB_TOPIC_ORDER.indexOf(a.name);
+          const ib = LIB_TOPIC_ORDER.indexOf(b.name);
+          if(ia !== ib) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+          return b.items.length - a.items.length;
+        });
+      }
+      return { groups, explicitField };
+    }
+
+    async function loadAllWordsResilient(){
+      const codes = ['a1', 'a2', 'b1', 'b2', 'book'];
+      let okCount = 0;
+      let lastErr = null;
+      const chunks = await Promise.all(codes.map(l =>
+        libLoad('lib-words-' + l).then(arr => {
+          okCount++;
+          const list = Array.isArray(arr) ? arr : [];
+          const defLv = l === 'book' ? '词书' : l.toUpperCase();
+          for(let k = 0; k < list.length; k++){
+            if(list[k]){
+              if(!list[k].level) list[k].level = defLv;
+              if(!list[k]._lvCode) list[k]._lvCode = l;
+            }
+          }
+          return list;
+        }).catch(err => {
+          lastErr = err;
+          return [];
+        })
+      ));
+      if(okCount === 0) throw (lastErr || new Error('词库加载失败'));
+      let items = [];
+      for(let i = 0; i < chunks.length; i++) items = items.concat(chunks[i]);
+      return items;
+    }
+
+    function renderCatChevronSvg(){
+      return '<svg class="va-lib-cat-chev" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+    }
+
+    function renderLibWordCardHtml(w, store, ico){
+      const wk = libWordKey(w);
+      const isM = !!store.mastered[wk];
+      const wRec = store.wrong[wk];
+      return '<div class="lib-card">'
+        + '<div class="lib-wtop">'
+          + '<div class="lib-whead">'
+            + '<span class="lib-vi" lang="vi">' + safeEsc(w.vi) + '</span>'
+            + (w.level ? '<span class="lib-lvl ' + libLvlClass(w.level) + '">' + safeEsc(w.level) + '</span>' : '')
+            + (w.pos ? '<span class="lib-pos">' + safeEsc(w.pos) + '</span>' : '')
+            + (isM ? '<span class="lib-stbadge ok">已掌握</span>' : '')
+            + (wRec ? '<span class="lib-stbadge bad">错 ×' + (wRec.c || 1) + '</span>' : '')
+          + '</div>'
+          + '<div class="lib-acts">'
+            + '<button type="button" class="lib-say" data-lib-say="' + safeEsc(w.vi) + '" title="朗读">' + ico('volume', 14, '朗读') + '</button>'
+            + '<button type="button" class="lib-say" data-lib-slow="' + safeEsc(w.vi) + '" title="慢速跟读">' + ico('turtle', 14, '慢读') + '</button>'
+          + '</div>'
+        + '</div>'
+        + '<div class="lib-wmean">'
+          + '<span class="lib-zh">' + safeEsc(w.zh || '') + '</span>'
+          + (w.pron ? '<span class="lib-pron">' + safeEsc(w.pron) + '</span>' : '')
+        + '</div>'
+        + (w.ex ? '<div class="lib-wex">'
+          + '<div class="lib-wex-top">'
+            + '<div class="lib-wex-vi" lang="vi">' + safeEsc(w.ex) + '</div>'
+            + '<button type="button" class="lib-say" data-lib-say="' + safeEsc(w.ex) + '" style="height:26px;min-width:28px;padding:0 7px;font-size:11.5px">' + ico('volume', 14, '朗读') + '</button>'
+          + '</div>'
+          + (w.exZh ? '<div class="lib-wex-zh">' + safeEsc(w.exZh) + '</div>' : '')
+        + '</div>' : '')
+      + '</div>';
+    }
+
+    function renderCatItemsHtml(group, renderItemHtml, limitCount){
+      const lim = Math.min(group.items.length, limitCount || LIB_CAT_PAGE_SIZE);
+      let html = '';
+      for(let i = 0; i < lim; i++){
+        html += renderItemHtml(group.items[i], i);
+      }
+      if(group.items.length > lim){
+        const rem = group.items.length - lim;
+        html += '<button type="button" class="va-lib-cat-more" data-va-cat-more="' + safeEsc(group.key) + '" data-va-cat-shown="' + lim + '">展开本分类剩余 ' + rem + ' 条（已显示 ' + lim + ' / ' + group.items.length + '）</button>';
+      }
+      return html;
+    }
+
+    function mountCategoryAccordion(opts){
+      const { container, groups, openSet, renderItemHtml, countUnit, emptyHtml, toggleAllBtn } = opts;
+      if(!container) return;
+
+      const groupByKey = new Map();
+      groups.forEach(g => groupByKey.set(g.key, g));
+
+      const syncToggleAllLabel = () => {
+        if(!toggleAllBtn) return;
+        const anyOpen = groups.some(g => openSet.has(g.key));
+        toggleAllBtn.textContent = anyOpen ? '全部收起' : '展开全部';
+      };
+
+      if(!groups.length){
+        container.innerHTML = emptyHtml;
+        if(toggleAllBtn) toggleAllBtn.style.display = 'none';
+        return;
+      }
+      if(toggleAllBtn) toggleAllBtn.style.display = '';
+
+      container.innerHTML = '<div class="va-lib-cat-list">' + groups.map(g => {
+        const isOpen = openSet.has(g.key);
+        return '<section class="va-lib-cat' + (isOpen ? ' is-open' : '') + '" data-va-cat-key="' + safeEsc(g.key) + '">'
+          + '<button type="button" class="va-lib-cat-hd" data-va-cat-toggle="' + safeEsc(g.key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
+            + '<span class="va-lib-cat-left"><span class="va-lib-cat-title">' + safeEsc(g.name) + '</span></span>'
+            + '<span class="va-lib-cat-right">'
+              + '<span class="va-lib-cat-cnt">' + g.items.length + ' ' + safeEsc(countUnit || '条') + '</span>'
+              + '<span class="va-lib-cat-hint">' + (isOpen ? '收起' : '展开') + '</span>'
+              + renderCatChevronSvg()
+            + '</span>'
+          + '</button>'
+          + '<div class="va-lib-cat-body"' + (isOpen ? '' : ' hidden') + '>'
+            + (isOpen ? renderCatItemsHtml(g, renderItemHtml, LIB_CAT_PAGE_SIZE) : '')
+          + '</div>'
+        + '</section>';
+      }).join('') + '</div>';
+
+      syncToggleAllLabel();
+
+      const applySectionState = (sec, g, open) => {
+        const hd = sec.querySelector('.va-lib-cat-hd');
+        const hint = sec.querySelector('.va-lib-cat-hint');
+        const body = sec.querySelector('.va-lib-cat-body');
+        sec.classList.toggle('is-open', open);
+        if(hd) hd.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(hint) hint.textContent = open ? '收起' : '展开';
+        if(body){
+          if(open){
+            if(!body.innerHTML) body.innerHTML = renderCatItemsHtml(g, renderItemHtml, LIB_CAT_PAGE_SIZE);
+            body.hidden = false;
+          }else{
+            body.hidden = true;
+            body.innerHTML = '';
+          }
+        }
+      };
+
+      container.onclick = e => {
+        const moreBtn = e.target.closest('[data-va-cat-more]');
+        if(moreBtn){
+          e.stopPropagation();
+          const key = moreBtn.dataset.vaCatMore;
+          const g = groupByKey.get(key);
+          const body = moreBtn.parentElement;
+          if(g && body){
+            const prevShown = parseInt(moreBtn.dataset.vaCatShown || '0', 10) || 0;
+            const nextShown = Math.min(g.items.length, prevShown + LIB_CAT_PAGE_SIZE);
+            let frag = '';
+            for(let i = prevShown; i < nextShown; i++){
+              frag += renderItemHtml(g.items[i], i);
+            }
+            moreBtn.insertAdjacentHTML('beforebegin', frag);
+            if(nextShown >= g.items.length){
+              moreBtn.remove();
+            }else{
+              moreBtn.dataset.vaCatShown = String(nextShown);
+              moreBtn.textContent = '展开本分类剩余 ' + (g.items.length - nextShown) + ' 条（已显示 ' + nextShown + ' / ' + g.items.length + '）';
+            }
+          }
+          return;
+        }
+        const hd = e.target.closest('[data-va-cat-toggle]');
+        if(!hd) return;
+        e.stopPropagation();
+        const key = hd.dataset.vaCatToggle;
+        const g = groupByKey.get(key);
+        const sec = hd.closest('.va-lib-cat');
+        if(!g || !sec) return;
+        const nextOpen = !openSet.has(key);
+        if(nextOpen) openSet.add(key);
+        else openSet.delete(key);
+        applySectionState(sec, g, nextOpen);
+        syncToggleAllLabel();
+      };
+
+      if(toggleAllBtn){
+        toggleAllBtn.onclick = () => {
+          const anyOpen = groups.some(g => openSet.has(g.key));
+          const targetOpen = !anyOpen;
+          openSet.clear();
+          if(targetOpen) groups.forEach(g => openSet.add(g.key));
+          container.querySelectorAll('.va-lib-cat').forEach(sec => {
+            const g = groupByKey.get(sec.dataset.vaCatKey);
+            if(g) applySectionState(sec, g, targetOpen);
+          });
+          syncToggleAllLabel();
+        };
+      }
     }
 
     if(typeof renderLibView === 'function' && typeof drawLibBody === 'function'){
@@ -12742,6 +13295,8 @@ html[data-theme="dark"] .va-az-btn.on{
       const origDrawLibBody = drawLibBody;
 
       window.renderLibView = async function(){
+        libOpenCats.clear();
+        libOpenCourseCats.clear();
         const res = await origRenderLibView.apply(this, arguments);
         syncTopHeightVar();
         const searchEl = document.querySelector('#stage .lib-search');
@@ -12753,24 +13308,131 @@ html[data-theme="dark"] .va-az-btn.on{
       };
 
       window.drawLibBody = async function(){
-        if((typeof libTab !== 'undefined' && libTab !== 'words') || (typeof libPrac !== 'undefined' && libPrac && libPrac.active)){
-          if(activeListCtrl && activeListCtrl.owner === 'lib') activeListCtrl = null;
+        const curTab = (typeof libTab !== 'undefined') ? libTab : 'words';
+        const inPrac = (typeof libPrac !== 'undefined' && libPrac && libPrac.active);
+
+        /* 词库专项练习 / 场景手册 / 字母表 / 课程单课详情：全部保留原有逻辑不动 */
+        if(inPrac || (curTab !== 'words' && !(curTab === 'courses' && (typeof libUnitIdx === 'undefined' || libUnitIdx === null)))){
+          if(activeListCtrl && activeListCtrl.owner === 'lib'){
+            if(activeListCtrl.destroy) activeListCtrl.destroy();
+            activeListCtrl = null;
+          }
           window.__vaSyncAzVisibility();
           return origDrawLibBody.apply(this, arguments);
         }
 
         const box = document.getElementById('libBody');
         if(!box) return;
+        if(activeListCtrl && activeListCtrl.owner === 'lib'){
+          if(activeListCtrl.destroy) activeListCtrl.destroy();
+          activeListCtrl = null;
+        }
+        window.__vaSyncAzVisibility();
         if(typeof libSyncPracticeWrap === 'function') libSyncPracticeWrap();
         const reqId = ++_libReqId;
 
+        /* ---------- 分支 1：课程目录（各等级内先显示默认折叠的主题/单元分类） ---------- */
+        if(curTab === 'courses'){
+          let raw;
+          try{
+            raw = await libLoad('lib-courses');
+          }catch(err){
+            if(reqId !== _libReqId) return;
+            box.innerHTML = '<div class="lib-empty">资料加载失败（' + safeEsc(err && err.message ? err.message : '读取异常') + '）。<br>本地直接打开 HTML 时浏览器可能拦截 data/ 读取，部署到网站后正常。</div>';
+            return;
+          }
+          if(reqId !== _libReqId) return;
+          const data = Array.isArray(raw) ? raw : [];
+          const lvSet = [];
+          const lvCounts = { all: data.length };
+          data.forEach(u => {
+            if(u && u.level){
+              if(!lvSet.includes(u.level)) lvSet.push(u.level);
+              lvCounts[u.level] = (lvCounts[u.level] || 0) + 1;
+            }
+          });
+          if(libCourseLevel !== 'all' && !lvSet.includes(libCourseLevel)) libCourseLevel = 'all';
+          if(libLastCourseLevel !== libCourseLevel){
+            libOpenCourseCats.clear();
+            libLastCourseLevel = libCourseLevel;
+          }
+
+          const byLv = libCourseLevel === 'all' ? data : data.filter(u => u && u.level === libCourseLevel);
+          const qRaw = String(libQuery || '').trim();
+          const q = vaStripTone(qRaw);
+          if(qRaw !== libLastCourseQuery){
+            libOpenCourseCats.clear();
+            libLastCourseQuery = qRaw;
+          }
+          const filtered = q ? byLv.filter(u => libItemText(u, 'course').includes(q)) : byLv;
+          const totalLessons = filtered.reduce((s, u) => s + (Array.isArray(u && u.lessons) ? u.lessons.length : 0), 0);
+
+          const { groups } = groupLibItems(filtered, byLv);
+          if(q && groups.length > 0 && (groups.length <= 3 || filtered.length <= 20)){
+            groups.forEach(g => libOpenCourseCats.add(g.key));
+          }
+
+          const lvChipsHtml = lvSet.length > 1
+            ? '<div class="va-cat-row" id="vaLibCourseLvChips">'
+              + '<button type="button" class="va-cat-chip ' + (libCourseLevel === 'all' ? 'on' : '') + '" data-va-clv="all">全部等级<span class="va-cnt">' + lvCounts.all + '</span></button>'
+              + lvSet.map(lv => '<button type="button" class="va-cat-chip ' + (libCourseLevel === lv ? 'on' : '') + '" data-va-clv="' + safeEsc(lv) + '">' + safeEsc(lv) + '<span class="va-cnt">' + (lvCounts[lv] || 0) + '</span></button>').join('')
+              + '</div>'
+            : '';
+
+          box.innerHTML = lvChipsHtml
+            + '<div class="va-search-meta" id="vaLibListAnchor">'
+              + '<span>' + safeEsc(libCourseLevel === 'all' ? '全部等级' : libCourseLevel) + ' · 共 <b>' + groups.length + '</b> 个分类 · <b>' + filtered.length + '</b> 个单元（' + totalLessons + ' 课时）</span>'
+              + '<span class="va-lib-bar-acts"><button type="button" class="va-reset-link" id="vaLibCourseToggleAll">展开全部</button></span>'
+            + '</div>'
+            + '<div id="vaLibCourseCatList"></div>';
+
+          box.querySelectorAll('[data-va-clv]').forEach(btn => {
+            btn.onclick = () => {
+              libCourseLevel = btn.dataset.vaClv;
+              libOpenCourseCats.clear();
+              drawLibBody();
+            };
+          });
+
+          mountCategoryAccordion({
+            container: document.getElementById('vaLibCourseCatList'),
+            groups,
+            openSet: libOpenCourseCats,
+            countUnit: '单元',
+            toggleAllBtn: document.getElementById('vaLibCourseToggleAll'),
+            emptyHtml: '<div class="lib-empty">没有找到匹配的课程单元</div>',
+            renderItemHtml: u => {
+              const origIdx = data.indexOf(u);
+              const ls = Array.isArray(u && u.lessons) ? u.lessons : [];
+              const exCnt = ls.reduce((s, l) => s + (Array.isArray(l && l.exercises) ? l.exercises.length : 0), 0);
+              return '<button type="button" class="lib-ccard" data-unit="' + origIdx + '">'
+                + '<span class="lib-cnum">' + String(origIdx + 1).padStart(2, '0') + '</span>'
+                + '<span class="lib-cbody">'
+                  + '<span class="lib-ctitle">' + safeEsc((u && u.title) || '未命名单元') + '</span>'
+                  + (u && u.desc ? '<span class="lib-cdesc">' + safeEsc(u.desc) + '</span>' : '')
+                  + '<span class="lib-cmeta">'
+                    + (u && u.level ? '<span class="lib-lvl ' + libLvlClass(u.level) + '">' + safeEsc(u.level) + '</span>' : '')
+                    + '<span class="lib-chip">' + ls.length + ' 课时</span>'
+                    + '<span class="lib-chip">' + exCnt + ' 练习</span>'
+                  + '</span>'
+                + '</span>'
+                + '<span class="lib-arr">›</span>'
+              + '</button>';
+            }
+          });
+          return;
+        }
+
+        /* ---------- 分支 2：词库（A1 / A2 / B1 / B2 / 词书精选 / 全部 等各等级均默认折叠分类） ---------- */
         let allWords = libAllWordsCache;
         if(!allWords){
           try{
-            allWords = await libLoadWordsForLevel('all');
+            allWords = await loadAllWordsResilient();
             libAllWordsCache = allWords;
           }catch(err){
-            return origDrawLibBody.apply(this, arguments);
+            if(reqId !== _libReqId) return;
+            box.innerHTML = '<div class="lib-empty">资料加载失败（' + safeEsc(err && err.message ? err.message : '读取异常') + '）。<br>本地直接打开 HTML 时浏览器可能拦截 data/ 读取，部署到网站后正常。</div>';
+            return;
           }
         }
         if(reqId !== _libReqId) return;
@@ -12793,21 +13455,18 @@ html[data-theme="dark"] .va-az-btn.on{
         }
         const levelList = baseLevels.concat(extraLevels);
 
+        if(libLastLevel !== libLevel){
+          libOpenCats.clear();
+          libLastLevel = libLevel;
+        }
+        if(libLastWordStatus !== libWordStatus){
+          libOpenCats.clear();
+          libLastWordStatus = libWordStatus;
+        }
+
         const levelItems = libLevel === 'all'
           ? allWords
           : allWords.filter(w => ((w && w._lvCode) || libWordLvlCode(w && w.level)) === libLevel);
-
-        /* 按数据中实际存在的主题/词性字段自动生成子分类 Chips（零编造） */
-        const subField = detectLibCategoryField(levelItems);
-        const subCounts = {};
-        if(subField){
-          for(let i = 0; i < levelItems.length; i++){
-            const val = String((levelItems[i] && levelItems[i][subField]) || '').trim();
-            if(val) subCounts[val] = (subCounts[val] || 0) + 1;
-          }
-        }
-        const subCats = Object.keys(subCounts).sort((a, b) => subCounts[b] - subCounts[a]);
-        if(libSubCat !== 'all' && !subCounts[libSubCat]) libSubCat = 'all';
 
         const store = libLoadPracStore();
         let lvMastered = 0, lvWrong = 0, lvValid = 0;
@@ -12825,13 +13484,14 @@ html[data-theme="dark"] .va-az-btn.on{
         const curLvName = libLevelLabel(libLevel);
         const hasAnyProgress = lvMastered > 0 || totalWrongAll > 0 || store.totalAnswered > 0;
 
-        /* 等级 + 主题/词性 + 掌握状态 + 无声调搜索 叠加过滤 */
+        /* 掌握状态 + 无声调搜索过滤 */
         const qRaw = String(libQuery || '').trim();
         const q = vaStripTone(qRaw);
-        let filtered = levelItems;
-        if(subField && libSubCat !== 'all'){
-          filtered = filtered.filter(w => String((w && w[subField]) || '').trim() === libSubCat);
+        if(qRaw !== libLastWordQuery){
+          libOpenCats.clear();
+          libLastWordQuery = qRaw;
         }
+        let filtered = levelItems;
         if(libWordStatus === 'mastered'){
           filtered = filtered.filter(w => !!store.mastered[libWordKey(w)]);
         }else if(libWordStatus === 'unmastered'){
@@ -12849,6 +13509,12 @@ html[data-theme="dark"] .va-az-btn.on{
           });
         }
 
+        const { groups } = groupLibItems(filtered, levelItems);
+        /* 仅当用户主动搜索且命中较少时自动展开匹配分类；默认浏览全部折叠 */
+        if(q && groups.length > 0 && (groups.length <= 3 || filtered.length <= 30)){
+          groups.forEach(g => libOpenCats.add(g.key));
+        }
+
         const ico = (typeof vaIcon === 'function') ? vaIcon : (() => '');
         const sizes = (typeof LIB_PRAC_SIZES !== 'undefined' && Array.isArray(LIB_PRAC_SIZES)) ? LIB_PRAC_SIZES : [10, 15, 20, 30];
 
@@ -12857,13 +13523,6 @@ html[data-theme="dark"] .va-az-btn.on{
           if(l[0] !== 'all' && !cnt) return '';
           return '<button type="button" class="va-cat-chip ' + (libLevel === l[0] ? 'on' : '') + '" data-va-lv="' + safeEsc(l[0]) + '">' + safeEsc(l[1]) + '<span class="va-cnt">' + cnt + '</span></button>';
         }).join('') + '</div>';
-
-        const subChipsHtml = (subField && subCats.length >= 2)
-          ? '<div class="va-cat-row" id="vaLibSubChips">'
-            + '<button type="button" class="va-cat-chip ' + (libSubCat === 'all' ? 'on' : '') + '" data-va-sub="all">全部' + (subField === 'pos' ? '词性' : '主题') + '<span class="va-cnt">' + levelItems.length + '</span></button>'
-            + subCats.map(cat => '<button type="button" class="va-cat-chip ' + (libSubCat === cat ? 'on' : '') + '" data-va-sub="' + safeEsc(cat) + '">' + safeEsc(cat) + '<span class="va-cnt">' + subCounts[cat] + '</span></button>').join('')
-            + '</div>'
-          : '';
 
         const wrongBtnHtml = (libLevel !== 'all' && lvWrong > 0)
           ? '<button type="button" class="lib-pbtn warn" data-lp-wrong="' + safeEsc(libLevel) + '">错词复现 (' + lvWrong + ')</button>'
@@ -12890,9 +13549,8 @@ html[data-theme="dark"] .va-az-btn.on{
           + '</div>'
         + '</div>';
 
-        const hasFilter = !!(qRaw || libLevel !== 'all' || libSubCat !== 'all' || libWordStatus !== 'all');
+        const hasFilter = !!(qRaw || libWordStatus !== 'all');
         box.innerHTML = levelChipsHtml
-          + subChipsHtml
           + pracCardHtml
           + '<div class="lib-stbar"><div class="lib-stpills">'
             + '<button type="button" class="lib-stpill ' + (libWordStatus === 'all' ? 'on' : '') + '" data-lwst="all">全部 (' + lvValid + ')</button>'
@@ -12901,39 +13559,27 @@ html[data-theme="dark"] .va-az-btn.on{
             + '<button type="button" class="lib-stpill ' + (libWordStatus === 'wrong' ? 'on' : '') + '" data-lwst="wrong">错词 (' + lvWrong + ')</button>'
           + '</div></div>'
           + '<div class="va-search-meta" id="vaLibListAnchor">'
-            + '<span>共匹配 <b>' + filtered.length + '</b> 条词目（' + safeEsc(curLvName) + (libSubCat !== 'all' ? ' · ' + safeEsc(libSubCat) : '') + '）</span>'
-            + (hasFilter ? '<button type="button" class="va-reset-link" id="vaLibResetAll">重置筛选</button>' : '<span>右侧 A–Z 字母直达</span>')
+            + '<span>' + safeEsc(curLvName) + ' · 共 <b>' + groups.length + '</b> 个分类 · <b>' + filtered.length + '</b> 条词目（点分类展开）</span>'
+            + '<span class="va-lib-bar-acts">'
+              + '<button type="button" class="va-reset-link" id="vaLibToggleAll">展开全部</button>'
+              + (hasFilter ? '<button type="button" class="va-reset-link" id="vaLibResetAll">重置筛选</button>' : '')
+            + '</span>'
           + '</div>'
           + '<div id="vaLibWordList"></div>';
-
-        const listBox = document.getElementById('vaLibWordList');
 
         box.querySelectorAll('[data-va-lv]').forEach(btn => {
           btn.onclick = () => {
             libLevel = btn.dataset.vaLv;
-            libSubCat = 'all';
-            drawLibBody().then(() => {
-              const anc = document.getElementById('vaLibListAnchor');
-              if(anc) scrollToElementTop(anc);
-            });
-          };
-        });
-        box.querySelectorAll('[data-va-sub]').forEach(btn => {
-          btn.onclick = () => {
-            libSubCat = btn.dataset.vaSub;
-            drawLibBody().then(() => {
-              const anc = document.getElementById('vaLibListAnchor');
-              if(anc) scrollToElementTop(anc);
-            });
+            libOpenCats.clear();
+            drawLibBody();
           };
         });
         const rst = document.getElementById('vaLibResetAll');
         if(rst){
           rst.onclick = () => {
-            libLevel = 'all';
-            libSubCat = 'all';
             libWordStatus = 'all';
             libQuery = '';
+            libOpenCats.clear();
             const inp = document.getElementById('libQ');
             const clr = document.getElementById('libClear');
             if(inp) inp.value = '';
@@ -12942,44 +13588,14 @@ html[data-theme="dark"] .va-az-btn.on{
           };
         }
 
-        mountIndexedList({
-          owner: 'lib',
-          container: listBox,
-          items: filtered,
-          getVi: w => (w && w.vi) || '',
-          batchSize: 60,
+        mountCategoryAccordion({
+          container: document.getElementById('vaLibWordList'),
+          groups,
+          openSet: libOpenCats,
+          countUnit: '条',
+          toggleAllBtn: document.getElementById('vaLibToggleAll'),
           emptyHtml: '<div class="va-empty-box">没有找到匹配的词条' + (qRaw ? '（「' + safeEsc(qRaw) + '」）' : '') + '<br><span style="font-size:12.5px;color:var(--ink3)">试试去掉越南语声调、更换关键词，或点击上方「重置筛选」</span></div>',
-          renderCard: w => {
-            const wk = libWordKey(w);
-            const isM = !!store.mastered[wk];
-            const wRec = store.wrong[wk];
-            return '<div class="lib-card">'
-              + '<div class="lib-wtop">'
-                + '<div class="lib-whead">'
-                  + '<span class="lib-vi" lang="vi">' + safeEsc(w.vi) + '</span>'
-                  + (w.level ? '<span class="lib-lvl ' + libLvlClass(w.level) + '">' + safeEsc(w.level) + '</span>' : '')
-                  + (w.pos ? '<span class="lib-pos">' + safeEsc(w.pos) + '</span>' : '')
-                  + (isM ? '<span class="lib-stbadge ok">已掌握</span>' : '')
-                  + (wRec ? '<span class="lib-stbadge bad">错 ×' + (wRec.c || 1) + '</span>' : '')
-                + '</div>'
-                + '<div class="lib-acts">'
-                  + '<button type="button" class="lib-say" data-lib-say="' + safeEsc(w.vi) + '" title="朗读">' + ico('volume', 14, '朗读') + '</button>'
-                  + '<button type="button" class="lib-say" data-lib-slow="' + safeEsc(w.vi) + '" title="慢速跟读">' + ico('turtle', 14, '慢读') + '</button>'
-                + '</div>'
-              + '</div>'
-              + '<div class="lib-wmean">'
-                + '<span class="lib-zh">' + safeEsc(w.zh || '') + '</span>'
-                + (w.pron ? '<span class="lib-pron">' + safeEsc(w.pron) + '</span>' : '')
-              + '</div>'
-              + (w.ex ? '<div class="lib-wex">'
-                + '<div class="lib-wex-top">'
-                  + '<div class="lib-wex-vi" lang="vi">' + safeEsc(w.ex) + '</div>'
-                  + '<button type="button" class="lib-say" data-lib-say="' + safeEsc(w.ex) + '" style="height:26px;min-width:28px;padding:0 7px;font-size:11.5px">' + ico('volume', 14, '朗读') + '</button>'
-                + '</div>'
-                + (w.exZh ? '<div class="lib-wex-zh">' + safeEsc(w.exZh) + '</div>' : '')
-              + '</div>' : '')
-            + '</div>';
-          }
+          renderItemHtml: w => renderLibWordCardHtml(w, store, ico)
         });
       };
     }
