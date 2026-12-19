@@ -15201,8 +15201,11 @@ html[data-theme="dark"] .va-src-both { background: rgba(245, 158, 11, 0.22); col
       var r = origRender.apply(this, arguments);
       // 扩展板块改名：扩展词库 -> 扩展课程（与河大课程并列）
       var stage = document.getElementById('stage');
-      if(stage && bookSubTab === 'ext'){
+      if(stage){
         stage.querySelectorAll('button[data-bs="ext"]').forEach(function(b){ b.textContent = '扩展课程'; });
+        stage.querySelectorAll('button[data-bs="vocab"]').forEach(function(b){ b.textContent = '河大课程'; });
+      }
+      if(stage && bookSubTab === 'ext'){
         var k = document.getElementById('kicker');
         if(k) k.textContent = '扩展课程 · 独立板块';
         var p = document.getElementById('prompt');
