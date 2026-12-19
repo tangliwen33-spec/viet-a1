@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="扩展 C1 河内静物书店封面：文庙奎文阁圆形日窗亭（夜间）">
+  <rect width="800" height="400" fill="#27222A"/>
+  <!-- Book spine crease -->
+  <line x1="44" y1="0" x2="44" y2="400" stroke="#D1C4D9" stroke-width="2" opacity="0.16"/>
+  <line x1="52" y1="0" x2="52" y2="400" stroke="#D1C4D9" stroke-width="2" opacity="0.07"/>
+  <!-- Subtle editorial framing line (left half kept clear for DOM typography) -->
+  <rect x="76" y="34" width="688" height="332" rx="12" fill="none" stroke="#D1C4D9" stroke-width="2" opacity="0.14"/>
+  <!-- Motif: Temple of Literature Khuê Văn Các circular sun-window pavilion -->
+  <g id="motif-c1">
+    <path d="M478 154 Q586 130 694 154 L674 126 Q586 110 498 126 Z" fill="#63546B" fill-opacity="0.7" stroke="#D1C4D9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M506 118 Q586 94 666 118 L642 90 Q586 78 530 90 Z" fill="#63546B" fill-opacity="0.9" stroke="#D1C4D9" stroke-width="2.8" stroke-linejoin="round"/>
+    <rect x="514" y="154" width="144" height="116" fill="#63546B" fill-opacity="0.4" stroke="#D1C4D9" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="586" cy="212" r="34" fill="#27222A" stroke="#D1C4D9" stroke-width="3.2"/>
+    <g stroke="#D1C4D9" stroke-width="2.6" stroke-linecap="round">
+      <line x1="586" y1="166" x2="586" y2="178"/><line x1="586" y1="246" x2="586" y2="258"/>
+      <line x1="540" y1="212" x2="552" y2="212"/><line x1="620" y1="212" x2="632" y2="212"/>
+      <line x1="554" y1="180" x2="562" y2="188"/><line x1="610" y1="236" x2="618" y2="244"/>
+      <line x1="618" y1="180" x2="610" y2="188"/><line x1="562" y1="236" x2="554" y2="244"/>
+    </g>
+    <line x1="474" y1="270" x2="698" y2="270" stroke="#D1C4D9" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="494" y1="270" x2="494" y2="322" stroke="#D1C4D9" stroke-width="2.8" stroke-linecap="round" opacity="0.7"/>
+    <line x1="678" y1="270" x2="678" y2="322" stroke="#D1C4D9" stroke-width="2.8" stroke-linecap="round" opacity="0.7"/>
+    <line x1="538" y1="270" x2="538" y2="322" stroke="#D1C4D9" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+    <line x1="634" y1="270" x2="634" y2="322" stroke="#D1C4D9" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>
+  </g>
+</svg>

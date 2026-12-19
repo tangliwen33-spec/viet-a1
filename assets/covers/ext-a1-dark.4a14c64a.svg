@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="扩展 A1 河内静物书店封面：斗笠与热气腾腾的牛肉河粉碗（夜间）">
+  <rect width="800" height="400" fill="#222D28"/>
+  <!-- Book spine crease -->
+  <line x1="44" y1="0" x2="44" y2="400" stroke="#BDD1C7" stroke-width="2" opacity="0.16"/>
+  <line x1="52" y1="0" x2="52" y2="400" stroke="#BDD1C7" stroke-width="2" opacity="0.07"/>
+  <!-- Subtle editorial framing line (left half kept clear for DOM typography) -->
+  <rect x="76" y="34" width="688" height="332" rx="12" fill="none" stroke="#BDD1C7" stroke-width="2" opacity="0.14"/>
+  <!-- Motif: Nón lá (conical hat) & steaming phở bowl -->
+  <g id="motif-a1">
+    <path d="M466 190 L586 78 L706 190 Q586 222 466 190 Z" fill="#4B695B" fill-opacity="0.55"/>
+    <path d="M466 190 L586 78 L706 190" fill="none" stroke="#BDD1C7" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M502 194 Q586 214 670 194" fill="none" stroke="#BDD1C7" stroke-width="2.4" stroke-linecap="round" opacity="0.65"/>
+    <line x1="586" y1="78" x2="538" y2="198" stroke="#BDD1C7" stroke-width="2" opacity="0.35"/>
+    <line x1="586" y1="78" x2="634" y2="198" stroke="#BDD1C7" stroke-width="2" opacity="0.35"/>
+    <path d="M510 266 H662 A76 56 0 0 1 510 266 Z" fill="#4B695B" fill-opacity="0.8" stroke="#BDD1C7" stroke-width="3.2" stroke-linejoin="round"/>
+    <line x1="554" y1="322" x2="618" y2="322" stroke="#BDD1C7" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M558 246 Q550 232 560 220" fill="none" stroke="#BDD1C7" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+    <path d="M586 242 Q578 226 588 212" fill="none" stroke="#BDD1C7" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+    <path d="M614 246 Q606 232 616 220" fill="none" stroke="#BDD1C7" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>

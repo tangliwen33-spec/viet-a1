@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="扩展 B1 河内静物书店封面：龙边桥悬臂桁架与红河水纹（夜间）">
+  <rect width="800" height="400" fill="#202830"/>
+  <!-- Book spine crease -->
+  <line x1="44" y1="0" x2="44" y2="400" stroke="#BFCFE0" stroke-width="2" opacity="0.16"/>
+  <line x1="52" y1="0" x2="52" y2="400" stroke="#BFCFE0" stroke-width="2" opacity="0.07"/>
+  <!-- Subtle editorial framing line (left half kept clear for DOM typography) -->
+  <rect x="76" y="34" width="688" height="332" rx="12" fill="none" stroke="#BFCFE0" stroke-width="2" opacity="0.14"/>
+  <!-- Motif: Long Biên Bridge cantilevered truss & Red River ripples -->
+  <g id="motif-b1">
+    <polygon points="476,122 546,210 412,210" fill="#4D657C" fill-opacity="0.45"/>
+    <polygon points="618,110 690,210 546,210" fill="#4D657C" fill-opacity="0.6"/>
+    <path d="M412 210 L476 122 L546 210 L618 110 L690 210 L734 150" fill="none" stroke="#BFCFE0" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="404" y1="210" x2="740" y2="210" stroke="#BFCFE0" stroke-width="3.4" stroke-linecap="round"/>
+    <line x1="476" y1="122" x2="476" y2="210" stroke="#BFCFE0" stroke-width="2.2" opacity="0.6"/>
+    <line x1="618" y1="110" x2="618" y2="210" stroke="#BFCFE0" stroke-width="2.2" opacity="0.6"/>
+    <rect x="535" y="210" width="22" height="56" fill="#4D657C" stroke="#BFCFE0" stroke-width="2.6"/>
+    <rect x="679" y="210" width="22" height="56" fill="#4D657C" stroke="#BFCFE0" stroke-width="2.6"/>
+    <path d="M422 278 Q490 266 558 278 T694 278" fill="none" stroke="#BFCFE0" stroke-width="2.6" stroke-linecap="round" opacity="0.65"/>
+    <path d="M460 298 Q534 288 608 298 T728 298" fill="none" stroke="#BFCFE0" stroke-width="2.2" stroke-linecap="round" opacity="0.4"/>
+  </g>
+</svg>

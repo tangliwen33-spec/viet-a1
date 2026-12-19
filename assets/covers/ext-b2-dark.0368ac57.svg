@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="扩展 B2 河内静物书店封面：还剑湖龟塔与平静水面倒影（夜间）">
+  <rect width="800" height="400" fill="#2B281F"/>
+  <!-- Book spine crease -->
+  <line x1="44" y1="0" x2="44" y2="400" stroke="#DCD2B7" stroke-width="2" opacity="0.16"/>
+  <line x1="52" y1="0" x2="52" y2="400" stroke="#DCD2B7" stroke-width="2" opacity="0.07"/>
+  <!-- Subtle editorial framing line (left half kept clear for DOM typography) -->
+  <rect x="76" y="34" width="688" height="332" rx="12" fill="none" stroke="#DCD2B7" stroke-width="2" opacity="0.14"/>
+  <!-- Motif: Hoàn Kiếm Turtle Tower (Tháp Rùa) with calm water reflection -->
+  <g id="motif-b2">
+    <rect x="518" y="199" width="136" height="64" fill="#736542" fill-opacity="0.55" stroke="#DCD2B7" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="534" y="143" width="104" height="56" fill="#736542" fill-opacity="0.7" stroke="#DCD2B7" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="554" y="103" width="64" height="40" fill="#736542" fill-opacity="0.85" stroke="#DCD2B7" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M546 103 L586 75 L626 103 Z" fill="#DCD2B7" fill-opacity="0.88"/>
+    <path d="M542 263 V231 A12 12 0 0 1 566 231 V263 M574 263 V231 A12 12 0 0 1 598 231 V263 M606 263 V231 A12 12 0 0 1 630 231 V263" fill="none" stroke="#DCD2B7" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="466" y1="271" x2="706" y2="271" stroke="#DCD2B7" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="498" y1="291" x2="674" y2="291" stroke="#DCD2B7" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+    <line x1="530" y1="309" x2="642" y2="309" stroke="#DCD2B7" stroke-width="2.2" stroke-linecap="round" opacity="0.38"/>
+    <line x1="558" y1="325" x2="614" y2="325" stroke="#DCD2B7" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+  </g>
+</svg>
